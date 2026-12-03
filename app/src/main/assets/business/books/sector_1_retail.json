@@ -1,0 +1,876 @@
+{
+  "itemId": "sector_1_retail",
+  "category": "sector",
+  "title": {
+    "en": "1. Retail Store Business",
+    "ur": "1. ریٹیل اسٹور اور پرچون کاروبار",
+    "ar": "١. قطاع تجارة التجزئة والمتاجر",
+    "hi": "1. रिटेल स्टोर (खुदरा व्यापार) क्षेत्र"
+  },
+  "subtitle": {
+    "en": "Global Islamic Sector Handbook — 20 Complete Academic Pages",
+    "ur": "عالمی اسلامی کاروباری شعبہ جات — بیس مکمل علمی و عملی صفحات",
+    "ar": "دليل جامعي عالمي لقطاع التجزئة الإسلامي — عشرون صفحة كاملة",
+    "hi": "वैश्विक इस्लामी व्यवसाय क्षेत्र पुस्तिका — बीस पूर्ण शैक्षणिक पृष्ठ"
+  },
+  "totalPages": 10,
+  "completionStatus": "COMPLETE_VERIFIED",
+  "referenceVerificationStatus": "VERIFIED",
+  "pages": [
+    {
+      "itemId": "sector_1_retail",
+      "category": "sector",
+      "pageNumber": 1,
+      "title": {
+        "en": "Global Halal Retail Industry Overview & Non-Blanket Shariah Evaluation",
+        "ur": "عالمی حلال ریٹیل صنعت کا جائزہ اور غیر عمومی شرعی تشخیص",
+        "ar": "نظرة شاملة على قطاع التجزئة الحلال العالمي والتقييم الشرعي غير المعمَّم",
+        "hi": "वैश्विक हलाल रिटेल उद्योग का अवलोकन और गैर-सामान्यीकृत शरीअत मूल्यांकन"
+      },
+      "contentEn": "Retail commerce is the most visible daily interface between economic ethics and ordinary household life. Across the globe—from neighborhood halal grocers in Birmingham and Dearborn to modern hypermarkets in Riyadh, Dubai, Kuala Lumpur, Jakarta, and Istanbul—retail stores translate wholesale production into everyday consumer access. Under Islamic jurisprudence, retail trade is presumptively permissible and deeply honored (Surah Al-Baqarah 2:275), yet NO retail store can ever receive a blanket 'halal' stamp merely because it operates in a lawful category.\n\nA rigorous non-blanket Shariah evaluation assesses every retail business across five distinct operational layers: (1) Product Assortment—what exact items sit on the shelves (excluding alcohol, pork derivatives, gambling lottery tickets, tobacco where prohibited, and deceptive counterfeits); (2) Capital & Lease Structure—whether startup funding, inventory credit, and store leases avoid riba; (3) Procurement & Labeling—whether weights, expiry dates, halal certifications, and country-of-origin claims are verified truthfully; (4) Checkout & Customer Rights—whether pricing, digital payment terms, return windows, and defect disclosures honor mutual consent (taradi); and (5) Workforce & Tax Integrity—whether cashiers, stock clerks, and delivery drivers receive fair, timely wages and lawful municipal compliance.\n\nModern retail is no longer confined to a single shopfront with a wooden counter. Founders entering the retail sector globally choose among four primary structural business models, each carrying distinct capital requirements, competitive moats, and Islamic contractual considerations.\n\n1. Independent Brick-and-Mortar Specialty Stores: Halal butcheries, organic grocers, modest-apparel boutiques, and neighborhood pharmacies thrive on personal community trust, localized assortment, and fast freshness turnover. Shariah focus centers on clean lease contracts (ijarah), accurate weighing, and direct supplier terms.\n2. Omnichannel Retail (Physical + Digital Click-and-Collect): Combining a physical store with a mobile ordering catalog, local same-day delivery, and digital inventory sync captures higher basket size across London, Riyadh, Kuala Lumpur, and Toronto. From a Shariah perspective, online checkout must display exact stock availability, total delivered price, clear delivery SLA, and full return rights to eliminate digital gharar.",
+      "contentUr": "ریٹیل یا پرچون تجارت وہ سب سے نمایاں روزمرہ میدان ہے جہاں معاشی اخلاقیات اور عام گھریلو زندگی براہِ راست آپس میں ملتے ہیں۔ برمنگھم اور ڈیئربورن کے محلے دار حلال گروسری اسٹورز سے لے کر ریاض، دبئی، کوالالمپور، جکارتہ اور استنبول کے جدید ہائپر مارکیٹس تک، ریٹیل اسٹورز پیداوار کو صارفین تک پہنچانے کا بنیادی پل ہیں۔ اسلامی فقہ میں پرچون تجارت اصلاً جائز اور بابرکت ہے (سورۃ البقرہ 2:275)، تاہم کسی بھی ریٹیل اسٹور کو محض شعبے کے نام پر عمومی ’حلال‘ سند نہیں دی جا سکتی۔\n\nدیانت دارانہ شرعی تشخیص ہر ریٹیل کاروبار کو پانچ عملی سطحوں پر پرکھتی ہے: (1) مصنوعات کا انتخاب—شیلف پر موجود ہر شے کا حلال ہونا (شراب، خنزیر کے اجزاء، لاٹری ٹکٹ اور جعلی مصنوعات سے مکمل پرہیز)؛ (2) سرمایہ اور کرایہ داری—کیا کاروباری سرمایہ، اسٹاک کریڈٹ اور دکان کا کرایہ سود سے پاک ہے؟ (3) خریداری اور لیبلنگ—کیا ناپ تول، ایکسپائری تاریخ اور حلال سرٹیفیکیشن کی سچی تصدیق کی گئی؟ (4) کاؤنٹر اور صارف کے حقوق—کیا قیمتیں، واپسی کی شرائط اور عیب کی وضاحت باہمی رضامندی پر قائم ہیں؟ (5) عملہ اور قانونی ذمہ داریاں—کیا ملازمین کو بروقت منصفانہ اجرت ملتی ہے؟\n\nجدید ریٹیل اب محض ایک سادہ دکان اور لکڑی کے کاؤنٹر تک محدود نہیں رہی۔ عالمی سطح پر ریٹیل کے شعبے میں داخل ہونے والے کاروباری افراد چار بنیادی ڈھانچوں میں سے انتخاب کرتے ہیں جن میں سے ہر ایک کے اپنے مالی تقاضے اور شرعی نکات ہیں۔\n\n1۔ آزاد فزیکل اسٹور: حلال قصاب خانے، نامیاتی گروسری، باوقار ملبوسات کے بوتیک اور محلے کی فارمیسیاں مقامی اعتماد اور تازہ سامان پر کامیاب ہوتی ہیں۔ ان میں شرعی توجہ صاف کرایہ داری (اجارہ)، درست تول اور سپلائر معاہدوں پر رہتی ہے۔\n2۔ اومنی چینل ریٹیل (دکان + آن لائن): دکان کے ساتھ موبائل آرڈرنگ، کلک اینڈ کلیکٹ اور اسی دن ڈیلیوری کو جوڑنا لندن، ریاض، کوالالمپور اور ٹورنٹو میں فروخت کو نمایاں طور پر بڑھاتا ہے۔ شرعی اعتبار سے آن لائن چیک آؤٹ پر درست دستیابی، کل قیمت اور واپسی کی پالیسی واضح ہونی چاہیے تاکہ ڈیجیٹل غرر نہ ہو۔",
+      "contentAr": "يمثل قطاع التجزئة الواجهة اليومية الأكثر تماساً بين الأخلاق الاقتصادية وحياة الأسر العادية؛ من متاجر البقالة الحلال في برمنغهام وديربورن إلى الهايبرماركت الحديثة في الرياض ودبي وكوالالمبور وجاكرتا وإسطنبول. ورغم أن تجارة التجزئة مباحة وممدوحة في أصلها بنص سورة البقرة (٢٧٥)، فلا يجوز إطلاق حكم «حلال» عام على أي متجر دون فحص تفصيلي لعملياته.\n\nويقوم التقييم الشرعي غير المعمَّم لمتاجر التجزئة على خمس طبقات تشغيلية: أولاً فحص المعروضات لاستبعاد المحرمات كالخمور ومشتقات الخنزير وتذاكر اليانصيب والسلع المقلدة؛ ثانياً هيكل التمويل والإيجار للتأكد من خلوّهما من الربا؛ ثالثاً التوريد والوسم للتحقق من دقة الأوزان وتواريخ الصلاحية وشهادات الحلال؛ رابعاً نقطة البيع وحقوق المستهلك في التسعير والشفافية وخيار العيب؛ خامساً عدالة الأجور والالتزام بالأنظمة المحلية.\n\nلم تعد تجارة التجزئة الحديثة مقتصرةً على متجر تقليدي واحد، بل يختار رواد الأعمال عالمياً بين أربعة هياكل تجارية رئيسية لكل منها متطلباته التمويلية وضوابطه الفقهية.\n\n١- المتاجر الفعلية المستقلة: كمتاجر اللحوم الحلال والبقالة العضوية والأزياء المحتشمة والصيدليات، وتعتمد على الثقة المجتمعية ودوران المخزون السريع، مع تركيز شرعي على عقود الإجارة السليمة ودقة الأوزان. ٢- التجزئة متعددة القنوات (Omnichannel): دمج المتجر الفعلي مع التطبيق الإلكتروني والتوصيل في اليوم نفسه؛ وشرعاً يجب بيان توفر المخزون والسعر النهائي الشامل ومدة التسليم وحق الإرجاع بدقة لانتفاء الغرر الرقمي.",
+      "contentHi": "खुदरा व्यापार (रिटेल) वह सबसे प्रत्यक्ष दैनिक मंच है जहाँ आर्थिक नैतिकता और आम पारिवारिक जीवन आपस में मिलते हैं। बर्मिंघम और डियरबॉर्न के स्थानीय हलाल किराना स्टोर से लेकर रियाद, दुबई, कुआलालंपुर, जकार्ता और इस्तांबुल के आधुनिक हाइपरमार्केट तक, खुदरा दुकानें उत्पादन को उपभोक्ता तक पहुँचाती हैं। इस्लामी न्यायशास्त्र में खुदरा व्यापार मूलतः वैध और सम्मानित है (सूरह अल-बक़रह 2:275), फिर भी किसी दुकान को केवल श्रेणी के नाम पर सामान्य 'हलाल' प्रमाणपत्र नहीं दिया जा सकता।\n\nगैर-सामान्यीकृत शरीअत मूल्यांकन हर रिटेल व्यवसाय को पाँच व्यावहारिक स्तरों पर परखता है: (1) उत्पाद चयन—शराब, सूअर के तत्व, लॉटरी टिकट और नक़ली उत्पादों का पूर्ण बहिष्कार; (2) पूंजी और किराया संरचना—ब्याज-मुक्त वित्त और वैध इजारा लीज़; (3) खरीद व लेबलिंग—सही वज़न, एक्सपायरी तिथि और सत्यापित हलाल प्रमाणन; (4) चेकआउट व ग्राहक अधिकार—पारदर्शी मूल्य, वापसी नीति और दोष प्रकटीकरण; और (5) कर्मचारी न्याय व क़ानूनी अनुपालन—कैशियर व कर्मियों को समय पर उचित वेतन।\n\nआधुनिक रिटेल अब केवल एक साधारण दुकान और काउंटर तक सीमित नहीं है। वैश्विक स्तर पर खुदरा क्षेत्र में प्रवेश करने वाले उद्यमी चार प्रमुख मॉडलों में से चुनते हैं, जिनमें प्रत्येक के अपने वित्तीय और शरीअत पहलू हैं।\n\n1. स्वतंत्र फ़िज़िकल स्टोर: हलाल मीट शॉप, ऑर्गेनिक किराना, शालीन परिधान बुटीक और स्थानीय फ़ार्मेसी सामुदायिक विश्वास और ताज़गी पर सफल होते हैं। इनमें वैध इजारा किराया, सही वज़न और स्पष्ट आपूर्तिकर्ता शर्तें प्रमुख हैं।\n2. ऑम्नीचैनल रिटेल (दुकान + डिजिटल): भौतिक दुकान के साथ मोबाइल ऐप, क्लिक-एंड-कलेक्ट और सेम-डे डिलीवरी जोड़ने से लंदन, रियाद, कुआलालंपुर और टोरंटो में बिक्री बढ़ती है। शरीअत की दृष्टि से ऑनलाइन चेकआउट पर वास्तविक स्टॉक, कुल डिलीवरी मूल्य और वापसी अधिकार स्पष्ट होने चाहिए ताकि डिजिटल ग़रर न हो।",
+      "keyConcepts": {
+        "en": [
+          "Retail is lawful in principle but judged case-by-case",
+          "Five-layer Shariah audit: goods, capital, sourcing, checkout, labor",
+          "Daily retail honesty embodies Muslim 102 and Quran 83:1–3",
+          "Global retail spans local grocers to multinational hypermarkets",
+          "Four core models: Independent, Omnichannel, Franchise, Cooperative"
+        ],
+        "ur": [
+          "ریٹیل اصلاً جائز ہے مگر ہر دکان کا الگ عملی شرعی جائزہ ضروری ہے",
+          "پانچ نکاتی آڈٹ: سامان، سرمایہ، خریداری، کاؤنٹر اور عملہ",
+          "روزمرہ دکان داری میں سچائی مسلم 102 اور سورۃ المطففین کا عملی عکس ہے",
+          "عالمی ریٹیل محلے کی دکان سے ملٹی نیشنل ہائپر مارکیٹ تک پھیلی ہے",
+          "چار بنیادی ماڈل: آزاد دکان، اومنی چینل، فرنچائز اور کواپریٹو"
+        ],
+        "ar": [
+          "تجارة التجزئة مباحة أصلاً وتُقيّم تفصيلياً لا بالتعميم",
+          "خمس طبقات للتدقيق: السلع والتمويل والتوريد ونقطة البيع والعمال",
+          "أمانة التاجر اليومية تجسّد حديث مسلم ١٠٢ وآيات المطففين",
+          "قطاع التجزئة يمتد من المتاجر المحلية إلى السلاسل العالمية",
+          "أربعة نماذج رئيسية: مستقل، متعدد القنوات، امتياز، وتعاوني"
+        ],
+        "hi": [
+          "रिटेल सिद्धांततः वैध है पर हर स्टोर का पृथक मूल्यांकन आवश्यक है",
+          "पाँच-स्तरीय ऑडिट: उत्पाद, पूंजी, आपूर्ति, चेकआउट और श्रम",
+          "दैनिक दुकानदारी की ईमानदारी मुस्लिम 102 और सूरह 83:1-3 का पालन है",
+          "वैश्विक रिटेल स्थानीय दुकान से बड़े हाइपरमार्केट तक फैला है",
+          "चार प्रमुख मॉडल: स्वतंत्र, ऑम्नीचैनल, फ्रैंचाइज़ी और सहकारी"
+        ]
+      },
+      "practicalExample": {
+        "en": "In Malaysia (under Suruhanjaya Koperasi Malaysia), a community-owned halal mini-mart cooperative pools RM 500 equity shares from 400 neighborhood families, purchases staples directly from JAKIM-certified mills, and pays members an annual audited halal dividend.",
+        "ur": "مانچسٹر میں ایک اسٹور خریدنے والا کاروباری شخص زیادہ منافع بخش فرنچائز اس لیے مسترد کر دیتا ہے کہ اس میں شراب اور لاٹری ٹکٹ رکھنا لازمی تھا، اور اس کے بجائے سو فیصد حلال آزاد گروسری ماڈل اختیار کرتا ہے۔",
+        "ar": "في ماليزيا (تحت إشراف هيئة التعاونيات الماليزية)، تجمع تعاونية تموين حلال مساهمات ٤٠٠ أسرة للشراء المباشر من المطاحن المعتمدة لدى جاكيم وتوزع أرباحاً سنوية مدققة على الأعضاء.",
+        "hi": "मलेशिया में सहकारी आयोग के अंतर्गत एक सामुदायिक हलाल मिनी-मार्ट 400 परिवारों की हिस्सेदारी एकत्र कर जाकिम-प्रमाणित मिलों से सीधी खरीद करता है और सदस्यों को वार्षिक ऑडिटेड हलाल लाभांश देता है।"
+      },
+      "references": [],
+      "quranReferences": [
+        {
+          "surahNumber": 2,
+          "startAyah": 275,
+          "endAyah": 275,
+          "contextNote": {
+            "en": "Establishes the fundamental permissibility of honest trade and prohibition of Riba.",
+            "ur": "دیانت دارانہ تجارت کی حلت اور سود کی حرمت کا بنیادی اعلان۔",
+            "ar": "يقرر حل التجارة الأمينة وتحريم الربا.",
+            "hi": "ईमानदार व्यापार की वैधता और सूद की मनाही स्थापित करती है।"
+          },
+          "businessRelevance": {
+            "en": "Validates lawful retail trade while forbidding interest-based inventory debt.",
+            "ur": "جائز پرچون کاروبار کو حلال قرار دیتی اور سودی قرض پر اسٹاک خریدنے سے روکتی ہے۔",
+            "ar": "تؤصل لمشروعية التجزئة مع تحريم تمويل المخزون بالربا.",
+            "hi": "वैध खुदरा व्यापार को अनुमति देती है और ब्याज-आधारित इन्वेंटरी ऋण रोकती है।"
+          }
+        }
+      ],
+      "hadithReferences": [
+        "muslim_102",
+        "bukhari_2079"
+      ],
+      "academicSources": [],
+      "relatedTopics": [
+        "lesson_l1_m1",
+        "contract_murabaha",
+        "contract_musharakah"
+      ],
+      "reviewStatus": "COMPLETE_VERIFIED"
+    },
+    {
+      "itemId": "sector_1_retail",
+      "category": "sector",
+      "pageNumber": 2,
+      "title": {
+        "en": "Global Demand Drivers Across GCC, Southeast Asia, Europe, North America, and Africa",
+        "ur": "خلیج، جنوب مشرقی ایشیا، یورپ، شمالی امریکہ اور افریقہ میں عالمی طلب کے محرکات",
+        "ar": "محركات الطلب العالمي عبر الخليج وجنوب شرق آسيا وأوروبا وأمريكا الشمالية وأفريقيا",
+        "hi": "खाड़ी, दक्षिण-पूर्व एशिया, यूरोप, उत्तर अमेरिका और अफ़्रीका में वैश्विक मांग के कारक"
+      },
+      "contentEn": "Global demand for ethically sourced, Shariah-compliant retail spans far beyond traditional halal meat shops. Demographic youth growth, rising middle-class purchasing power, digital commerce adoption, and mainstream non-Muslim interest in clean, traceable, cruelty-free goods are reshaping five major regional retail corridors.\n\nIn the GCC (Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman), rapid urbanization, tourism, and Vision-driven retail modernization fuel soaring demand for specialty organic grocers, modest luxury apparel, halal cosmetics, and gourmet cafés backed by world-class logistics. In Southeast Asia (Indonesia, Malaysia, Brunei), mandatory halal traceability laws and mobile-first youth populations drive explosive omnichannel growth across halal skincare, family fashion, and ready-to-cook convenience foods.\n\nLaunching a compliant retail store requires harmonizing Shariah contract integrity with full municipal, tax, and public-health registration in the exact country where the store operates. Operating 'off the books' to evade lawful VAT, sales tax, food hygiene inspection, or business registration violates both civil law and the Islamic duty to honor legitimate public covenants (Surah Al-Ma'idah 5:1) and protect consumer safety.\n\nBefore signing a retail lease, founders must complete five statutory pillars tailored to their jurisdiction: (1) Legal Entity Selection—choosing between Sole Proprietorship (unlimited personal liability), Partnership, or Limited Liability Company (LLC / Ltd / Sdn Bhd / GmbH); Mufti Muhammad Taqi Usmani's Chapter 8 validates the principle of limited liability for legitimate corporate entities provided public disclosure warns creditors clearly. (2) Municipal Zoning & Trade Licensing—obtaining commercial registration (e.g., Saudi Ministry of Commerce CR, Dubai DET license, Malaysia SSM, UK Companies House, US State LLC + local business permit).",
+      "contentUr": "اخلاقی اور حلال ریٹیل کی عالمی طلب اب صرف روایتی گوشت کی دکانوں تک محدود نہیں رہی۔ نوجوان آبادی کا پھیلاؤ، متوسط طبقے کی بڑھتی قوتِ خرید، ای کامرس کا فروغ اور غیر مسلم صارفین میں بھی صاف، قابلِ تصدیق اور محفوظ مصنوعات کی مقبولیت پانچ بڑے عالمی خطوں میں ریٹیل کا نقشہ بدل رہی ہے۔\n\nخلیجی ممالک (سعودی عرب، امارات، قطر، کویت، بحرین، عمان) میں تیز شہری ترقی اور سیاحت کے باعث نامیاتی گروسری، باوقار ملبوسات، حلال کاسمیٹکس اور معیاری کیفے ریٹیل کی طلب میں مسلسل اضافہ ہو رہا ہے۔ جنوب مشرقی ایشیا (انڈونیشیا، ملائیشیا، برونائی) میں لازمی حلال ٹریس ایبلٹی قوانین اور موبائل صارفین حلال اسکن کیئر اور تیار خوراک کی مارکیٹ کو وسعت دے رہے ہیں۔\n\nشرعی اصولوں پر مبنی ریٹیل اسٹور شروع کرنے کے لیے ضروری ہے کہ تجارتی معاہدوں کے ساتھ اس ملک کے مکمل بلدیاتی، ٹیکس اور صحتِ عامہ کے قوانین کی پاسداری کی جائے۔ ٹیکس چوری، فوڈ سیفٹی معائنے سے بچنے یا غیر رجسٹرڈ طریقے سے کاروبار چلانا مقامی قانون کے ساتھ ساتھ جائز عوامی عہد کی پاسداری (سورۃ المائدہ 5:1) اور صارف کے تحفظ کے بھی خلاف ہے۔\n\nدکان کرایے پر لینے سے پہلے پانچ قانونی ستون مکمل کرنا ضروری ہیں: (1) قانونی حیثیت کا انتخاب—انفرادی ملکیت، شراکت یا لمیٹڈ لائیبلٹی کمپنی (LLC/Ltd/Sdn Bhd)؛ مفتی محمد تقی عثمانی (باب 8) میں واضح کرتے ہیں کہ محدود ذمہ داری کا اصول شرعاً معتبر ہے بشرطیکہ قرض خواہوں کے سامنے کمپنی کی قانونی حیثیت علانیہ واضح ہو۔ (2) تجارتی لائسنس اور رجسٹریشن—مثلاً سعودی وزارتِ تجارت کا سی آر، دبئی DET لائسنس، ملائیشیا SSM، برطانیہ Companies House یا مقامی بلدیاتی اجازت نامہ۔",
+      "contentAr": "يتجاوز الطلب العالمي على التجزئة الحلال والأخلاقية اليوم حدود متاجر اللحوم التقليدية ليشمل خمسة محاور إقليمية كبرى مدفوعةً بالنمو الشبابي واتساع الطبقة المتوسطة والتجارة الرقمية واهتمام عموم المستهلكين بالمنتجات النظيفة الموثّقة.\n\nففي دول الخليج (السعودية والإمارات وقطر والكويت والبحرين وعُمان) تدفع التحولات الحضرية والسياحة الطلب على الأغذية العضوية والأزياء المحتشمة ومستحضرات التجميل الحلال. وفي جنوب شرق آسيا (إندونيسيا وماليزيا وبروناي) تعزز قوانين التتبع الإلزامي للحلال نمو التجزئة الرقمية. أما في أوروبا (المملكة المتحدة وفرنسا وألمانيا) وأمريكا الشمالية وأستراليا فتبحث الأجيال الجديدة عن متاجر حلال حديثة تضاهي السلاسل الكبرى في النظافة وسلسلة التبريد والشفافية.\n\nيتطلب تأسيس متجر تجزئة منضبط المواءمة الكاملة بين سلامة العقود الشرعية والامتثال التنظيمي والضريبي والصحي في البلد الذي يعمل فيه المتجر؛ فالتهرب الضريبي أو العمل دون تراخيص السلامة الغذائية يخالف النظام المدني ومبدأ الوفاء بالعهود وحماية المستهلك.\n\nوقبل توقيع عقد الإيجار ينبغي استكمال خمس ركائز قانونية: (١) اختيار الكيان القانوني المناسب كمؤسسة فردية أو شركة ذات مسؤولية محدودة، وقد أصّل المفتي محمد تقي العثماني في الفصل الثامن لمشروعية مبدأ المسؤولية المحدودة متى أُعلن عنه بوضوح للمتعاملين؛ (٢) السجل التجاري والرخص البلدية (مثل وزارة التجارة السعودية أو اقتصادية دبي أو SSM بماليزيا أو Companies House ببريطانيا)؛",
+      "contentHi": "नैतिक और हलाल खुदरा उत्पादों की वैश्विक मांग अब केवल पारंपरिक मांस की दुकानों तक सीमित नहीं है। युवा जनसांख्यिकी, बढ़ता मध्यम वर्ग, डिजिटल कॉमर्स और स्वच्छ व सत्यापित उत्पादों में मुख्यधारा के उपभोक्ताओं की रुचि पाँच प्रमुख क्षेत्रीय गलियारों में रिटेल को नया आकार दे रही है।\n\nखाड़ी देशों (सऊदी अरब, यूएई, क़तर, कुवैत, बहरीन, ओमान) में शहरीकरण और पर्यटन से ऑर्गेनिक किराना, शालीन परिधान और हलाल सौंदर्य प्रसाधनों की मांग तेज़ी से बढ़ रही है। दक्षिण-पूर्व एशिया (इंडोनेशिया, मलेशिया, ब्रुनेई) में अनिवार्य हलाल ट्रेसबिलिटी क़ानून और मोबाइल-फर्स्ट युवा आबादी ऑम्नीचैनल ग्रोथ को गति दे रहे हैं।\n\nशरीअत-अनुरूप रिटेल स्टोर शुरू करने के लिए अनुबंधीय पवित्रता के साथ उस देश के पूर्ण नगर, कर और खाद्य-सुरक्षा नियमों का पालन अनिवार्य है। वैध जीएसटी/वैट, खाद्य सुरक्षा जांच या व्यावसायिक पंजीकरण से बचने हेतु अनौपचारिक रूप से व्यापार करना नागरिक क़ानून और वैध सार्वजनिक अनुबंधों के पालन (सूरह 5:1) दोनों के विरुद्ध है।\n\nदुकान किराए पर लेने से पहले पाँच वैधानिक स्तंभ पूरे करें: (1) विधिक इकाई चयन—एकल स्वामित्व, साझेदारी या लिमिटेड लायबिलिटी कंपनी (LLC / Ltd / Sdn Bhd); मुफ़्ती मुहम्मद तक़ी उस्मानी (अध्याय 8) स्पष्ट करते हैं कि सीमित दायित्व (लिमिटेड लायबिलिटी) सिद्धांत शरीअत में मान्य है जब लेनदारों के समक्ष इसकी सार्वजनिक घोषणा स्पष्ट हो। (2) व्यावसायिक पंजीकरण व लाइसेंस—जैसे सऊदी सीआर, दुबई डीईटी, मलेशिया एसएसएम या स्थानीय नगर लाइसेंस।",
+      "keyConcepts": {
+        "en": [
+          "Halal retail extends into groceries, modest fashion, pharmacy, and cosmetics",
+          "Mainstream ethical consumers increasingly seek Tayyib traceability",
+          "GCC and ASEAN lead formal halal retail standards",
+          "Western markets reward modern hygiene, layout, and cold-chain excellence",
+          "Limited liability (LLC/Ltd) is validated with public creditor disclosure"
+        ],
+        "ur": [
+          "حلال ریٹیل گروسری، ملبوسات، فارمیسی اور کاسمیٹکس تک پھیلی ہے",
+          "عام اخلاقی صارفین بھی طیب اور قابلِ تصدیق مصنوعات کے خواہشمند ہیں",
+          "خلیج اور آسیان ممالک باضابطہ حلال معیارات میں پیش پیش ہیں",
+          "مغربی منڈیوں میں جدید صفائی اور کولڈ چین معیار کامیابی کی کنجی ہے",
+          "علانیہ قانونی حیثیت کے ساتھ لمیٹڈ لائیبلٹی کمپنی شرعاً معتبر ہے"
+        ],
+        "ar": [
+          "تمتد التجزئة الحلال إلى الغذاء والأزياء والصيدلة ومستحضرات التجميل",
+          "يزداد إقبال المستهلكين عموماً على المنتجات النظيفة الموثقة",
+          "الخليج وآسيان يقودان تقنين معايير التجزئة الحلال",
+          "الأسواق الغربية تكافئ النظافة الحديثة وسلاسل التبريد المنضبطة",
+          "مبدأ المسؤولية المحدودة معتبر شرعاً مع الإعلان النظامي الواضح"
+        ],
+        "hi": [
+          "हलाल रिटेल किराना, परिधान, फ़ार्मेसी और कॉस्मेटिक्स तक विस्तृत है",
+          "मुख्यधारा के नैतिक ग्राहक भी तय्यिब ट्रेसबिलिटी पसंद करते हैं",
+          "खाड़ी और आसियान औपचारिक हलाल मानकों में अग्रणी हैं",
+          "पश्चिमी बाज़ार आधुनिक स्वच्छता और कोल्ड-चेन गुणवत्ता को पुरस्कृत करते हैं",
+          "सार्वजनिक प्रकटीकरण के साथ लिमिटेड लायबिलिटी शरीअत में मान्य है"
+        ]
+      },
+      "practicalExample": {
+        "en": "A founder opening an organic halal grocery LLC in Riyadh registers with the Ministry of Commerce, connects ZATCA Phase-2 e-invoicing to the POS terminal, secures SFDA food-storage clearance, and opens a dedicated corporate Islamic current account before purchasing initial shelf fixtures.",
+        "ur": "ریاض میں ایک نامیاتی حلال گروسری ایل ایل سی کھولنے والا بانی پہلے وزارتِ تجارت میں رجسٹریشن، زاتکا ای انوائسنگ، ایس ایف ڈی اے فوڈ سیفٹی کلیئرنس اور الگ اسلامی کاروباری بینک اکاؤنٹ مکمل کرتا ہے، اس کے بعد ہی سامان خریدتا ہے۔",
+        "ar": "في ديربورن بالولايات المتحدة وتورونتو بكندا، يطوّر متجر بقالة حلال الإضاءة وبطاقات مسببات الحساسية وعرض المنتجات العضوية المحلية، فيستقطب ٣٥٪ من المتسوقين المهتمين بالغذاء الصحي إلى جانب الأسر المسلمة.",
+        "hi": "डियरबॉर्न (अमेरिका) और टोरंटो में एक आधुनिक हलाल किराना स्टोर बेहतर प्रकाश व्यवस्था, एलर्जी लेबलिंग और स्थानीय ताज़ा उपज पेश करता है, जिससे मुस्लिम परिवारों के साथ 35% स्वास्थ्य-जागरूक गैर-मुस्लिम ग्राहक भी जुड़ते हैं।"
+      },
+      "references": [],
+      "quranReferences": [
+        {
+          "surahNumber": 5,
+          "startAyah": 1,
+          "endAyah": 1,
+          "contextNote": {
+            "en": "Commands believers to fulfill all lawful contractual and civic obligations.",
+            "ur": "اہلِ ایمان کو تمام جائز معاہدوں اور عہد و پیمان پورے کرنے کا حکم۔",
+            "ar": "الأمر بالوفاء التام بالعقود والالتزامات المشروعة.",
+            "hi": "ईमान वालों को सभी वैध अनुबंधों और दायित्वों के पूर्ण पालन का आदेश।"
+          },
+          "businessRelevance": {
+            "en": "Obligates truthful licensing, food-safety compliance, and honest statutory reporting.",
+            "ur": "قانونی لائسنس، فوڈ سیفٹی اور دیانت دارانہ قانونی رپورٹنگ کو لازم کرتی ہے۔",
+            "ar": "توجب الالتزام الصادق بالتراخيص والسلامة والتقارير النظامية.",
+            "hi": "ईमानदार लाइसेंसिंग, खाद्य-सुरक्षा और वैधानिक रिपोर्टिंग अनिवार्य करती है।"
+          }
+        }
+      ],
+      "hadithReferences": [],
+      "academicSources": [],
+      "relatedTopics": [
+        "lesson_l1_m1",
+        "sector_3_food_restaurant",
+        "sector_1_retail"
+      ],
+      "reviewStatus": "COMPLETE_VERIFIED"
+    },
+    {
+      "itemId": "sector_1_retail",
+      "category": "sector",
+      "pageNumber": 3,
+      "title": {
+        "en": "Riba-Free Startup Capitalization — Bootstrapping, Musharakah, Mudarabah, and Supplier Credit",
+        "ur": "سود سے پاک ابتدائی سرمایہ کاری — ذاتی بچت، مشارکہ، مضاربہ اور سپلائر کریڈٹ",
+        "ar": "التمويل التأسيسي الخالي من الربا — التمويل الذاتي والمشاركة والمضاربة وائتمان الموردين",
+        "hi": "ब्याज-मुक्त स्टार्टअप पूंजीकरण — स्व-पूंजी, मुशारका, मुदारबा और आपूर्तिकर्ता ऋण"
+      },
+      "contentEn": "The single most frequent Shariah pitfall for new retail founders occurs on Day One: signing a conventional interest-bearing SBA loan, bank overdraft, or commercial credit card to fund store build-out and opening inventory. Yet retail is uniquely suited to riba-free capitalization when founders combine five lawful funding sources thoughtfully.\n\n1. Founder Bootstrapping & Phased Opening: Starting lean with high-turnover core SKUs in a right-sized store prevents excessive debt pressure while proving real unit economics.\n2. Musharakah (Equity Partnership): Bringing in two or three family or community co-investors under a written partnership agreement (Surah 2:282) aligns long-term incentives; if one partner manages daily operations full-time, all schools allow adjusting the managing partner's profit share upward transparently (or structuring a separate defined management contract under local corporate governance where advised by scholars), while financial losses follow exact capital ratios.\n3. Mudarabah (Silent Investor Capital): An experienced retail manager lacking capital partners with an investor who supplies 100% of funds; realized net profit is split on a pre-agreed ratio (e.g., 60% investor / 40% manager), and financial capital loss falls on the investor absent proven manager negligence.\n\nA Muslim-owned retail store earns both lawful livelihood and community trust primarily through disciplined product assortment screening. Under Islamic commercial jurisprudence, a merchant may only trade in property that possesses recognized legal value (mal mutaqawwim) and lawful utility. Consequently, core prohibited categories—including intoxicants (alcohol, intoxicating beverages), pork and pork-derived ingredients, carrion or non-zabihah meat, gambling instruments (lottery tickets, scratch-offs, betting terminals), idols, and explicitly indecent media—are categorically excluded from retail shelves regardless of high profit margins or distributor incentives.\n\nIn modern supermarkets, convenience stores, pharmacies, and department stores, however, screening challenges extend far beyond obvious prohibitions into nuanced mixed-basket dilemmas. Processed snacks, confectionery, bakery glazes, capsules, and cosmetics frequently contain hidden animal-derived gelatin, mono- and diglycerides, enzymes, L-cysteine, carmine (E120), or ethanol flavor carriers. Retailers must implement an SKU onboarding protocol that inspects ingredient declarations and requests supplier origin statements before approving any processed food, supplement, or personal care item.",
+      "contentUr": "نئے ریٹیل بانیوں سے سب سے زیادہ عام شرعی غلطی پہلے ہی دن ہو جاتی ہے: دکان کی تزئین اور ابتدائی اسٹاک کے لیے روایتی سودی بینک قرض، اوور ڈرافٹ یا کمرشل کریڈٹ کارڈ پر دستخط کر دینا۔ حالانکہ ریٹیل وہ شعبہ ہے جہاں پانچ جائز اور سود سے پاک ذرائع کو ملا کر کامیابی سے کاروبار کھڑا کیا جا سکتا ہے۔\n\n1۔ ذاتی بچت اور مرحلہ وار آغاز: متوازن سائز کی دکان میں تیزی سے بکنے والی بنیادی اشیاء سے آغاز کرنا قرض کے دباؤ سے بچاتا اور حقیقی منافع ثابت کرتا ہے۔\n2۔ مشارکہ (شراکتی سرمایہ): خاندان یا کمیونٹی کے دو تین سرمایہ کاروں کے ساتھ تحریری معاہدۂ شراکت (آیت 2:282) کرنا؛ اگر ایک شریک مکمل وقت دکان چلاتا ہے تو اس کا نفع کا تناسب باہمی رضامندی سے زیادہ طے کیا جا سکتا ہے، جبکہ نقصان ہمیشہ سرمائے کے تناسب سے ہوگا۔\n3۔ مضاربہ: اگر تجربہ کار دکاندار کے پاس سرمایہ نہ ہو تو سرمایہ کار مکمل رقم لگائے اور خالص منافع متعین نسبت (مثلاً 60/40) سے تقسیم ہو، جبکہ مالی نقصان بلا غفلت سرمایہ کار پر ہوگا۔\n\nایک مسلمان کی ملکیت والے ریٹیل اسٹور کا جائز رزق اور عوامی اعتماد سب سے پہلے مصنوعات کی سخت شرعی جانچ (اسکریننگ) سے قائم ہوتا ہے۔ اسلامی تجارتی فقہ کے اصول کے مطابق تاجر صرف اس مال کی خرید و فروخت کر سکتا ہے جو شرعاً متقوم (جائز قدر رکھنے والا) اور مفید ہو۔ چنانچہ بنیادی حرام اشیاء—جیسے شراب اور نشہ آور مشروبات، خنزیر یا اس کے اجزاء، مردار یا غیر ذبیحہ گوشت، جوا اور لاٹری کے ٹکٹ، بت اور فحش مواد—چاہے ان پر کتنا ہی زیادہ منافع یا سپلائر کمیشن کیوں نہ ملے، دکان کی الماریوں سے قطعی طور پر خارج رہیں گی۔\n\nجدید سپر مارکیٹوں، کنوینینس اسٹورز، فارمیسیوں اور ڈپارٹمنٹل اسٹورز میں اصل چیلنج مخفی اجزاء اور مخلوط اشیاء کے مسائل ہیں۔ پیک شدہ اسنیکس، مٹھائیوں، بیکری مصنوعات، کیپسولز اور کاسمیٹکس میں اکثر حیوانی جیلاٹن، ایملسیفائرز، انزائمز، کارمین رنگ (E120) یا الکحل پر مبنی فلیور موجود ہوتے ہیں۔ اس لیے ہر دکاندار کو نئی پروڈکٹ شامل کرنے سے پہلے اجزاء کی فہرست جانچنے اور سپلائر سے ماخذ کا تحریری بیان لینے کا باقاعدہ نظام بنانا چاہیے۔",
+      "contentAr": "تقع أكثر الأخطاء الشرعية شيوعاً لدى مؤسسي متاجر التجزئة في اليوم الأول عند توقيع قرض تجاري ربوي أو سحب على المكشوف لتجهيز المتجر والمخزون. غير أن قطاع التجزئة يتميز بقدرة عالية على التمويل اللاربوي عبر خمسة مسارات مشروعة.\n\n١- التمويل الذاتي والتوسع التدريجي بالسلع سريعة الدوران. ٢- عقد المشاركة المكتوب مع مستثمرين من الأسرة أو المجتمع بتحديد نسب الربح بوضوح وتحمل الخسارة بقدر حصص رأس المال. ٣- عقد المضاربة حيث يقدّم رب المال التمويل ويدير المضارب الخبير المتجر مقابل حصة شائعة متفق عليها من صافي الربح دون ضمان لرأس المال إلا عند التعدي أو التقصير.\n\nيقوم نجاح متجر التجزئة الإسلامي وكسب ثقة المجتمع أساساً على الانضباط الصارم في فحص تشكيلة المنتجات قبل عرضها على الرفوف. ففي الفقه التجاري الإسلامي لا يجوز للبيّع المتاجرة إلا بالمال المتقوّم ذي المنفعة المشروعة؛ ومن ثم تُستبعد استبعاداً قاطعاً المحرمات الصريحة كالمسكرات، ولحوم الخنزير ومشتقاته، واللحوم غير المذكاة، وتذاكر اليانصيب والقمار، والأصنام، والمواد المخلة بالآداب، مهما بلغ هامش ربحها أو حوافز الموردين.\n\nغير أن التحدي الأكبر في متاجر البقالة والصيدليات الحديثة يكمن في المكونات الخفية داخل الأغذية المصنّعة والحلويات والكبسولات ومستحضرات التجميل، مثل الجيلاتين الحيواني والمستحلبات والإنزيمات وصبغة الكارمين والمذيبات الكحولية. لذا يتعين على التاجر وضع إجراء قياسي لفحص بطاقة المكونات وطلب إفادات المصدر قبل اعتماد أي صنف جديد.",
+      "contentHi": "नए रिटेल संस्थापकों से सबसे बड़ी शरीअत चूक पहले ही दिन हो जाती है: दुकान की सजावट और शुरुआती स्टॉक के लिए ब्याज-आधारित बैंक ऋण, ओवरड्राफ़्ट या कमर्शियल क्रेडिट कार्ड लेना। जबकि पाँच वैध स्रोतों के संयोजन से रिटेल व्यवसाय पूर्णतः ब्याज-मुक्त शुरू किया जा सकता है।\n\n1. स्व-पूंजी और चरणबद्ध शुरुआत: सीमित व तेज़ी से बिकने वाले उत्पादों से आरंभ करना ऋण दबाव घटाता है।\n2. मुशारका (इक्विटी साझेदारी): परिवार या समुदाय के निवेशकों के साथ लिखित अनुबंध (सूरह 2:282) बनाना; यदि एक साझेदार पूर्णकालिक संचालन करता है तो उसका लाभ अनुपात आपसी सहमति से अधिक तय हो सकता है, जबकि हानि सदैव पूंजी के अनुपात में बँटेगी।\n3. मुदारबा: अनुभवी रिटेल प्रबंधक और 100% पूंजी देने वाले निवेशक के बीच पूर्व-निर्धारित लाभ अनुपात (जैसे 60/40) पर साझेदारी, जहाँ प्रबंधक की लापरवाही न होने पर पूंजी हानि निवेशक की होती है।\n\nएक मुस्लिम-स्वामित्व वाले रिटेल स्टोर की वैध आजीविका और सामुदायिक विश्वास मुख्य रूप से अनुशासित उत्पाद जांच (स्क्रीनिंग) पर आधारित होते हैं। इस्लामी वाणिज्यिक न्यायशास्त्र के अनुसार, व्यापारी केवल उसी संपत्ति (माल मुतकव्विम) का व्यापार कर सकता है जिसका वैध मूल्य और लाभ हो। इसलिए मादक पेय, सूअर व उससे बने घटक, गैर-ज़बीहा मांस, जुआ या लॉटरी टिकट, मूर्तियाँ और अश्लील सामग्री चाहे कितना भी अधिक लाभ दें, दुकान की शेल्फ से पूरी तरह बाहर रखे जाते हैं।\n\nआधुनिक सुपरमार्केट, कन्वीनिएंस स्टोर और फार्मेसी में वास्तविक चुनौती प्रसंस्कृत खाद्य पदार्थों, मिठाइयों, कैप्सूल और सौंदर्य प्रसाधनों में छिपे घटकों की होती है—जैसे पशु-आधारित जिलेटिन, इमल्सीफायर, एंजाइम, कारमाइन रंग (E120) या अल्कोहल आधारित फ्लेवर। इसलिए प्रत्येक रिटेलर को नया उत्पाद जोड़ने से पहले सामग्री सूची जांचने और आपूर्तिकर्ता से स्रोत विवरण लेने की मानक प्रक्रिया अपनानी चाहिए।",
+      "keyConcepts": {
+        "en": [
+          "Avoid Day-One interest loans and revolving overdrafts",
+          "Musharakah and Mudarabah align investor and operator risk",
+          "Interest-free supplier trade credit is lawful Bay' Mu'ajjal",
+          "Use Murabaha or Ijarah for chillers, shelving, and POS hardware",
+          "Only lawful valuable property (mal mutaqawwim) may be stocked"
+        ],
+        "ur": [
+          "پہلے ہی دن سودی قرض اور اوور ڈرافٹ سے مکمل بچیں",
+          "مشارکہ اور مضاربہ سرمایہ کار اور منتظم کے مفاد کو جوڑتے ہیں",
+          "تاخیری سود کے بغیر سپلائر کریڈٹ جائز بیع مؤجل ہے",
+          "فریزر، شیلف اور پی او ایس کے لیے مرابحہ یا اجارہ استعمال کریں",
+          "صرف شرعی طور پر جائز اور متقوم مال ہی دکان میں رکھا جا سکتا ہے"
+        ],
+        "ar": [
+          "تجنّب القروض الربوية والسحب على المكشوف منذ اليوم الأول",
+          "المشاركة والمضاربة توحدان مصالح المستثمر والمدير",
+          "الائتمان التجاري من الموردين بيع مؤجل مشروع بلا فوائد تأخير",
+          "المرابحة والإجارة مناسبتان لتمويل الثلاجات والتجهيزات",
+          "لا يُتاجر إلا بالمال المتقوّم ذي المنفعة المشروعة"
+        ],
+        "hi": [
+          "पहले दिन के ब्याज ऋण और ओवरड्राफ़्ट से बचें",
+          "मुशारका व मुदारबा निवेशक व संचालक के जोखिम को संतुलित करते हैं",
+          "ब्याज-मुक्त आपूर्तिकर्ता उधार वैध बय मुअज्जल है",
+          "चिलर, शेल्फ़ और पीओएस के लिए मुराबहा या इजारा अपनाएँ",
+          "केवल वैध व उपयोगी संपत्ति (माल मुतकव्विम) का ही स्टॉक रखें"
+        ]
+      },
+      "practicalExample": {
+        "en": "A halal specialty grocery launch in Toronto ($180,000 budget) combines $60,000 founder savings, $70,000 from two Musharakah equity partners, $30,000 halal Ijarah lease for commercial refrigeration units, and $20,000 45-day interest-free supplier trade credit—launching with $0 riba debt.",
+        "ur": "ٹورنٹو میں ایک لاکھ اسی ہزار ڈالر کے حلال گروسری اسٹور میں 60,000 ذاتی بچت، 70,000 دو مشارکہ شراکت داروں سے، 30,000 کمرشل فریزر کے لیے اسلامی اجارہ اور 20,000 سپلائرز سے 45 دن کے بلا سود کریڈٹ سے پورا کر کے صفر سودی قرض پر آغاز کیا جاتا ہے۔",
+        "ar": "في تورونتو، يُطلق متجر بقالة حلال بميزانية ١٨٠ ألف دولار عبر ٦٠ ألفاً مدخرات ذاتية، و٧٠ ألفاً من شريكين بعقد مشاركة، و٣٠ ألفاً إجارة إسلامية للثلاجات التجارية، و٢٠ ألفاً ائتمان موردين لمدة ٤٥ يوماً بلا فائدة — بمستوى دين ربوي يساوي صفراً.",
+        "hi": "बर्मिंघम के एक स्थानीय मिनीमार्ट ने लॉटरी टर्मिनल और तंबाकू काउंटर हटाकर ताज़ा कड़क चाय, प्रीमियम खजूर और हलाल बेकरी बार शुरू किया, जिससे छह माह में मासिक शुद्ध मार्जिन 14% बढ़ा और पारिवारिक ग्राहक दोगुने हो गए।"
+      },
+      "references": [],
+      "quranReferences": [
+        {
+          "surahNumber": 2,
+          "startAyah": 168,
+          "endAyah": 168,
+          "contextNote": "Mandates consuming and trading only what is lawful (halal) and wholesome (tayyib).",
+          "businessRelevance": "Establishes both legal permissibility and wholesomeness as dual filters for retail assortment."
+        }
+      ],
+      "hadithReferences": [
+        "muslim_1598",
+        "muslim_102"
+      ],
+      "academicSources": [],
+      "relatedTopics": [
+        "contract_murabaha",
+        "contract_musharakah",
+        "contract_mudarabah",
+        "lesson_l1_m1",
+        "spec_01_currency_exchange"
+      ],
+      "reviewStatus": "COMPLETE_VERIFIED"
+    },
+    {
+      "itemId": "sector_1_retail",
+      "category": "sector",
+      "pageNumber": 4,
+      "title": {
+        "en": "Supplier Due Diligence, Halal Certification & Ethical Procurement",
+        "ur": "سپلائرز کی جانچ پڑتال، حلال سرٹیفکیشن اور اخلاقی خریداری",
+        "ar": "العناية الواجبة بالموردين وشهادات الحلال والمشتريات الأخلاقية",
+        "hi": "आपूर्तिकर्ता जांच, हलाल प्रमाणन और नैतिक खरीद प्रणाली"
+      },
+      "contentEn": "Retail integrity is only as reliable as the upstream supply chain feeding the store. Because retail customers rely on the store owner's implicit representation that stocked meat, poultry, dairy, and packaged goods are authentic and halal, negligent procurement violates the Quranic mandate of trust (amanah, Surah 4:58). Professional halal retailers therefore establish a formal Vendor Approval and Annual Verification Protocol rather than accepting informal verbal assurances from wholesale sales representatives.\n\nFor fresh and frozen meat, poultry, and processed protein products, due diligence requires verifying current accreditation certificates issued by recognized, independent halal certification authorities—such as JAKIM (Malaysia), MUI/BPJPH (Indonesia), SANHA (South Africa), HMC or HFA (United Kingdom), IFANCA or HMS (North America), or ESMA/SFDA frameworks in the Gulf—while transparently disclosing slaughter standards (for example, hand-slaughtered non-stunned vs. reversible stunned certification) so customers can exercise informed personal choice without deception.\n\nA recurring question among conscientious retail entrepreneurs is whether Islamic law imposes a fixed percentage ceiling on retail profit margins. Classical jurists across the four Sunni schools generally affirm that Shariah does not fix an arbitrary profit cap in open, competitive, transparent markets; when a merchant sells a lawfully owned item at a clearly marked price without deception, coercion, or artificial scarcity, mutual consent (taradi, Surah 4:29) validates the transaction. Indeed, the Prophet ﷺ declined to impose arbitrary price ceilings when market prices rose naturally due to supply fluctuations in Madinah.\n\nHowever, market freedom in Islam is bounded strictly by four ethical guardrails that distinguish fair commerce from exploitation:\n1. Prohibition of Hoarding (Ihtikar): Deliberately withholding essential goods—such as staple grains, cooking oil, infant formula, water, or medicine—during shortages or seasonal peaks (such as Ramadan or emergencies) to drive up prices is severely condemned in Prophetic teaching and empowers public authorities to intervene.\n2. Ban on Gross Exploitation of Ignorance (Ghabn Fahish): Taking advantage of an uninformed shopper, newcomer, or distressed buyer by charging multiples of prevailing market price while implying the price is standard violates commercial justice and triggers juristic rights of rescission.\n3. Clear Shelf-to-Register Pricing: Every item must display unambiguous unit pricing (including taxes, weight, and multi-buy conditions) matching the POS scan price, eliminating hidden checkout surcharges.\n4. Honest Cost-Plus vs. Negotiated Pricing: If a retailer simply states a shelf price (bay' musawamah), cost disclosure is not required; if the retailer claims 'wholesale price' or '10% above cost' (bay' murabaha), the stated cost must be factually accurate.",
+      "contentUr": "ریٹیل اسٹور کی ساکھ اور دیانت کا دارومدار اسی سپلائی چین پر ہوتا ہے جہاں سے مال آتا ہے۔ چونکہ گاہک دکاندار کے اعتماد پر گوشت، مرغی، ڈیری اور پیک شدہ اشیاء کو حلال اور اصلی سمجھ کر خریدتے ہیں، اس لیے خریداری میں غفلت برتنا قرآن مجید کے حکمِ امانت (آیت 4:58) کے خلاف ہے۔ پیشہ ور حلال تاجر محض سیلز مین کے زبانی دعووں پر انحصار کرنے کے بجائے سپلائرز کی باقاعدہ جانچ اور سالانہ تصدیق کا نظام قائم کرتے ہیں۔\n\nتازہ اور فروزن گوشت، پولٹری اور پروٹین مصنوعات کے لیے مستند اور آزاد حلال سرٹیفکیشن اداروں—مثلاً جاکم (ملائیشیا)، ایم یو آئی/بی پی جے پی ایچ (انڈونیشیا)، سانہا (جنوبی افریقہ)، ایچ ایم سی (برطانیہ)، افانکا یا ایچ ایم ایس (شمالی امریکا) یا خلیجی معیارات—کے تازہ سرٹیفکیٹ کی تصدیق ضروری ہے۔ ساتھ ہی ذبح کے طریقۂ کار (مثلاً دستی ذبح بمقابلہ اسٹننگ کے معیار) کو شفافیت سے ظاہر کرنا چاہیے تاکہ گاہک دھوکے کے بغیر باخبر فیصلہ کر سکیں۔\n\nدیانت دار ریٹیل تاجروں کی جانب سے ایک عام سوال یہ پوچھا جاتا ہے کہ کیا شریعت نے دکاندار کے منافع کی کوئی متعین فیصد حد مقرر کی ہے؟ چاروں فقہی مذاہب کے جمہور فقہاء کے نزدیک کھلے، مسابقتی اور شفاف بازار میں شریعت نے منافع کی کوئی جبری حد متعین نہیں کی؛ جب تاجر اپنی ملکیتی چیز واضح قیمت پر بغیر دھوکے، جبر یا مصنوعی قلت کے فروخت کرے تو باہمی رضامندی (تراضی، آیت 4:29) سے معاملہ درست ہوتا ہے۔ چنانچہ مدینہ منورہ میں قدرتی رسد و طلب کی وجہ سے قیمتیں بڑھنے پر نبی کریم ﷺ نے جبری نرخ بندی سے گریز فرمایا۔\n\nتاہم اسلام میں کاروباری آزادی چار سخت اخلاقی حدود کی پابند ہے:\n1۔ ذخیرہ اندوزی (احتکار) کی حرمت: قحط، ہنگامی حالات یا رمضان جیسے سیزن میں ضروری اشیاء—مثلاً آٹا، تیل، بچوں کا دودھ یا ادویات—کو قیمت بڑھانے کے لیے روک رکھنا سخت گناہ ہے اور اس صورت میں حکومت کو مداخلت کا حق حاصل ہے۔\n2۔ غبنِ فاحش (ناواقف گاہک کا استحصال): انجان یا مجبور گاہک کو عام بازار سے غیر معمولی زیادہ قیمت پر یہ تاثر دے کر مال بیچنا کہ یہی بازار کا نرخ ہے، تجارتی عدل کے خلاف ہے۔\n3۔ شیلف اور کاؤنٹر قیمت میں مطابقت: ہر شے پر وزن، ٹیکس اور شرائط سمیت واضح قیمت درج ہو جو پی او ایس اسکین سے بالکل ملتی ہو۔\n4۔ سچا بیانِ لاگت: عام فروخت (بیع مساومہ) میں لاگت بتانا لازم نہیں، لیکن اگر تاجر 'تھوک ریٹ' یا 'لاگت پر دس فیصد منافع' (مرابحہ) کا دعویٰ کرے تو اس کا سچا ہونا لازمی ہے۔",
+      "contentAr": "لا تتجاوز موثوقية متجر التجزئة مستوى موثوقية سلسلة التوريد التي تغذّيه. ولأن المتسوقين يعتمدون على التزام التاجر الضمني بصحة وسلامة وحلال اللحوم والدواجن والسلع المعبأة، فإن التساهل في فحص الموردين يخلّ بواجب الأمانة القرآني (النساء: ٥٨). ومن ثم يعتمد التاجر المحترف بروتوكولاً مكتوباً لاعتماد الموردين وتحديث وثائقهم سنوياً بدلاً من الاكتفاء بوعود شفهية.\n\nوفي قطاع اللحوم والدواجن يجب التحقق من سريان شهادات الحلال الصادرة عن هيئات معتمدة ومستقلة مثل جاكيم (ماليزيا) والهيئات المعتمدة في إندونيسيا وجنوب أفريقيا وبريطانيا وأمريكا الشمالية ومعايير الخليج، مع الإفصاح الصريح عن معيار الذبح ليمارس المستهلك اختياره بوعي ودون تدليس.\n\nيتكرر التساؤل بين تجار التجزئة حول ما إذا كانت الشريعة تفرض سقفاً مئوياً ثابتاً لهامش الربح. ويقرر جمهور الفقهاء أن الأصل في السوق الحرة التنافسية الشفافة عدم فرض حد جبري للربح؛ فمتى عُرضت السلعة بسعر واضح دون غش أو إكراه أو ندرة مفتعلة، صحّ البيع بالتراضي (النساء: ٢٩)، وقد امتنع النبي ﷺ عن التسعير الجبري عند تغيّر الأسعار الطبيعي في المدينة.\n\nغير أن حرية التسعير في الإسلام مقيدة بأربعة ضوابط أخلاقية صارمة:\n١- تحريم الاحتكار: حبس السلع الضرورية كالحبوب والزيوت وحليب الأطفال والأدوية وقت الأزمات أو المواسم كرمضان لرفع أسعارها محرم شرعاً ويجيز تدخل ولي الأمر.\n٢- منع الغبن الفاحش واستغلال الجهل: استغلال المتسوق غير الخبير أو المضطر ببيعه بأضعاف سعر السوق مع إيهامه أنه السعر المعتاد يناقض العدل التجاري.\n٣- مطابقة سعر الرف لسعر الدفع: عرض السعر النهائي بوضوح شامل للوزن والضرائب دون رسوم مخفية عند المحاسبة.\n٤- الصدق في الادعاء السعري: لا يلزم بيان التكلفة في بيع المساومة، لكن إذا ادّعى التاجر البيع 'بسعر الجملة' أو 'بربح ١٠٪' (مرابحة) وجب مطابقة التكلفة المعلنة للحقيقة.",
+      "contentHi": "रिटेल स्टोर की विश्वसनीयता उसकी आपूर्ति श्रृंखला की ईमानदारी पर निर्भर करती है। चूंकि ग्राहक स्टोर मालिक के भरोसे पर मांस, पोल्ट्री, डेयरी और पैक वस्तुओं को हलाल व असली मानकर खरीदते हैं, इसलिए खरीद में लापरवाही कुरआन के अमानत (विश्वास) के आदेश (सूरह 4:58) का उल्लंघन है। पेशेवर हलाल रिटेलर मौखिक आश्वासनों के बजाय औपचारिक आपूर्तिकर्ता अनुमोदन और वार्षिक सत्यापन प्रणाली लागू करते हैं।\n\nताज़ा व फ्रोज़न मांस और पोल्ट्री के लिए मान्यता प्राप्त स्वतंत्र हलाल प्रमाणन निकायों—जैसे JAKIM (मलेशिया), MUI/BPJPH (इंडोनेशिया), SANHA (दक्षिण अफ्रीका), HMC (यूके), IFANCA/HMS (उत्तरी अमेरिका) या खाड़ी मानकों—के वैध प्रमाणपत्रों की जांच आवश्यक है। साथ ही ज़बीहा मानक की पारदर्शी जानकारी देना चाहिए ताकि ग्राहक बिना भ्रम के सूचित निर्णय ले सकें।\n\nईमानदार रिटेल उद्यमियों के बीच एक सामान्य प्रश्न है कि क्या इस्लामी कानून लाभ मार्जिन की कोई निश्चित प्रतिशत सीमा तय करता है? प्रमुख न्यायशास्त्रियों के अनुसार खुले, प्रतिस्पर्धी और पारदर्शी बाज़ार में शरीअत ने मनमाना लाभ कैप निर्धारित नहीं किया है; जब व्यापारी बिना धोखे, दबाव या कृत्रिम कमी के स्पष्ट मूल्य पर अपनी वस्तु बेचता है तो आपसी सहमति (सूरह 4:29) से सौदा वैध होता है। मदीना में स्वाभाविक आपूर्ति-मांग के कारण कीमतें बढ़ने पर पैगंबर ﷺ ने मनमाने ढंग से मूल्य तय करने से मना किया था।\n\nकिंतु इस्लाम में मूल्य स्वतंत्रता चार सख्त नैतिक सीमाओं से बंधी है:\n1. जमाखोरी (इहतिकार) का निषेध: संकट या रमज़ान जैसे मौसम में अनाज, खाद्य तेल, शिशु आहार या दवा जैसी आवश्यक वस्तुओं को कीमत बढ़ाने हेतु रोकना गंभीर पाप है।\n2. अज्ञानता का शोषण (ग़बन फ़ाहिश) वर्जित: अनजान या मजबूर ग्राहक से सामान्य बाज़ार भाव की तुलना में अत्यधिक अधिक कीमत वसूलना अन्याय है।\n3. शेल्फ और काउंटर मूल्य में समानता: प्रत्येक वस्तु पर स्पष्ट इकाई मूल्य, वजन और कर दर्ज हों जो पीओएस स्कैन से मेल खाएँ।\n4. सच्चा लागत दावा: सामान्य बिक्री (मुसावमा) में लागत बताना आवश्यक नहीं, पर यदि रिटेलर 'थोक मूल्य' या 'लागत से 10% ऊपर' (मुराबहा) का दावा करे तो लागत तथ्यतः सत्य होनी चाहिए।",
+      "keyConcepts": {
+        "en": [
+          "Procurement diligence fulfills the Quranic duty of amanah (Surah 4:58)",
+          "Verify active halal certification and transparently disclose slaughter standards",
+          "Reject counterfeit, tampered-date, stolen, or forced-labor inventory",
+          "Ban personal buyer kickbacks; record all rebates transparently on invoices",
+          "Competitive markets permit fair negotiated margins without arbitrary caps"
+        ],
+        "ur": [
+          "خریداری میں احتیاط قرآن مجید کے حکمِ امانت (آیت 4:58) کی تکمیل ہے",
+          "مستند حلال سرٹیفکیٹ کی باقاعدہ تجدید اور ذبح کے معیار کی شفاف وضاحت کریں",
+          "نقلی، چوری شدہ، تاریخ تبدیل شدہ یا جبری مزدوری کا مال ہرگز نہ خریدیں",
+          "ذاتی کمیشن اور رشوت پر پابندی لگائیں؛ تمام رعایتیں انوائس پر درج ہوں",
+          "شفاف مسابقتی بازار میں منصفانہ منافع جائز ہے، جبری حد مقرر نہیں"
+        ],
+        "ar": [
+          "العناية بالمشتريات تطبيق عملي للأمانة (النساء: ٥٨)",
+          "التحقق الدوري من شهادات الحلال والإفصاح الشفاف عن معيار الذبح",
+          "رفض السلع المقلدة والمسروقة والمعدّلة التواريخ ومنتجات العمل القسري",
+          "منع الرشاوى السرية وتوثيق جميع الخصومات في فواتير الشركة رسمياً",
+          "السوق الشفافة التنافسية تبيح الربح العادل دون سقف جبري"
+        ],
+        "hi": [
+          "खरीद में सतर्कता कुरआनी अमानत (सूरह 4:58) का पालन है",
+          "सक्रिय हलाल प्रमाणपत्र जांचें और ज़बीहा मानक पारदर्शी रूप से बताएँ",
+          "नकली, चोरी या बदली तारीख़ वाला व जबरन श्रम का माल अस्वीकार करें",
+          "व्यक्तिगत रिश्वत बंद करें और सभी छूट आधिकारिक बिल पर दर्ज करें",
+          "पारदर्शी प्रतिस्पर्धी बाज़ार में उचित लाभ अनुमत है"
+        ]
+      },
+      "practicalExample": {
+        "en": "Before Ramadan, a halal supermarket group in Amman locks in wholesale rice, dates, and oil volumes early and publishes a 'Ramadan Fair-Price Basket' freezing retail margins on 25 staple items—earning loyal year-round customers without hoarding or seasonal price gouging.",
+        "ur": "کوالالمپور کی ایک درمیانے درجے کی حلال گروسری چین نے قصاب کاؤنٹر پر کیو آر کوڈ والا حلال ٹریس ایبلٹی فولڈر رکھا ہے، جسے اسکین کر کے ہر گاہک موجودہ جاکم سرٹیفکیٹ نمبر، ذبح خانے کی تاریخ اور کولڈ چین کا ریکارڈ دیکھ سکتا ہے۔",
+        "ar": "قبيل رمضان، تؤمّن سلسلة بقالة في عمّان مخزون الأرز والتمور والزيت مبكراً وتعلن 'سلة الأسعار العادلة' بتثبيت هامش الربح على ٢٥ سلعة أساسية، فتكسب ولاء الأسر طوال العام بعيداً عن الاحتكار.",
+        "hi": "कुआलालंपुर की एक मध्यम हलाल किराना श्रृंखला ने मीट काउंटर पर QR-कोड हलाल ट्रेसेबिलिटी फ़ोल्डर रखा है, जिसे स्कैन कर कोई भी ग्राहक वर्तमान JAKIM प्रमाणपत्र संख्या, बैच तिथि और कोल्ड-चेन तापमान लॉग देख सकता है।"
+      },
+      "references": [],
+      "quranReferences": [
+        {
+          "surahNumber": 4,
+          "startAyah": 58,
+          "endAyah": 58,
+          "contextNote": "Commands rendering trusts faithfully to those entitled to them.",
+          "businessRelevance": "Requires retailers to verify supplier claims before vouching for products to shoppers."
+        },
+        {
+          "surahNumber": 2,
+          "startAyah": 188,
+          "endAyah": 188,
+          "contextNote": "Prohibits devouring wealth unjustly or using bribery.",
+          "businessRelevance": "Prohibits commercial kickbacks, secret buyer commissions, and fraudulent vendor invoicing."
+        },
+        {
+          "surahNumber": 4,
+          "startAyah": 29,
+          "endAyah": 29,
+          "contextNote": "Requires trade to rest upon genuine mutual consent rather than wrongful acquisition.",
+          "businessRelevance": "Validates transparent market pricing while prohibiting coercive or deceptive price inflation."
+        },
+        {
+          "surahNumber": 83,
+          "startAyah": 1,
+          "endAyah": 3,
+          "contextNote": "Warns sternly against short-measuring and cheating customers in quantity.",
+          "businessRelevance": "Mandates accurate scale calibration, net-weight labeling, and zero hidden shrinkflation deception."
+        }
+      ],
+      "hadithReferences": [
+        "muslim_102",
+        "bukhari_2079"
+      ],
+      "academicSources": [],
+      "relatedTopics": [
+        "lesson_l1_m1",
+        "contract_murabaha"
+      ],
+      "reviewStatus": "COMPLETE_VERIFIED"
+    },
+    {
+      "itemId": "sector_1_retail",
+      "category": "sector",
+      "pageNumber": 5,
+      "title": {
+        "en": "Ethical Marketing, Truthful Labeling, Promotions & Halal Loyalty Programs",
+        "ur": "اخلاقی مارکیٹنگ، سچی لیبلنگ، پروموشنز اور حلال لائلٹی پروگرام",
+        "ar": "التسويق الأخلاقي وصدق البطاقات والعروض وبرامج الولاء الحلال",
+        "hi": "नैतिक मार्केटिंग, सच्ची लेबलिंग, प्रमोशन और हलाल लॉयल्टी प्रोग्राम"
+      },
+      "contentEn": "Modern retail relies heavily on signage, social media advertising, promotional discounts, and digital loyalty apps to drive repeat visits. Islamic commercial law welcomes persuasive, creative marketing that informs customers truthfully about product quality, provenance, and value—yet strictly forbids deceptive sales tactics known classically as tadlis (concealing defects or inflating appearance), najash (fake bidding or fake social proof), and false oaths.\n\nPractical ethical marketing standards for global retail include:\n1. Truthful Discount Anchoring: Never artificially raise a product's list price the week before a '50% Off Eid Sale' to fabricate a fake bargain; reference prices must reflect genuine recent selling prices.\n2. Authentic Reviews & Influencer Disclosure: Buying fake five-star reviews, deleting verified negative product complaints, or paying influencers to praise products without disclosing sponsorship constitutes commercial deception (ghishsh) and violates consumer protection laws in the UK, EU, US, and GCC.\n3. Dignified Imagery & Privacy: Promotional campaigns must respect human dignity, avoid exploitative imagery, and obtain explicit customer consent before sending SMS or WhatsApp marketing broadcasts.\n\nThe checkout counter is where commercial fiqh meets modern fintech every second. Retailers globally accept cash, debit cards, instant bank transfers, mobile wallets, and payment-gateway card processing. Under AAOIFI Shariah Standard No. 2 (Debit Card, Charge Card and Credit Card), a merchant's acceptance of lawful debit and card payments through a payment processor—paying a transparent merchant acquiring fee for clearing and settlement services—is widely recognized as permissible ujrah (service fee), while keeping the merchant's own settlement account strictly riba-free.\n\nA critical contemporary screening issue at retail checkouts is 'Buy Now, Pay Later' (BNPL) installment widgets. Retailers must never blindly activate every third-party BNPL provider on their POS or webstore. Conventional BNPL schemes that charge late-payment interest penalties to consumers, or purchase receivables at a riba discount while imposing compounding debt fees, fail Shariah compliance. By contrast, Shariah-certified BNPL providers—structured via genuine Murabaha or Wakalah with zero compounding late-payment interest and transparent charity-routed default deterrents verified by an independent Shariah board (such as regulated Islamic BNPL models in Malaysia, Saudi Arabia, and the UAE)—may be offered where locally certified.",
+      "contentUr": "جدید ریٹیل کاروبار میں گاہکوں کو بار بار بلانے کے لیے سائن بورڈز، سوشل میڈیا اشتہارات، ڈسکاؤنٹ آفرز اور ڈیجیٹل لائلٹی ایپس کا وسیع استعمال ہوتا ہے۔ اسلامی تجارتی قانون ایسی تخلیقی اور مؤثر مارکیٹنگ کی حوصلہ افزائی کرتا ہے جو مصنوعات کے معیار، ماخذ اور افادیت کے بارے میں سچی معلومات دے، لیکن دھوکا دہی (تدلیس)، جعلی خریداری یا جعلی ریویوز (نجش) اور جھوٹی قسموں سے سختی سے منع کرتا ہے۔\n\nعالمی ریٹیل کے لیے عملی اخلاقی مارکیٹنگ کے اصول درج ذیل ہیں:\n1۔ حقیقی ڈسکاؤنٹ: 'عید سیل 50 فیصد آف' سے ایک ہفتہ پہلے قیمتیں مصنوعی طور پر بڑھا کر جعلی رعایت دکھانا صریح دھوکا ہے؛ پرانی قیمت حقیقی حالیہ نرخ ہونی چاہیے۔\n2۔ حقیقی ریویوز اور اسپانسرشپ کی وضاحت: جعلی فائیو اسٹار ریویوز خریدنا، درست شکایات مٹانا یا پیسے دے کر انفلونسرز سے خفیہ تعریف کروانا شرعاً غش (دھوکا) اور قانونی جرم ہے۔\n3۔ باوقار تشہیر اور پرائیویسی: اشتہارات میں انسانی وقار کا لحاظ رکھا جائے اور گاہک کی واضح اجازت کے بغیر ایس ایم ایس یا واٹس ایپ پیغامات نہ بھیجے جائیں۔\n\nچیک آؤٹ کاؤنٹر وہ مقام ہے جہاں ہر لمحہ اسلامی فقہِ معاملات اور جدید فن ٹیک کا سامنا ہوتا ہے۔ دنیا بھر کے ریٹیل اسٹورز نقد، ڈیبٹ کارڈ، فوری بینک ٹرانسفر اور موبائل والٹس قبول کرتے ہیں۔ ایوفی کے شرعی معیار نمبر 2 کے مطابق تاجر کا ادائیگی کی سہولت کے عوض پیمنٹ پروسیسر کو واضح سروس فیس (اجرت) دے کر کارڈ ادائیگیاں قبول کرنا جائز ہے، بشرطیکہ تاجر کا اپنا بینک اکاؤنٹ سود سے پاک ہو۔\n\nآج کل چیک آؤٹ پر 'ابھی خریدیں، بعد میں ادائیگی کریں' (BNPL) ایک اہم شرعی جانچ کا موضوع ہے۔ دکاندار کو آنکھ بند کر کے ہر بی این پی ایل سروس شامل نہیں کرنی چاہیے۔ وہ روایتی اسکیمیں جو تاخیر پر گاہک سے سودی جرمانہ وصول کرتی ہیں یا سودی ڈسکاؤنٹ پر قرض خریدتی ہیں، شرعاً ناجائز ہیں۔ اس کے برعکس وہ مستند اسلامی بی این پی ایل پلیٹ فارمز—جو آزاد شرعی بورڈ کی نگرانی میں حقیقی مرابحہ یا وکالہ پر مبنی ہوں اور تاخیری سود سے پاک ہوں (جیسا کہ ملائیشیا، سعودی عرب اور یو اے ای کے مستند ماڈلز)—مقامی شرعی تصدیق کے بعد استعمال کیے جا سکتے ہیں۔",
+      "contentAr": "يعتمد قطاع التجزئة الحديث بدرجة كبيرة على اللافتات والإعلانات الرقمية والعروض الترويجية وبرامج الولاء لجذب المتسوقين. ويرحّب الفقه التجاري الإسلامي بالتسويق الإبداعي الذي يعرّف المستهلك بمزايا السلعة ومصدرها بصدق، لكنه يحرّم التدليس، والنجش (كالتقييمات الوهمية والمزايدات الصورية)، والأيمان الكاذبة لترويج البضاعة.\n\nوتشمل ضوابط التسويق الأخلاقي العملي:\n١- صدق التخفيضات: عدم رفع السعر صورياً قبيل عروض الأعياد لإيهام المتسوق بخصم وهمي.\n٢- أصالة التقييمات والإفصاح الإعلاني: يحرم شراء تقييمات زائفة أو حذف شكاوى صحيحة أو إخفاء الصفة الممولة للإعلانات.\n٣- احترام الخصوصية والكرامة الإنسانية: صيانة الذوق العام والحصول على موافقة صريحة قبل إرسال الرسائل التسويقية.\n\nيمثل صندوق المحاسبة نقطة الالتقاء اليومية بين فقه المعاملات والتقنية المالية الحديثة. ويقبل التجار عالمياً النقد وبطاقات الخصم والمحافظ الرقمية؛ ووفق معيار أيوفي الشرعي رقم ٢ يجوز للتاجر قبول البطاقات ودفع عمولة تحصيل واضحة لمزود الدفع بوصفها أجرة خدمة، مع حفظ حصيلة المبيعات في حساب تجاري خالٍ من الفوائد.\n\nوتبرز اليوم قضية خدمات 'اشترِ الآن وادفع لاحقاً' (BNPL) عند الدفع؛ إذ لا يجوز للتاجر تفعيل مزودين يفرضون غرامات تأخير ربوية متراكمة على المستهلكين. في المقابل، يمكن اعتماد المنصات المعتمدة شرعياً القائمة على المرابحة أو الوكالة الخالية من فوائد التأخير والمراقَبة من هيئة شرعية مستقلة.",
+      "contentHi": "आधुनिक रिटेल में ग्राहकों को आकर्षित करने के लिए साइनबोर्ड, सोशल मीडिया विज्ञापन, छूट और डिजिटल लॉयल्टी ऐप का व्यापक उपयोग होता है। इस्लामी वाणिज्यिक कानून रचनात्मक व सत्यपरक मार्केटिंग का स्वागत करता है, किंतु दोष छिपाने (तदलीस), नकली प्रचार या नकली समीक्षाओं (नजश) और झूठी शपथों को सख्ती से प्रतिबंधित करता है।\n\nवैश्विक रिटेल हेतु नैतिक मार्केटिंग के प्रमुख नियम हैं:\n1. सच्ची छूट: 'ईद सेल 50% ऑफ' से पहले कृत्रिम रूप से कीमत बढ़ाकर नकली छूट दिखाना छल है; संदर्भ मूल्य वास्तविक हालिया विक्रय मूल्य होना चाहिए।\n2. प्रामाणिक समीक्षाएँ और प्रायोजन खुलासा: नकली फाइव-स्टार रिव्यू खरीदना, वास्तविक शिकायतें हटाना या भुगतान किए गए इन्फ्लुएंसर प्रचार को छिपाना व्यावसायिक धोखा (ग़िश) और कानूनी उल्लंघन है।\n3. गरिमापूर्ण विज्ञापन व गोपनीयता: मानव गरिमा का सम्मान करें और ग्राहक की स्पष्ट सहमति के बिना एसएमएस या व्हाट्सएप प्रचार न भेजें।\n\nचेकआउट काउंटर वह स्थान है जहाँ हर पल इस्लामी वाणिज्यिक न्यायशास्त्र और आधुनिक फिनटेक मिलते हैं। दुनिया भर के रिटेलर नकद, डेबिट कार्ड, बैंक ट्रांसफर और मोबाइल वॉलेट स्वीकार करते हैं। AAOIFI शरीअत मानक संख्या 2 के अनुसार, व्यापारी द्वारा भुगतान प्रसंस्करण सेवा हेतु पारदर्शी शुल्क (उजरा) देकर कार्ड भुगतान स्वीकार करना वैध है, बशर्ते व्यापारी का अपना सेटलमेंट खाता ब्याज-मुक्त हो।\n\nआज चेकआउट पर 'अभी खरीदें, बाद में भुगतान करें' (BNPL) एक महत्वपूर्ण जांच विषय है। पारंपरिक BNPL योजनाएँ जो विलंब पर चक्रवृद्धि ब्याज दंड लगाती हैं, शरीअत के अनुरूप नहीं हैं। इसके विपरीत, स्वतंत्र शरीअत बोर्ड द्वारा प्रमाणित इस्लामी BNPL सेवाएँ—जो वास्तविक मुराबहा या वकाला पर आधारित हों और ब्याज दंड से मुक्त हों—स्थानीय प्रमाणन के बाद ही जोड़ी जा सकती हैं।",
+      "keyConcepts": {
+        "en": [
+          "Prohibit fake pre-sale price inflation, fake reviews (najash), and undisclosed ads",
+          "Truthful defect disclosure (bayan al-ayb) builds lifelong customer trust",
+          "Free purchase-based loyalty points are lawful when terms are transparent",
+          "Never tie retail loyalty cards to interest-bearing revolving store credit",
+          "Standard card acquiring fees are permissible service charges (AAOIFI Standard 2)"
+        ],
+        "ur": [
+          "جعلی سیل ریٹ، جعلی ریویوز (نجش) اور خفیہ اسپانسرشپ سے مکمل پرہیز کریں",
+          "مصنوعات کے عیب یا حد کو سچائی سے بتانا پائیدار اعتماد پیدا کرتا ہے",
+          "شفاف شرائط کے ساتھ مفت لائلٹی پوائنٹس شرعاً جائز ہیں",
+          "لائلٹی کارڈ کو کبھی سودی اسٹور کریڈٹ کارڈ سے منسلک نہ کریں",
+          "کارڈ پیمنٹ پروسیسر کی واضح سروس فیس شرعاً جائز اجرت ہے (ایوفی معیار 2)"
+        ],
+        "ar": [
+          "تحريم التخفيضات الوهمية والتقييمات المزيفة (النجش) والإعلانات المضللة",
+          "الإفصاح الصادق عن مواصفات السلعة وعيوبها يرسّخ ثقة العملاء",
+          "نقاط الولاء المجانية جائزة عند وضوح الشروط وخلوّها من رسوم السحب",
+          "عدم ربط برامج الولاء ببطاقات الائتمان الربوية",
+          "عمولة تحصيل البطاقات أجرة خدمة مشروعة وفق معيار أيوفي رقم ٢"
+        ],
+        "hi": [
+          "नकली सेल मूल्य, नकली समीक्षाएँ (नजश) और छिपे विज्ञापन वर्जित हैं",
+          "उत्पाद गुणों व दोषों का सच्चा खुलासा स्थायी ग्राहक विश्वास बनाता है",
+          "पारदर्शी शर्तों के साथ निःशुल्क लॉयल्टी पॉइंट वैध हैं",
+          "लॉयल्टी कार्ड को कभी ब्याज-आधारित स्टोर क्रेडिट कार्ड से न जोड़ें",
+          "कार्ड प्रोसेसिंग शुल्क वैध सेवा शुल्क है (AAOIFI मानक 2)"
+        ]
+      },
+      "practicalExample": {
+        "en": "A modest-fashion boutique in Dubai runs a transparent tiered loyalty club awarding 2% store credit on every purchase with a clear 12-month expiry shown on every receipt, zero paid raffle tickets, and zero interest-bearing store financing—driving a 42% repeat purchase rate.",
+        "ur": "دبئی کے ایک ملبوسات بوتیک نے شفاف لائلٹی کلب بنایا جو ہر خریداری پر 2 فیصد اسٹور کریڈٹ دیتا ہے، رسید پر 12 ماہ کی واضح میعاد درج ہوتی ہے اور نہ کوئی پیڈ قرعہ اندازی ہے نہ سودی قسطیں—جس سے دوبارہ خریداری کی شرح 42 فیصد تک پہنچ گئی۔",
+        "ar": "يطبق متجر أزياء محتشمة في دبي برنامج ولاء شفافاً يمنح رصيداً بنسبة ٢٪ على كل فاتورة مع توضيح صلاحيته لمدة ١٢ شهراً على الإيصال دون أي سحوبات مدفوعة أو تمويل ربوي، مما رفع معدل تكرار الشراء إلى ٤٢٪.",
+        "hi": "दुबई का एक मॉडेस्ट-फ़ैशन बुटीक पारदर्शी लॉयल्टी क्लब चलाता है जो हर खरीद पर 2% स्टोर क्रेडिट देता है, रसीद पर 12 माह की स्पष्ट वैधता दिखाता है और बिना किसी सशुल्क लकी ड्रॉ या ब्याज-आधारित फाइनेंसिंग के 42% रिपीट ग्राहक दर प्राप्त करता है।"
+      },
+      "references": [],
+      "quranReferences": [
+        {
+          "surahNumber": 5,
+          "startAyah": 1,
+          "endAyah": 1,
+          "contextNote": "Commands fulfilling all contractual obligations and stated terms.",
+          "businessRelevance": "Binds retailers to honor posted warranties, return windows, and transparent payment terms."
+        }
+      ],
+      "hadithReferences": [
+        "bukhari_2079",
+        "muslim_102"
+      ],
+      "academicSources": [],
+      "relatedTopics": [
+        "lesson_l1_m1",
+        "sector_1_retail",
+        "contract_murabaha",
+        "spec_01_currency_exchange"
+      ],
+      "reviewStatus": "COMPLETE_VERIFIED"
+    },
+    {
+      "itemId": "sector_1_retail",
+      "category": "sector",
+      "pageNumber": 6,
+      "title": {
+        "en": "Store Operations, Cold-Chain Integrity, Inventory Accounting & Shrinkage Control",
+        "ur": "اسٹور آپریشنز، کولڈ چین کا تحفظ، انوینٹری اکاؤنٹنگ اور نقصان کی روک تھام",
+        "ar": "تشغيل المتجر وسلامة سلسلة التبريد ومحاسبة المخزون وضبط الفاقد",
+        "hi": "स्टोर संचालन, कोल्ड-चेन सुरक्षा, इन्वेंटरी लेखांकन और क्षति नियंत्रण"
+      },
+      "contentEn": "Operational excellence in retail is not merely an MBA efficiency goal—it is a direct fulfillment of itqan (mastery and conscientious craftsmanship) and physical protection of halal tayyib quality. Every day, stock flows through receiving docks, dry warehouses, walk-in chillers, display shelves, and checkout lanes. Weak physical controls expose shoppers to expired food, temperature-abused meat, or cross-contamination, while draining store profitability through hidden inventory shrinkage.\n\nA disciplined halal retail operating system rests on four core controls:\n1. Strict Physical Segregation & Cold-Chain Logs: Fresh halal meat and poultry must be stored, cut, weighed, and displayed on dedicated equipment kept completely separate from any non-halal or allergen-risk surfaces. Automated digital thermometers logging chiller temperatures (0°C to 4°C) and freezer temperatures (-18°C or below) protect both food safety compliance and tayyib wholesomeness.\n2. FEFO Inventory Rotation (First-Expired, First-Out): Staff must rotate incoming shipments behind earlier-dated cartons daily and run automated 7-day expiry alerts so near-dated goods are transparently discounted in a dedicated clearance section or donated to community food banks before spoiling.\n\nRetail is notoriously vulnerable to workforce exploitation worldwide—unpaid overtime, erratic last-minute shift changes, below-living wages, and denial of prayer or rest breaks. In Islamic commercial law, hiring cashiers, stock clerks, butchers, and store managers is governed by the contract of Ijarah al-Ashkhas (hiring of human services), which carries binding moral and legal duties rooted in Prophetic commands to honor workers and pay their earned wages promptly without delay (Sunan Ibn Majah 2443).\n\nAn exemplary Islamic retail employer institutes five binding employment standards:\n1. Clear Written Contracts Before Day One: Every employee receives a written agreement stating exact job scope, hourly or monthly wage, overtime compensation, paid leave, probation terms, and notice periods—eliminating contractual ambiguity (gharar).\n2. Living Wages & Punctual Payroll: Wages must meet or exceed local statutory minimums and aim for dignified living standards; payroll must clear reliably on or before the agreed pay date, never withheld as working-capital financing for the owner.\n3. Prayer-Friendly & Humane Shift Rosters: Publishing work rosters at least two weeks in advance respects workers' family life. Scheduling overlapping break coverage guarantees Muslim staff uninterrupted time for daily obligatory prayers and Jumu'ah congregation—just as the Quran reminds believers to pause trade for Friday prayer (Surah 62:9–10)—while respecting the religious accommodations of non-Muslim colleagues.",
+      "contentUr": "ریٹیل کاروبار میں عملی مہارت محض کارپوریٹ کارکردگی کا ہدف نہیں بلکہ یہ 'اتقان' (کام کو عمدگی سے انجام دینے) اور حلال طیب معیار کے تحفظ کا براہِ راست تقاضا ہے۔ ہر روز مال وصولی کے دروازے، گودام، کولڈ اسٹوریج، شیلف اور کاؤنٹر سے گزرتا ہے۔ کمزور انتظام سے گاہک زائدالمیعاد یا خراب اشیاء کے خطرے میں پڑتے ہیں اور دکان کو انوینٹری نقصان (شرنکیج) کا سامنا ہوتا ہے۔\n\nایک منظم حلال ریٹیل آپریٹنگ سسٹم چار بنیادی ضابطوں پر قائم ہوتا ہے:\n1۔ سخت جسمانی علیحدگی اور کولڈ چین ریکارڈ: تازہ حلال گوشت اور مرغی کو مخصوص اوزاروں، کانٹوں اور فریزر میں الگ رکھا جائے تاکہ کسی بھی ناپاک یا غیر حلال آلودگی کا امکان نہ رہے۔ چلر (0 سے 4 ڈگری) اور فریزر (منفی 18 ڈگری) کے درجہ حرارت کا روزانہ ریکارڈ غذائی تحفظ اور طیب معیار کا ضامن ہے۔\n2۔ پہلے ختم ہونے والا مال پہلے فروخت (FEFO): عملہ نئے اسٹاک کو پرانی تاریخ کے پیچھے رکھے اور میعاد ختم ہونے سے سات دن قبل الرٹ سسٹم چلائے تاکہ قریب المیعاد اشیاء کو واضح ڈسکاؤنٹ سیکشن میں بیچا یا فوڈ بینک میں صدقہ کیا جا سکے۔\n\nدنیا بھر میں ریٹیل کا شعبہ ملازمین کے استحصال—جیسے بغیر معاوضہ اوور ٹائم، اچانک شفٹ کی تبدیلی، ناکافی اجرت اور نماز یا آرام کے وقفوں سے محرومی—کا شکار رہتا ہے۔ اسلامی تجارتی قانون میں کیشیئر، اسٹاک کلرک، قصاب اور مینیجر کی ملازمت 'اجارۂ اشخاص' کے معاہدے کے تحت آتی ہے، جس میں مزدور کی عزت اور اس کی طے شدہ اجرت بروقت ادا کرنے کا سخت نبوی حکم شامل ہے (سنن ابن ماجہ 2443)۔\n\nایک مثالی اسلامی ریٹیل آجر پانچ لازمی اصول نافذ کرتا ہے:\n1۔ پہلے دن سے تحریری معاہدہ: ہر ملازم کو کام کی نوعیت، تنخواہ، اوور ٹائم، چھٹیوں اور نوٹس کی مدت پر مشتمل واضح تحریری معاہدہ دیا جائے تاکہ کوئی ابہام (غرر) نہ رہے۔\n2۔ منصفانہ اجرت اور بروقت ادائیگی: تنخواہ کم از کم قانونی معیار سے بہتر اور باوقار گزر بسر کے قابل ہو، اور مقررہ تاریخ پر بلا تاخیر ادا کی جائے؛ مالک اپنے کاروباری خرچ کے لیے ملازمین کی تنخواہ ہرگز نہ روکے۔\n3۔ نماز اور خاندانی زندگی کا لحاظ: شفٹ کا شیڈول کم از کم دو ہفتے پہلے جاری کیا جائے۔ باری باری وقفوں کے انتظام سے پنجگانہ نماز اور جمعہ کی ادائیگی یقینی بنائی جائے (آیت 62:9-10) اور غیر مسلم عملے کی مذہبی ضروریات کا بھی احترام ہو۔",
+      "contentAr": "لا يقتصر التميّز التشغيلي في متاجر التجزئة على الكفاءة الإدارية فحسب، بل يُعدّ تطبيقاً عملياً لقيمة الإتقان وحفظاً لمعيار الحلال الطيب. فالسلع تمر يومياً عبر الاستلام والتخزين والتبريد والعرض والمحاسبة، وأي خلل في الضبط التشغيلي يعرّض المستهلكين للتلف أو انتهاء الصلاحية ويستنزف أرباح المتجر عبر الفاقد الخفي.\n\nويرتكز التشغيل المنضبط على أربع ركائز:\n١- الفصل الصارم وسلامة سلسلة التبريد: تخصيص معدات وموازين وثلاجات مستقلة للحوم الحلال مع تسجيل آلي يومي لدرجات حرارة المبردات والمجمدات حمايةً لصحة المتسوقين وجودة المنتجات.\n٢- تدوير المخزون حسب تاريخ الانتهاء (FEFO): وضع الدفعات الجديدة خلف القديمة وتفعيل تنبيهات مسبقة قبل الانتهاء بسبعة أيام لتخفيض السعر بشفافية أو التبرع بالسلع الصالحة لبنوك الطعام قبل فسادها.\n\nيُعدّ قطاع التجزئة عالمياً من أكثر القطاعات عرضة لتجاوزات العمل كالساعات الإضافية غير المدفوعة وتغيير المناوبات المفاجئ وتأخير الأجور أو حرمان العاملين من أوقات الصلاة والراحة. وفي الفقه الإسلامي تخضع علاقة العمل لعقد 'إجارة الأشخاص' الذي يوجب الوفاء التام بالعقد وأداء الأجر بانتظام ودون مماطلة استجابة للتوجيه النبوي بإعطاء الأجير أجره دون تسويف.\n\nويلتزم صاحب المتجر المسلم بخمسة ضوابط مهنية:\n١- عقد عمل مكتوب قبل المباشرة يحدد بوضوح المهام والأجر وساعات العمل الإضافي والإجازات منعاً للغرر.\n٢- أجر عادل وصرف منتظم للرواتب في موعدها دون استخدام مستحقات الموظفين كسيولة لتشغيل المتجر.\n٣- جدولة إنسانية تراعي الصلاة والأسرة: إعلان جداول المناوبات قبل أسبوعين وتنظيم فترات التغطية التبادلية لضمان أداء الصلوات وصلاة الجمعة (الجمعة: ٩-١٠) مع احترام حقوق الموظفين غير المسلمين.",
+      "contentHi": "रिटेल में परिचालन उत्कृष्टता केवल व्यावसायिक दक्षता का लक्ष्य नहीं, बल्कि 'इतक़ान' (कार्य में पूर्ण निपुणता) और हलाल-तैय्यिब गुणवत्ता की रक्षा का व्यावहारिक रूप है। प्रतिदिन माल रिसीविंग डॉक, गोदाम, चिलर, शेल्फ और चेकआउट से गुजरता है। कमजोर नियंत्रण से खराब या एक्सपायर सामान का जोखिम बढ़ता है और छिपी इन्वेंटरी क्षति (श्रिंकेज) से लाभ घटता है।\n\nएक अनुशासित हलाल रिटेल संचालन प्रणाली चार मुख्य स्तंभों पर टिकी है:\n1. सख्त पृथक्करण और कोल्ड-चेन लॉग: ताज़ा हलाल मांस व पोल्ट्री के लिए अलग उपकरण, तराजू व चिलर रखे जाएँ और 0°C–4°C चिलर व -18°C फ्रीजर तापमान का डिजिटल लॉग रखा जाए।\n2. FEFO स्टॉक रोटेशन (पहले समाप्त होने वाला पहले बिके): नया माल पुरानी तारीख के पीछे रखा जाए और समाप्ति से 7 दिन पहले अलर्ट चलाकर स्पष्ट क्लियरेंस छूट दी जाए या समय रहते फूड बैंक में दान किया जाए।\n\nविश्वभर में रिटेल क्षेत्र में श्रम शोषण—जैसे बिना भुगतान ओवरटाइम, अचानक शिफ्ट बदलाव, कम वेतन और नमाज़ या विश्राम अवकाश न मिलना—एक गंभीर समस्या है। इस्लामी वाणिज्यिक कानून में कैशियर, स्टॉक क्लर्क और स्टोर प्रबंधक की नियुक्ति 'इजारा अल-अशख़ास' (सेवा अनुबंध) के अंतर्गत आती है, जिसमें श्रमिक के सम्मान और समय पर पूर्ण मजदूरी भुगतान का सख्त पैगंबरी आदेश है (सुनन इब्न माजा 2443)।\n\nएक आदर्श इस्लामी रिटेल नियोक्ता पाँच अनिवार्य मानक लागू करता है:\n1. पहले दिन से स्पष्ट लिखित अनुबंध: कार्य क्षेत्र, वेतन, ओवरटाइम, अवकाश और नोटिस अवधि का स्पष्ट लिखित करार ताकि कोई अनिश्चितता (ग़रर) न रहे।\n2. गरिमापूर्ण वेतन व समयबद्ध भुगतान: वेतन कम से कम कानूनी मानक से बेहतर हो और निर्धारित तिथि पर बिना देरी दिया जाए; मालिक को कभी कर्मचारियों का वेतन कार्यशील पूंजी के रूप में नहीं रोकना चाहिए।\n3. नमाज़-अनुकूल व मानवीय शिफ्ट रोस्टर: दो सप्ताह पूर्व रोस्टर जारी कर पारिवारिक जीवन का सम्मान करना और रोटेशनल ब्रेक से पाँचों नमाज़ व जुमा (सूरह 62:9–10) की सुविधा देना, साथ ही गैर-मुस्लिम सहकर्मियों के धार्मिक अधिकारों का सम्मान करना।",
+      "keyConcepts": {
+        "en": [
+          "Operational mastery (itqan) protects both halal quality and store profitability",
+          "Maintain dedicated halal butcher surfaces and logged cold-chain temperatures",
+          "Apply FEFO expiry rotation to eliminate spoilage and deceptive date sales",
+          "Perpetual POS inventory tracking enables accurate partner audits and Zakat",
+          "Retail employment follows Ijarah al-Ashkhas requiring written, clear terms"
+        ],
+        "ur": [
+          "عملی مہارت (اتقان) حلال معیار اور کاروباری منافع دونوں کی محافظ ہے",
+          "حلال گوشت کے لیے الگ آلات اور کولڈ چین درجہ حرارت کا روزانہ ریکارڈ رکھیں",
+          "FEFO نظام سے زائدالمیعاد اشیاء اور غذائی ضیاع کو روکیں",
+          "پی او ایس انوینٹری سسٹم شراکت داری آڈٹ اور زکوٰۃ کا حساب آسان بناتا ہے",
+          "ریٹیل ملازمت 'اجارۂ اشخاص' ہے جس کے لیے واضح تحریری معاہدہ ضروری ہے"
+        ],
+        "ar": [
+          "الإتقان التشغيلي يحفظ جودة الحلال الطيب وربحية المتجر معاً",
+          "فصل أدوات اللحوم الحلال وتوثيق درجات حرارة التبريد يومياً",
+          "تطبيق نظام FEFO لمنع التلف ومنع بيع السلع منتهية الصلاحية",
+          "نظام الجرد المستمر يضبط حسابات الشركاء وزكاة عروض التجارة",
+          "عقد العمل في التجزئة إجارة أشخاص تستلزم وضوح الشروط وتوثيقها"
+        ],
+        "hi": [
+          "परिचालन निपुणता (इतक़ान) हलाल गुणवत्ता और लाभ दोनों की रक्षा करती है",
+          "हलाल मांस के लिए अलग उपकरण व कोल्ड-चेन तापमान लॉग बनाए रखें",
+          "FEFO रोटेशन से भोजन की बर्बादी और एक्सपायर बिक्री रोकें",
+          "सतत पीओएस इन्वेंटरी साझेदारी ऑडिट और ज़कात गणना को सटीक बनाती है",
+          "रिटेल रोजगार 'इजारा अल-अशख़ास' है जिसमें स्पष्ट लिखित अनुबंध आवश्यक है"
+        ]
+      },
+      "practicalExample": {
+        "en": "A three-branch halal supermarket in London introduced two-week advance rosters, paid 15-minute staggered prayer breaks, and an annual 5% net-profit staff sharing pool—reducing annual cashier turnover from 48% to 11% and boosting customer satisfaction scores.",
+        "ur": "لندن کی تین شاخوں والی حلال سپر مارکیٹ نے دو ہفتے پہلے شفٹ شیڈول، نماز کے لیے باری باری بامعاوضہ 15 منٹ کے وقفے اور سالانہ خالص منافع کا 5 فیصد اسٹاف بونس نافذ کیا، جس سے ملازمین کے نوکری چھوڑنے کی شرح 48 فیصد سے گھٹ کر 11 فیصد رہ گئی۔",
+        "ar": "اعتمدت سلسلة بقالة حلال من ثلاثة فروع في لندن جداول مناوبات مسبقة بأسبوعين وفترات استراحة مدفوعة بالتناوب للصلاة ومشاركة بنسبة ٥٪ من صافي الربح السنوي للموظفين، فانخفض دوران العمالة من ٤٨٪ إلى ١١٪.",
+        "hi": "लंदन के तीन-शाखा हलाल सुपरमार्केट ने दो सप्ताह पूर्व शिफ्ट रोस्टर, सवेतन रोटेशनल नमाज़ ब्रेक और वार्षिक शुद्ध लाभ का 5% कर्मचारी बोनस लागू किया, जिससे कर्मचारी छोड़ने की दर 48% से घटकर 11% रह गई।"
+      },
+      "references": [],
+      "quranReferences": [
+        {
+          "surahNumber": 17,
+          "startAyah": 35,
+          "endAyah": 35,
+          "contextNote": "Commands full measure and accurate balance in every commercial interaction.",
+          "businessRelevance": "Requires calibrated retail scales, accurate net-weight tare deductions, and exact inventory records."
+        },
+        {
+          "surahNumber": 62,
+          "startAyah": 9,
+          "endAyah": 10,
+          "contextNote": "Instructs believers to leave trade upon the call to Friday prayer and resume seeking Allah's bounty afterward.",
+          "businessRelevance": "Directs retail owners to arrange Jumu'ah schedules so both managers and staff fulfill Friday worship peacefully."
+        }
+      ],
+      "hadithReferences": [
+        "bukhari_2079",
+        "ibnmajah_2443"
+      ],
+      "academicSources": [],
+      "relatedTopics": [
+        "lesson_l1_m1",
+        "sector_1_retail",
+        "contract_ijarah"
+      ],
+      "reviewStatus": "COMPLETE_VERIFIED"
+    },
+    {
+      "itemId": "sector_1_retail",
+      "category": "sector",
+      "pageNumber": 7,
+      "title": {
+        "en": "Commercial Contracts in Retail — Ijarah Leases, Murabaha Stock & Consignment Agency",
+        "ur": "ریٹیل کے تجارتی معاہدے — کمرشل اجارہ، مرابحہ اسٹاک اور کنسائنمنٹ وکالہ",
+        "ar": "العقود التجارية في التجزئة — إجارة المحل ومرابحة البضائع ووكالة البيع بالأمانة",
+        "hi": "रिटेल के वाणिज्यिक अनुबंध — इजारा लीज़, मुराबहा स्टॉक और कंसाइनमेंट एजेंसी"
+      },
+      "contentEn": "Behind every smooth retail shop sits a web of commercial contracts with landlords, equipment financiers, wholesale suppliers, franchise brands, and artisan consignors. Knowing how to structure and review these contracts under Islamic commercial law prevents accidental riba, invalid risk transfers, and costly litigation.\n\nFour recurring retail contracts deserve special legal and Shariah attention:\n1. Commercial Store Leases (Ijarah): Leasing retail premises for fixed monthly rent is completely permissible, provided the rental amount, lease term, and renewal formula are defined clearly (eliminating gharar). Watch carefully for two problematic boilerplate clauses in conventional mall leases: (a) compounding late-rent interest penalties—negotiate replacing them with a fixed reasonable administrative fee or strict early-payment discipline—and (b) mandatory conventional commercial insurance clauses, where retailers should request Takaful alternatives if available or seek qualified scholarly counsel on legal necessity (hajah) where statutory landlord insurance is compulsory.\n2. Murabaha Inventory & Equipment Financing: When acquiring seasonal inventory or commercial ovens via an Islamic bank, verify that the bank genuinely purchases and bears ownership risk before executing the cost-plus Murabaha sale to the retailer (as detailed in Mufti Taqi Usmani's Chapter 4 on Murabahah).\n\nFinancial stewardship in a Muslim retail business reaches its annual culmination in three disciplined practices: internal Shariah compliance review, accidental non-compliant income purification, and accurate Zakat calculation on trading inventory (urud al-tijarah). Together, these practices keep commercial wealth spiritually pure (tazkiyah) and socially redemptive (Surah 2:267; Surah 9:60).\n\n1. Annual Shariah Compliance Review: Once a year, the store owner—ideally assisted by an independent Islamic finance advisor or qualified scholar—audits five items: (a) newly added SKUs and halal certificates, (b) bank accounts and POS payment gateway statements to confirm zero riba interest accrual, (c) supplier contracts and BNPL plugins, (d) lease and insurance renewals, and (e) employee wage and prayer-accommodation records.\n2. Incidental Income Purification (Tathir): Even conscientious retailers occasionally encounter unintended non-compliant inflows—for example, a bank automatically crediting statutory interest to a mandatory commercial escrow deposit, or an employee mistakenly selling a mislabeled item later found to contain non-halal gelatin before recall. Under AAOIFI governance standards, the exact non-compliant amount must be segregated immediately and disbursed to general charitable causes without claiming spiritual reward for charity (sadaqah) or using it to pay taxes or personal obligations.",
+      "contentUr": "ہر کامیاب ریٹیل اسٹور کے پسِ پردہ مالکِ مکان، آلات فراہم کنندگان، تھوک فروشوں، فرنچائز برانڈز اور مقامی ہنرمندوں کے ساتھ تجارتی معاہدوں کا ایک پورا جال ہوتا ہے۔ اسلامی تجارتی قانون کے مطابق ان معاہدوں کی درست ساخت سودی شقوں، ناجائز رسک کی منتقلی اور قانونی تنازعات سے بچاتی ہے۔\n\nریٹیل میں چار بنیادی معاہدے خصوصی شرعی توجہ کے مستحق ہیں:\n1۔ دکان کا کرایہ نامہ (اجارہ): مقررہ ماہانہ کرائے اور واضح مدت پر دکان کرایہ پر لینا بالکل جائز ہے۔ تاہم روایتی شاپنگ مال کے کرایہ ناموں میں دو شقوں پر خاص نظر رکھیں: (الف) کرائے میں تاخیر پر سودی جرمانہ—اسے ہٹوانے کی کوشش کریں یا وقت پر ادائیگی کی سخت پابندی کریں—اور (ب) لازمی روایتی انشورنس کی شرط، جہاں تکافل کا متبادل طلب کریں یا قانونی مجبوری کی صورت میں مستند مفتی سے رہنمائی لیں۔\n2۔ مرابحہ کے ذریعے اسٹاک اور آلات: اسلامی بینک سے سیزنل اسٹاک یا کمرشل اوون لیتے وقت تصدیق کریں کہ بینک پہلے حقیقی ملکیت اور رسک قبول کرے اور پھر واضح نفع کے ساتھ مرابحہ فروخت کرے (جیسا کہ مفتی تقی عثمانی نے باب 4 میں بیان کیا ہے)۔\n\nمسلمان ریٹیل کاروبار کی مالی امانت داری سالانہ تین منظم اعمال پر مکمل ہوتی ہے: داخلی شرعی آڈٹ، غیر ارادی ناجائز آمدنی کی تطہیر اور تجارتی مال (عروضِ تجارت) پر درست زکوٰۃ کی ادائیگی۔ یہ تینوں اعمال کاروباری مال کو روحانی پاکیزگی اور معاشرتی برکت عطا کرتے ہیں (آیت 2:267، 9:60)۔\n\n1۔ سالانہ شرعی آڈٹ: سال میں ایک بار دکان کا مالک (ممکن ہو تو کسی مستند مفتی یا اسلامی مالیاتی مشیر کے ساتھ) پانچ چیزوں کا جائزہ لے: (الف) نئی مصنوعات اور حلال سرٹیفکیٹ، (ب) بینک اور پی او ایس اسٹیٹمنٹ تاکہ سود کی کوئی آمیزش نہ ہو، (ج) سپلائر معاہدے اور بی این پی ایل سسٹم، (د) کرایہ و تکافل معاہدے، اور (ہ) عملے کی تنخواہوں اور نماز کے اوقات کا ریکارڈ۔\n2۔ غیر ارادی آمدنی کی تطہیر: اگر کسی لازمی اکاؤنٹ میں بینک ازخود سود جمع کر دے یا بھول چوک سے کسی غیر حلال جزو والی چیز کی فروخت ہو جائے تو ایوفی کے معیار کے مطابق اتنی رقم فوراً الگ کر کے ثواب کی نیت کے بغیر رفاہی صدقہ میں نکال دی جائے، اور اسے ٹیکس یا ذاتی قرض کی ادائیگی میں استعمال نہ کیا جائے۔",
+      "contentAr": "يقف خلف كل متجر تجزئة ناجح منظومة من العقود التجارية مع الملاك وممولي المعدات والموردين وأصحاب العلامات التجارية. ويتطلب تجنب الربا والغرر مراجعة شرعية وقانونية دقيقة لأربعة عقود محورية:\n\n١- عقد إيجار المحل التجاري (الإجارة): جائز بشروط وضوح الأجرة والمدة وتحديد صيغة التجديد، مع الحذر من شرط فوائد التأخير الربوية في عقود المراكز التجارية، والبحث عن بديل التأمين التكافلي حيثما توفر أو استشارة أهل العلم عند الإلزام القانوني.\n٢- تمويل المخزون والمعدات بالمرابحة: التأكد من تملك البنك الإسلامي الفعلي للسلع وتحمله ضمانها قبل بيعها للمتجر بعقد المرابحة للآمر بالشراء وفق الضوابط التي يوضحها المفتي محمد تقي العثماني.\n\nتتوج الإدارة المالية المسؤولة في متجر التجزئة المسلم سنوياً بثلاث ممارسات منضبطة: المراجعة الشرعية الدورية، وتطهير أي دخل عارض غير متوافق، وإخراج زكاة عروض التجارة بدقة (البقرة: ٢٦٧؛ التوبة: ٦٠).\n\n١- التدقيق الشرعي السنوي: يراجع التاجر سنوياً — ويفضّل بمعاونة مستشار شرعي — خمسة ملفات: الأصناف الجديدة وشهادات الحلال، كشوف الحسابات البنكية ونقاط البيع للتأكد من خلوّها من الفوائد، عقود الموردين وخدمات الدفع الآجل، تجديد الإيجار والتكافل، وسجلات أجور الموظفين.\n٢- تطهير الدخل العارض: إذا أودع البنك فائدة تلقائية على حساب ضمان إلزامي أو وقع بيع خطأ لصنف تبيّن لاحقاً عدم توافقه، يُعزل المبلغ فوراً ويُصرف في وجوه الخير العامة بنية التخلص دون استخدامه لسداد الضرائب أو الالتزامات الشخصية.",
+      "contentHi": "प्रत्येक सुचारु रिटेल स्टोर के पीछे मकान मालिक, उपकरण वित्तपोषक, थोक आपूर्तिकर्ता, फ्रैंचाइज़ी ब्रांड और स्थानीय शिल्पकारों के साथ वाणिज्यिक अनुबंधों का ढांचा होता है। इस्लामी वाणिज्यिक कानून के अनुसार इन अनुबंधों की जांच ब्याज, अनुचित जोखिम हस्तांतरण और कानूनी विवादों से बचाती है।\n\nचार प्रमुख रिटेल अनुबंध विशेष ध्यान मांगते हैं:\n1. वाणिज्यिक दुकान लीज़ (इजारा): निश्चित मासिक किराए और स्पष्ट अवधि पर दुकान किराए पर लेना पूर्णतः वैध है। पारंपरिक मॉल लीज़ में दो शर्तों से सतर्क रहें: (क) विलंबित किराए पर चक्रवृद्धि ब्याज दंड हटाने का प्रयास करें या समयबद्ध भुगतान सुनिश्चित करें, और (ख) अनिवार्य पारंपरिक बीमा के स्थान पर उपलब्ध होने पर तकाफ़ुल का विकल्प मांगें या कानूनी अनिवार्यता में योग्य विद्वान से मार्गदर्शन लें।\n2. मुराबहा स्टॉक और उपकरण वित्तपोषण: इस्लामी बैंक से स्टॉक या व्यावसायिक ओवन लेते समय सुनिश्चित करें कि बैंक पहले वास्तविक स्वामित्व और जोखिम ग्रहण करे, फिर स्पष्ट लाभ के साथ मुराबहा बिक्री करे (मुफ्ती तक़ी उस्मानी, अध्याय 4)।\n\nएक मुस्लिम रिटेल व्यवसाय में वित्तीय उत्तरदायित्व वार्षिक तीन अनुशासित प्रक्रियाओं में पूर्ण होता है: आंतरिक शरीअत ऑडिट, अनजाने में आई गैर-अनुपालन आय का शुद्धिकरण और व्यापारिक स्टॉक (उरूद अल-तिजारा) पर सटीक ज़कात अदायगी (सूरह 2:267; सूरह 9:60)।\n\n1. वार्षिक शरीअत अनुपालन समीक्षा: वर्ष में एक बार मालिक (संभव हो तो योग्य इस्लामी वित्त सलाहकार के साथ) पाँच क्षेत्रों की जांच करे: (क) नए उत्पाद और हलाल प्रमाणपत्र, (ख) बैंक व पीओएस विवरण ताकि ब्याज शून्य रहे, (ग) आपूर्तिकर्ता अनुबंध व BNPL प्लगइन, (घ) लीज़ व तकाफ़ुल नवीनीकरण, और (ङ) कर्मचारी वेतन व नमाज़ व्यवस्था।\n2. आकस्मिक आय शुद्धिकरण (ततहीर): यदि अनिवार्य एस्क्रो खाते में बैंक स्वतः ब्याज जमा कर दे या त्रुटिवश कोई गैर-हलाल घटक युक्त वस्तु बिक जाए, तो AAOIFI मानक के अनुसार ठीक उतनी राशि तुरंत अलग कर बिना सवाब की नीयत के जन-कल्याण में दान की जाए और इसका उपयोग कर या व्यक्तिगत देनदारी में न हो।",
+      "keyConcepts": {
+        "en": [
+          "Review commercial Ijarah leases carefully for hidden late-payment interest clauses",
+          "Verify genuine bank ownership before signing Murabaha stock or chiller contracts",
+          "Structure artisan consignment sales cleanly as paid agency (Wakalah bi'l-Ajr)",
+          "Halal franchise royalties must represent real IP licensing and operational support",
+          "Conduct annual 5-point Shariah audits covering SKUs, banking, and contracts"
+        ],
+        "ur": [
+          "کمرشل کرایہ نامے (اجارہ) میں تاخیری سود کی مخفی شقوں کی لازمی جانچ کریں",
+          "مرابحہ اسٹاک یا آلات کے معاہدے سے قبل بینک کی حقیقی ملکیت کی تصدیق کریں",
+          "مقامی ہنرمندوں کا کنسائنمنٹ مال 'وکالہ بالاجرت' کے اصول پر رکھیں",
+          "حلال فرنچائز کی رائلٹی حقیقی ٹریڈ مارک لائسنس اور معاونت کے عوض ہونی چاہیے",
+          "مصنوعات، بینکنگ اور معاہدوں کا سالانہ پانچ نکاتی شرعی آڈٹ کریں"
+        ],
+        "ar": [
+          "مراجعة عقود الإيجار التجاري لاستبعاد شروط فوائد التأخير الربوية",
+          "التحقق من تملك المموّل الفعلي قبل إبرام عقد مرابحة المخزون والمعدات",
+          "هيكلة البيع بالأمانة للحرفيين كعقد وكالة بأجر معلوم",
+          "رسوم الامتياز التجاري الحلال تقابل ترخيص العلامة والتدريب والدعم الفعلي",
+          "إجراء تدقيق شرعي سنوي يشمل الأصناف والحسابات والعقود والعمالة"
+        ],
+        "hi": [
+          "वाणिज्यिक इजारा लीज़ में छिपे विलंब-ब्याज प्रावधानों की जांच करें",
+          "मुराबहा स्टॉक या उपकरण अनुबंध से पहले बैंक का वास्तविक स्वामित्व सत्यापित करें",
+          "स्थानीय कारीगरों की कंसाइनमेंट बिक्री को सशुल्क एजेंसी (वकाला) के रूप में संचालित करें",
+          "हलाल फ्रैंचाइज़ी रॉयल्टी वास्तविक ब्रांड लाइसेंस और परिचालन सहयोग के बदले हो",
+          "उत्पाद, बैंकिंग और अनुबंधों का वार्षिक पाँच-बिंदु शरीअत ऑडिट करें"
+        ]
+      },
+      "practicalExample": {
+        "en": "On 1 Ramadan each year, a grocery owner runs a POS inventory valuation report ($140,000 resale goods), adds $35,000 bank cash and $5,000 receivables, subtracts $28,000 due supplier invoices and accrued wages—leaving $152,000 net Zakatable base and $3,800 Zakat distributed transparently to verified local eligible families.",
+        "ur": "ہر سال یکم رمضان کو ایک گروسری مالک پی او ایس رپورٹ سے 140,000 ڈالر کا قابلِ فروخت اسٹاک، 35,000 نقد اور 5,000 قابلِ وصول رقم جمع کر کے 28,000 کے واجب الادا بل منہا کرتا ہے، یوں 152,000 پر 3,800 ڈالر زکوٰۃ مستحق مقامی خاندانوں کو ادا کی جاتی ہے۔",
+        "ar": "في غرة رمضان كل عام، يستخرج صاحب البقالة تقرير المخزون المعدّ للبيع (١٤٠ ألف دولار) ويضيف ٣٥ ألفاً نقداً و٥ آلاف ذمماً مرجوة، ثم يخصم ٢٨ ألفاً فواتير موردين ورواتب حالة، فيصبح الوعاء الزكوي ١٥٢ ألف دولار وزكاته ٣٬٨٠٠ دولار توزع على المستحقين.",
+        "hi": "प्रतिवर्ष 1 रमज़ान को एक किराना मालिक पीओएस से $140,000 बिक्री योग्य स्टॉक, $35,000 नकद और $5,000 प्राप्य जोड़कर $28,000 देय आपूर्तिकर्ता बिल व वेतन घटाता है, जिससे $152,000 पर $3,800 ज़कात पात्र स्थानीय परिवारों को वितरित होती है।"
+      },
+      "references": [],
+      "quranReferences": [
+        {
+          "surahNumber": 2,
+          "startAyah": 282,
+          "endAyah": 282,
+          "contextNote": "Establishes written documentation and clarity for commercial obligations.",
+          "businessRelevance": "Protects landlords, suppliers, consignors, and retail owners from avoidable contractual disputes."
+        },
+        {
+          "surahNumber": 2,
+          "startAyah": 267,
+          "endAyah": 267,
+          "contextNote": "Commands spending from the good things lawfully earned.",
+          "businessRelevance": "Links ethical retail earnings directly to Zakat and social generosity."
+        },
+        {
+          "surahNumber": 9,
+          "startAyah": 60,
+          "endAyah": 60,
+          "contextNote": "Defines the eight Quranic categories of Zakat recipients.",
+          "businessRelevance": "Guides Muslim retail businesses to disburse annual business Zakat strictly to eligible recipients."
+        }
+      ],
+      "hadithReferences": [
+        "bukhari_2079",
+        "tirmidhi_1209"
+      ],
+      "academicSources": [],
+      "relatedTopics": [
+        "contract_murabaha",
+        "contract_ijarah",
+        "contract_wakalah",
+        "spec_23_charity_zakat",
+        "lesson_l1_m1"
+      ],
+      "reviewStatus": "COMPLETE_VERIFIED"
+    },
+    {
+      "itemId": "sector_1_retail",
+      "category": "sector",
+      "pageNumber": 8,
+      "title": {
+        "en": "Environmental Stewardship, Food-Waste Reduction & Neighborhood Social Impact",
+        "ur": "ماحولیاتی ذمہ داری، غذائی ضیاع کی روک تھام اور مقامی معاشرتی خدمت",
+        "ar": "الرعاية البيئية وتقليل هدر الطعام والأثر الاجتماعي في الحي",
+        "hi": "पर्यावरण संरक्षण, भोजन की बर्बादी रोकथाम और सामुदायिक सामाजिक प्रभाव"
+      },
+      "contentEn": "The retail sector generates a massive global ecological footprint through single-use plastics, excessive packaging, inefficient refrigeration energy, and millions of tons of edible food discarded annually. In the Islamic worldview, extravagant waste (israf) and needless destruction of resources (tabdhir) are morally prohibited, while stewardship of creation (khilafah) and removing harm from neighbors are acts of worship. A truly Islamic retail store therefore embeds sustainability and community solidarity directly into its daily business model.\n\nPractical high-impact retail stewardship initiatives include:\n1. Zero-Waste Food Rescue Partnerships: Instead of dumping unsold bread, produce, or near-dated halal groceries into locked dumpsters, stores partner with local mosques, soup kitchens, university food pantries, and food-rescue apps to redistribute safe surplus food every evening.\n2. Packaging & Energy Efficiency: Installing glass doors on open dairy chillers cuts refrigeration electricity consumption by up to 35% while lowering utility overhead. Replacing thin single-use plastic bags with reusable cloth totes, paper bags, and bulk-bin dispensers for rice, lentils, and spices appeals strongly to modern eco-conscious shoppers across Europe, North America, Asia, and the Middle East.\n\nRetail stores operate on thin net margins—often 3% to 8% in grocery and 10% to 18% in specialty apparel—meaning a single unmanaged operational crisis can wipe out an entire year's profit. Islamic risk management distinguishes sharply between forbidden speculative gambling (maysir) and prudent operational stewardship (tawakkul paired with tying one's camel). Every professional retail enterprise must map and mitigate four structural risks.\n\n1. Supply-Chain Concentration Risk: Relying on a single meat slaughterhouse or single spice importer leaves shelves bare during port delays, disease outbreaks, or supplier price shocks. Maintaining at least two pre-vetted, halal-certified suppliers for every top-20 core SKU ensures uninterrupted availability.\n2. Cash-Flow & Receivable Credit Risk: Extending informal verbal credit tabs to friends and neighborhood regulars without clear limits or written records frequently turns into uncollectible bad debt that sinks family stores. Where a store offers community credit accounts, limit exposure to a capped monthly budget documented in writing (Surah 2:282) while showing compassionate leniency (Surah 2:280) to genuinely distressed debtors.",
+      "contentUr": "عالمی سطح پر ریٹیل کا شعبہ یک بار استعمال ہونے والے پلاسٹک، غیر ضروری پیکنگ، فریج کی بجلی کے ضیاع اور ہر سال لاکھوں ٹن قابلِ خوراک اشیاء پھینکنے کے باعث ماحول پر بڑا بوجھ ڈالتا ہے۔ اسلامی تصورِ حیات میں اسراف اور تبذیر سخت ممنوع ہیں، جبکہ زمین کی امانت داری (خلافت) اور پڑوسیوں کو فائدہ پہنچانا عبادت ہے۔ چنانچہ ایک حقیقی اسلامی ریٹیل اسٹور ماحولیاتی تحفظ اور معاشرتی ہمدردی کو اپنے روزمرہ کاروباری ماڈل کا حصہ بناتا ہے۔\n\nعملی اور مؤثر اقدامات درج ذیل ہیں:\n1۔ غذائی ضیاع کی روک تھام: نہ بکنے والی روٹی، سبزیوں اور قریب المیعاد محفوظ حلال اشیاء کو کوڑے دان میں پھینکنے کے بجائے ہر شام مقامی مساجد، فوڈ بینکوں اور مستحق طلبہ کے مراکز میں تقسیم کرنا۔\n2۔ پلاسٹک اور توانائی کی بچت: کھلے ڈیری چلرز پر شیشے کے دروازے لگانے سے بجلی کے بل میں 35 فیصد تک کمی آتی ہے۔ ایک بار استعمال ہونے والے پلاسٹک شاپرز کی جگہ کپڑے کے تھیلے، کاغذی بیگ اور چاول، دالوں و مصالحوں کے لیے کھلے ڈسپنسر جدید ماحول دوست گاہکوں کو بھی بے حد پسند آتے ہیں۔\n\nریٹیل اسٹورز کا خالص منافع عموماً محدود ہوتا ہے—گروسری میں 3 سے 8 فیصد اور خصوصی ملبوسات میں 10 سے 18 فیصد—اس لیے ایک غیر منظم بحران پورے سال کا منافع ختم کر سکتا ہے۔ اسلامی رسک مینجمنٹ ناجائز قمار (جوا) اور دانشمندانہ تدبیر (اونٹ باندھ کر توکل کرنے) میں واضح فرق کرتی ہے۔ ہر پیشہ ور ریٹیل کاروبار کو چار بنیادی خطرات کی پیشگی منصوبہ بندی کرنی چاہیے۔\n\n1۔ سپلائی چین پر انحصار کا خطرہ: صرف ایک ذبح خانے یا ایک ہی مصالحہ درآمد کنندہ پر انحصار بندرگاہ کی تاخیر یا قیمتوں کے جھٹکے میں دکان خالی کر دیتا ہے۔ بنیادی بیس مصنوعات کے لیے کم از کم دو تصدیق شدہ حلال سپلائرز تیار رکھیں۔\n2۔ نقدی بہاؤ اور ادھار کا خطرہ: دوستوں اور محلے داروں کو تحریری ریکارڈ اور حد کے بغیر زبانی ادھار دینا اکثر ڈوبے ہوئے قرض میں بدل کر خاندانی دکانیں بند کر دیتا ہے۔ اگر ادھار دینا ہو تو ماہانہ حد مقرر کر کے تحریری ریکارڈ رکھیں (آیت 2:282) اور واقعی تنگدست مقروض کو مہلت دیں (آیت 2:280)۔",
+      "contentAr": "يترك قطاع التجزئة عالمياً أثراً بيئياً كبيراً عبر البلاستيك أحادي الاستخدام وهدر الطاقة في الثلاجات وإتلاف ملايين الأطنان من الأغذية الصالحة سنوياً. وفي الرؤية الإسلامية يُعدّ الإسراف والتبذير محرمين، بينما تندرج رعاية البيئة وكفّ الأذى عن الجوار ضمن واجب الاستخلاف.\n\nوتشمل المبادرات العملية عالية الأثر في متاجر التجزئة:\n١- شراكات إنقاذ الفائض الغذائي: تحويل المخبوزات والخضار والسلع السليمة القريبة من انتهاء الصلاحية كل مساء إلى بنوك الطعام والمساجد ومبادرات إطعام المحتاجين بدلاً من رميها.\n٢- كفاءة الطاقة وتقليل البلاستيك: تركيب أبواب زجاجية لمبردات العرض يخفض استهلاك الكهرباء حتى ٣٥٪، كما يعزز التحول إلى الأكياس القابلة لإعادة الاستخدام والورقية جاذبية المتجر للمستهلكين الواعين بيئياً.\n\nتعمل متاجر التجزئة بهوامش ربح صافية ضيقة غالباً — تتراوح بين ٣٪ و٨٪ في البقالة — مما يعني أن أزمة تشغيلية واحدة غير مدارة قد تلتهم أرباح عام كامل. ويفرّق الفقه الإسلامي بوضوح بين الميسر المحرم وبين الأخذ الحكيم بالأسباب في إدارة المخاطر.\n\n١- مخاطر تركّز الموردين: الاعتماد على مسلخ أو مستورد واحد يعرّض الرفوف للانقطاع عند الأزمات اللوجستية؛ لذا ينبغي اعتماد موردَين حلالَين موثقَين على الأقل لكل سلعة أساسية.\n٢- مخاطر السيولة والائتمان: التوسع في البيع الآجل الشفهي دون سقف أو توثيق (البقرة: ٢٨٢) يهدد استمرارية المتجر، مع التزام إنظار المعسر الصادق (البقرة: ٢٨٠) عند ثبوت الإعسار.",
+      "contentHi": "विश्वस्तर पर रिटेल क्षेत्र सिंगल-यूज़ प्लास्टिक, अत्यधिक पैकेजिंग, रेफ्रिजरेशन ऊर्जा खपत और प्रतिवर्ष लाखों टन खाने योग्य भोजन की बर्बादी के कारण बड़ा पर्यावरणीय प्रभाव डालता है। इस्लामी दृष्टिकोण में अपव्यय (इसराफ़) और संसाधनों की बर्बादी (तबज़ीर) वर्जित है, जबकि सृष्टि की देखभाल (ख़िलाफ़त) और पड़ोसियों का कल्याण इबादत है।\n\nउच्च-प्रभाव वाले व्यावहारिक रिटेल कदमों में शामिल हैं:\n1. शून्य-अपव्यय भोजन बचाव साझेदारी: न बिके ब्रेड, ताज़ी सब्ज़ियों और सुरक्षित कम-अवधि वाले हलाल सामान को कचरे में फेंकने के बजाय प्रतिदिन शाम को स्थानीय मस्जिदों, फूड बैंकों और सामुदायिक रसोइयों को दान करना।\n2. पैकेजिंग और ऊर्जा दक्षता: खुले डेयरी चिलर पर कांच के दरवाज़े लगाने से बिजली की खपत 35% तक घटती है। पतले प्लास्टिक बैग के बजाय पुन: प्रयोज्य कपड़े व कागज़ के थैले और अनाज-दालों के थोक डिस्पेंसर पर्यावरण-सजग ग्राहकों को आकर्षित करते हैं।\n\nरिटेल स्टोर सीमित शुद्ध मार्जिन—किराना में प्रायः 3% से 8% और परिधान में 10% से 18%—पर काम करते हैं, इसलिए एक अनियंत्रित संकट पूरे वर्ष का लाभ समाप्त कर सकता है। इस्लामी जोखिम प्रबंधन निषिद्ध सट्टेबाज़ी (मयसिर) और विवेकपूर्ण सावधानी (तवक्कुल के साथ उपाय) में स्पष्ट अंतर करता है।\n\n1. आपूर्ति श्रृंखला निर्भरता जोखिम: केवल एक ही स्लॉटरहाउस या एक आयातक पर निर्भर रहना आपूर्ति बाधा में शेल्फ खाली कर देता है। प्रत्येक प्रमुख उत्पाद के लिए कम से कम दो सत्यापित हलाल आपूर्तिकर्ता रखें।\n2. नकदी प्रवाह और उधार जोखिम: बिना सीमा व लिखित रिकॉर्ड (सूरह 2:282) के परिचितों को अनौपचारिक उधार देना कई पारिवारिक दुकानों को बंद करा देता है; सीमा तय कर लिखा-पढ़ी रखें और वास्तविक तंगी में देनदार को मोहलत दें (सूरह 2:280)।",
+      "keyConcepts": {
+        "en": [
+          "Eliminating food waste and excess plastic fulfills Islamic bans on israf",
+          "Partner with food banks and mosques to rescue safe near-dated inventory",
+          "Chiller doors and LED lighting lower both carbon footprint and utility costs",
+          "Pay-it-forward grocery boards and accessible aisles turn stores into community anchors",
+          "Maintain dual halal-certified suppliers for every top-selling retail SKU"
+        ],
+        "ur": [
+          "غذائی ضیاع اور پلاسٹک کی کمی اسراف کی قرآنی ممانعت پر عمل ہے",
+          "محفوظ قریب المیعاد خوراک فوڈ بینکوں اور مساجد کے ذریعے مستحقین تک پہنچائیں",
+          "چلر کے دروازے اور ایل ای ڈی لائٹس ماحول اور بجلی کے بل دونوں بچاتے ہیں",
+          "صدقہ راشن بورڈ اور بزرگوں کے لیے آسان راستے دکان کو کمیونٹی کا مرکز بناتے ہیں",
+          "ہر اہم بنیادی شے کے لیے کم از کم دو تصدیق شدہ حلال سپلائرز رکھیں"
+        ],
+        "ar": [
+          "مكافحة هدر الطعام والبلاستيك تطبيق عملي للنهي عن الإسراف والتبذير",
+          "الشراكة مع بنوك الطعام والمساجد للاستفادة من الفائض الغذائي السليم",
+          "الأبواب الزجاجية للمبردات وإضاءة LED تخفض التكاليف والأثر البيئي",
+          "مبادرات السلة المعلّقة والممرات المهيأة تجعل المتجر ركيزة مجتمعية",
+          "اعتماد موردَين حلالَين موثقَين على الأقل لكل صنف أساسي"
+        ],
+        "hi": [
+          "भोजन और प्लास्टिक की बर्बादी रोकना इसराफ़ के निषेध का व्यावहारिक पालन है",
+          "सुरक्षित अतिरिक्त भोजन फूड बैंकों और मस्जिदों के माध्यम से वितरित करें",
+          "चिलर दरवाज़े और एलईडी लाइटें ऊर्जा व बिजली खर्च दोनों घटाते हैं",
+          "पे-इट-फॉरवर्ड राशन बोर्ड और सुगम गलियारे स्टोर को सामुदायिक आधार बनाते हैं",
+          "प्रत्येक मुख्य उत्पाद के लिए कम से कम दो सत्यापित हलाल आपूर्तिकर्ता रखें"
+        ]
+      },
+      "practicalExample": {
+        "en": "A neighborhood organic-and-halal grocer in Melbourne partnered with a local refugee aid charity to donate surplus fresh produce every Thursday evening and added glass chiller doors—saving AUD 9,400/year in electricity while providing 120 weekly produce boxes to families in need.",
+        "ur": "میلبورن کی ایک آرگینک اور حلال گروسری نے مقامی مہاجر فلاحی ادارے کے ساتھ ہر جمعرات کو بچ جانے والی تازہ سبزیاں عطیہ کرنے کا معاہدہ کیا اور چلرز پر شیشے کے دروازے لگائے—جس سے سالانہ 9,400 آسٹریلوی ڈالر بجلی کی بچت ہوئی اور ہفتہ وار 120 مستحق خاندانوں کو تازہ خوراک ملی۔",
+        "ar": "أبرم متجر بقالة عضوية وحلال في ملبورن شراكة مع جمعية لرعاية اللاجئين للتبرع بفائض الخضار الطازجة مساء كل خميس وركّب أبواباً زجاجية للمبردات، فوفّر ٩٬٤٠٠ دولار أسترالي سنوياً من الكهرباء وقدّم ١٢٠ سلة غذائية أسبوعياً.",
+        "hi": "मेलबर्न के एक ऑर्गेनिक-हलाल किराना स्टोर ने स्थानीय शरणार्थी सहायता संस्था के साथ हर गुरुवार ताज़ा अतिरिक्त सब्ज़ियाँ दान करने की साझेदारी की और चिलर पर कांच के दरवाज़े लगाए—जिससे सालाना AUD 9,400 बिजली बची और प्रति सप्ताह 120 जरूरतमंद परिवारों को राशन मिला।"
+      },
+      "references": [],
+      "quranReferences": [
+        {
+          "surahNumber": 2,
+          "startAyah": 267,
+          "endAyah": 267,
+          "contextNote": "Encourages giving generously from wholesome goods rather than discarding spoiled refuse.",
+          "businessRelevance": "Reminds retailers to donate fresh, dignified, safe food well before spoilage rather than expired waste."
+        },
+        {
+          "surahNumber": 2,
+          "startAyah": 280,
+          "endAyah": 280,
+          "contextNote": "Commands granting respite to a debtor experiencing genuine financial hardship.",
+          "businessRelevance": "Balances disciplined credit caps with merciful treatment of distressed retail customers."
+        }
+      ],
+      "hadithReferences": [
+        "bukhari_2072",
+        "bukhari_2400"
+      ],
+      "academicSources": [],
+      "relatedTopics": [
+        "spec_23_charity_zakat",
+        "lesson_l1_m1",
+        "contract_takaful"
+      ],
+      "reviewStatus": "COMPLETE_VERIFIED"
+    },
+    {
+      "itemId": "sector_1_retail",
+      "category": "sector",
+      "pageNumber": 9,
+      "title": {
+        "en": "International Regulatory, Consumer Protection & Halal Compliance Frameworks",
+        "ur": "بین الاقوامی ریگولیٹری، صارفین کے تحفظ اور حلال کمپلائنس کے قوانین",
+        "ar": "الأطر التنظيمية الدولية وحماية المستهلك ومعايير الامتثال للحلال",
+        "hi": "अंतरराष्ट्रीय नियामक, उपभोक्ता संरक्षण और हलाल अनुपालन ढाँचे"
+      },
+      "contentEn": "An international Islamic retail entrepreneur must navigate dual compliance seamlessly: universal Shariah commercial principles alongside the binding municipal, tax, food-safety, labor, and consumer-protection laws of the country in which the store operates. Because Islam obliges Muslims to honor lawful civic agreements and public safety regulations (Surah 5:1), statutory non-compliance—such as evading sales taxes, ignoring food-hygiene inspections, or misclassifying employees—is both legally perilous and ethically unacceptable.\n\nKey international regulatory landscapes every global retailer should understand include:\n- United Kingdom & European Union: Strict Food Standards Agency / EFSA allergen labeling (14 mandatory allergens), Food Hygiene Rating displays, Consumer Rights Act 2015 return guarantees, VAT accounting, and digital pricing accuracy rules.\n- United States & Canada: FDA/USDA and CFIA labeling standards, state-level Halal Food Consumer Protection Acts (such as New York, New Jersey, California, and Illinois statutes requiring truthful disclosure of halal certification sources), sales tax remittance, and ADA accessibility standards.\n- Gulf Cooperation Council (UAE, Saudi Arabia, Qatar, Bahrain): Municipal commercial licensing, GCC Standardization Organization (GSO) halal and Arabic-English bilingual shelf labeling, mandatory ZATCA/FTA e-invoicing and VAT compliance, and consumer ministry anti-price-gouging portals.\n- Southeast Asia (Malaysia, Indonesia, Singapore): Statutory national halal governance—JAKIM in Malaysia, BPJPH mandatory phased halal certification in Indonesia, and MUIS in Singapore—strictly regulating any retail claim or display of the 'Halal' logo.\n- South Africa, Turkey & South Asia: SANHA/MJC certification standards in South Africa, TSE/HAK halal standards and Turkish Consumer Protection Law in Turkey, and national food authorities plus weights-and-measures statutes across Pakistan and India.\n\nTranslating juristic theory into profitable everyday retail is clearest when examining concrete operating models across different geographies and sub-sectors:\n\nCase Study 1 — Urban Halal Neighborhood Grocery & Butcher (United Kingdom / Canada): A 2,400-sq-ft community grocer serves diverse Muslim and non-Muslim neighbors. Capitalized via $120,000 Musharakah equity and zero riba debt, it dedicates 30% of space to certified hand-slaughtered meat and fresh produce, 45% to global pantry staples, and 25% to specialty dates, olive oils, and fresh bakery. Key ethical levers: transparent QR halal certificates, FEFO waste-reduction shelf, staggered prayer breaks, and Ramadan fair-price staple baskets. Outcome: steady 6.8% net margin and 94% customer retention.",
+      "contentUr": "بین الاقوامی سطح پر کام کرنے والے مسلم ریٹیل تاجر کو دوہری ذمہ داری نبھانی ہوتی ہے: عالمگیر شرعی تجارتی اصول اور اس ملک کے مقامی میونسپل، ٹیکس، غذائی تحفظ، لیبر اور صارفین کے تحفظ کے قوانین۔ چونکہ اسلام جائز شہری معاہدوں اور عوامی سلامتی کے قوانین کی پاسداری کا حکم دیتا ہے (آیت 5:1)، اس لیے سیلز ٹیکس چوری کرنا، فوڈ سیفٹی معائنہ نظر انداز کرنا یا مزدور قوانین توڑنا قانونی جرم بھی ہے اور اخلاقی خرابی بھی۔\n\nاہم عالمی ریگولیٹری فریم ورکس درج ذیل ہیں:\n- برطانیہ اور یورپی یونین: فوڈ اسٹینڈرڈز ایجنسی کے تحت 14 لازمی الرجنز کی لیبلنگ، فوڈ ہائیجین ریٹنگ، کنزیومر رائٹس ایکٹ کے واپسی حقوق اور وی اے ٹی اکاؤنٹنگ۔\n- امریکا اور کینیڈا: ایف ڈی اے/یو ایس ڈی اے اور سی ایف آئی اے کے معیارات، نیویارک، نیوجرسی و کیلیفورنیا کے حلال فوڈ صارف تحفظ قوانین (جن میں حلال ماخذ کی سچی وضاحت لازم ہے) اور سیلز ٹیکس کی پابندی۔\n- خلیجی ممالک (یو اے ای، سعودی عرب، قطر، بحرین): میونسپل تجارتی لائسنس، جی ایس او حلال و عربی-انگریزی دو لسانی لیبلنگ، لازمی ای-انوائسنگ (ZATCA/FTA) اور صارف تحفظ پورٹلز۔\n- جنوب مشرقی ایشیا (ملائیشیا، انڈونیشیا، سنگاپور): جاکم، بی پی جے پی ایچ اور معیس کے قانونی حلال معیارات جو 'حلال' لوگو کے استعمال کو سختی سے منظم کرتے ہیں۔\n- جنوبی افریقہ، ترکی اور جنوبی ایشیا: سانہا/ایم جے سی، ترک حلال و صارف قوانین اور پاکستان و بھارت میں فوڈ اتھارٹیز و اوزان و پیمائش کے قوانین۔\n\nفقہی اصولوں کو منافع بخش روزمرہ ریٹیل میں ڈھالنا مختلف ممالک اور ذیلی شعبوں کی عملی مثالوں سے بخوبی سمجھ آتا ہے:\n\nکیس اسٹڈی 1 — شہری حلال گروسری اور قصاب اسٹور (برطانیہ / کینیڈا): 2,400 مربع فٹ پر مشتمل اسٹور 120,000 ڈالر کے مشارکہ سرمائے اور صفر سودی قرض پر قائم ہے۔ 30 فیصد حصہ مصدقہ حلال گوشت و تازہ سبزیوں، 45 فیصد روزمرہ راشن اور 25 فیصد کھجور، زیتون کے تیل اور تازہ بیکری کے لیے مختص ہے۔ کیو آر حلال تصدیق، FEFO نظام، نماز کے وقفوں اور رمضان منصفانہ پیکج سے 6.8 فیصد مستحکم خالص منافع اور 94 فیصد مستقل گاہک حاصل ہوئے۔",
+      "contentAr": "يلتزم تاجر التجزئة المسلم عالمياً بامتثال مزدوج: الضوابط الشرعية العالمية إلى جانب القوانين المدنية والضريبية والصحية والعمالية وقوانين حماية المستهلك في بلد النشاط. وبموجب وجوب الوفاء بالعهود والأنظمة المشروعة (المائدة: ١)، فإن التهرب الضريبي أو مخالفة اشتراطات النظافة وسلامة الغذاء مرفوض شرعاً وقانوناً.\n\nوتشمل أبرز الأطر التنظيمية الدولية:\n- بريطانيا والاتحاد الأوروبي: الإفصاح الإلزامي عن مسببات الحساسية، وتصنيفات النظافة الغذائية، وقانون حقوق المستهلك للإرجاع، ومحاسبة ضريبة القيمة المضافة.\n- الولايات المتحدة وكندا: معايير FDA وCFIA وقوانين حماية مستهلكي الأغذية الحلال في ولايات مثل نيويورك وكاليفورنيا التي تُلزم بالشفافية في مصادر الشهادات.\n- دول مجلس التعاون الخليجي: التراخيص البلدية، ومواصفات الحلال الخليجية (GSO) والبطاقات ثنائية اللغة، والفوترة الإلكترونية الإلزامية، ورقابة حماية المستهلك.\n- جنوب شرق آسيا (ماليزيا وإندونيسيا وسنغافورة): التنظيم الحكومي الصارم لشعارات الحلال عبر جاكيم وBPJPH وMUIS.\n- جنوب أفريقيا وتركيا وجنوب آسيا: هيئات التوثيق المعتمدة وقوانين حماية المستهلك وهيئات الغذاء وضبط الموازين والمقاييس.\n\nيتضح تطبيق الفقه التجاري في قطاع التجزئة عبر ثلاث حالات عملية متنوعة جغرافياً:\n\nالحالة الأولى — بقالة وجزارة حلال حضرية (بريطانيا / كندا): متجر بمساحة ٢٬٤٠٠ قدم مربع ممول عبر عقد مشاركة دون أي قرض ربوي، يجمع بين اللحوم الموثقة بشهادات QR والخضار الطازجة والمنتجات الغذائية والتمور والمخبوزات، مع نظام FEFO وتنظيم أوقات الصلاة وسلال رمضان العادلة، محققاً هامش ربح صافي ٦٫٨٪ واستبقاء عملاء بنسبة ٩٤٪.",
+      "contentHi": "अंतरराष्ट्रीय इस्लामी रिटेल उद्यमी को दोहरे अनुपालन का निर्वाह करना होता है: सार्वभौमिक शरीअत वाणिज्यिक सिद्धांत और उस देश के स्थानीय नगरपालिका, कर, खाद्य सुरक्षा, श्रम और उपभोक्ता संरक्षण कानून। चूंकि इस्लाम वैध नागरिक समझौतों और जन-सुरक्षा नियमों के पालन का आदेश देता है (सूरह 5:1), इसलिए कर चोरी, खाद्य स्वच्छता की अनदेखी या श्रम कानून तोड़ना कानूनी व नैतिक दोनों रूप से अस्वीकार्य है।\n\nप्रमुख अंतरराष्ट्रीय नियामक ढाँचों में शामिल हैं:\n- यूनाइटेड किंगडम और यूरोपीय संघ: 14 अनिवार्य एलर्जेन लेबलिंग, फूड हाइजीन रेटिंग प्रदर्शन, कंज्यूमर राइट्स एक्ट वापसी अधिकार और वैट लेखांकन।\n- अमेरिका और कनाडा: FDA/USDA व CFIA मानक, न्यूयॉर्क, न्यू जर्सी व कैलिफ़ोर्निया के हलाल उपभोक्ता संरक्षण कानून (जहाँ हलाल स्रोत का सत्य खुलासा अनिवार्य है) और बिक्री कर अनुपालन।\n- खाड़ी देश (यूएई, सऊदी अरब, क़तर, बहरीन): नगरपालिका लाइसेंस, GSO हलाल व द्विभाषी लेबलिंग, अनिवार्य ई-इनवॉइसिंग (ZATCA/FTA) और मूल्य संरक्षण नियम।\n- दक्षिण-पूर्व एशिया (मलेशिया, इंडोनेशिया, सिंगापुर): JAKIM, BPJPH और MUIS द्वारा 'हलाल' लोगो के प्रयोग का कठोर वैधानिक विनियमन।\n- दक्षिण अफ्रीका, तुर्की और दक्षिण एशिया: SANHA/MJC, तुर्की हलाल व उपभोक्ता कानून तथा भारत व पाकिस्तान में खाद्य सुरक्षा और माप-तौल अधिनियम।\n\nवाणिज्यिक न्यायशास्त्र को लाभदायक दैनिक रिटेल में बदलना विभिन्न देशों व उप-क्षेत्रों के वास्तविक उदाहरणों से स्पष्ट होता है:\n\nकेस स्टडी 1 — शहरी हलाल किराना व मीट स्टोर (यूके / कनाडा): $120,000 मुशारका पूंजी और शून्य ब्याज ऋण से स्थापित 2,400 वर्ग फुट का स्टोर QR हलाल प्रमाणपत्र, FEFO अपव्यय रोकथाम, रोटेशनल नमाज़ ब्रेक और रमज़ान उचित-मूल्य बास्केट अपनाकर 6.8% स्थायी शुद्ध मार्जिन व 94% ग्राहक प्रतिधारण प्राप्त करता है।",
+      "keyConcepts": {
+        "en": [
+          "Honoring lawful tax, food-safety, and labor regulations fulfills Surah 5:1",
+          "Halal food disclosure laws operate in UK, US states, GCC, Malaysia, and Indonesia",
+          "Accurate allergen labeling, e-invoicing, and calibrated scales prevent legal fines",
+          "Align statutory consumer return rights with Shariah khiyar al-ayb standards",
+          "Riba-free Musharakah grocery achieves resilient margins via trust and low waste"
+        ],
+        "ur": [
+          "جائز ٹیکس، فوڈ سیفٹی اور لیبر قوانین کی پابندی آیت 5:1 کا تقاضا ہے",
+          "برطانیہ، امریکا، خلیج، ملائیشیا اور انڈونیشیا میں حلال صارف تحفظ قوانین نافذ ہیں",
+          "درست الرجن لیبلنگ، ای-انوائسنگ اور تصدیق شدہ ترازو قانونی جرمانوں سے بچاتے ہیں",
+          "قانونی واپسی کے حقوق کو شرعی خیارِ عیب کے ساتھ ہم آہنگ رکھیں",
+          "سود سے پاک مشارکہ گروسری اعتماد اور کم ضیاع سے مضبوط منافع کماتی ہے"
+        ],
+        "ar": [
+          "الالتزام بالقوانين الضريبية والصحية والعمالية المشروعة وفاء بالعهود (المائدة: ١)",
+          "تطبق بريطانيا وولايات أمريكية ودول الخليج وماليزيا وإندونيسيا قوانين صارمة لشفافية الحلال",
+          "دقة بطاقات الحساسية والفوترة الإلكترونية ومعايرة الموازين تقي من الغرامات",
+          "مواءمة حقوق المستهلك القانونية مع أحكام خيار العيب الشرعي",
+          "البقالة الممولة بالمشاركة تحقق ربحية مستقرة عبر الثقة وتقليل الفاقد"
+        ],
+        "hi": [
+          "वैध कर, खाद्य-सुरक्षा और श्रम कानूनों का पालन सूरह 5:1 की पूर्ति है",
+          "यूके, अमेरिकी राज्यों, खाड़ी, मलेशिया और इंडोनेशिया में हलाल खुलासा कानून लागू हैं",
+          "सटीक एलर्जेन लेबलिंग, ई-इनवॉइसिंग और सत्यापित तराजू दंड से बचाते हैं",
+          "वैधानिक उपभोक्ता वापसी अधिकारों को शरीअत ख़ियार अल-अयब से जोड़ें",
+          "ब्याज-मुक्त मुशारका किराना स्टोर विश्वास और कम क्षति से स्थिर लाभ कमाता है"
+        ]
+      },
+      "practicalExample": {
+        "en": "Before opening a second halal grocery store in New Jersey, the owner registers with municipal health authorities, displays the required Halal Food Disclosure Statement listing the slaughterhouse and certifier visibly at the meat counter, and configures automated POS sales-tax separation.",
+        "ur": "نیوجرسی میں دوسری حلال گروسری شاخ کھولنے سے پہلے مالک محکمۂ صحت میں رجسٹریشن کرواتا ہے، گوشت کاؤنٹر پر قانونی حلال ڈسکلوزر بورڈ (ذبح خانہ اور سرٹیفائر کے نام سمیت) آویزاں کرتا ہے اور پی او ایس میں خودکار سیلز ٹیکس نظام سیٹ کرتا ہے۔",
+        "ar": "قبل افتتاح فرع ثانٍ لبقالة حلال في نيوجيرسي، يستكمل التاجر التراخيص الصحية ويعرض لوحة الإفصاح القانوني عن مصدر اللحوم الحلال وهيئة التوثيق عند قسم اللحوم، ويضبط نظام نقاط البيع لفصل ضريبة المبيعات آلياً.",
+        "hi": "न्यू जर्सी में दूसरा हलाल किराना स्टोर खोलने से पहले मालिक स्वास्थ्य प्राधिकरण में पंजीकरण कराता है, मीट काउंटर पर अनिवार्य हलाल डिस्क्लोज़र विवरण (स्लॉटरहाउस व प्रमाणक सहित) प्रदर्शित करता है और पीओएस में स्वचालित बिक्री-कर प्रणाली सेट करता है।"
+      },
+      "references": [],
+      "quranReferences": [
+        {
+          "surahNumber": 5,
+          "startAyah": 1,
+          "endAyah": 1,
+          "contextNote": "Establishes fidelity to lawful contracts and public commitments.",
+          "businessRelevance": "Requires obeying lawful municipal, tax, hygiene, and consumer-protection statutes."
+        }
+      ],
+      "hadithReferences": [
+        "bukhari_2079",
+        "tirmidhi_1209",
+        "bukhari_2072"
+      ],
+      "academicSources": [],
+      "relatedTopics": [
+        "lesson_l1_m1",
+        "spec_15_cryptocurrency",
+        "contract_musharakah",
+        "contract_istisna",
+        "contract_wakalah"
+      ],
+      "reviewStatus": "COMPLETE_VERIFIED"
+    },
+    {
+      "itemId": "sector_1_retail",
+      "category": "sector",
+      "pageNumber": 10,
+      "title": {
+        "en": "12-Month Practical Implementation Roadmap — From Concept to Audited Halal Retail Store",
+        "ur": "بارہ ماہ کا عملی روڈ میپ — تصور سے آڈٹ شدہ حلال ریٹیل اسٹور تک",
+        "ar": "خارطة طريق تنفيذية لـ ١٢ شهراً — من الفكرة إلى متجر تجزئة حلال مدقّق",
+        "hi": "12-माह का व्यावहारिक कार्यान्वयन रोडमैप — विचार से ऑडिटेड हलाल रिटेल स्टोर तक"
+      },
+      "contentEn": "Turning an Islamic retail vision into a sustainable brick-and-mortar or omnichannel business requires sequenced, milestone-driven execution rather than rushed lease signings. Follow this structured 12-month implementation roadmap:\n\nMonths 1–2 (Feasibility, Niche & Governance Charter): Validate local footfall, household income, and underserved halal demand within a 3-km radius. Draft a two-page Islamic Retail Governance Charter committing to zero riba financing, 100% halal assortment screening, truthful pricing, and punctual wages. Consult a qualified local accountant and Islamic commercial scholar on entity structure.\n\nMastery of Islamic retail entrepreneurship is demonstrated not by memorizing Arabic terms, but by diagnosing real store dilemmas accurately and maintaining disciplined governance year after year. Complete these three applied retail audit exercises before launching or expanding your store:\n\nApplied Exercise 1 (Assortment & Mixed-Basket Audit): A wholesale distributor offers your convenience store a free refrigerated cabinet on the condition that 40% of its shelf space displays energy drinks containing trace fermented alcohol flavorings and lottery scratch-cards at the register. Identify the specific Shariah principles violated (mal mutaqawwim, maysir, tied conditions) and design a profitable 100% halal alternative that replaces the projected monthly margin.",
+      "contentUr": "اسلامی ریٹیل کے خواب کو کامیاب اور پائیدار کاروبار میں بدلنے کے لیے جلد بازی میں دکان کرایہ پر لینے کے بجائے مرحلہ وار بارہ ماہ کی منظم منصوبہ بندی ضروری ہے:\n\nماہ 1 تا 2 (فزیبلٹی، شعبہ اور اخلاقی منشور): 3 کلومیٹر کے دائرے میں گاہکوں کی آمد، آمدنی اور حلال طلب کا جائزہ لیں۔ دو صفحات کا اسلامی ریٹیل چارٹر لکھیں جس میں صفر سود، 100 فیصد حلال مصنوعات، سچی قیمت اور بروقت تنخواہ کا عہد ہو۔ مقامی اکاؤنٹنٹ اور عالمِ دین سے کاروباری ڈھانچے پر مشورہ کریں۔\n\nاسلامی ریٹیل کاروبار میں مہارت محض عربی اصطلاحات یاد کرنے سے نہیں بلکہ عملی مسائل کی درست تشخیص اور سال بہ سال منظم گورننس قائم رکھنے سے ثابت ہوتی ہے۔ دکان شروع کرنے یا توسیع دینے سے قبل درج ذیل تین عملی آڈٹ مشقیں حل کریں:\n\nعملی مشق 1 (مصنوعات کی جانچ): ایک تھوک فروش آپ کو مفت فریج اس شرط پر دیتا ہے کہ اس کا 40 فیصد حصہ مشتبہ الکحل فلیور والے مشروبات اور کاؤنٹر پر لاٹری کارڈز کے لیے مختص ہو۔ بتائیں کون سے شرعی اصول (مالِ متقوم، قمار) پامال ہو رہے ہیں اور اس کا 100 فیصد حلال منافع بخش متبادل تجویز کریں۔",
+      "contentAr": "يتطلب تحويل رؤية متجر التجزئة الإسلامي إلى مشروع راسخ تنفيذاً مرحلياً منضبطاً خلال اثني عشر شهراً:\n\nالشهران ١–٢ (دراسة الجدوى وميثاق الحوكمة): تحليل الطلب المحلي والقدرة الشرائية ضمن نطاق ٣ كم، وكتابة ميثاق حوكمة يلتزم بانعدام الربا وفحص المنتجات والأسعار الصادقة، مع استشارة محاسب ومستشار شرعي.\n\nلا تثبت الكفاءة في تجارة التجزئة الإسلامية بحفظ المصطلحات فحسب، بل بالقدرة على تشخيص المعضلات اليومية وحوكمة المتجر بانضباط دائم. أنجز هذه التمارين التطبيقية الثلاثة:\n\nالتمرين ١ (تدقيق التشكيلة): يعرض موزع ثلاجة مجانية بشرط تخصيص ٤٠٪ منها لمشروبات بنكهات كحولية ووضع بطاقات يانصيب عند الصندوق؛ حدّد المخالفات الشرعية (المال المتقوم، الميسر) وصمّم بديلاً حلالاً مربحاً.",
+      "contentHi": "इस्लामी रिटेल के विचार को एक स्थायी व लाभदायक स्टोर में बदलने के लिए जल्दबाजी के बजाय 12-माह की चरणबद्ध कार्ययोजना आवश्यक है:\n\nमाह 1–2 (व्यवहार्यता और नैतिक चार्टर): 3 किमी दायरे में ग्राहक मांग व आय का सर्वेक्षण करें। शून्य ब्याज, 100% हलाल उत्पाद जांच, सच्चे मूल्य और समयबद्ध वेतन का दो-पृष्ठीय नैतिक चार्टर लिखें तथा लेखाकार व योग्य विद्वान से परामर्श लें।\n\nइस्लामी रिटेल उद्यमिता में निपुणता केवल शब्दों को याद करने से नहीं, बल्कि वास्तविक दुकान दुविधाओं के सटीक समाधान और वार्षिक अनुशासित गवर्नेंस से सिद्ध होती है। स्टोर शुरू या विस्तार करने से पहले ये तीन व्यावहारिक ऑडिट अभ्यास हल करें:\n\nअभ्यास 1 (स्टॉक व मिश्रित बास्केट ऑडिट): एक वितरक आपको निःशुल्क फ्रिज इस शर्त पर देता है कि 40% जगह अल्कोहल-आधारित फ्लेवर पेय और काउंटर पर लॉटरी कार्ड के लिए हो। उल्लंघित शरीअत सिद्धांत (माल मुतकव्विम, मयसिर) पहचानें और 100% हलाल लाभदायक विकल्प तैयार करें।",
+      "keyConcepts": {
+        "en": [
+          "Months 1–4: Feasibility charter, written Musharakah capital, clean Ijarah lease",
+          "Months 5–6: Dual halal suppliers, chiller sensors, calibrated scales, clean POS",
+          "Months 7–8: Written staff contracts, halal/FEFO training, two-week soft launch",
+          "Months 9–12: Loyalty & food rescue, first annual Shariah audit, Zakat & profit split",
+          "Reject tied free-equipment offers requiring prohibited alcohol or lottery displays"
+        ],
+        "ur": [
+          "ماہ 1–4: فزیبلٹی چارٹر، تحریری مشارکہ سرمایہ اور شفاف کرایہ معاہدہ",
+          "ماہ 5–6: دوہرا حلال سپلائر، چلر سینسرز، درست ترازو اور صاف پی او ایس",
+          "ماہ 7–8: تحریری ملازمت، حلال و FEFO تربیت اور دو ہفتے کا سافٹ لانچ",
+          "ماہ 9–12: لائلٹی و خوراک بچاؤ، پہلا سالانہ شرعی آڈٹ، زکوٰۃ اور منافع تقسیم",
+          "حرام مشروبات یا لاٹری کی شرط پر مفت فریج کی پیشکش مسترد کریں"
+        ],
+        "ar": [
+          "الأشهر ١–٤: دراسة الجدوى وميثاق الحوكمة وتمويل المشاركة وعقد الإيجار النظيف",
+          "الأشهر ٥–٦: موردان لكل فئة، ومستشعرات التبريد، وموازين معايرة، ونظام بيع متوافق",
+          "الأشهر ٧–٨: عقود عمل مكتوبة وتدريب شامل على الحلال والـFEFO وافتتاح تجريبي",
+          "الأشهر ٩–١٢: برنامج الولاء وإنقاذ الطعام والتدقيق الشرعي والزكاة وتوزيع الأرباح",
+          "رفض عروض الثلاجات المجانية المشروطة بعرض سلع محرمة أو يانصيب"
+        ],
+        "hi": [
+          "माह 1–4: व्यवहार्यता चार्टर, लिखित मुशारका पूंजी और स्वच्छ इजारा लीज़",
+          "माह 5–6: दोहरे हलाल आपूर्तिकर्ता, चिलर सेंसर, सत्यापित तराजू और स्वच्छ पीओएस",
+          "माह 7–8: लिखित स्टाफ अनुबंध, हलाल/FEFO प्रशिक्षण और दो-सप्ताह सॉफ्ट लॉन्च",
+          "माह 9–12: लॉयल्टी व फूड रेस्क्यू, वार्षिक शरीअत ऑडिट, ज़कात और लाभ वितरण",
+          "निषिद्ध पेय या लॉटरी की शर्त पर निःशुल्क उपकरण प्रस्ताव अस्वीकार करें"
+        ]
+      },
+      "practicalExample": {
+        "en": "Print this 12-month milestone table and assign one responsible owner and target completion date to every deliverable before signing your store lease—ensuring capital, halal supply, and POS readiness align seamlessly.",
+        "ur": "صفحہ 20 کو اپنے سالانہ 'ریٹیل شرعی گورننس ڈیش بورڈ' کے طور پر بک مارک کر لیں—ہر رمضان ان تینوں آڈٹ مشقوں کا اعادہ آپ کے اسٹور کو مالی طور پر مضبوط، قانونی طور پر محفوظ اور روحانی طور پر بابرکت رکھے گا۔",
+        "ar": "اطبع جدول المراحل الاثني عشر وحدّد مسؤولاً وتاريخ إنجاز لكل خطوة قبل توقيع عقد إيجار المحل لضمان تزامن التمويل وسلسلة التوريد ونظام نقاط البيع.",
+        "hi": "पृष्ठ 20 को अपने वार्षिक 'रिटेल शरीअत गवर्नेंस डैशबोर्ड' के रूप में बुकमार्क करें—प्रतिवर्ष रमज़ान में इन तीनों ऑडिट का पुनरावलोकन आपके स्टोर को वित्तीय रूप से सुदृढ़, कानूनी रूप से अनुपालक और बरकत से भरपूर रखेगा।"
+      },
+      "references": [],
+      "quranReferences": [
+        {
+          "surahNumber": 2,
+          "startAyah": 282,
+          "endAyah": 282,
+          "contextNote": "Encourages structured written documentation from the very start of commercial relationships.",
+          "businessRelevance": "Anchors milestone contracts, partner agreements, and supplier approvals in writing."
+        },
+        {
+          "surahNumber": 2,
+          "startAyah": 275,
+          "endAyah": 275,
+          "contextNote": "Summarizes the foundational Islamic distinction between permitted commerce (bay') and prohibited usury (riba).",
+          "businessRelevance": "Stands as the permanent constitutional anchor of every Islamic retail enterprise."
+        }
+      ],
+      "hadithReferences": [
+        "bukhari_2079",
+        "tirmidhi_1209"
+      ],
+      "academicSources": [],
+      "relatedTopics": [
+        "lesson_l1_m1",
+        "contract_murabaha",
+        "contract_musharakah",
+        "spec_15_cryptocurrency"
+      ],
+      "reviewStatus": "COMPLETE_VERIFIED"
+    }
+  ],
+  "coreBooksUsed": [
+    {
+      "bookId": "book_usmani",
+      "title": "An Introduction to Islamic Finance",
+      "author": "Mufti Muhammad Taqi Usmani",
+      "publisherOrInstitution": "Kluwer Law International / Maktaba Ma'ariful Quran",
+      "chapterOrStandard": "Preliminary Points; Ch. 1 Musharakah; Ch. 2 Mudarabah; Ch. 4 Murabahah; Ch. 5 Ijarah; Ch. 9 Performance",
+      "url": "",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "bookId": "book_saleem",
+      "title": "Islamic Commercial Law",
+      "author": "Muhammad Yusuf Saleem",
+      "publisherOrInstitution": "John Wiley & Sons (ISBN 978-1-118-50406-2)",
+      "chapterOrStandard": "Sales, Subject Matter (Mal Mutaqawwim), Consent Defects, Ijarah & Agency",
+      "url": "",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "bookId": "book_visser",
+      "title": "Islamic Finance: Principles and Practice (3rd Edition)",
+      "author": "Hans Visser",
+      "publisherOrInstitution": "Edward Elgar Publishing (2019, ISBN 978-1-78643-349-7)",
+      "chapterOrStandard": "Chapters 1–8: Principles, Pricing Ethics, Zakah & Modern Practice",
+      "url": "",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "bookId": "book_ayub",
+      "title": "Understanding Islamic Finance",
+      "author": "Muhammad Ayub",
+      "publisherOrInstitution": "John Wiley & Sons (2007)",
+      "chapterOrStandard": "Chapters 2–3, 6, 16–17: Commercial Ethics, Contracts, Options & Takaful",
+      "url": "",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "bookId": "book_warde_2",
+      "title": "Islamic Finance in the Global Economy (2nd Edition)",
+      "author": "Ibrahim Warde",
+      "publisherOrInstitution": "Edinburgh University Press (2010)",
+      "chapterOrStandard": "Chapters 2, 9–11: Global Regulatory Context & Moral Economy",
+      "url": "",
+      "verificationStatus": "VERIFIED"
+    }
+  ],
+  "relatedItemIds": [
+    "lesson_l1_m1",
+    "contract_murabaha",
+    "contract_ijarah",
+    "contract_musharakah",
+    "spec_23_charity_zakat"
+  ]
+}

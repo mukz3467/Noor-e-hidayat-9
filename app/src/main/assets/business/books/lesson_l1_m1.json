@@ -1,0 +1,915 @@
+{
+  "itemId": "lesson_l1_m1",
+  "category": "lesson",
+  "title": {
+    "en": "Halal Livelihood as Worship & Economic Stewardship",
+    "ur": "حلال رزق بطورِ عبادت اور معاشی امانت داری",
+    "ar": "الكسب الحلال بوصفه عبادة واستخلافاً اقتصادياً",
+    "hi": "हलाल रोज़ी इबादत के रूप में और आर्थिक अमानतदारी"
+  },
+  "subtitle": {
+    "en": "Practical halal entrepreneurship: from Shariah ethics to market research, sourcing, pricing, cash flow, operations, and ethical growth.",
+    "ur": "عملی حلال کاروبار: شرعی اخلاقیات سے مارکیٹ ریسرچ، سورسنگ، قیمت، کیش فلو، آپریشنز اور پائیدار ترقی تک۔",
+    "ar": "ريادة الأعمال الحلال العملية: من الضوابط الشرعية إلى دراسة السوق والتوريد والتسعير والسيولة والتشغيل والنمو.",
+    "hi": "व्यावहारिक हलाल उद्यमिता: शरई नैतिकता से बाज़ार शोध, सोर्सिंग, मूल्य निर्धारण, कैश-फ़्लो और संचालन तक।"
+  },
+  "totalPages": 10,
+  "completionStatus": "COMPLETE_VERIFIED",
+  "referenceVerificationStatus": "VERIFIED",
+  "pages": [
+    {
+      "itemId": "lesson_l1_m1",
+      "category": "lesson",
+      "pageNumber": 1,
+      "title": {
+        "en": "Purpose & Ethics of Halal Business",
+        "ur": "حلال کاروبار کا مقصد اور اخلاقی بنیادیں",
+        "ar": "مقصد التجارة الحلال وأسسها الأخلاقية",
+        "hi": "हलाल व्यवसाय का उद्देश्य और नैतिक आधार"
+      },
+      "contentEn": "Islamic commercial thought rejects any artificial division between spiritual devotion and productive economic life. In the Quranic worldview, ultimate ownership of all natural resources, capital, and productive capacity belongs exclusively to Allah, while human beings act as trustees and stewards (khulafa) charged with cultivating the earth justly and sustainably. Consequently, earning a lawful livelihood is never treated as a morally neutral survival activity or a distraction from religion; when anchored in sincere intention (niyyah), adherence to Shariah boundaries, and service to human welfare, lawful commerce becomes a continuous act of worship (ibadah).\n\nBoth classical jurists and contemporary economists emphasize that this stewardship framework reshapes entrepreneurial motivation at its root. Unlike purely wealth-maximizing paradigms that treat human labor and ecological resources solely as inputs to shareholder return, Islamic economics integrates material productivity with ethical accountability in this world and the Hereafter. As Muhammad Ayub explains in his analysis of the philosophy of Islamic finance, economic activity is subordinated to the higher objectives of Shariah (maqasid al-shariah): safeguarding faith, human life, intellect, lineage, and lawful wealth.\n\nA foundational distinction in Islamic business ethics lies between the merely permissible (halal) and the wholesome, pure, and ethically sound (tayyib). The Quran repeatedly pairs these two adjectives when addressing humanity about sustenance and consumption, signaling that technical legal compliance alone is insufficient if commercial operations harm consumers, degrade public trust, or cut ethical corners. An enterprise selling legally permissible clothing or food still falls short of the tayyib standard if it relies on unsafe working conditions, misleading packaging, or polluted supply chains.\n\nIn legal terms, scholars classify unlawfulness in income into two categories: haram li-dhatihi (prohibited in its very essence, such as intoxicants, pork, or pornography) and haram li-ghayrihi (permissible in substance but rendered unlawful by the method of acquisition, such as stolen goods, fraudulent invoices, bribery, or interest-bearing financing). Every business owner must audit both dimensions continuously. Selling halal coffee financed through an undisclosed deceptive rebate scheme or earned via rigged municipal tenders violates the second category just as surely as trading prohibited goods violates the first.\n\nIslamic civilization elevated manual craftsmanship, agriculture, and honest trade long before modern entrepreneurship literature existed. In Sahih al-Bukhari (Hadith 2072), the Prophet Muhammad ﷺ declared that no one has ever eaten better food than that earned through the work of their own hands, citing Prophet Dawud (peace be upon him) who earned his living through skilled metalwork despite holding royal authority. Across the prophetic tradition, leaders modeled productive self-reliance: Prophet Muhammad ﷺ shepherded flocks in youth and later managed long-distance caravan trade between Makkah and Greater Syria with an impeccable reputation as al-Sadiq al-Amin (the Truthful, the Trustworthy).\n\nThis legacy dismantled social hierarchies that looked down upon artisans, farmers, or retail merchants. Classical jurists such as Imam al-Shaybani in Kitab al-Kasb argued that earning enough to support oneself and one's dependents is a religious obligation (fard) immediately following core acts of worship, while earning a lawful surplus to assist relatives, fund endowments (awqaf), and create employment rises to a meritorious collective duty. Dependency and voluntary idleness were firmly discouraged, whereas honest enterprise was honored alongside scholarship.",
+      "contentUr": "اسلامی معاشی فکر میں روحانی عبادت اور عملی معاشی زندگی کے درمیان کسی مصنوعی تقسیم کو تسلیم نہیں کیا گیا۔ قرآنی تصورِ کائنات کے مطابق تمام قدرتی وسائل، سرمایہ اور پیداواری صلاحیت کی حقیقی ملکیت صرف اللہ تعالیٰ کی ہے، جبکہ انسان زمین میں خلیفہ اور امین کی حیثیت رکھتا ہے جسے عدل اور ذمہ داری کے ساتھ وسائل کو بروئے کار لانے کا حکم دیا گیا ہے۔ اسی بنیاد پر حلال رزق کی تلاش محض دنیاوی مجبوری یا دین سے غفلت کا سبب نہیں؛ بلکہ جب اس کے ساتھ خالص نیت، شرعی حدود کی پاسداری اور خلقِ خدا کی خدمت شامل ہو جائے تو جائز تجارت مسلسل عبادت کا درجہ حاصل کر لیتی ہے۔\n\nمتقدمین فقہاء اور معاصر اسلامی ماہرینِ معاشیات اس بات پر متفق ہیں کہ خلافت و امانت کا یہ تصور کاروباری محرکات کو بنیادی سطح پر تبدیل کر دیتا ہے۔ محض زیادہ سے زیادہ منافع کمانے والے مادی نظاموں کے برعکس، جہاں محنت کشوں اور قدرتی وسائل کو صرف مالی نفع کا ذریعہ سمجھا جاتا ہے، اسلامی معیشت مادی پیداوار کو اخلاقی اور اخروی جواب دہی کے ساتھ جوڑتی ہے۔ محمد ایوب اسلامی مالیات کے فلسفے کی تشریح کرتے ہوئے واضح کرتے ہیں کہ تمام معاشی سرگرمیاں مقاصدِ شریعت یعنی دین، جان، عقل، نسل اور مال کے تحفظ کے تابع ہوتی ہیں۔\n\nاسلامی کاروباری اخلاقیات میں ایک بنیادی فرق محض قانونی طور پر جائز یعنی ’حلال‘ اور پاکیزہ، عمدہ اور اخلاقی اعتبار سے محفوظ یعنی ’طیب‘ کے درمیان ہے۔ قرآنِ مجید میں رزق اور معیشت کے بیان میں ان دونوں صفات کو بار بار یکجا ذکر کیا گیا ہے، جو اس حقیقت کی طرف اشارہ کرتا ہے کہ اگر کاروباری سرگرمی صارفین کو نقصان پہنچائے، عوامی اعتماد کو ٹھیس پہنچائے یا اخلاقی معیار سے گری ہوئی ہو تو صرف ظاہری قانونی جواز کافی نہیں۔ جائز لباس یا خوراک بیچنے والا ادارہ بھی طیب کے معیار پر پورا نہیں اترتا اگر وہ غیر محفوظ مزدوری، گمراہ کن پیکنگ یا مضرِ صحت سپلائی چین پر انحصار کرے۔\n\nفقہی اصطلاح میں حرام کمائی کی دو بڑی اقسام بیان کی جاتی ہیں: حرام لذاتہ (جو اپنی ذات کے اعتبار سے حرام ہو، جیسے شراب یا خنزیر) اور حرام لغیرہ (جو اصلاً جائز ہو مگر غلط طریقۂ حصول کی وجہ سے ناجائز بن جائے، جیسے چوری شدہ مال، جعلی بلنگ، رشوت یا سودی قرض)۔ ہر تاجر پر لازم ہے کہ وہ دونوں پہلوؤں کا مستقل جائزہ لے۔ حلال کافی بیچنا بھی اس وقت ناجائز بن جاتا ہے جب اس کی خریداری یا ٹھیکے میں دھوکہ دہی یا رشوت شامل ہو۔\n\nاسلامی تہذیب نے جدید کاروباری لٹریچر سے صدیوں پہلے دستکاری، زراعت اور دیانت دارانہ تجارت کو بلند ترین اخلاقی مقام عطا کیا۔ صحیح بخاری (حدیث 2072) میں نبی اکرم ﷺ نے فرمایا کہ کسی انسان نے اس سے بہتر کھانا نہیں کھایا جو اس نے اپنے ہاتھ کی کمائی سے حاصل کیا ہو، اور حضرت داؤد علیہ السلام کی مثال بیان فرمائی جو بادشاہت کے باوجود اپنے ہاتھ کی محنت سے رزق کماتے تھے۔ خود رسول اللہ ﷺ نے نوجوانی میں بکریاں چرائیں اور پھر مکہ و شام کے درمیان تجارتی قافلوں کی قیادت فرمائی، یہاں تک کہ معاشرے میں صادق اور امین کے لقب سے معروف ہوئے۔\n\nاس نبوی روایت نے ان طبقاتی تصورات کو ختم کر دیا جو کاریگروں، کسانوں یا تاجروں کو کمتر سمجھتے تھے۔ امام محمد بن حسن الشیبانیؒ نے اپنی مشہور تصنیف ’کتاب الکسب‘ میں واضح کیا کہ اپنی اور اہلِ خانہ کی کفالت کے بقدر حلال کمائی فرض کا درجہ رکھتی ہے، جبکہ جائز زائد کمائی کے ذریعے رشتہ داروں کی مدد، اوقاف کا قیام اور روزگار کے مواقع پیدا کرنا اعلیٰ درجے کی نیکی ہے۔ اسلام نے بے عملی اور دوسروں پر بوجھ بننے کی حوصلہ شکنی کی ہے۔",
+      "contentAr": "يرفض الفكر الاقتصادي الإسلامي أي فصل مصطنع بين العبادة الروحية والنشاط الاقتصادي المنتج. ففي الرؤية القرآنية تعود الملكية الحقيقية لكل الموارد الطبيعية ورأس المال والقدرات الإنتاجية إلى الله وحده، بينما يمارس الإنسان دور الخليفة والأمين المكلف بعمارة الأرض بالعدل والاستدامة. وبناءً على ذلك لا يُعدّ السعي لطلب الرزق الحلال نشاطاً دنيوياً محايداً أو عائقاً عن التدين، بل يتحول العمل التجاري المشروع، متى اقترن بالنية الصالحة والالتزام بضوابط الشريعة وخدمة مصالح الناس، إلى عبادة مستمرة يثاب عليها صاحبها.\n\nيؤكد الفقهاء الكلاسيكيون والاقتصاديون المعاصرون أن إطار الاستخلاف يعيد تشكيل دوافع ريادة الأعمال من جذورها. فعلى خلاف النماذج المادية التي تحصر هدف المشروع في تعظيم ثروة المساهمين ولو على حساب العمال والبيئة، يربط الاقتصاد الإسلامي الكفاءة الإنتاجية بالمسؤولية الأخلاقية والمحاسبة الأخروية. ويوضح محمد أيوب في تحليله لفلسفة المالية الإسلامية أن النشاط الاقتصادي يندرج ضمن مقاصد الشريعة العليا المتمثلة في حفظ الدين والنفس والعقل والنسل والمال.\n\nيمثل التمييز بين «الحلال» بوصفه مشروعاً من الناحية الفقهية و«الطيب» بوصفه نقياً ونافعا وسليماً أخلاقياً ركيزةً محوريةً في أخلاقيات الأعمال الإسلامية. وقد قرن القرآن الكريم بين الوصفين مراراً عند مخاطبة البشرية بشأن الرزق والمعاش، دلالةً على أن الالتزام الشكلي بالأحكام لا يكفي إذا ألحقت العمليات التجارية ضرراً بالمستهلكين أو أضرت بالبيئة أو استغلت ضعف المتعاملين.\n\nويقسم الفقهاء الكسب المحرم إلى قسمين رئيسيين: الحرام لذاته كالخمر والخنزير، والحرام لغيره وهو ما كان مباحاً في أصله لكنه حُرّم بسبب وسيلة اكتسابه كالغش والرشوة والسرقة والتمويل الربوي. ومن ثم يتعين على كل رائد أعمال مراجعة البعدين معاً بصورة دورية؛ إذ إن بيع سلع مباحة عبر فواتير مزورة أو مناقصات فاسدة يُفسد بركة الكسب ومشروعيته تماماً كالاتجار في المحرمات الذاتية.\n\nرفعت الحضارة الإسلامية مكانة العمل اليدوي والزراعة والتجارة الأمينة قبل ظهور أدبيات ريادة الأعمال الحديثة بقرون طويلة. ففي صحيح البخاري (٢٠٧٢) بيّن النبي صلى الله عليه وسلم أن ما أكل أحد طعاماً قط خيراً من أن يأكل من عمل يده، مستشهداً بنبي الله داود عليه السلام الذي كان يأكل من كسب يده رغم الملك. كما عمل النبي محمد صلى الله عليه وسلم في رعي الغنم ثم في إدارة التجارة بين مكة والشام فلقّبه قومه بالصادق الأمين.\n\nوقد هدم هذا الإرث النبوي النظرة الدونية للحرفيين والتجار؛ إذ قرر الإمام محمد بن الحسن الشيباني في «كتاب الكسب» أن تحصيل الكفاية للنفس والعيال فريضة تلي الفرائض العينية، وأن السعي لزيادة الكسب المشروع بنية الإنفاق وتأسيس الأوقاف وتوفير فرص العمل يُعدّ من القربات الاجتماعية الرفيعة، بينما ذمّ الإسلام التواكل والبطالة الاختيارية.",
+      "contentHi": "इस्लामी आर्थिक चिंतन आध्यात्मिक उपासना और उत्पादक आर्थिक जीवन के बीच किसी कृत्रिम विभाजन को स्वीकार नहीं करता। क़ुरआनी दृष्टिकोण के अनुसार सभी प्राकृतिक संसाधनों, पूंजी और उत्पादन क्षमता का वास्तविक स्वामित्व केवल अल्लाह का है, जबकि मनुष्य धरती पर ख़लीफ़ा और अमानतदार के रूप में न्यायपूर्वक संसाधनों का संचालन करने के लिए उत्तरदायी है। इसी कारण हलाल आजीविका कमाना केवल सांसारिक आवश्यकता या धर्म से दूरी नहीं है; जब इसमें सच्ची नीयत, शरीअत की सीमाओं का पालन और जनकल्याण की भावना जुड़ जाती है, तो वैध व्यापार स्वयं निरंतर इबादत बन जाता है।\n\nप्राचीन फ़ुक़हा और आधुनिक इस्लामी अर्थशास्त्री इस बात पर बल देते हैं कि अमानतदारी का यह सिद्धांत उद्यमशीलता के मूल उद्देश्य को बदल देता है। केवल अधिकतम लाभ कमाने वाले भौतिकवादी मॉडलों के विपरीत, जो श्रम और प्रकृति को केवल मुनाफ़े का साधन मानते हैं, इस्लामी अर्थशास्त्र भौतिक उत्पादन को नैतिक उत्तरदायित्व और परलोक की जवाबदेही से जोड़ता है। मुहम्मद अय्यूब इस्लामी वित्त के दर्शन की व्याख्या करते हुए बताते हैं कि समस्त आर्थिक गतिविधियाँ मक़ासिद-ए-शरीअत अर्थात धर्म, जीवन, बुद्धि, वंश और वैध संपत्ति की रक्षा के अधीन रहती हैं।\n\nइस्लामी व्यावसायिक नैतिकता में केवल क़ानूनी रूप से वैध अर्थात 'हलाल' और शुद्ध, स्वास्थ्यवर्धक व नैतिक रूप से उत्तम अर्थात 'तय्यिब' के बीच महत्वपूर्ण अंतर है। क़ुरआन बार-बार आजीविका और उपभोग के संदर्भ में इन दोनों शब्दों को साथ रखता है, जो यह स्पष्ट करता है कि यदि कोई व्यवसाय ग्राहकों को हानि पहुंचाता है, जनविश्वास तोड़ता है या नैतिक मानकों से समझौता करता है, तो केवल तकनीकी वैधता पर्याप्त नहीं है। वैध कपड़े या भोजन बेचने वाली कंपनी भी तय्यिब के मानक पर खरी नहीं उतरती यदि वह असुरक्षित श्रम, भ्रामक पैकेजिंग या दूषित आपूर्ति श्रृंखला का उपयोग करे।\n\nफ़िक़ही दृष्टिकोण से अवैध कमाई को दो श्रेणियों में बांटा जाता है: हराम लि-ज़ातिही (जो अपने मूल स्वभाव में वर्जित है, जैसे शराब या सूअर का मांस) और हराम लि-ग़ैरिही (जो वस्तुतः वैध है किंतु गलत तरीके से अर्जित की गई है, जैसे चोरी का माल, नक़ली बिल, रिश्वत या ब्याज आधारित ऋण)। प्रत्येक व्यवसायी को दोनों पहलुओं का निरंतर परीक्षण करना चाहिए। वैध कॉफ़ी बेचने का व्यापार भी गलत निविदा या धोखाधड़ी से दूषित हो जाता है।\n\nइस्लामी सभ्यता ने आधुनिक उद्यमिता साहित्य से सदियों पहले हस्तशिल्प, कृषि और ईमानदार व्यापार को सर्वोच्च सम्मान प्रदान किया। सहीह बुखारी (हदीस 2072) में नबी मुहम्मद ﷺ ने फ़रमाया कि किसी व्यक्ति ने उससे बेहतर भोजन नहीं खाया जो उसने अपने हाथ की कमाई से कमाया हो, और नबी दाऊद अलैहिस्सलाम का उदाहरण दिया जो शासन के बावजूद अपने हाथ की मेहनत से आजीविका कमाते थे। स्वयं पैग़ंबर ﷺ ने युवावस्था में बकरियां चराईं और मक्का व शाम के बीच व्यापारिक काफ़िलों का संचालन किया, जिससे समाज में वे 'अल-सादिक़ अल-अमीन' (सच्चे और अमानतदार) के नाम से प्रसिद्ध हुए।\n\nइस परंपरा ने उन सामाजिक भेदभावों को समाप्त किया जो कारीगरों, किसानों या व्यापारियों को छोटा मानते थे। इमाम मुहम्मद अल-शैबानी ने अपनी प्रसिद्ध पुस्तक 'किताबुल-कस्ब' में स्पष्ट किया कि अपने और परिवार के भरण-पोषण के लिए हलाल कमाई करना धार्मिक कर्तव्य है, जबकि वैध अतिरिक्त कमाई से ज़रूरतमंदों की सहायता, वक़्फ़ की स्थापना और रोज़गार सृजन अत्यंत पुण्य का कार्य है। इस्लाम अकर्मण्यता और अनावश्यक निर्भरता को हतोत्साहित करता है।",
+      "keyConcepts": {
+        "en": [
+          "Khilafah (Trusteeship over resources)",
+          "Niyyah transforms lawful trade into worship",
+          "Maqasid al-Shariah frame economic priorities",
+          "Profit must stem from real value creation",
+          "Halal vs. Tayyib dual quality filter"
+        ],
+        "ur": [
+          "خلافت و امانت کا معاشی تصور",
+          "خالص نیت سے حلال تجارت عبادت بن جاتی ہے",
+          "مقاصدِ شریعت معاشی ترجیحات کا تعین کرتے ہیں",
+          "منافع حقیقی قدر کی تخلیق سے حاصل ہونا چاہیے",
+          "حلال اور طیب کا دوہرا اخلاقی معیار"
+        ],
+        "ar": [
+          "الاستخلاف والأمانة في الموارد",
+          "النية الصالحة تحوّل التجارة المشروعة إلى عبادة",
+          "مقاصد الشريعة تضبط الأولويات الاقتصادية",
+          "الربح المشروع يرتبط بخلق قيمة حقيقية",
+          "المعيار المزدوج بين الحلال والطيب"
+        ],
+        "hi": [
+          "संसाधनों पर ख़िलाफ़त और अमानतदारी",
+          "सच्ची नीयत से वैध व्यापार इबादत बनता है",
+          "मक़ासिद-ए-शरीअत आर्थिक प्राथमिकताएं तय करते हैं",
+          "लाभ वास्तविक मूल्य सृजन से होना चाहिए",
+          "हलाल और तय्यिब का दोहरा नैतिक मानक"
+        ]
+      },
+      "practicalExample": {
+        "en": "In Malaysia (regulated by Bank Negara Malaysia and SME Corp), an ethical halal food manufacturer writes its corporate charter around three verifiable KPIs: zero interest-bearing debt, audited halal traceability across suppliers, and fair living wages for warehouse staff—treating operational excellence as a fulfillment of stewardship.",
+        "ur": "ملائیشیا میں (بینک نگارا ملائیشیا کے ضوابط کے تحت) ایک حلال فوڈ کمپنی اپنے کاروباری منشور میں تین واضح معیارات شامل کرتی ہے: سود سے پاک مالیات، سپلائرز کی مستند حلال تصدیق، اور گودام کے عملے کو منصفانہ اجرت کی بروقت ادائیگی۔",
+        "ar": "في ماليزيا (ضمن الإطار التنظيمي لبنك نيغارا ماليزيا)، تعتمد شركة أغذية حلال ميثاق حوكمة يرتكز على ثلاثة مؤشرات قابلة للتدقيق: تمويل خالٍ تماماً من الفائدة الربوية، وسلسلة توريد موثقة الحلال، وأجور عادلة تُدفع في موعدها لجميع العاملين.",
+        "hi": "मलेशिया में (बैंक नेगारा मलेशिया के नियामक ढांचे के अंतर्गत) एक हलाल खाद्य निर्माता कंपनी अपने चार्टर में तीन स्पष्ट मानक तय करती है: ब्याज-मुक्त वित्तपोषण, आपूर्तिकर्ताओं की सत्यापित हलाल श्रृंखला, और कर्मचारियों को समय पर न्यायसंगत वेतन।"
+      },
+      "references": [],
+      "quranReferences": [
+        {
+          "surahNumber": 62,
+          "startAyah": 9,
+          "endAyah": 10,
+          "contextNote": {
+            "en": "Commands suspending trade for Jumu'ah prayer and then dispersing across the land to seek Allah's bounty.",
+            "ur": "جمعہ کی اذان پر تجارت روکنے اور نماز کے بعد زمین میں پھیل کر اللہ کا فضل تلاش کرنے کا حکم۔",
+            "ar": "الأمر بترك البيع عند النداء لصلاة الجمعة ثم الانتشار في الأرض لابتغاء فضل الله.",
+            "hi": "जुमे की अज़ान पर व्यापार रोकने और नमाज़ के बाद धरती में फैलकर अल्लाह का फ़ज़्ल तलाशने का आदेश।"
+          },
+          "businessRelevance": {
+            "en": "Integrates ritual worship and active enterprise within one unified Islamic rhythm of life.",
+            "ur": "عبادت اور فعال معاشی جدوجہد کو ایک متوازن اسلامی نظامِ حیات میں یکجا کرتا ہے۔",
+            "ar": "يجمع بين إقامة الشعائر والنشاط الاقتصادي الفاعل في إيقاع حياتي متوازن.",
+            "hi": "इबादत और सक्रिय आर्थिक परिश्रम को एक संतुलित जीवन प्रणाली में जोड़ता है।"
+          }
+        },
+        {
+          "surahNumber": 2,
+          "startAyah": 168,
+          "endAyah": 168,
+          "contextNote": {
+            "en": "Universal address to humanity to consume what is lawful (halal) and wholesome (tayyib).",
+            "ur": "تمام انسانیت کو زمین کی حلال اور پاکیزہ چیزیں استعمال کرنے کا حکم۔",
+            "ar": "نداء عالمي للناس بالأكل مما في الأرض حلالاً طيباً.",
+            "hi": "समस्त मानवजाति को धरती की हलाल और पाक (तय्यिब) चीज़ें ग्रहण करने का आदेश।"
+          },
+          "businessRelevance": {
+            "en": "Sets dual compliance: Shariah legality plus product safety, honesty, and ethical production.",
+            "ur": "دوہرا معیار طے کرتی ہے: شرعی جواز کے ساتھ صحت، دیانت اور اخلاقی پیداوار۔",
+            "ar": "تؤسس للمعيار المزدوج: المشروعية الشرعية مقترنة بالجودة والسلامة والأمانة.",
+            "hi": "दोहरा मानक तय करती है: शरीअत वैधता के साथ सुरक्षा, ईमानदारी और नैतिक उत्पादन।"
+          }
+        },
+        {
+          "surahNumber": 2,
+          "startAyah": 188,
+          "endAyah": 188,
+          "contextNote": {
+            "en": "Forbids consuming others' wealth unjustly or bribing authorities to seize lawful property.",
+            "ur": "ناحق طریقے سے ایک دوسرے کا مال کھانے اور حکام کو رشوت دینے کی ممانعت۔",
+            "ar": "النهي الصريح عن أكل أموال الناس بالباطل وبذل الرشوة للحكام.",
+            "hi": "अनुचित तरीके से दूसरों की संपत्ति खाने और अधिकारियों को रिश्वत देने की सख़्त मनाही।"
+          },
+          "businessRelevance": {
+            "en": "Prohibits bribery, tender rigging, tax fraud, and unjust enrichment in commercial dealings.",
+            "ur": "کاروباری معاملات میں رشوت، جعلی ٹھیکوں اور ناحق کمائی کو قطعی حرام قرار دیتی ہے۔",
+            "ar": "تحرّم الرشوة والتلاعب بالمناقصات والإثراء غير المشروع في الأعمال.",
+            "hi": "व्यापार में रिश्वत, टेंडर हेरफेर और अनुचित लाभार्जन को पूर्णतः वर्जित करती है।"
+          }
+        }
+      ],
+      "hadithReferences": [
+        "bukhari_2072",
+        "muslim_102",
+        "tirmidhi_1209"
+      ],
+      "academicSources": [],
+      "relatedTopics": [
+        "contract_murabaha",
+        "sector_1_retail",
+        "lesson_l1_m2",
+        "lesson_l1_m3",
+        "sector_30_homebased"
+      ],
+      "reviewStatus": "COMPLETE_VERIFIED"
+    },
+    {
+      "itemId": "lesson_l1_m1",
+      "category": "lesson",
+      "pageNumber": 2,
+      "title": {
+        "en": "Mutual Consent, Trust & Core Prohibitions (Riba, Gharar, Fraud)",
+        "ur": "باہمی رضامندی، امانت اور بنیادی ممانعتیں (سود، غرر، دھوکہ)",
+        "ar": "التراضي والأمانة والمحظورات الكبرى (الربا والغرر والغش)",
+        "hi": "आपसी सहमति, अमानत और प्रमुख निषेध (सूद, ग़रर, धोखा)"
+      },
+      "contentEn": "Surah An-Nisa (4:29) establishes one of the most far-reaching principles in commercial law: believers are prohibited from consuming one another's wealth unjustly except through trade conducted by mutual consent (tijaratan an taradin). Muhammad Yusuf Saleem notes in his treatment of Islamic commercial law that mutual consent is the living soul of every bilateral exchange, whether it involves buying grain, leasing commercial premises, licensing software, or entering a joint venture.\n\nCrucially, Islamic jurisprudence does not equate mere signature with true consent. Consent is legally defective whenever it is procured through coercion (ikrah), material deception (tadlis), concealment of known defects, exploiting urgent distress, or severe ambiguity (gharar) that prevents a party from understanding what they are buying or committing to pay. Modern consumer protection laws in jurisdictions such as the UK, Canada, and Australia echo this classical insight when they invalidate hidden auto-renewal traps, deceptive dark-pattern checkouts, and opaque penalty clauses.\n\nIslamic economic jurisprudence charts a principled middle path between unrestricted laissez-faire capitalism and state-collectivist abolition of private ownership. Private property (milkiyyah fardiyyah) is vigorously protected by Shariah: lawful assets cannot be confiscated arbitrarily, commercial contracts bind both individuals and governments, and wealth acquired through legitimate trade, inheritance, or production enjoys full legal security. Yet this private ownership is never absolute in the sense of permitting harm (darar) to neighbors, consumers, or future generations.\n\nBecause human ownership is derivative of divine trusteeship (amanah), three structural obligations accompany private wealth. First, owners must deploy productive resources responsibly rather than hoarding essential staples to manipulate market prices (ihtikar). Second, essential shared ecological commons—historically articulated in prophetic teachings around water, pasture, and energy sources—must remain protected from abusive private monopolies that deprive communities of basic survival needs. Third, corporate and personal wealth carries explicit moral obligations toward creditors, dependents, employees, and society through zakat and voluntary charity.\n\nTo safeguard equity and real-economy alignment, Islamic commercial jurisprudence places four structural prohibitions at the heart of market governance: riba (interest and unequal usurious exchange), gharar (excessive contractual uncertainty), maysir (gambling and zero-sum speculation), and ghish (commercial deception). Mufti Muhammad Taqi Usmani stresses in his preliminary analysis of Islamic finance that these prohibitions are not arbitrary religious hurdles; rather, they prevent unearned wealth transfer, systemic debt fragility, and predatory asymmetry between stronger and weaker parties.\n\nRiba disconnects financial return from real productive risk by guaranteeing an increment solely for the passage of time on a money loan (riba al-nasi'ah) or unequal spot exchange of identical ribawi commodities (riba al-fadl). Surah Al-Baqarah (2:275) draws an unmistakable conceptual line: Allah has permitted trade (bay') and forbidden riba. In lawful trade, a merchant acquires ownership, bears asset risk, and earns profit; in an interest-bearing loan, the lender transfers all entrepreneurial risk to the borrower while guaranteeing fixed surplus.",
+      "contentUr": "سورۃ النساء (آیت 29) تجارتی قانون کا ایک نہایت جامع اصول بیان کرتی ہے کہ اہلِ ایمان آپس میں ایک دوسرے کا مال ناحق نہ کھائیں، البتہ وہ تجارت جائز ہے جو باہمی رضامندی (تراضی) سے ہو۔ محمد یوسف سلیم اسلامی تجارتی قانون کے مطالعے میں واضح کرتے ہیں کہ باہمی رضامندی ہر دو طرفہ معاہدے کی روح ہے، خواہ وہ اناج کی خریداری ہو، دکان کا کرایہ ہو، سافٹ ویئر کا لائسنس ہو یا مشترکہ کاروباری شراکت۔\n\nاہم بات یہ ہے کہ اسلامی فقہ محض کاغذی دستخط کو حقیقی رضامندی نہیں سمجھتی۔ اگر رضامندی جبر و اکراہ، دھوکہ دہی (تدلیس)، عیب چھپانے، مجبوری سے ناجائز فائدہ اٹھانے یا شدید ابہام (غرر) کے تحت حاصل کی جائے تو وہ شرعاً ناقص شمار ہوتی ہے۔ برطانیہ، کینیڈا اور آسٹریلیا کے جدید صارف تحفظ کے قوانین میں بھی خفیہ فیسوں اور گمراہ کن شرائط کو کالعدم قرار دینا اسی قدیم اصول کی تائید ہے۔\n\nاسلامی معاشی فقہ غیر محدود سرمایہ داری اور نجی ملکیت کے خاتمے پر مبنی ریاستی اشتراکیت کے درمیان ایک معتدل اور اصولی راستہ متعین کرتی ہے۔ شریعت میں نجی ملکیت (ملکیتِ فردیہ) کو بھرپور قانونی تحفظ حاصل ہے: کسی کا جائز مال بلاجواز ضبط نہیں کیا جا سکتا، تجارتی معاہدوں کی پابندی افراد اور ریاست دونوں پر لازم ہے، اور جائز تجارت، وراثت یا محنت سے حاصل شدہ اثاثوں کا مکمل احترام کیا جاتا ہے۔ تاہم یہ ملکیت اس قدر مطلق نہیں کہ مالک اپنے پڑوسیوں، صارفین یا آنے والی نسلوں کو نقصان (ضرر) پہنچانے کا مجاز ہو۔\n\nچونکہ انسانی ملکیت دراصل الٰہی امانت کی نیابت ہے، اس لیے اس کے ساتھ تین بنیادی ذمہ داریاں وابستہ ہوتی ہیں۔ اول یہ کہ مالک پیداواری وسائل کو ذمہ داری سے استعمال کرے اور مصنوعی مہنگائی پیدا کرنے کے لیے ضروری اشیاء کی ذخیرہ اندوزی (احتکار) سے بچے۔ دوم یہ کہ بنیادی عوامی وسائل جیسے پانی، چراگاہیں اور توانائی کے مشترکہ ذرائع کو استحصالی اجارہ داری سے محفوظ رکھا جائے۔ سوم یہ کہ ذاتی اور کاروباری دولت پر قرض خواہوں، اہلِ خانہ، ملازمین اور زکوٰۃ کے مستحقین کے متعین حقوق عائد ہوتے ہیں۔\n\nمعاشی عدل اور حقیقی معیشت سے جڑے رہنے کے لیے اسلامی تجارتی فقہ نے چار بنیادی ممانعتوں کو کاروباری نظام کا ستون قرار دیا ہے: ربا (سود اور غیر مساوی ربوی تبادلہ)، غرر (معاہدے کا شدید ابہام اور غیر یقینی کیفیت)، میسر (جوا اور سٹہ بازی) اور غش (تجارتی دھوکہ دہی)۔ مفتی محمد تقی عثمانی اپنی کتاب کے تمہیدی مباحث میں واضح کرتے ہیں کہ یہ ممانعتیں محض رسمی رکاوٹیں نہیں بلکہ غیر مستحق دولت کی منتقلی، قرضوں کے بحران اور کمزور فریق کے استحصال کو روکنے کا جامع نظام ہیں۔\n\nربا مالی نفع کو حقیقی پیداواری خطرے سے الگ کر دیتا ہے اور محض وقت گزرنے پر قرض میں یقینی اضافہ (ربا النسیئہ) یا ہم جنس ربوی اشیاء کے غیر مساوی تبادلے (ربا الفضل) کا تقاضا کرتا ہے۔ سورۃ البقرہ (آیت 275) نے نہایت واضح لکیر کھینچی ہے کہ اللہ نے تجارت (بیع) کو حلال اور سود (ربا) کو حرام قرار دیا ہے۔ جائز تجارت میں تاجر ملکیت اور اثاثے کا خطرہ برداشت کر کے نفع کماتا ہے، جبکہ سودی قرض میں قرض خواہ تمام خطرہ مقروض پر ڈال کر خود مقررہ اضافہ وصول کرتا ہے۔",
+      "contentAr": "تؤسس الآية التاسعة والعشرون من سورة النساء لقاعدة جوهرية في القانون التجاري الإسلامي، إذ تنهى عن أكل أموال الناس بالباطل إلا أن تكون تجارةً عن تراضٍ متبادل. ويؤكد محمد يوسف سليم في دراسته للقانون التجاري الإسلامي أن التراضي الحقيقي يمثل روح كل عقد معاوضة، سواء تعلق ببيع سلع أو تأجير عقار أو ترخيص برمجيات أو إبرام شراكة استثمارية.\n\nولا يكتفي الفقه الإسلامي بالتوقيع الشكلي دليلاً على الرضا، بل يبطل أثره أو يثبت الخيار متى شابه إكراه أو تدليس أو كتمان عيب أو استغلال لحاجة ملحة أو غرر فاحش يحول دون العلم بمحل العقد وثمنه. وتلتقي تشريعات حماية المستهلك الحديثة في بريطانيا وكندا وأستراليا مع هذا المبدأ حين تبطل الشروط الخفية والتجديد التلقائي المضلل.\n\nيرسم الفقه الاقتصادي الإسلامي مساراً وسطياً منضبطاً بين الرأسمالية المطلقة والملكية الجماعية القسرية التي تلغي المبادرة الفردية. فالملكية الخاصة مصونة شرعاً لا يجوز الاعتداء عليها أو مصادرتها بغير حق، وتتمتع الأصول المكتسبة بالتجارة المشروعة أو الإنتاج أو الإرث بحماية قانونية راسخة. غير أن هذه الملكية ليست مطلقة تبيح الإضرار بالغير أو إفساد البيئة أو التلاعب بقوت الناس.\n\nونظراً لكون الملكية البشرية استخلافاً وأمانة، فإنها تقترن بثلاثة التزامات هيكلية: أولها تحريم الاحتكار وحبس السلع الأساسية لرفع الأسعار؛ وثانيها حماية المنافع العامة الحيوية كالمياه والموارد المشتركة من الاحتكارات المجحفة؛ وثالثها الوفاء بالحقوق المالية والاجتماعية المرتبطة بالثروة من أجور وديون وزكاة وأوقاف طوعية.\n\nلحماية العدالة التعاقدية وربط التمويل بالاقتصاد الحقيقي، يضع الفقه التجاري الإسلامي أربع محرمات هيكلية في صميم حوكمة السوق: الربا، والغرر الفاحش، والميسر، والغش التجاري. ويؤكد المفتي محمد تقي العثماني في مقدمات كتابه أن هذه المحظورات ليست قيوداً شكلية، بل ضمانات تحول دون انتقال الثروة بغير عوض مشروع وتمنع تراكم أزمات الديون واستغلال الطرف الأضعف.\n\nيفصل الربا العائد المالي عن المخاطرة الإنتاجية الحقيقية عبر اشتراط زيادة مضمونة مقابل الأجل وحده في القروض (ربا النسيئة) أو التفاضل في مبادلة الأموال الربوية المتجانسة (ربا الفضل). وقد فصلت الآية الكريمة في سورة البقرة (٢٧٥) بين الأمرين بوضوح قاطع: أحل الله البيع وحرم الربا؛ فالتاجر يتحمل مخاطر الملكية والضمان ليجني الربح، بينما يضمن المقرض الربوي عائداً ثابتاً دون مشاركة في المخاطرة.",
+      "contentHi": "सूरह अन-निसा (4:29) वाणिज्यिक क़ानून का एक अत्यंत व्यापक सिद्धांत स्थापित करती है: ईमान वाले आपस में एक-दूसरे की संपत्ति अनुचित रूप से न खाएं, सिवाय इसके कि वह पारस्परिक सहमति (तराज़ी) से किया गया व्यापार हो। मुहम्मद यूसुफ़ सलीम इस्लामी वाणिज्यिक क़ानून के अध्ययन में स्पष्ट करते हैं कि सच्ची सहमति प्रत्येक द्विपक्षीय अनुबंध की आत्मा है, चाहे वह अनाज की खरीद हो, दुकान का किराया हो, सॉफ़्टवेयर लाइसेंस हो या संयुक्त उद्यम।\n\nमहत्वपूर्ण बात यह है कि इस्लामी फ़िक़्ह केवल हस्ताक्षर को सच्ची सहमति नहीं मानती। यदि सहमति दबाव (इकराह), धोखाधड़ी (तदलीस), दोष छिपाने, किसी की मजबूरी का लाभ उठाने या गंभीर अस्पष्टता (ग़रर) के कारण ली गई हो, तो वह क़ानूनी रूप से दोषपूर्ण मानी जाती है। ब्रिटेन, कनाडा और ऑस्ट्रेलिया के आधुनिक उपभोक्ता संरक्षण क़ानून भी छिपे हुए शुल्क और भ्रामक अनुबंध शर्तों को अमान्य मानकर इसी सिद्धांत की पुष्टि करते हैं।\n\nइस्लामी आर्थिक न्यायशास्त्र बेलगाम पूंजीवाद और निजी संपत्ति समाप्त करने वाले राज्य-नियंत्रित समाजवाद के बीच एक संतुलित मध्यम मार्ग प्रस्तुत करता है। शरीअत में निजी संपत्ति को सुदृढ़ क़ानूनी सुरक्षा प्राप्त है: किसी की वैध संपत्ति मनमाने ढंग से छीनी नहीं जा सकती, अनुबंधों का पालन व्यक्तियों व सरकारों दोनों पर बाध्यकारी है, और वैध व्यापार, उत्पादन या उत्तराधिकार से अर्जित संपत्ति सुरक्षित रहती है। तथापि यह स्वामित्व इतना निरंकुश नहीं है कि स्वामी पड़ोसियों, उपभोक्ताओं या भावी पीढ़ियों को हानि (ज़रर) पहुंचा सके।\n\nचूंकि मानवीय स्वामित्व ईश्वरीय अमानत का परिणाम है, इसलिए इसके साथ तीन स्पष्ट दायित्व जुड़े हैं। पहला, उत्पादक संसाधनों का जिम्मेदार उपयोग और कृत्रिम महंगाई हेतु आवश्यक वस्तुओं की जमाखोरी (इह्तिकार) से बचाव। दूसरा, जल और साझा ऊर्जा स्रोतों जैसे आवश्यक सार्वजनिक संसाधनों को शोषणकारी एकाधिकार से बचाना। तीसरा, लेनदारों, कर्मचारियों, आश्रितों और ज़कात के माध्यम से समाज के प्रति नैतिक उत्तरदायित्व निभाना।\n\nआर्थिक न्याय और वास्तविक अर्थव्यवस्था से जुड़ाव बनाए रखने के लिए इस्लामी वाणिज्यिक न्यायशास्त्र ने चार प्रमुख निषेधों को बाज़ार शासन का केंद्र बनाया है: रिबा (ब्याज व असमान सूदखोरी), ग़रर (अत्यधिक अनुबंधीय अस्पष्टता), मैसिर (जुआ व सट्टेबाज़ी) और ग़िश (व्यावसायिक धोखाधड़ी)। मुफ़्ती मुहम्मद तक़ी उस्मानी अपने प्रारंभिक विश्लेषण में स्पष्ट करते हैं कि ये प्रतिबंध कोई मनमानी बाधाएं नहीं हैं, बल्कि अनुचित धन हस्तांतरण, ऋण संकट और कमज़ोर पक्ष के शोषण को रोकने की सुदृढ़ व्यवस्था हैं।\n\nरिबा वित्तीय लाभ को वास्तविक उत्पादक जोखिम से अलग कर देता है और केवल समय बीतने के बदले ऋण पर निश्चित वृद्धि (रिबा अन-नसीआ) या समान रिबवी वस्तुओं के असमान विनिमय (रिबा अल-फ़ज़्ल) की मांग करता है। सूरह अल-बक़रह (2:275) स्पष्ट सीमा खींचती है कि अल्लाह ने व्यापार (बय) को हलाल और सूद (रिबा) को हराम ठहराया है। वैध व्यापार में व्यापारी स्वामित्व और जोखिम उठाकर लाभ कमाता है, जबकि ब्याज-आधारित ऋण में ऋणदाता पूरा जोखिम ऋणी पर डाल देता है।",
+      "keyConcepts": {
+        "en": [
+          "Taradi requires informed, uncoerced consent",
+          "Deception, hidden fees, and ambiguity vitiate consent",
+          "Presumption of permissibility (Ibahah) in trade",
+          "Innovation thrives inside clear ethical guardrails",
+          "Protected private property without absolute right to harm"
+        ],
+        "ur": [
+          "تراضی کے لیے باخبر اور آزاد رضامندی لازم ہے",
+          "دھوکہ، خفیہ فیس اور ابہام رضامندی کو متاثر کرتے ہیں",
+          "معاملات میں اصل اباحت کا فقہی اصول",
+          "واضح اخلاقی حدود میں تجارتی جدت کی گنجائش",
+          "نجی ملکیت کا تحفظ مگر ضرر رسانی کی ممانعت"
+        ],
+        "ar": [
+          "التراضي يشترط العلم وانتفاء الإكراه",
+          "التدليس والرسوم الخفية والغرر تفسد الرضا",
+          "الأصل في المعاملات الإباحة",
+          "الابتكار التجاري مزدهر ضمن الضوابط الشرعية",
+          "صيانة الملكية الخاصة مع منع الضرر"
+        ],
+        "hi": [
+          "तराज़ी के लिए सूचित और स्वतंत्र सहमति आवश्यक है",
+          "धोखा, छिपे शुल्क और अस्पष्टता सहमति को दूषित करते हैं",
+          "व्यापार में मूल अनुमेयता (इबाहा) का सिद्धांत",
+          "स्पष्ट नैतिक सीमाओं में व्यावसायिक नवाचार संभव है",
+          "निजी संपत्ति की सुरक्षा पर हानि पहुँचाने की मनाही"
+        ]
+      },
+      "practicalExample": {
+        "en": "A SaaS company operating under UK Consumer Rights Act and EU transparency rules designs its subscription checkout with upfront total annual pricing, one-click cancellation, and plain-language service-level terms—simultaneously fulfilling modern regulatory law and Quranic taradi.",
+        "ur": "بحرین اور سعودی عرب میں مرکزی بینکوں کے ضوابط کے تحت ایک تجارتی ادارہ روایتی سودی اوور ڈرافٹ کے بجائے مرابحہ فنانسنگ اختیار کرتا ہے اور ’مسٹری باکس‘ جیسی مبہم فروختی اسکیمیں ختم کر کے ربا اور غرر دونوں سے محفوظ رہتا ہے۔",
+        "ar": "تصمم شركة برمجيات سحابية خاضعة لقانون حقوق المستهلك البريطاني صفحة الاشتراك بأسعار سنوية واضحة وإلغاء بنقرة واحدة وشروط مفهومة، محققةً بذلك التوافق التنظيمي ومبدأ التراضي الشرعي معاً.",
+        "hi": "ब्रिटिश और यूरोपीय उपभोक्ता क़ानूनों के अधीन काम करने वाली एक सॉफ़्टवेयर कंपनी अपने सब्सक्रिप्शन पेज पर कुल वार्षिक शुल्क, स्पष्ट शर्तें और एक-क्लिक रद्दीकरण सुविधा देती है, जो आधुनिक क़ानून और क़ुरआनी तराज़ी दोनों को पूरा करती है।"
+      },
+      "references": [],
+      "quranReferences": [
+        {
+          "surahNumber": 4,
+          "startAyah": 29,
+          "endAyah": 29,
+          "contextNote": {
+            "en": "Establishes mutual consent (taradi) as the indispensable benchmark separating valid trade from unjust enrichment.",
+            "ur": "جائز تجارت اور ناحق مال خوری کے درمیان باہمی رضامندی (تراضی) کو بنیادی کسوٹی قرار دیتی ہے۔",
+            "ar": "تقرر التراضي المتبادل معياراً فاصلاً بين التجارة المشروعة وأكل المال بالباطل.",
+            "hi": "वैध व्यापार और अनुचित धनार्जन के बीच पारस्परिक सहमति (तराज़ी) को मूल कसौटी तय करती है।"
+          },
+          "businessRelevance": {
+            "en": "Requires transparent pricing, clear terms, and genuine buyer choice in every commercial agreement.",
+            "ur": "ہر تجارتی معاہدے میں شفاف قیمت، واضح شرائط اور خریدار کی آزاد مرضی کو لازم کرتی ہے۔",
+            "ar": "توجب وضوح الأسعار والشروط وحرية الاختيار الحقيقية في كل اتفاق تجاري.",
+            "hi": "हर व्यावसायिक समझौते में पारदर्शी मूल्य, स्पष्ट शर्तें और ग्राहक की स्वतंत्र पसंद आवश्यक बनाती है।"
+          }
+        },
+        {
+          "surahNumber": 4,
+          "startAyah": 58,
+          "endAyah": 58,
+          "contextNote": {
+            "en": "Commands rendering trusts (amanat) back to their rightful owners and judging with justice.",
+            "ur": "امانتیں ان کے حقداروں کو لوٹانے اور لوگوں کے درمیان عدل کے ساتھ فیصلہ کرنے کا حکم۔",
+            "ar": "الأمر بأداء الأمانات إلى أهلها والحكم بين الناس بالعدل.",
+            "hi": "अमानतें उनके हक़दारों को लौटाने और लोगों के बीच न्याय से निर्णय करने का आदेश।"
+          },
+          "businessRelevance": {
+            "en": "Governs fiduciary duties of directors, custodians, partners, and guardians of investor capital.",
+            "ur": "کمپنی ڈائریکٹرز، شراکت داروں اور سرمایہ کاروں کے امینوں کی امانت داری کا شرعی اصول۔",
+            "ar": "تضبط الواجبات الائتمانية للمديرين والشركاء والأمناء على أموال المستثمرين.",
+            "hi": "कंपनी निदेशकों, साझेदारों और निवेशक पूंजी के संरक्षकों के न्यासी कर्तव्यों को निर्धारित करती है।"
+          }
+        },
+        {
+          "surahNumber": 2,
+          "startAyah": 275,
+          "endAyah": 275,
+          "contextNote": {
+            "en": "Refutes the claim that trade and riba are equivalent, declaring trade lawful and riba prohibited.",
+            "ur": "تجارت اور سود کو برابر قرار دینے کے باطل دعوے کی تردید اور بیع کے حلال و سود کے حرام ہونے کا اعلان۔",
+            "ar": "الرد القاطع على من سوّى بين البيع والربا، وتقرير حل البيع وحرمة الربا.",
+            "hi": "व्यापार और सूद को समान बताने के दावे का खंडन और व्यापार की वैधता व सूद की मनाही की घोषणा।"
+          },
+          "businessRelevance": {
+            "en": "Establishes the structural divide between asset-backed trade profits and prohibited interest income.",
+            "ur": "اثاثہ پر مبنی تجارتی نفع اور حرام سودی آمدنی کے درمیان بنیادی فرق قائم کرتی ہے۔",
+            "ar": "تؤسس الفارق البنيوي بين أرباح التجارة المرتبطة بالأصول وعوائد الفائدة المحرمة.",
+            "hi": "संपत्ति-आधारित व्यापारिक लाभ और निषिद्ध ब्याज आय के बीच बुनियादी अंतर स्थापित करती है।"
+          }
+        }
+      ],
+      "hadithReferences": [
+        "bukhari_2079",
+        "muslim_1598",
+        "muslim_102"
+      ],
+      "academicSources": [],
+      "relatedTopics": [
+        "contract_murabaha",
+        "lesson_l1_m4",
+        "spec_23_charity_zakat",
+        "lesson_l1_m5",
+        "lesson_l1_m6"
+      ],
+      "reviewStatus": "COMPLETE_VERIFIED"
+    },
+    {
+      "itemId": "lesson_l1_m1",
+      "category": "lesson",
+      "pageNumber": 3,
+      "title": {
+        "en": "Truthfulness, Fair Measures & Written Contracts",
+        "ur": "سچائی، پورا ناپ تول اور تحریری معاہدے",
+        "ar": "الصدق والوفاء بالكيل وتوثيق العقود",
+        "hi": "सच्चाई, सही नाप-तौल और लिखित अनुबंध"
+      },
+      "contentEn": "Among the most celebrated Prophetic principles of commercial life is the agreed-upon narration of Hakim ibn Hizam recorded in Sahih al-Bukhari (2079) and Sahih Muslim (1532a): buyer and seller retain the option to confirm or cancel a transaction before parting; if both speak the truth and make every defect or material fact clear, their transaction is blessed (burika lahuma), whereas if they conceal flaws and lie, the blessing (barakah) of their bargain is wiped out. Islamic commercial law translates this spiritual law directly into enforceable buyer remedies known as khiyar al-ayb (the option of defect).\n\nConcealing a known defect—whether a refurbished battery sold as factory-new in an electronics shop, structural dampness painted over before selling an apartment, or expired ingredients relabeled in food distribution—breaks the covenant of honesty and grants the deceived buyer the juristic right to rescind the sale or demand a price reduction (arsh) depending on the juristic school. Modern caveat emptor ('let the buyer beware') doctrines that excuse silent non-disclosure are fundamentally incompatible with Islamic market morality, where the seller holds an affirmative duty to disclose hidden flaws.\n\nThe Quran opens Surah Al-Mutaffifin (83:1–3) with a stark warning against al-mutaffifin—those who demand full measure when receiving from others, yet give short measure or short weight when delivering to customers. Similarly, Surah Al-Isra (17:35) commands giving full measure and weighing with an accurate balance, concluding that honesty in measurement produces the finest long-term outcome. Historically, Islamic governance institutionalized this scriptural mandate through the office of al-Hisbah (market inspection), led by the Muhtasib.\n\nFar from being merely an archaic weights-and-scales checker, the classical Muhtasib inspected food hygiene, prevented deceptive packaging, verified artisan quality standards, prohibited collusion and artificial price cornering, and resolved minor marketplace disputes swiftly without costly litigation. In modern commerce, 'weights and measures' extend far beyond physical kilograms and liters: they encompass honest billed consulting hours, truthful digital ad impression metrics, accurate SaaS uptime reporting, verified internet bandwidth delivery, and unmanipulated net-weight consumer packaging.\n\nIt is deeply instructive that the longest single verse in the entire Noble Quran—Surah Al-Baqarah 2:282, known as Ayat al-Dayn (the Verse of Debt)—is devoted not to abstract theology but to practical commercial governance: recording deferred obligations in writing, drafting contracts accurately and impartially, calling reliable witnesses, and ensuring that neither small nor large future obligations are left to fragile human memory. The verse explicitly explains why: written documentation is more just in the sight of Allah, stronger as testimony, and closest to preventing doubt and future disputes.\n\nIn family-owned businesses and informal SMEs across many regions, entrepreneurs often rely on verbal handshakes out of politeness or misplaced shame, assuming that requesting a signed agreement signals distrust. Surah Al-Baqarah 2:282 reverses that misconception completely. Putting partnership profit-sharing ratios, supplier payment milestones, intellectual property ownership, and exit clauses in clear writing is an act of piety and mutual respect—it protects friendships and family ties when memories fade or market stress strikes.",
+      "contentUr": "اسلامی تجارتی اخلاقیات کا سب سے نمایاں نبوی اصول حضرت حکیم بن حزام رضی اللہ عنہ کی متفق علیہ حدیث (صحیح بخاری 2079، صحیح مسلم 1532a) میں بیان ہوا ہے کہ خریدنے اور بیچنے والے کو جدا ہونے سے پہلے تک سودا برقرار رکھنے یا ختم کرنے کا اختیار رہتا ہے؛ پس اگر دونوں سچ بولیں اور ہر عیب و حقیقت واضح کر دیں تو ان کے سودے میں برکت عطا کی جاتی ہے، اور اگر وہ جھوٹ بولیں اور عیب چھپائیں تو ان کی تجارت کی برکت مٹا دی جاتی ہے۔ اسلامی فقہ نے اسی روحانی اصول کو قانونی حق کی صورت دی ہے جسے ’خیارِ عیب‘ کہا جاتا ہے۔\n\nمعلوم عیب چھپانا—جیسے پرانی بیٹری کو نیا کہہ کر بیچنا، مکان کی نمی پر محض رنگ کر کے اسے چھپانا یا زائد المیعاد خوراک پر نئی تاریخ لگانا—دیانت کے معاہدے کی صریح خلاف ورزی ہے اور دھوکہ کھانے والے خریدار کو فقہی اصولوں کے مطابق سودا فسخ کرنے یا قیمت میں کمی (ارش) کے مطالبے کا حق دیتا ہے۔ مغربی قانون کا قدیم تصور ’خریدار خود ہوشیار رہے‘ جو خاموش کتمانِ عیب کو گوارا کرتا تھا، اسلامی بازار کے اخلاق سے متصادم ہے کیونکہ شریعت میں بائع پر پوشیدہ عیب خود بیان کرنا لازم ہے۔\n\nقرآنِ مجید میں سورۃ المطففین (آیات 1 تا 3) کا آغاز ان لوگوں کے لیے سخت وعید سے ہوتا ہے جو دوسروں سے لیتے وقت پورا ناپ تول وصول کرتے ہیں لیکن جب انہیں ناپ کر یا تول کر دیتے ہیں تو کمی کر دیتے ہیں۔ اسی طرح سورۃ الاسراء (آیت 35) میں پورا ناپ دینے اور درست ترازو سے تولنے کا حکم دیتے ہوئے فرمایا گیا کہ یہی طریقہ انجام کے اعتبار سے بہترین ہے۔ اسلامی تاریخ میں اسی قرآنی حکم کو عملی شکل دینے کے لیے ’حسبہ‘ (بازار کی نگرانی) کا باقاعدہ ادارہ قائم کیا گیا جس کا سربراہ محتسب کہلاتا تھا۔\n\nمحتسب محض باٹ اور ترازو جانچنے والا اہلکار نہیں تھا بلکہ وہ خوراک کی صفائی، پیکنگ کی سچائی، کاریگروں کے معیار، مصنوعی مہنگائی کی روک تھام اور بازار کے فوری تنازعات کے حل کی نگرانی بھی کرتا تھا۔ جدید کاروباری دنیا میں ناپ تول صرف کلوگرام اور لیٹر تک محدود نہیں بلکہ اس میں مشاورتی گھنٹوں کی درست بلنگ، ڈیجیٹل اشتہارات کے سچے اعداد و شمار، سافٹ ویئر سروس کی حقیقی دستیابی اور پیکنگ پر درست خالص وزن بھی شامل ہے۔\n\nیہ ایک نہایت سبق آموز حقیقت ہے کہ پورے قرآنِ مجید کی سب سے طویل آیت—سورۃ البقرہ کی آیت 282، جو ’آیتِ دین‘ کہلاتی ہے—عملی تجارتی نظم و نسق کے لیے وقف ہے: ادھار معاملات کو تحریر میں لانا، منصفانہ اور درست معاہدہ لکھوانا، معتبر گواہ مقرر کرنا، اور چھوٹے یا بڑے کسی بھی ادھار معاملے کو محض کمزور یادداشت کے سہارے نہ چھوڑنا۔ خود قرآن نے اس کی حکمت بیان فرمائی کہ تحریری دستاویز اللہ کے نزدیک زیادہ قرینِ عدل، گواہی کے لیے زیادہ مضبوط اور شک و تنازعے سے بچانے کا بہترین ذریعہ ہے۔\n\nبہت سے خاندانی اور چھوٹے کاروباروں میں لوگ محض تکلف یا لحاظ کی بنا پر زبانی وعدوں پر اکتفا کرتے ہیں اور سمجھتے ہیں کہ تحریری معاہدہ مانگنا بداعتمادی کی علامت ہے۔ آیتِ دین اس غلط فہمی کو جڑ سے ختم کر دیتی ہے۔ شراکت کے نفع و نقصان کا تناسب، سپلائر کی ادائیگی کی تاریخیں، املاکِ دانش کے حقوق اور علیحدگی کی شرائط صاف تحریر میں لانا تقویٰ اور باہمی احترام کا تقاضا ہے، جو اختلاف کی صورت میں رشتوں اور دوستیوں کو محفوظ رکھتا ہے۔",
+      "contentAr": "يمثل حديث حكيم بن حزام المتفق عليه في صحيح البخاري (٢٠٧٩) وصحيح مسلم (١٥٣٢ أ) دستوراً خالداً لأخلاقيات السوق؛ إذ يقرر أن البيعين بالخيار ما لم يتفرقا، فإن صدقا وبينا بورك لهما في بيعهما، وإن كتما وكذبا محقت بركة بيعهما. وقد حوّل الفقه التجاري الإسلامي هذا التوجيه النبوي إلى حق قانوني نافذ يُعرف بـ «خيار العيب».\n\nفإخفاء عيب معلوم في السلعة — كبيع جهاز مجدّد على أنه جديد أو طلاء رطوبة في عقار لسترها أو تغيير تواريخ صلاحية المنتجات — يعدّ غشاً يثبت للمشتري حق الفسخ أو المطالبة بأرش العيب وفق الضوابط الفقهية. وبخلاف قاعدة «على المشتري أن يحذر» التي تتساهل أحياناً مع الصمت عن العيوب الخفية، يفرض الفقه الإسلامي على البائع واجباً إيجابياً بالإفصاح الكامل عن كل عيب مؤثر في القيمة أو المنفعة.\n\nتفتتح سورة المطففين (١-٣) بوعيد شديد للمطففين الذين يستوفون حقهم كاملاً إذا اكتالوا على الناس، ويخسرون الناس حقوقهم إذا كالوهم أو وزنوهم. كما تأمر سورة الإسراء (٣٥) بإيفاء الكيل والوزن بالقسطاس المستقيم مبينةً أن ذلك خير وأحسن تأويلاً. وقد حوّل التاريخ الإسلامي هذا التوجيه القرآني إلى مؤسسة رقابية رائدة هي «الحسبة» برئاسة المحتسب.\n\nولم يقتصر دور المحتسب تاريخياً على فحص الموازين والمكاييل، بل شمل مراقبة سلامة الأغذية ومنع الغش في التعبئة والتصنيع ومكافحة الاحتكار والتواطؤ والفصل السريع في منازعات السوق. وفي الاقتصاد الحديث يتسع مفهوم الكيل والميزان ليشمل دقة ساعات العمل المفوترة في الاستشارات والبرمجة، ومصداقية بيانات الإعلانات الرقمية، وجودة الخدمة السحابية، ووضوح الوزن الصافي في المنتجات الاستهلاكية.\n\nمن الدلالات البالغة أن أطول آية في القرآن الكريم كله — آية الدَّين في سورة البقرة (٢٨٢) — خُصصت للحوكمة التجارية العملية: كتابة الديون والالتزامات المؤجلة بالعدل، وتوثيق العقود بدقة وأمانة، والإشهاد عليها، وعدم التهاون في توثيق أي التزام مستقبلي صغيراً كان أم كبيراً. وقد علّلت الآية ذلك ببيان جلي: «ذلكم أقسط عند الله وأقوم للشهادة وأدنى ألا ترتابوا».\n\nوفي كثير من المشاريع العائلية والصغيرة يكتفي الشركاء بالاتفاق الشفهي بدافع المجاملة أو الحياء، ظناً منهم أن طلب عقد مكتوب يعبّر عن سوء الظن. وتصحح آية الدَّين هذا التصور جذرياً؛ فكتابة نسب الأرباح والخسائر وجداول السداد وحقوق الملكية الفكرية وشروط التخارج تمثل حماية للأخوة والود عند تغير الظروف أو تباين الذاكرة.",
+      "contentHi": "इस्लामी व्यापार नैतिकता का सबसे प्रसिद्ध पैग़ंबरी सिद्धांत हकीम इब्न हिज़ाम (रज़ि.) की मुत्तफ़क़ अलैह हदीस (सहीह बुखारी 2079, सहीह मुस्लिम 1532a) में वर्णित है कि खरीदार और विक्रेता को अलग होने से पहले तक सौदा पक्का करने या रद्द करने का अधिकार है; यदि दोनों सच बोलें और हर दोष स्पष्ट कर दें तो उनके सौदे में बरकत दी जाती है, और यदि वे छिपाएं व झूठ बोलें तो उनके सौदे की बरकत मिट जाती है। इस्लामी फ़िक़्ह ने इस आध्यात्मिक नियम को क़ानूनी अधिकार का रूप दिया जिसे 'ख़ियार अल-ऐब' (दोष का विकल्प) कहा जाता है।\n\nज्ञात दोष छिपाना—जैसे पुरानी बैटरी को नया बताकर बेचना, मकान की सीलन पर पेंट कर देना या एक्सपायरी उत्पाद पर नया लेबल लगाना—ईमानदारी के अनुबंध का उल्लंघन है और खरीदार को सौदा रद्द करने या मूल्य में कटौती (अर्श) मांगने का अधिकार देता है। 'खरीदार स्वयं सावधान रहे' जैसी पुरानी प्रवृत्ति जो चुपचाप दोष छिपाने को स्वीकार करती है, इस्लामी बाज़ार नैतिकता के विरुद्ध है क्योंकि यहाँ विक्रेता पर छिपा दोष स्वयं बताने का सक्रिय कर्तव्य है।\n\nक़ुरआन की सूरह अल-मुतफ़्फ़िफ़ीन (83:1-3) उन लोगों को कड़ी चेतावनी देती है जो दूसरों से लेते समय पूरा नाप-तौल वसूलते हैं, परंतु जब उन्हें नापकर या तौलकर देते हैं तो कमी कर देते हैं। इसी प्रकार सूरह अल-इसरा (17:35) पूरा माप देने और सही तराज़ू से तौलने का आदेश देते हुए कहती है कि यही दीर्घकाल में सर्वोत्तम परिणाम देता है। ऐतिहासिक रूप से इस्लामी शासन ने इस क़ुरआनी आदेश को 'हिस्बा' (बाज़ार निरीक्षण) नामक संस्था के रूप में स्थापित किया, जिसका प्रमुख 'मुह्तसिब' होता था।\n\nमुह्तसिब केवल बाट-तराज़ू नहीं जांचता था, बल्कि खाद्य स्वच्छता, पैकेजिंग की ईमानदारी, कारीगरों की गुणवत्ता, कृत्रिम मूल्य वृद्धि की रोकथाम और बाज़ार विवादों का त्वरित निपटारा भी करता था। आधुनिक व्यापार में नाप-तौल केवल किलोग्राम या लीटर तक सीमित नहीं है; इसमें परामर्श के सही बिलिंग घंटे, डिजिटल विज्ञापन के वास्तविक आंकड़े, इंटरनेट गति की सत्य आपूर्ति और पैकेज का सटीक शुद्ध वज़न भी शामिल हैं।\n\nयह अत्यंत शिक्षाप्रद तथ्य है कि संपूर्ण क़ुरआन की सबसे लंबी आयत—सूरह अल-बक़रह की आयत 2:282, जिसे 'आयत अल-दैन' (ऋण की आयत) कहा जाता है—व्यावहारिक वाणिज्यिक शासन को समर्पित है: उधार लेन-देन को लिखित रूप देना, निष्पक्ष व सटीक अनुबंध तैयार करना, विश्वसनीय गवाह रखना, और छोटे या बड़े किसी भी भावी दायित्व को केवल मानवीय स्मृति के भरोसे न छोड़ना। आयत स्वयं कारण बताती है कि लिखित दस्तावेज़ अल्लाह की दृष्टि में अधिक न्यायसंगत, गवाही के लिए अधिक सुदृढ़ और संदेह व विवाद से बचने का सबसे सुरक्षित मार्ग है।\n\nअनेक पारिवारिक और लघु व्यवसायों में लोग संकोच के कारण मौखिक समझौतों पर निर्भर रहते हैं और सोचते हैं कि लिखित अनुबंध मांगना अविश्वास दर्शाता है। आयत अल-दैन इस भ्रांति को पूरी तरह दूर करती है। साझेदारी में लाभ-हानि अनुपात, आपूर्तिकर्ता भुगतान तिथि, बौद्धिक संपदा अधिकार और निकास शर्तें स्पष्ट लिखना परस्पर सम्मान और तक़वा का कार्य है जो कठिन समय में संबंधों की रक्षा करता है।",
+      "keyConcepts": {
+        "en": [
+          "Honesty and full disclosure invite Barakah",
+          "Affirmative duty to disclose hidden defects",
+          "Khiyar al-Ayb empowers deceived buyers legally",
+          "Transparency outperforms deception over long horizons",
+          "Quranic condemnation of Tatfif (short-measuring)"
+        ],
+        "ur": [
+          "سچائی اور واضح بیان کاروبار میں برکت کا سبب ہیں",
+          "پوشیدہ عیب خود ظاہر کرنا بائع کی ذمہ داری ہے",
+          "خیارِ عیب دھوکہ کھانے والے خریدار کو قانونی حق دیتا ہے",
+          "شفافیت طویل مدت میں ہمیشہ دھوکہ دہی سے زیادہ منافع بخش ہے",
+          "ناپ تول میں کمی (تطفیف) پر سخت قرآنی وعید"
+        ],
+        "ar": [
+          "الصدق والبيان يجلبان البركة في المعاملة",
+          "واجب إيجابي على البائع بالإفصاح عن العيوب الخفية",
+          "خيار العيب يضمن للمشتري حق الفسخ أو الأرش",
+          "الشفافية تتفوق تجارياً على المدى الطويل",
+          "الوعيد القرآني الشديد للتطفيف في الكيل والميزان"
+        ],
+        "hi": [
+          "सच्चाई और स्पष्टता से व्यापार में बरकत आती है",
+          "छिपे दोष स्वयं बताना विक्रेता का सक्रिय कर्तव्य है",
+          "ख़ियार अल-ऐब धोखा खाए खरीदार को क़ानूनी संरक्षण देता है",
+          "दीर्घकाल में पारदर्शिता सदैव धोखाधड़ी से श्रेष्ठ होती है",
+          "कम नाप-तौल (तत्फ़ीफ़) पर कठोर क़ुरआनी चेतावनी"
+        ]
+      },
+      "practicalExample": {
+        "en": "A used-electronics reseller in Johannesburg (under South Africa's Consumer Protection Act) grades every refurbished laptop with battery cycle count, cosmetic photos, and a 30-day no-questions defect return policy—eliminating dispute chargebacks and doubling organic referrals.",
+        "ur": "جوہانسبرگ (جنوبی افریقہ کے صارف تحفظ قانون کے تحت) میں استعمال شدہ الیکٹرانکس کا تاجر ہر لیپ ٹاپ کے ساتھ بیٹری کی حالت، واضح تصاویر اور 30 دن کی عیب واپسی پالیسی فراہم کرتا ہے، جس سے تنازعات ختم اور صارفین کا اعتماد دگنا ہو جاتا ہے۔",
+        "ar": "في جوهانسبرغ (وفق قانون حماية المستهلك في جنوب أفريقيا)، ينشر متجر للأجهزة المجددة تقرير حالة البطارية والصور الواضحة لكل جهاز مع ضمان إرجاع لمدة ثلاثين يوماً عند أي عيب، مما يضاعف ثقة العملاء.",
+        "hi": "जोहान्सबर्ग में (दक्षिण अफ़्रीका के उपभोक्ता संरक्षण अधिनियम के तहत) एक रीफ़र्बिश्ड इलेक्ट्रॉनिक्स विक्रेता हर लैपटॉप के साथ बैटरी चक्र संख्या, स्पष्ट तस्वीरें और 30-दिन की दोष-वापसी नीति देता है, जिससे विवाद समाप्त होते हैं और ग्राहक विश्वास बढ़ता है।"
+      },
+      "references": [],
+      "quranReferences": [
+        {
+          "surahNumber": 83,
+          "startAyah": 1,
+          "endAyah": 3,
+          "contextNote": {
+            "en": "Pronounces woe upon defrauders who take full measure when buying yet shortchange when delivering.",
+            "ur": "ناپ تول میں کمی کرنے والوں کے لیے سخت ہلاکت کی وعید جو لیتے وقت پورا اور دیتے وقت کم دیتے ہیں۔",
+            "ar": "وعيد شديد للمطففين الذين يستوفون حقهم كاملاً وينقصون حقوق الناس عند الكيل والوزن.",
+            "hi": "कम नाप-तौल करने वालों के लिए कड़ी चेतावनी जो लेते समय पूरा और देते समय कम देते हैं।"
+          },
+          "businessRelevance": {
+            "en": "Mandates exactness in physical weights, billed hours, digital deliverables, and service metrics.",
+            "ur": "جسمانی وزن، بلنگ کے اوقات، ڈیجیٹل خدمات اور ہر پیمائش میں مکمل درستگی کو لازم کرتی ہے۔",
+            "ar": "تفرض الدقة التامة في الأوزان وساعات العمل والمخرجات الرقمية ومعايير الخدمة.",
+            "hi": "भौतिक वज़न, बिलिंग घंटे, डिजिटल सेवाओं और हर माप में पूर्ण सटीकता अनिवार्य करती है।"
+          }
+        },
+        {
+          "surahNumber": 17,
+          "startAyah": 35,
+          "endAyah": 35,
+          "contextNote": {
+            "en": "Commands giving full measure and weighing with an even balance as the finest path in outcome.",
+            "ur": "پورا ناپ دینے اور سیدھے ترازو سے تولنے کا حکم جو انجام کے اعتبار سے بہترین ہے۔",
+            "ar": "الأمر بإيفاء الكيل والوزن بالقسطاس المستقيم لما فيه من حسن العاقبة.",
+            "hi": "पूरा माप देने और सीधे तराज़ू से तौलने का आदेश जो परिणाम में सर्वोत्तम है।"
+          },
+          "businessRelevance": {
+            "en": "Connects strict quantitative accuracy to long-term commercial sustainability and reputation.",
+            "ur": "پیمائش کی درستگی کو طویل مدتی کاروباری استحکام اور اعتماد کے ساتھ جوڑتی ہے۔",
+            "ar": "تربط الدقة الكمية بالاستدامة التجارية والسمعة الراسخة على المدى الطويل.",
+            "hi": "मात्रात्मक सटीकता को दीर्घकालिक व्यावसायिक स्थिरता और प्रतिष्ठा से जोड़ती है।"
+          }
+        },
+        {
+          "surahNumber": 2,
+          "startAyah": 282,
+          "endAyah": 282,
+          "contextNote": {
+            "en": "The longest Quranic verse, detailing written debt contracts, fair scribes, and commercial witnesses.",
+            "ur": "قرآن کی طویل ترین آیت جو تحریری معاہدوں، منصف کاتب اور گواہوں کے تفصیلی احکام بیان کرتی ہے۔",
+            "ar": "أطول آية في القرآن الكريم، وتفصل أحكام كتابة الديون والعدل في التوثيق والإشهاد.",
+            "hi": "क़ुरआन की सबसे लंबी आयत जो लिखित ऋण अनुबंधों, निष्पक्ष लेखक और गवाहों का विधान बताती है।"
+          },
+          "businessRelevance": {
+            "en": "Requires formal contracts, clear invoices, and verifiable accounting for all deferred obligations.",
+            "ur": "تمام ادھار اور تجارتی معاملات کے لیے باقاعدہ تحریری معاہدے، رسیدیں اور شفاف کھاتے لازم کرتی ہے۔",
+            "ar": "توجب العقود المكتوبة والفواتير الواضحة والسجلات المحاسبية الدقيقة لكل الالتزامات الآجلة.",
+            "hi": "सभी उधार दायित्वों के लिए औपचारिक अनुबंध, स्पष्ट बिल और सत्यापित लेखांकन अनिवार्य करती है।"
+          }
+        },
+        {
+          "surahNumber": 5,
+          "startAyah": 1,
+          "endAyah": 1,
+          "contextNote": {
+            "en": "Direct command to believers to honor and fulfill all lawful contractual obligations.",
+            "ur": "اہلِ ایمان کو تمام جائز معاہدوں اور عہد و پیمان کی مکمل پاسداری کا صریح حکم۔",
+            "ar": "أمر صريح للمؤمنين بالوفاء التام بجميع العقود والالتزامات المشروعة.",
+            "hi": "ईमान वालों को सभी वैध अनुबंधों और वचनों के पूर्ण पालन का स्पष्ट आदेश।"
+          },
+          "businessRelevance": {
+            "en": "Establishes pacta sunt servanda (binding sanctity of valid commercial contracts) in Shariah.",
+            "ur": "شریعت میں جائز تجارتی معاہدوں کی لازمی پابندی کا بنیادی اصول قائم کرتی ہے۔",
+            "ar": "تقرر مبدأ القوة الملزمة للعقود التجارية المشروعة في الشريعة الإسلامية.",
+            "hi": "शरीअत में वैध व्यावसायिक अनुबंधों की बाध्यकारी पवित्रता स्थापित करती है।"
+          }
+        }
+      ],
+      "hadithReferences": [
+        "bukhari_2079",
+        "muslim_1532a",
+        "muslim_102"
+      ],
+      "academicSources": [],
+      "relatedTopics": [
+        "sector_1_retail",
+        "contract_murabaha",
+        "lesson_l1_m2",
+        "lesson_l1_m4"
+      ],
+      "reviewStatus": "COMPLETE_VERIFIED"
+    },
+    {
+      "itemId": "lesson_l1_m1",
+      "category": "lesson",
+      "pageNumber": 4,
+      "title": {
+        "en": "Identifying Real Customer Problems & Market Research",
+        "ur": "صارفین کے حقیقی مسائل کی شناخت اور مارکیٹ ریسرچ",
+        "ar": "تحديد مشكلات العملاء الحقيقية وأبحاث السوق",
+        "hi": "ग्राहकों की वास्तविक समस्याओं की पहचान और बाज़ार अनुसंधान"
+      },
+      "contentEn": "Every durable halal enterprise begins by solving a genuine, recurring human need rather than chasing short-term hype. Before spending capital on inventory, signage, or software, a founder should speak directly with 20 to 30 prospective buyers to observe what frustrates them, how they currently solve the problem, what they already pay, and where existing providers fail in reliability, quality, or transparency.\n\nEffective market research does not require an expensive consultancy. A modest-clothing tailor in Lahore, a halal meal-prep kitchen in London, or a solar-installation technician in Nairobi can validate demand in two weeks by studying neighborhood footfall, comparing competitor prices and delivery times, and testing a small pre-order batch. Honest market validation prevents waste (israf) and protects family savings from avoidable losses.",
+      "contentUr": "ہر پائیدار حلال کاروبار کی بنیاد وقتی شوق کے بجائے لوگوں کی کسی حقیقی اور مسلسل ضرورت کو پورا کرنے پر ہوتی ہے۔ سرمایہ، دکان یا اسٹاک خریدنے سے پہلے کاروباری فرد کو چاہیے کہ وہ کم از کم بیس سے تیس ممکنہ گاہکوں سے براہِ راست گفتگو کرے تاکہ جان سکے کہ انہیں کن مشکلات کا سامنا ہے، وہ اس وقت کیا متبادل استعمال کر رہے ہیں، کتنی قیمت ادا کرتے ہیں اور موجودہ سروسز میں کون سی کمیاں ہیں۔\n\nمؤثر مارکیٹ ریسرچ کے لیے بھاری بجٹ ضروری نہیں۔ لاہور میں ملبوسات کی ورکشاپ، لندن میں حلال کھانے کی کچن سروس، یا نیروبی میں سولر ٹیکنیشن دو ہفتوں میں مقامی طلب، حریفوں کی قیمتوں اور ڈیلیوری کے معیار کا جائزہ لے کر ایک چھوٹے تجرباتی بیچ سے کاروبار کی صلاحیت پرکھ سکتا ہے۔ درست تحقیق اسراف سے بچاتی اور سرمائے کی حفاظت کرتی ہے۔",
+      "contentAr": "يبدأ كل مشروع حلال ناجح بحل مشكلة حقيقية ومتكررة لدى الناس، لا بمجرد تقليد عابر أو اندفاع غير مدروس. وقبل إنفاق رأس المال في البضائع أو الإيجار، ينبغي لرائد الأعمال التحدث مباشرة مع عشرين إلى ثلاثين عميلاً محتملاً لفهم ما يواجهونه من صعوبات، وكيف يعالجونها حالياً، وما السعر الذي يدفعونه، وأين يقصّر المنافسون في الجودة أو الأمانة.\n\nولا تتطلب دراسة السوق ميزانيات ضخمة؛ فيمكن لصاحب مطبخ حلال في لندن أو ورشة خياطة في لاهور أو فني طاقة شمسية في نيروبي اختبار الطلب خلال أسبوعين عبر مقارنة الأسعار ومواعيد التسليم وتجربة دفعة مبدئية محدودة، مما يحمي المال من الإسراف والخسائر غير المحسوبة.",
+      "contentHi": "हर टिकाऊ हलाल व्यवसाय की शुरुआत किसी वास्तविक और नियमित मानवीय समस्या को हल करने से होती है, न कि केवल दिखावे या नक़ल से। दुकान, स्टॉक या उपकरण में पूँजी लगाने से पहले उद्यमी को 20 से 30 संभावित ग्राहकों से सीधे बात करनी चाहिए ताकि यह समझा जा सके कि उनकी परेशानी क्या है, वे अभी क्या विकल्प उपयोग करते हैं, कितना भुगतान करते हैं और मौजूदा विक्रेताओं में कहाँ कमी है।\n\nप्रभावी बाज़ार अनुसंधान के लिए बड़े बजट की आवश्यकता नहीं होती। एक स्थानीय डेयरी सेवा, मॉडेस्ट क्लोदिंग बुटीक या रिपेयर सर्विस दो सप्ताह में ग्राहकों की माँग, प्रतिस्पर्धियों की कीमतों और सेवा की गुणवत्ता का आकलन करके छोटे पायलट ऑर्डर से विचार की जाँच कर सकती है। इससे फ़िज़ूलख़र्ची और नुकसान से बचाव होता है।",
+      "keyConcepts": {
+        "en": [
+          "Problem-first validation",
+          "Direct customer interviews",
+          "Competitor benchmarking",
+          "Small pilot testing to prevent waste (israf)"
+        ],
+        "ur": [
+          "حقیقی مسئلے کی شناخت",
+          "گاہکوں سے براہِ راست گفتگو",
+          "مارکیٹ اور قیمتوں کا موازنہ",
+          "اسراف سے بچاؤ کے لیے چھوٹا تجربہ"
+        ],
+        "ar": [
+          "التحقق من المشكلة أولاً",
+          "مقابلة العملاء مباشرة",
+          "تحليل المنافسين",
+          "الاختبار المصغر لتفادي الإسراف"
+        ],
+        "hi": [
+          "समस्या-आधारित सत्यापन",
+          "सीधे ग्राहक संवाद",
+          "प्रतिस्पर्धी तुलना",
+          "फ़िज़ूलख़र्ची रोकने हेतु छोटा पायलट परीक्षण"
+        ]
+      },
+      "practicalExample": {
+        "en": "Before renting a shop, a baker tested 30 pre-ordered weekend family boxes via local WhatsApp groups, refined packaging based on real feedback, and confirmed repeat demand before signing a lease.",
+        "ur": "دکان کرائے پر لینے سے پہلے ایک بیکر نے مقامی گروپس کے ذریعے 30 فیملی باکسز کے پری آرڈر پر کام کیا، گاہکوں کی رائے سے معیار بہتر بنایا اور مستقل طلب ثابت ہونے کے بعد دکان لی۔",
+        "ar": "قبل استئجار محل، اختبر صاحب مخبز الطلب ببيع ثلاثين عبوة عائلية بالطلب المسبق، وعدّل التغليف وفق ملاحظات العملاء، ثم توسع بعد ثبوت الطلب المتكرر.",
+        "hi": "दुकान किराये पर लेने से पहले एक बेकर ने स्थानीय समूहों से 30 प्री-ऑर्डर बॉक्स बनाकर फीडबैक लिया और नियमित माँग सिद्ध होने के बाद ही किराया अनुबंध किया।"
+      },
+      "references": [],
+      "quranReferences": [],
+      "hadithReferences": [],
+      "academicSources": [],
+      "relatedTopics": [
+        "contract_murabaha",
+        "sector_1_retail"
+      ],
+      "reviewStatus": "COMPLETE_VERIFIED"
+    },
+    {
+      "itemId": "lesson_l1_m1",
+      "category": "lesson",
+      "pageNumber": 5,
+      "title": {
+        "en": "Selecting Halal Products, Ethical Sourcing & Suppliers",
+        "ur": "حلال مصنوعات کا انتخاب، دیانتدارانہ سورسنگ اور سپلائرز",
+        "ar": "اختيار المنتجات الحلال والتوريد الأخلاقي وإدارة الموردين",
+        "hi": "हलाल उत्पादों का चयन, नैतिक सोर्सिंग और आपूर्तिकर्ता प्रबंधन"
+      },
+      "contentEn": "Product selection must satisfy two tests simultaneously: complete Shariah permissibility (lawful ingredients, no deception, no harm) and strong commercial viability (steady demand, manageable shelf life, and healthy margin after transport and wastage). Avoid building a business around questionable goods or counterfeit brands.\n\nReliable suppliers are strategic partners, not adversaries. Compare at least three wholesale sources for unit cost, minimum order quantity, defect return terms, and delivery consistency. Verify halal certification for food, cosmetics, and supplements directly with recognized certifiers, put delivery dates and quality standards in writing, and pay suppliers promptly as agreed.",
+      "contentUr": "مصنوعات کے انتخاب میں دو معیار ایک ساتھ پورے ہونے چاہئیں: کامل شرعی جواز (حلال اجزاء، دھوکے اور نقصان سے پاک) اور مضبوط کاروباری افادیت (مسلسل طلب، مناسب مدتِ استعمال اور اخراجات کے بعد معقول منافع)۔ مشتبہ اشیاء یا جعلی برانڈز پر کاروبار کی بنیاد کبھی نہ رکھیں۔\n\nمعتبر سپلائرز کاروبار کے شراکت دار ہوتے ہیں۔ کم از کم تین تھوک فروشوں سے فی یونٹ قیمت، کم از کم آرڈر، ناقص مال کی واپسی اور بروقت فراہمی کا موازنہ کریں۔ خوراک اور کاسمیٹکس میں مستند حلال سرٹیفیکیشن کی تصدیق کریں، شرائط تحریری رکھیں اور سپلائر کی ادائیگی وعدے کے مطابق وقت پر کریں۔",
+      "contentAr": "يجب أن يستوفي اختيار المنتج معيارين معاً: المشروعية الكاملة (مكونات حلال وخلوّ من الغش والضرر) والجدوى التجارية (طلب مستمر، وصلاحية مناسبة، وهامش ربح عادل بعد الشحن والتلف). وتُجتنب السلع المشتبهة أو المقلدة.\n\nكما يُعد الموردون الموثوقون شركاء نجاح؛ فقارن بين ثلاثة موردين على الأقل من حيث السعر والحد الأدنى للطلب وسياسة إرجاع العيوب والالتزام بالمواعيد، وتحقق من شهادات الحلال المعتمدة، ووثق الاتفاقيات كتابياً، والتزم بسداد المستحقات في مواعيدها.",
+      "contentHi": "उत्पाद चयन को दो कसौटियों पर खरा उतरना चाहिए: पूर्ण शरई वैधता (हलाल सामग्री, धोखाधड़ी और नुकसान से मुक्त) और व्यावसायिक व्यवहार्यता (नियमित माँग, उचित शेल्फ़-लाइफ़ और परिवहन के बाद स्वस्थ मुनाफ़ा)। संदिग्ध या नक़ली वस्तुओं से बचें।\n\nविश्वसनीय आपूर्तिकर्ता व्यवसाय की रीढ़ होते हैं। कम से कम तीन थोक विक्रेताओं की कीमत, न्यूनतम ऑर्डर, खराब माल वापसी नीति और समय पर डिलीवरी की तुलना करें। खाद्य व कॉस्मेटिक उत्पादों के हलाल प्रमाणपत्र की जाँच करें, शर्तें लिखित रखें और समय पर भुगतान करें।",
+      "keyConcepts": {
+        "en": [
+          "Dual Halal & commercial screening",
+          "Comparing 3+ vetted suppliers",
+          "Written quality & return terms",
+          "Timely supplier payments"
+        ],
+        "ur": [
+          "حلال اور تجارتی معیار کی جانچ",
+          "کم از کم تین سپلائرز کا موازنہ",
+          "معیار اور واپسی کی تحریری شرائط",
+          "سپلائر کو بروقت ادائیگی"
+        ],
+        "ar": [
+          "الفحص الشرعي والتجاري للمنتج",
+          "مقارنة ثلاثة موردين فأكثر",
+          "توثيق شروط الجودة والإرجاع",
+          "الوفاء بمستحقات الموردين"
+        ],
+        "hi": [
+          "हलाल और व्यावसायिक जाँच",
+          "3+ आपूर्तिकर्ताओं की तुलना",
+          "लिखित गुणवत्ता व वापसी शर्तें",
+          "समय पर भुगतान"
+        ]
+      },
+      "practicalExample": {
+        "en": "A specialty grocery owner audited two spice wholesalers, switched to one offering sealed batch dates and a 7-day damage replacement clause, and cut spoilage losses by 40%.",
+        "ur": "ایک گروسری مالک نے دو مصالحہ سپلائرز کا جائزہ لیا، واضح تاریخِ تیاری اور 7 دن کی تبدیلی شرط والے سپلائر کا انتخاب کیا اور خراب مال کا نقصان 40 فیصد کم کر لیا۔",
+        "ar": "راجع صاحب متجر أغذية موردَين للتوابل، واختار المورد الذي يلتزم بتاريخ التعبئة واستبدال التالف خلال سبعة أيام، فانخفضت خسائر التلف بنسبة 40%.",
+        "hi": "एक किराना स्टोर मालिक ने दो मसाला आपूर्तिकर्ताओं की तुलना कर सीलबंद बैच तिथि और 7-दिन रिप्लेसमेंट देने वाले को चुना, जिससे खराब माल का नुकसान 40% घट गया।"
+      },
+      "references": [],
+      "quranReferences": [],
+      "hadithReferences": [],
+      "academicSources": [],
+      "relatedTopics": [
+        "contract_murabaha",
+        "sector_1_retail"
+      ],
+      "reviewStatus": "COMPLETE_VERIFIED"
+    },
+    {
+      "itemId": "lesson_l1_m1",
+      "category": "lesson",
+      "pageNumber": 6,
+      "title": {
+        "en": "Pricing, Profit Margins, Cost Control & Cash Flow",
+        "ur": "قیمت کا تعین، منافع کا تناسب، اخراجات اور کیش فلو",
+        "ar": "التسعير وهوامش الربح وضبط التكاليف والتدفق النقدي",
+        "hi": "मूल्य निर्धारण, लाभ मार्जिन, लागत नियंत्रण और कैश-फ़्लो"
+      },
+      "contentEn": "Many honest businesses fail not because of low sales, but because owners confuse revenue with profit or run out of cash while waiting for customers to pay. Always calculate your true landed unit cost: purchase price plus shipping, packaging, payment fees, and average wastage, plus a fair share of fixed monthly overhead (rent, utilities, salaries). Only after covering all real costs can you set a fair, market-competitive price that earns sustainable profit without exploitation or hoarding.\n\nSeparate business money from personal household money from day one using a dedicated account and a simple weekly ledger. Track three numbers every week: cash in hand, receivables due within 30 days, and bills due within 30 days. Maintain a 2-to-3 month operating reserve without relying on interest-bearing overdrafts.",
+      "contentUr": "بہت سے دیانتدار کاروبار کم فروخت کے بجائے اس لیے ناکام ہوتے ہیں کہ مالک کل آمدنی کو منافع سمجھ لیتا ہے یا ادھار کی رقم پھنسنے سے کیش فلو ختم ہو جاتا ہے۔ ہمیشہ فی یونٹ اصل لاگت کا درست حساب لگائیں: خریداری، کرایہ، پیکنگ، ادائیگی فیس، متوقع ضیاع اور ماہانہ مقررہ اخراجات (کرایہ، بجلی، تنخواہیں)۔ تمام حقیقی اخراجات کے بعد مارکیٹ کے مطابق منصفانہ اور پائیدار منافع رکھ کر قیمت مقرر کریں۔\n\nپہلے دن سے کاروباری رقم کو ذاتی گھریلو خرچ سے الگ رکھیں اور ہفتہ وار کھاتہ برقرار رکھیں۔ ہر ہفتے تین اعداد پر نظر رکھیں: موجود نقد رقم، آئندہ 30 دن میں وصول ہونے والی رقم، اور واجب الادا بل۔ سود پر مبنی اوور ڈرافٹ کے بجائے دو سے تین ماہ کا ہنگامی ریزرو بنائیں۔",
+      "contentAr": "تتعثر مشاريع كثيرة ليس لضعف المبيعات، بل للخلط بين إجمالي الإيرادات وصافي الربح أو لنفاد السيولة النقدية. احسب دائماً التكلفة الحقيقية للوحدة: سعر الشراء مضافاً إليه الشحن والتغليف ورسوم الدفع والتلف ونصيب الوحدة من المصروفات الثابتة كالإيجار والرواتب، ثم حدد سعراً عادلاً وتنافسياً دون غش أو احتكار.\n\nوافصل أموال المشروع عن المصروفات الشخصية منذ اليوم الأول عبر حساب مخصص ودفتر أسبوعي واضح يتابع السيولة المتاحة والمستحقات القادمة والالتزامات، مع بناء احتياطي تشغيلي يكفي لشهرين إلى ثلاثة أشهر بعيداً عن القروض الربوية.",
+      "contentHi": "कई ईमानदार व्यवसाय कम बिक्री के कारण नहीं, बल्कि कुल बिक्री को मुनाफ़ा मान लेने या नक़दी (कैश-फ़्लो) समाप्त हो जाने के कारण बंद हो जाते हैं। हमेशा प्रति इकाई वास्तविक लागत जोड़ें: खरीद मूल्य, परिवहन, पैकेजिंग, भुगतान शुल्क, अनुमानित नुकसान और मासिक स्थिर खर्च (किराया, बिजली, वेतन)। सभी वास्तविक लागतों के बाद ही बाज़ार के अनुरूप उचित और न्यायसंगत मूल्य तय करें।\n\nपहले दिन से व्यापारिक धन और घरेलू खर्च को अलग रखें। हर सप्ताह तीन आँकड़े अवश्य देखें: हाथ में नक़दी, 30 दिनों में आने वाला भुगतान और 30 दिनों के देय बिल। ब्याज-आधारित ओवरड्राफ्ट के बिना 2–3 महीने का संचालन रिज़र्व बनाएँ।",
+      "keyConcepts": {
+        "en": [
+          "True landed unit cost formula",
+          "Separating business & personal accounts",
+          "Weekly cash-flow tracking",
+          "Building a riba-free 3-month reserve"
+        ],
+        "ur": [
+          "اصل فی یونٹ لاگت کا حساب",
+          "ذاتی اور کاروباری کھاتہ الگ رکھنا",
+          "ہفتہ وار کیش فلو نگرانی",
+          "سود سے پاک ہنگامی ریزرو"
+        ],
+        "ar": [
+          "حساب التكلفة الحقيقية للوحدة",
+          "فصل المال الشخصي عن المشروع",
+          "متابعة السيولة أسبوعياً",
+          "بناء احتياطي تشغيلي بلا ربا"
+        ],
+        "hi": [
+          "वास्तविक इकाई लागत गणना",
+          "व्यक्तिगत व व्यापारिक खाते अलग रखना",
+          "साप्ताहिक कैश-फ़्लो ट्रैकिंग",
+          "ब्याज-मुक्त 3-माह रिज़र्व"
+        ]
+      },
+      "practicalExample": {
+        "en": "Unit purchase $10 + shipping/packaging $2 + allocated overhead $3 = $15 real cost. Selling at $21 yields a $6 net margin (28.6%) while remaining competitive and covering returns.",
+        "ur": "خریداری 1000 روپے + پیکنگ و ترسیل 200 روپے + مقررہ اخراجات 300 روپے = 1500 روپے اصل لاگت۔ 2100 روپے پر فروخت سے 600 روپے خالص منافع حاصل ہوتا ہے۔",
+        "ar": "شراء الوحدة 10 + شحن وتغليف 2 + مصروفات ثابتة 3 = 15 تكلفة حقيقية؛ والبيع بسعر 21 يحقق هامشاً صافياً قدره 6 بتنافسية عادلة.",
+        "hi": "खरीद ₹100 + पैकेजिंग/शिपिंग ₹20 + स्थिर खर्च ₹30 = ₹150 वास्तविक लागत। ₹210 में बिक्री पर ₹60 शुद्ध लाभ (28.6%) प्राप्त होता है।"
+      },
+      "references": [],
+      "quranReferences": [],
+      "hadithReferences": [],
+      "academicSources": [],
+      "relatedTopics": [
+        "contract_murabaha",
+        "sector_1_retail"
+      ],
+      "reviewStatus": "COMPLETE_VERIFIED"
+    },
+    {
+      "itemId": "lesson_l1_m1",
+      "category": "lesson",
+      "pageNumber": 7,
+      "title": {
+        "en": "Inventory Management, Daily Operations & Quality Control",
+        "ur": "انوینٹری، روزمرہ آپریشنز اور معیار کا تسلسل",
+        "ar": "إدارة المخزون والعمليات اليومية وضبط الجودة",
+        "hi": "इन्वेंटरी प्रबंधन, दैनिक संचालन और गुणवत्ता नियंत्रण"
+      },
+      "contentEn": "Operational excellence (itqan) is both a Prophetic ethic and a decisive competitive advantage. Over-ordering ties up vital cash in slow-moving stock, while under-ordering disappoints loyal buyers. Group inventory into fast-moving essentials (restock weekly), steady items (restock monthly), and seasonal items (buy strictly on forecast or pre-order), and apply First-In, First-Out (FIFO) rotation for perishable goods.\n\nWrite simple one-page checklists for opening, order fulfillment, packaging inspection, and closing cash reconciliation. Clear checklists allow a small business to deliver consistent quality whether the founder is present or away, reduce errors, and make training new staff straightforward.",
+      "contentUr": "کام کو احسن اور پختہ انداز میں انجام دینا (اتقان) نبوی تعلیم بھی ہے اور کاروباری کامیابی کی کنجی بھی۔ ضرورت سے زیادہ اسٹاک نقدی کو روک دیتا ہے اور کم اسٹاک مستقل گاہکوں کو مایوس کرتا ہے۔ سامان کو تین درجوں میں تقسیم کریں: تیز فروخت ہونے والی اشیاء، معمول کی اشیاء اور موسمی اشیاء، اور کھانے پینے یا مدتِ معیاد والے سامان میں پہلے آنے والا مال پہلے فروخت (FIFO) کا اصول اپنائیں۔\n\nدکان کھولنے، آرڈر پیک کرنے، معیار جانچنے اور شام کو کیش ملانے کے لیے سادہ تحریری چیک لسٹ بنائیں۔ اس سے مالک کی غیر موجودگی میں بھی معیار برقرار رہتا ہے، غلطیاں کم ہوتی ہیں اور نئے عملے کی تربیت آسان ہو جاتی ہے۔",
+      "contentAr": "الإتقان في العمل قيمة نبوية وميزة تنافسية حاسمة؛ فالتخزين المفرط يجمّد السيولة، ونفاد البضاعة يفقدك ثقة العملاء. صنّف المخزون إلى سلع سريعة الحركة، وسلع متوسطة، وسلع موسمية، وطبّق قاعدة ما يدخل أولاً يُصرف أولاً للسلع ذات الصلاحية.\n\nواعتمد قوائم تحقق يومية بسيطة للاستلام والتغليف وفحص الجودة وجرد الصندوق، مما يضمن ثبات مستوى الخدمة ويقلل الأخطاء ويسهّل تدريب الموظفين الجدد.",
+      "contentHi": "काम में उत्कृष्टता (इत्क़ान) नबवी शिक्षा भी है और व्यावसायिक बढ़त भी। अत्यधिक स्टॉक नक़दी फँसा देता है और कम स्टॉक ग्राहकों को निराश करता है। इन्वेंटरी को तेज़ बिकने वाले, नियमित और मौसमी उत्पादों में बाँटें और सीमित शेल्फ़-लाइफ़ वाले सामान में पहले-आया-पहले-बिके (FIFO) नियम अपनाएँ।\n\nऑर्डर पैकिंग, गुणवत्ता जाँच और दैनिक कैश मिलान के लिए सरल चेकलिस्ट बनाएँ। इससे गलतियाँ कम होती हैं और नए कर्मचारियों को प्रशिक्षित करना आसान हो जाता है।",
+      "keyConcepts": {
+        "en": [
+          "Itqan (operational excellence)",
+          "Fast/steady/seasonal stock tiers",
+          "FIFO rotation to cut spoilage",
+          "Simple written daily checklists"
+        ],
+        "ur": [
+          "اتقان اور معیار کا تسلسل",
+          "اسٹاک کی درجہ بندی",
+          "FIFO اصول سے ضیاع میں کمی",
+          "سادہ روزانہ چیک لسٹ"
+        ],
+        "ar": [
+          "الإتقان في العمليات",
+          "تصنيف المخزون حسب الحركة",
+          "قاعدة الأول فالأول لتقليل التلف",
+          "قوائم تحقق يومية واضحة"
+        ],
+        "hi": [
+          "कार्य उत्कृष्टता (इत्क़ान)",
+          "इन्वेंटरी वर्गीकरण",
+          "नुकसान कम करने हेतु FIFO",
+          "दैनिक संचालन चेकलिस्ट"
+        ]
+      },
+      "practicalExample": {
+        "en": "An online modest-apparel store introduced a 4-point pre-dispatch check (size tag, seam, iron finish, invoice match), dropping return shipping costs by 65% in one quarter.",
+        "ur": "ایک آن لائن ملبوسات اسٹور نے پارسل بھیجنے سے پہلے 4 نکاتی معیار کی جانچ شروع کی، جس سے ایک سہ ماہی میں واپسی کے اخراجات 65 فیصد کم ہو گئے۔",
+        "ar": "طبّق متجر أزياء إلكتروني فحصاً من أربع نقاط قبل الشحن (المقاس، الخياطة، النظافة، الفاتورة)، فانخفضت تكاليف الإرجاع بنسبة 65% خلال ربع سنة.",
+        "hi": "एक ऑनलाइन क्लोदिंग स्टोर ने डिस्पैच से पहले 4-बिंदु जाँच लागू की, जिससे एक तिमाही में रिटर्न शिपिंग लागत 65% कम हो गई।"
+      },
+      "references": [],
+      "quranReferences": [],
+      "hadithReferences": [],
+      "academicSources": [],
+      "relatedTopics": [
+        "contract_murabaha",
+        "sector_1_retail"
+      ],
+      "reviewStatus": "COMPLETE_VERIFIED"
+    },
+    {
+      "itemId": "lesson_l1_m1",
+      "category": "lesson",
+      "pageNumber": 8,
+      "title": {
+        "en": "Honest Marketing, Ethical Sales & Customer Service",
+        "ur": "دیانتدارانہ مارکیٹنگ، اخلاقی سیلز اور کسٹمر سروس",
+        "ar": "التسويق الصادق والمبيعات الأخلاقية وخدمة العملاء",
+        "hi": "ईमानदार मार्केटिंग, नैतिक बिक्री और ग्राहक सेवा"
+      },
+      "contentEn": "Islamic marketing rejects fake urgency, manipulated reviews, hidden fees, and misleading imagery. Instead, ethical marketing clearly communicates who the product helps, shows authentic photos and exact specifications, states total price including delivery upfront, and builds long-term word-of-mouth reputation.\n\nAcquiring a new buyer costs far more than keeping an existing one. Answer inquiries courteously, honor return and exchange promises gracefully (iqalah), follow up politely after delivery, and turn every complaint into an opportunity to fix a root problem. A merchant known for integrity earns repeat customers and lasting barakah.",
+      "contentUr": "اسلامی مارکیٹنگ جھوٹے ریویوز، نقلی ارجنسی، خفیہ فیسوں اور دھوکہ دہ تصاویر کو سختی سے رد کرتی ہے۔ دیانتدارانہ مارکیٹنگ میں واضح بتایا جاتا ہے کہ پروڈکٹ کس ضرورت کو پورا کرتی ہے، اصل تصاویر اور درست تفصیلات دکھائی جاتی ہیں اور ڈیلیوری سمیت مکمل قیمت پہلے بتائی جاتی ہے۔\n\nنیا گاہک لانے پر موجودہ گاہک کو مطمئن رکھنے سے زیادہ خرچ آتا ہے۔ سوالات کا شائستگی سے جواب دیں، واپسی یا تبدیلی کے وعدے (اقالہ) پر خوش دلی سے عمل کریں اور ہر شکایت کو بہتری کا موقع سمجھیں۔ سچا اور بااعتماد تاجر مستقل گاہک اور دائمی برکت حاصل کرتا ہے۔",
+      "contentAr": "يرفض التسويق الإسلامي التقييمات الوهمية والرسوم المخفية والصور المضللة، ويقوم على الصدق في وصف المنتج وبيان السعر الإجمالي بوضوح وبناء سمعة راسخة.\n\nوالمحافظة على العميل الحالي أوفر وأبرك من البحث المستمر عن عملاء جدد؛ فأجب عن الاستفسارات بلطف، وكن سمحاً في الإقالة والاستبدال، واستثمر كل ملاحظة لتحسين جودة الخدمة، فالأمانة وحسن الخلق هما أقوى وسيلة نمو مستدامة.",
+      "contentHi": "इस्लामी मार्केटिंग नक़ली रिव्यू, छिपे हुए शुल्क और भ्रामक तस्वीरों को नकारती है। नैतिक मार्केटिंग उत्पाद की वास्तविक विशेषताएँ, असली फ़ोटो और डिलीवरी सहित पूर्ण कीमत पारदर्शिता से बताती है और दीर्घकालिक विश्वास बनाती है।\n\nनए ग्राहक पाने से अधिक महत्वपूर्ण पुराने ग्राहकों का विश्वास बनाए रखना है। विनम्रता से उत्तर दें, वापसी या बदलाव के वादे (इक़ाला) को सम्मानपूर्वक निभाएँ और हर शिकायत को सुधार का अवसर बनाएँ। ईमानदार व्यापारी को स्थायी ग्राहक और बरकत मिलती है।",
+      "keyConcepts": {
+        "en": [
+          "Transparent pricing & real specifications",
+          "Zero fake reviews or hidden fees",
+          "Gracious returns & exchanges (Iqalah)",
+          "Retention through trustworthy service"
+        ],
+        "ur": [
+          "شفاف قیمت اور درست تفصیلات",
+          "جعلی ریویوز اور خفیہ فیس سے پرہیز",
+          "خوش دلی سے واپسی اور تبدیلی (اقالہ)",
+          "اعتماد کے ذریعے مستقل گاہک"
+        ],
+        "ar": [
+          "وضوح السعر والمواصفات",
+          "اجتناب التقييمات الوهمية",
+          "السماحة في الإقالة والاستبدال",
+          "كسب ولاء العملاء بحسن الخدمة"
+        ],
+        "hi": [
+          "पारदर्शी मूल्य व वास्तविक विवरण",
+          "नक़ली रिव्यू व छिपे शुल्क से बचाव",
+          "सम्मानजनक वापसी व बदलाव",
+          "विश्वास से स्थायी ग्राहक"
+        ]
+      },
+      "practicalExample": {
+        "en": "A repair workshop posted clear upfront rate cards and offered a 30-day workmanship guarantee; within six months over 70% of new jobs came from direct customer referrals.",
+        "ur": "ایک ریپئر ورکشاپ نے واضح نرخ نامہ آویزاں کیا اور 30 دن کی کام کی ضمانت دی؛ چھ ماہ کے اندر 70 فیصد سے زائد نئے آرڈرز گاہکوں کی سفارش سے آنے لگے۔",
+        "ar": "علّقت ورشة صيانة قائمة أسعار واضحة وقدمت ضماناً لمدة ثلاثين يوماً، فجاء أكثر من 70% من عملائها الجدد عبر توصيات العملاء السابقين.",
+        "hi": "एक रिपेयर वर्कशॉप ने स्पष्ट दर-सूची लगाई और 30 दिन की कार्य-गारंटी दी; छह महीनों में 70% से अधिक नए ग्राहक सीधे सिफारिशों से आने लगे।"
+      },
+      "references": [],
+      "quranReferences": [],
+      "hadithReferences": [],
+      "academicSources": [],
+      "relatedTopics": [
+        "contract_murabaha",
+        "sector_1_retail"
+      ],
+      "reviewStatus": "COMPLETE_VERIFIED"
+    },
+    {
+      "itemId": "lesson_l1_m1",
+      "category": "lesson",
+      "pageNumber": 9,
+      "title": {
+        "en": "Debt Ethics, Fair Wages, Zakat & Sustainable Growth",
+        "ur": "قرض کے آداب، منصفانہ اجرت، زکوٰۃ اور پائیدار ترقی",
+        "ar": "آداب الدين وعدالة الأجور والزكاة والنمو المستدام",
+        "hi": "ऋण नैतिकता, उचित वेतन, ज़कात और टिकाऊ विकास"
+      },
+      "contentEn": "Islamic commercial ethics governs both sides of every credit relationship with remarkable symmetry: strict accountability for solvent debtors and compassionate relief for genuinely distressed ones. On the debtor's side, the agreed-upon Hadith in Sahih al-Bukhari (2400) states unambiguously: procrastination by a solvent person is injustice (matl al-ghaniyy zulm). Deliberately delaying supplier invoices to artificially boost one's own working-capital cash flow—a widespread corporate practice globally—is classified in Islamic law as active oppression, not clever treasury management.\n\nEqually profound is the creditor's duty under Surah Al-Baqarah (2:280): if a debtor faces genuine financial hardship (dhu usrah), the creditor is commanded to grant respite until ease arrives, and forgiving the debt voluntarily as charity is praised as even better. Unlike conventional interest-bearing loans where late payment compounds penalties into an inescapable spiral, Shariah strictly prohibits creditors from profiting off a debtor's default. As Muhammad Ayub explains in his chapter on loan and debt, late payment penalties in Islamic financial institutions are permitted only as a deterrent mechanism routed strictly to charity (under AAOIFI governance), never into the creditor's profit-and-loss statement.\n\nA business cannot claim halal earnings if it systematically underpays, overworks, or delays the wages of the people who build its products and serve its customers. In Islamic commercial law, employment falls under ijarah al-ashkhas (hiring of human services), which strictly requires clear upfront specification of job duties, working hours, agreed compensation, and payment timing before work begins. Ambiguous wages or unilateral retroactive pay cuts violate the core contract rules of clarity and mutual consent.\n\nThe famous Prophetic directive recorded in Sunan Ibn Majah (2443)—'Give the worker his wages before his sweat dries'—captures the urgency of timely compensation, while its core legal principle is firmly anchored in Sahih al-Bukhari (2270), where Allah Himself declares that He will be the adversary on the Day of Judgment against any employer who hires a worker, takes full labor from him, and withholds his wage. Classical jurists further prohibited assigning unbearable workloads beyond human capacity, humiliating workers, or withholding safe tools and rest periods.\n\nAn Islamic enterprise does not view wealth accumulation as an end in itself; rather, Shariah actively engineers wealth circulation so capital does not stagnate solely among the affluent. Surah Al-Baqarah (2:267) urges believers to spend from the good things they have lawfully earned, while Surah At-Tawbah (9:60) codifies the eight permanent categories of zakat recipients, creating a built-in social safety net funded directly by productive commerce and savings.\n\nFrom a macroeconomic standpoint, Hans Visser highlights that zakat imposes a modest annual levy (typically 2.5% on qualifying cash, trade inventory, and net receivables held above nisab for one lunar year) on idle and trading wealth rather than on consumption or labor income. Economically, this discourages passive hoarding of cash and incentivizes capital owners to deploy surplus funds into productive partnerships, real trade, and job-creating ventures so returns naturally cover and exceed the zakat obligation.\n\nOne of the deepest economic insights articulated by Mufti Muhammad Taqi Usmani across his chapters on Musharakah and Mudarabah is the systemic contrast between interest-based debt financing and risk-sharing or asset-backed Islamic financing. In a conventional interest loan, the financier's upside and downside are rigidly detached from the entrepreneur's real operating performance: if the venture fails through an external recession, the borrower still owes principal plus compounding interest; if the venture generates extraordinary profits, the financier receives only a capped coupon.\n\nIslamic economics links legitimate financial entitlement to the classical legal maxim al-kharaj bi-l-daman (entitlement to revenue follows assumption of risk/liability) and al-ghunm bi-l-ghurm (reward accompanies exposure to loss). In Musharakah (equity partnership) and Mudarabah (capital-management partnership), investors and founders share actual business outcomes transparently: profits follow agreed ratios, while financial losses are borne in proportion to capital contributed (absent proven negligence or misconduct by the manager). Even in debt-creating Islamic sales such as Murabaha or Ijarah, the financier must genuinely own and bear asset risk prior to selling or during the lease period, anchoring finance strictly to real goods and productive capacity.\n\nModern sustainability and ESG (Environmental, Social, and Governance) frameworks echo principles embedded in Islamic jurisprudence for fourteen centuries: prohibition of wastefulness (israf and tabdhir), prevention of ecological harm under the universal maxim la darar wa la dirar (neither inflict harm nor reciprocate harm), merciful treatment of animals in agricultural supply chains, and preservation of clean water and soil for coming generations.\n\nA business that sells technically halal garments while dumping untreated dye chemicals into local rivers, or a supermarket that discards tons of edible produce daily without donation or inventory optimization, undermines the very khilafah (stewardship) covenant that gives commerce its spiritual purpose. Classical Islamic law established protected ecological reserves (hima) and prohibited polluting shared waterways or pastures—early precursors to modern environmental compliance standards.",
+      "contentUr": "اسلامی تجارتی اخلاقیات قرض اور ادھار کے دونوں فریقوں کے لیے نہایت متوازن اصول متعین کرتی ہے: ادائیگی کی استطاعت رکھنے والے مقروض کے لیے سخت جواب دہی، اور واقعی تنگدست مقروض کے لیے رحمدلی اور مہلت۔ مقروض کے حق میں صحیح بخاری (حدیث 2400) کی متفق علیہ روایت بالکل واضح ہے کہ صاحبِ حیثیت شخص کا ادائیگی میں ٹال مٹول کرنا ظلم (مَطْلُ الْغَنِیِّ ظُلْمٌ) ہے۔ اپنے کیش فلو کو بہتر دکھانے کے لیے سپلائرز کے بل جان بوجھ کر روکنا—جو آج کئی بڑی کمپنیوں کا عام رویہ بن چکا ہے—اسلامی قانون میں ہوشیاری نہیں بلکہ صریح ظلم ہے۔\n\nدوسری طرف قرض خواہ کی ذمہ داری سورۃ البقرہ (آیت 280) میں بیان ہوئی ہے کہ اگر مقروض واقعی تنگدست ہو تو آسانی پیدا ہونے تک مہلت دینا لازم ہے، اور اگر قرض معاف کر دیا جائے تو یہ اور بھی بہتر ہے۔ روایتی سودی نظام کے برعکس جہاں تاخیر پر مرکب جرمانہ مقروض کو مزید قرض کے جال میں جکڑ دیتا ہے، شریعت قرض خواہ کو مقروض کی تاخیر سے نفع کمانے کی ہرگز اجازت نہیں دیتی۔ محمد ایوب قرض و دین کے باب میں واضح کرتے ہیں کہ اسلامی اداروں میں تاخیرِ ادائیگی پر جرمانہ صرف بددیانتی روکنے کے لیے خیراتی فنڈ میں جا سکتا ہے، ادارے کی آمدنی میں نہیں۔\n\nکوئی بھی کاروبار اس وقت تک حلال اور بابرکت نہیں کہلا سکتا جب تک وہ اپنے ملازمین اور محنت کشوں کے حقوق کا پورا تحفظ نہ کرے۔ اسلامی تجارتی فقہ میں ملازمت ’اجارۃ الاشخاص‘ کے تحت آتی ہے، جس کی بنیادی شرط یہ ہے کہ کام شروع ہونے سے پہلے ذمہ داریاں، اوقاتِ کار، متعین اجرت اور ادائیگی کی تاریخ بالکل واضح طور پر طے کر لی جائے۔ مبہم تنخواہ یا بعد میں یکطرفہ کٹوتی صریحاً معاہدے کی شفافیت اور تراضی کے خلاف ہے۔\n\nسنن ابن ماجہ (حدیث 2443) کی معروف روایت ’مزدور کو اس کی مزدوری اس کا پسینہ خشک ہونے سے پہلے ادا کر دو‘ بروقت ادائیگی کی اہمیت کو نمایاں کرتی ہے، جبکہ اجرت روکنے پر شدید وعید صحیح بخاری (2270) میں قطعی طور پر ثابت ہے کہ قیامت کے دن اللہ تعالیٰ خود اس آجر کا مدعی ہوگا جس نے مزدور سے پورا کام لیا مگر اس کی اجرت ادا نہ کی۔ فقہاء نے طاقت سے زیادہ کام لینے، توہین آمیز رویے اور غیر محفوظ ماحول میں کام کرانے سے بھی سختی سے منع کیا ہے۔\n\nاسلامی کاروبار دولت کے محض جمع کرنے کو مقصد نہیں بناتا، بلکہ شریعت دولت کی مسلسل اور منصفانہ گردش کا نظام قائم کرتی ہے تاکہ سرمایہ صرف چند ہاتھوں میں مقید نہ ہو جائے۔ سورۃ البقرہ (آیت 267) اہلِ ایمان کو اپنی پاکیزہ کمائی میں سے خرچ کرنے کی تلقین کرتی ہے، جبکہ سورۃ التوبہ (آیت 60) زکوٰۃ کے آٹھ متعین مصارف بیان کر کے ایک مستقل سماجی تحفظ کا نظام قائم کرتی ہے جس کا مالی انحصار براہِ راست پیداواری تجارت اور بچت پر ہوتا ہے۔\n\nمعاشی نقطۂ نظر سے ہانس ویزر واضح کرتے ہیں کہ زکوٰۃ سالانہ بنیادوں پر نصاب سے زائد نقدی، تجارتی سامان اور قابلِ وصول رقوم پر (عموماً 2.5 فیصد) عائد ہوتی ہے، نہ کہ محض محنت یا بنیادی صرف پر۔ اس کا معاشی اثر یہ ہوتا ہے کہ نقد سرمایہ بیکار رکھنے کی حوصلہ شکنی ہوتی ہے اور سرمایہ دار کو ترغیب ملتی ہے کہ وہ اپنا فاضل سرمایہ حقیقی تجارت، شراکت اور روزگار پیدا کرنے والے منصوبوں میں لگائے۔\n\nمفتی محمد تقی عثمانی نے مشارکہ اور مضاربہ کے ابواب میں جس گہرے معاشی اصول کو اجاگر کیا ہے، وہ سودی قرض اور نفع و نقصان کی شراکت یا اثاثہ جاتی مالیات کے درمیان بنیادی فرق ہے۔ روایتی سودی قرض میں مالیاتی ادارے کا منافع کاروبار کی حقیقی کارکردگی سے بالکل لاتعلق ہوتا ہے: اگر کساد بازاری کے باعث کاروبار ڈوب جائے تب بھی مقروض کو اصل زر کے ساتھ مرکب سود چکانا پڑتا ہے، اور اگر کاروبار غیر معمولی نفع کمائے تو بھی قرض دہندہ کا حصہ محض مقررہ شرحِ سود تک محدود رہتا ہے۔\n\nاسلامی معاشیات جائز مالی آمدنی کو دو معروف فقہی قواعد سے جوڑتی ہے: ’الخراج بالضمان‘ (نفع کا استحقاق ذمہ داری اور خطرے کے ساتھ وابستہ ہے) اور ’الغنم بالغرم‘ (منافع نقصان کے خطرے کے ساتھ ملتا ہے)۔ مشارکہ اور مضاربہ میں سرمایہ کار اور منتظم حقیقی نتائج میں شریک ہوتے ہیں: منافع باہمی طے شدہ تناسب سے تقسیم ہوتا ہے جبکہ مالی نقصان سرمائے کے تناسب سے برداشت کیا جاتا ہے (بشرطیکہ منتظم کی خیانت یا غفلت نہ ہو)۔ حتیٰ کہ مرابحہ اور اجارہ میں بھی فنانسر کو پہلے اثاثے کی حقیقی ملکیت اور خطرہ اٹھانا پڑتا ہے۔\n\nعصرِ حاضر کے ماحولیاتی اور سماجی ذمہ داری (ESG) کے فریم ورک دراصل ان اصولوں کی بازگشت ہیں جو چودہ سو سال سے اسلامی فقہ میں راسخ ہیں: اسراف اور تبذیر کی ممانعت، ’لا ضرر ولا ضرار‘ (نہ کسی کو نقصان پہنچاؤ اور نہ بدلے میں نقصان دو) کا عالمگیر قاعدہ، زرعی اور لائیو اسٹاک سپلائی چین میں جانوروں کے ساتھ رحمدلی، اور آنے والی نسلوں کے لیے صاف پانی اور مٹی کا تحفظ۔\n\nاگر کوئی کارخانہ حلال کپڑے تیار کرے مگر زہریلا رنگ صاف کیے بغیر مقامی دریا میں بہا دے، یا کوئی سپر مارکیٹ بہتر انتظام و عطیہ کے بغیر روزانہ قابلِ استعمال خوراک ضائع کرے، تو وہ خلافت اور امانت کے بنیادی عہد کی خلاف ورزی کرتا ہے۔ اسلامی تاریخ میں ’حمیٰ‘ (محفوظ قدرتی علاقے) کا نظام اور مشترکہ پانی کو آلودہ کرنے کی ممانعت جدید ماحولیاتی قوانین کے ابتدائی نقوش ہیں۔",
+      "contentAr": "يضبط الفقه التجاري الإسلامي طرفي علاقة الدَّين بتوازن أخلاقي فريد: مساءلة صارمة للمدين الموسر المماطل، ورحمة وتيسير للمدين المعسر حقاً. فعلى جانب المدين يقرر الحديث المتفق عليه في صحيح البخاري (٢٤٠٠): «مطل الغني ظلم». ومن ثم فإن تعمّد تأخير مستحقات الموردين لتحسين السيولة الداخلية للشركة لا يُعدّ إدارة مالية ذكية، بل ظلماً صريحاً محرماً.\n\nوعلى جانب الدائن، توجب الآية الكريمة في سورة البقرة (٢٨٠) إنظار ذي العسرة إلى ميسرة، وترغّب في التصدق عليه بإبرائه إن أمكن. وعلى عكس القروض الربوية التي تضاعف الفوائد عند التعثر، تحرّم الشريعة على الدائن التربح من عجز المدين أو تأخره. ويوضح محمد أيوب في دراسته للقرض والدَّين أن شرط الالتزام بالتصدق عند المماطلة في المؤسسات المالية الإسلامية يهدف للردع فحسب ويُصرف بالكامل في وجوه الخير تحت إشراف الرقابة الشرعية، ولا يدخل أبداً في أرباح المؤسسة.\n\nلا يمكن لأي مشروع تجاري أن يدّعي طهارة كسبه إذا كان يبخس العاملين أجورهم أو يؤخر مستحقاتهم أو يكلفهم ما لا يطيقون. ويندرج عقد التوظيف في الفقه التجاري الإسلامي تحت «إجارة الأشخاص»، التي تشترط بيان طبيعة العمل وساعاته والأجر المعلوم وموعد سداده بوضوح تام قبل بدء الخدمة؛ إذ يؤدي غموض الأجر أو الاستقطاع التعسفي إلى الإخلال بالتراضي والعدالة التعاقدية.\n\nويجسّد التوجيه النبوي المشهور في سنن ابن ماجه (٢٤٤٣) «أعطوا الأجير أجره قبل أن يجف عرقه» واجب الوفاء الفوري بحق العامل، بينما يقرر صحيح البخاري (٢٢٧٠) وعيداً قاطعاً بأن الله تعالى خصمٌ يوم القيامة لمن استأجر أجيراً فاستوفى منه العمل ولم يعطه أجره. كما نهى الفقهاء عن إرهاق العمال بما يفوق طاقتهم أو إهانتهم أو حرمانهم من شروط السلامة.\n\nلا ينظر المشروع الإسلامي إلى مراكمة الثروة بوصفها غايةً نهائية، بل يصمم الفقه الاقتصادي آليات فعّالة لضمان تداول المال وعدم تجميده في أيدٍ محدودة. وتحث سورة البقرة (٢٦٧) المؤمنين على الإنفاق من طيبات ما كسبوا، فيما تحدد سورة التوبة (٦٠) المصارف الثمانية الدائمة للزكاة لتشكل شبكة أمان اجتماعي مموّلة مباشرةً من النشاط التجاري المنتج.\n\nومن منظور اقتصادي كلي، يبيّن هانس فيسر أن فرض الزكاة بنسبة سنوية معتدلة (٢٫٥٪ غالباً على النقد وعروض التجارة والديون المرجوة بعد بلوغ النصاب وحولان الحول) على الثروة العاطلة والتجارية يشجع أصحاب رؤوس الأموال على توظيف الفوائض في التجارة الحقيقية والشراكات الإنتاجية وتوفير فرص العمل بدلاً من الاكتناز.\n\nمن أعمق الرؤى الاقتصادية التي يوضحها المفتي محمد تقي العثماني في فصول المشاركة والمضاربة الفارق الجوهري بين التمويل بالديون الربوية والتمويل الإسلامي القائم على تقاسم المخاطر أو الارتباط بالأصول الحقيقية. ففي القرض الربوي تنفصل عوائد الممول تماماً عن الأداء الفعلي للمشروع: إذا تعثر المشروع بسبب ركود اقتصادي يظل المقترض ملزماً بأصل الدين والفوائد المركبة، وإذا حقق أرباحاً استثنائية يقتصر الممول على فائدة محددة.\n\nويربط الاقتصاد الإسلامي استحقاق العائد بالقاعدتين الفقهيتين الأصيلتين: «الخراج بالضمان» و«الغنم بالغرم». ففي المشاركة والمضاربة يتقاسم المستثمرون والمديرون نتائج النشاط الحقيقية؛ فتوزع الأرباح وفق النسب المتفق عليها وتُتحمل الخسارة المالية بقدر حصص رأس المال ما لم يثبت تعدٍّ أو تقصير. وحتى في عقود المداينة المشروعة كالمرابحة والإجارة يتحمل الممول مخاطر ملكية الأصل الحقيقية.\n\nتلتقي معايير الاستدامة الحديثة (ESG) مع مبادئ راسخة في الفقه الإسلامي منذ أربعة عشر قرناً: تحريم الإسراف والتبذير، ومنع الإضرار البيئي وفق القاعدة الكلية «لا ضرر ولا ضرار»، والإحسان إلى الحيوان في سلاسل الإنتاج الزراعي والغذائي، وحفظ المياه والتربة للأجيال القادمة.\n\nإن مصنعاً ينتج ملابس مباحةً لكنه يصرف مخلفات الصباغة السامة في الأنهار، أو متجراً يتلف يومياً أطناناً من الغذاء الصالح دون تبرع أو تحسين لإدارة المخزون، يخلّ بميثاق الاستخلاف الذي يمنح التجارة معناها الأخلاقي. وقد عرف الفقه الإسلامي مبكراً نظام «الحِمى» لحماية الموارد الطبيعية ومنع تلويث مصادر المياه العامة.",
+      "contentHi": "इस्लामी व्यावसायिक नैतिकता ऋण के दोनों पक्षों के लिए अद्भुत संतुलन स्थापित करती है: सक्षम ऋणी के लिए कठोर उत्तरदायित्व और वास्तव में संकटग्रस्त ऋणी के प्रति करुणा। ऋणी के संदर्भ में सहीह बुखारी (2400) की प्रामाणिक हदीस स्पष्ट कहती है कि सामर्थ्यवान व्यक्ति द्वारा भुगतान में टालमटोल करना ज़ुल्म (अन्याय) है। अपना नकदी प्रवाह बढ़ाने के लिए जानबूझकर आपूर्तिकर्ताओं के बिल रोकना—जो कई बड़ी कंपनियों में आम हो गया है—इस्लामी क़ानून में चतुराई नहीं बल्कि स्पष्ट अन्याय है।\n\nदूसरी ओर, सूरह अल-बक़रह (2:280) ऋणदाता को आदेश देती है कि यदि ऋणी वास्तविक कठिनाई में हो तो आसानी होने तक मोहलत दी जाए, और यदि क्षमा कर दिया जाए तो वह और भी उत्तम है। पारंपरिक ब्याज-आधारित ऋणों के विपरीत जहाँ विलंब से चक्रवृद्धि दंड बढ़ता जाता है, शरीअत ऋणदाता को ऋणी की देरी से लाभ कमाने की अनुमति नहीं देती। मुहम्मद अय्यूब स्पष्ट करते हैं कि इस्लामी वित्तीय संस्थानों में विलंब दंड केवल जानबूझकर चूक रोकने हेतु दान (सदक़ा) में जाता है, संस्थान की आय में नहीं।\n\nकोई भी व्यवसाय अपनी कमाई को तब तक हलाल और न्यायसंगत नहीं कह सकता जब तक वह अपने कर्मचारियों को उचित और समय पर वेतन न दे। इस्लामी वाणिज्यिक क़ानून में रोज़गार 'इजारा अल-अशख़ास' (मानव सेवाओं के अनुबंध) के अंतर्गत आता है, जिसमें कार्य प्रारंभ होने से पहले कर्तव्यों, कार्य-घंटों, निश्चित वेतन और भुगतान तिथि का स्पष्ट उल्लेख अनिवार्य है। अस्पष्ट वेतन या मनमानी कटौती अनुबंधीय न्याय का सीधा उल्लंघन है।\n\nसुनन इब्न माजा (2443) की प्रसिद्ध हदीस 'मज़दूर को उसकी मज़दूरी उसका पसीना सूखने से पहले दे दो' समय पर भुगतान की तात्कालिकता दर्शाती है, जबकि सहीह बुखारी (2270) में स्पष्ट चेतावनी है कि अल्लाह स्वयं क़ियामत के दिन उस नियोक्ता का विरोधी होगा जिसने श्रमिक से पूरा काम लिया और उसकी मज़दूरी रोक ली। प्राचीन फ़ुक़हा ने असहनीय कार्यभार, अपमानजनक व्यवहार और असुरक्षित कार्यस्थल को भी स्पष्टतः वर्जित माना है।\n\nइस्लामी उद्यम संपत्ति के केवल संचय को अंतिम लक्ष्य नहीं मानता; बल्कि शरीअत धन के निरंतर और न्यायपूर्ण प्रवाह की व्यवस्था बनाती है ताकि पूंजी केवल कुछ हाथों में सिमट कर न रह जाए। सूरह अल-बक़रह (2:267) ईमान वालों को अपनी पाकीज़ा कमाई से खर्च करने की प्रेरणा देती है, जबकि सूरह अत-तौबा (9:60) ज़कात के आठ स्थायी वर्ग निर्धारित कर उत्पादक व्यापार द्वारा पोषित सामाजिक सुरक्षा कवच बनाती है।\n\nसमष्टि आर्थिक दृष्टि से हंस विसर बताते हैं कि ज़कात निष्क्रिय नकदी, व्यापारिक माल और वसूल होने योग्य प्राप्यों पर (निसाब व एक चंद्र वर्ष पूर्ण होने पर सामान्यतः 2.5%) वार्षिक रूप से लगती है। इसका आर्थिक प्रभाव यह होता है कि धन को निष्क्रिय दबाकर रखने की प्रवृत्ति घटती है और पूंजीपति अपनी अतिरिक्त राशि को वास्तविक व्यापार, साझेदारी और रोज़गार सृजन में लगाने को प्रेरित होते हैं।\n\nमुफ़्ती मुहम्मद तक़ी उस्मानी ने मुशारका और मुदारबा के अध्यायों में जिस गहन आर्थिक सत्य को रेखांकित किया है, वह ब्याज-आधारित ऋण और जोखिम-साझेदारी या संपत्ति-आधारित इस्लामी वित्त के बीच का बुनियादी अंतर है। पारंपरिक ब्याज ऋण में ऋणदाता का प्रतिफल व्यवसाय के वास्तविक प्रदर्शन से अलग रहता है: यदि मंदी के कारण उद्यम विफल हो जाए तब भी ऋणी को मूलधन और चक्रवृद्धि ब्याज चुकाना पड़ता है।\n\nइस्लामी अर्थशास्त्र वैध वित्तीय लाभ को दो प्रसिद्ध फ़िक़ही सिद्धांतों से जोड़ता है: 'अल-ख़राज बिल-ज़मान' (लाभ का अधिकार दायित्व और जोखिम के साथ जुड़ा है) और 'अल-ग़ुन्म बिल-ग़ुर्म' (पुरस्कार हानि के जोखिम के साथ चलता है)। मुशारका और मुदारबा में निवेशक और उद्यमी वास्तविक व्यावसायिक परिणाम साझा करते हैं: लाभ पूर्व-निर्धारित अनुपात में बंटता है और वित्तीय हानि पूंजी के अनुपात में वहन की जाती है (प्रबंधक की लापरवाही न होने पर)। मुराबहा और इजारा में भी वित्तदाता को पहले वास्तविक संपत्ति स्वामित्व और जोखिम उठाना पड़ता है।\n\nआधुनिक स्थिरता और ईएसजी (पर्यावरण, सामाजिक और शासन) ढांचे उन सिद्धांतों की पुष्टि करते हैं जो चौदह सदियों से इस्लामी न्यायशास्त्र में निहित हैं: अपव्यय (इसराफ़) पर रोक, 'ला ज़रर व ला ज़िरार' (न हानि पहुँचाओ और न हानि का प्रतिशोध लो) का सार्वभौमिक सिद्धांत, कृषि श्रृंखला में पशुओं के प्रति दया और भावी पीढ़ियों के लिए स्वच्छ जल व मिट्टी का संरक्षण।\n\nयदि कोई कारखाना वैध कपड़े बनाता है किंतु बिना उपचारित रासायनिक रंग नदियों में बहाता है, या कोई सुपरमार्केट बेहतर प्रबंधन व दान के बिना रोज़ाना खाने योग्य भोजन बर्बाद करता है, तो वह उस ख़िलाफ़त अमानत का उल्लंघन करता है जो व्यापार को नैतिक उद्देश्य देती है। प्राचीन इस्लामी क़ानून ने संरक्षित प्राकृतिक क्षेत्र ('हिमा') बनाए और साझा जल स्रोतों को प्रदूषित करने पर रोक लगाई।",
+      "keyConcepts": {
+        "en": [
+          "Solvent payment delay is oppression (Matl al-Ghaniyy Zulm)",
+          "Distressed debtors must receive respite under Quran 2:280",
+          "Creditors may never profit from borrower default penalties",
+          "Prompt supplier payment strengthens real-economy trust",
+          "Employment is governed by Ijarah al-Ashkhas clarity rules"
+        ],
+        "ur": [
+          "صاحبِ حیثیت کی ادائیگی میں تاخیر صریح ظلم ہے",
+          "تنگدست مقروض کو مہلت دینا قرآنی حکم (2:280) ہے",
+          "قرض خواہ تاخیرِ ادائیگی سے نفع نہیں کما سکتا",
+          "سپلائرز کو بروقت ادائیگی پورے بازار کا اعتماد مضبوط کرتی ہے",
+          "ملازمت ’اجارۃ الاشخاص‘ کے واضح معاہداتی اصولوں کے تابع ہے"
+        ],
+        "ar": [
+          "مطل الغني ظلم صريح يفسد الثقة التجارية",
+          "إنظار المعسر واجب بنص سورة البقرة ٢٨٠",
+          "لا يجوز للدائن التربح من تعثر المدين أو تأخره",
+          "الالتزام بمواعيد سداد الموردين يحمي سلاسل التوريد",
+          "يخضع التوظيف لأحكام إجارة الأشخاص ووضوح الأجر"
+        ],
+        "hi": [
+          "सक्षम ऋणी की टालमटोल स्पष्ट अन्याय है",
+          "विपन्न ऋणी को मोहलत देना क़ुरआनी आदेश (2:280) है",
+          "ऋणदाता चूक के दंड से कभी लाभ नहीं कमा सकता",
+          "आपूर्तिकर्ताओं का समय पर भुगतान बाज़ार का विश्वास बढ़ाता है",
+          "रोज़गार इजारा अल-अशख़ास के स्पष्ट नियमों के अधीन है"
+        ]
+      },
+      "practicalExample": {
+        "en": "Instead of taking a 16% conventional bank loan to open a second branch, a restaurant founder in Doha or Cape Town raises equity from three community partners via a Diminishing Musharakah agreement, sharing real quarterly net profits and gradually buying back partners' units out of cash flow.",
+        "ur": "دوحہ یا کیپ ٹاؤن میں ایک ریستوران کا مالک دوسری شاخ کھولنے کے لیے 16 فیصد سودی قرض لینے کے بجائے تین شراکت داروں کے ساتھ شرکتِ متناقصہ (Diminishing Musharakah) کا معاہدہ کرتا ہے، حقیقی سہ ماہی نفع تقسیم کرتا ہے اور بتدریج ان کے حصص خریدتا جاتا ہے۔",
+        "ar": "بدلاً من الاقتراض بفائدة ١٦٪ لافتتاح فرع ثانٍ، يبرم مؤسس مطعم في الدوحة أو كيب تاون عقد مشاركة متناقصة مع ثلاثة شركاء، فيتقاسمون صافي الأرباح الفصلية الحقيقية ويشترِي حصصهم تدريجياً من التدفقات النقدية.",
+        "hi": "दूसरी शाखा खोलने के लिए 16% ब्याज ऋण लेने के बजाय, दोहा या केप टाउन में एक रेस्तरां संस्थापक तीन साझेदारों के साथ डिमिनिशिंग मुशारका समझौता करता है, वास्तविक त्रैमासिक लाभ साझा करता है और नकदी प्रवाह से धीरे-धीरे उनकी हिस्सेदारी खरीदता है।"
+      },
+      "references": [],
+      "quranReferences": [
+        {
+          "surahNumber": 2,
+          "startAyah": 280,
+          "endAyah": 280,
+          "contextNote": {
+            "en": "Commands granting respite to a debtor in genuine hardship and praises voluntary remission as charity.",
+            "ur": "تنگدست مقروض کو آسانی تک مہلت دینے کا حکم اور قرض معاف کر دینے کی فضیلت۔",
+            "ar": "الأمر بإنظار المدين المعسر إلى ميسرة والترغيب في التصدق عليه بالإبراء.",
+            "hi": "कठिनाई में फंसे ऋणी को मोहलत देने का आदेश और ऋण क्षमा करने की प्रशंसा।"
+          },
+          "businessRelevance": {
+            "en": "Prohibits punitive compounding on distressed counterparties and governs humane debt restructuring.",
+            "ur": "تنگدست فریق پر اضافی جرمانوں کو روکتی ہے اور رحمدلانہ ادائیگی کی نئی ترتیب کا اصول دیتی ہے۔",
+            "ar": "تمنع الفوائد العقابية على المتعثرين وتؤسس لإعادة جدولة إنسانية عادلة.",
+            "hi": "संकटग्रस्त पक्ष पर दंडात्मक ब्याज रोकती है और मानवीय ऋण पुनर्गठन का मार्गदर्शन करती है।"
+          }
+        },
+        {
+          "surahNumber": 2,
+          "startAyah": 267,
+          "endAyah": 267,
+          "contextNote": {
+            "en": "Commands giving charity from the wholesome, quality portion of lawful earnings rather than defective leftovers.",
+            "ur": "اپنی پاکیزہ کمائی کے عمدہ حصے میں سے خرچ کرنے کا حکم، نہ کہ ردی اور ناقص چیزیں دینے کا۔",
+            "ar": "الأمر بالإنفاق من طيبات المكاسب الحلال والنهي عن تيمّم الخبيث الرديء.",
+            "hi": "अपनी पाकीज़ा कमाई के उत्तम भाग से दान देने का आदेश, न कि ख़राब बची चीज़ें देने का।"
+          },
+          "businessRelevance": {
+            "en": "Establishes corporate social giving from clean earnings with dignity and respect for recipients.",
+            "ur": "پاک کمائی سے عزت و وقار کے ساتھ سماجی خدمت اور زکوٰۃ کی ادائیگی کا اصول سکھاتی ہے۔",
+            "ar": "تؤسس للمسؤولية الاجتماعية للشركات من كسب طيب بكرامة واحترام للمستحقين.",
+            "hi": "शुद्ध कमाई से सम्मानपूर्वक सामाजिक दान और ज़कात अदायगी का सिद्धांत स्थापित करती है।"
+          }
+        },
+        {
+          "surahNumber": 9,
+          "startAyah": 60,
+          "endAyah": 60,
+          "contextNote": {
+            "en": "Specifies the eight Quranic categories entitled to receive obligatory Zakat.",
+            "ur": "زکوٰۃ کے آٹھ متعین قرآنی مصارف کی واضح تفصیل بیان کرتی ہے۔",
+            "ar": "تحدد الأصناف الثمانية المستحقة للزكاة المفروضة بنص قرآني قطعي.",
+            "hi": "अनिवार्य ज़कात के आठ क़ुरआनी पात्र वर्गों को स्पष्ट रूप से निर्धारित करती है।"
+          },
+          "businessRelevance": {
+            "en": "Guides structured disbursement of business zakat funds into poverty alleviation and debt relief.",
+            "ur": "کاروباری زکوٰۃ کو غربت کے خاتمے اور مقروض افراد کی امداد میں منظم طریقے سے صرف کرنے کی رہنمائی دیتی ہے۔",
+            "ar": "توجّه صرف أموال زكاة الأعمال نحو مكافحة الفقر وفك كربة الغارمين بكفاءة.",
+            "hi": "व्यावसायिक ज़कात को गरीबी उन्मूलन और ऋणग्रस्त लोगों की सहायता में व्यवस्थित लगाने का मार्गदर्शन करती है।"
+          }
+        }
+      ],
+      "hadithReferences": [
+        "bukhari_2400",
+        "ibnmajah_2443",
+        "muslim_1598"
+      ],
+      "academicSources": [],
+      "relatedTopics": [
+        "contract_murabaha",
+        "contract_hawalah",
+        "sector_1_retail",
+        "lesson_l2_m12",
+        "spec_23_charity_zakat"
+      ],
+      "reviewStatus": "COMPLETE_VERIFIED"
+    },
+    {
+      "itemId": "lesson_l1_m1",
+      "category": "lesson",
+      "pageNumber": 10,
+      "title": {
+        "en": "Practical Launch Checklist & Case Study",
+        "ur": "کاروبار شروع کرنے کی عملی چیک لسٹ اور کیس اسٹڈی",
+        "ar": "قائمة الإطلاق العملية ودراسة حالة",
+        "hi": "व्यावहारिक लॉन्च चेकलिस्ट और केस स्टडी"
+      },
+      "contentEn": "Capstone Case Study — Al-Mizan Ethical Spice & Tea Exports: A founder launches a specialty tea and organic spice trading firm linking smallholder farmers in Indonesia and Sri Lanka with retail grocers in Saudi Arabia, the UK, and Canada. In year one, three real dilemmas emerge: (A) A conventional bank offers a fast 11% working-capital credit line while an Islamic trade bank requires documented purchase-and-possession steps under Murabaha taking five extra days. (B) One batch of cardamom arrives slightly lower in aroma grade than invoiced, though casual buyers would not notice immediately. (C) A large distributor requests delaying payment to local farmers by 90 days so the company's own cash balance looks stronger before an investor meeting.\n\nApplying the principles across Pages 1 through 19 yields clear, actionable answers. For Dilemma A, the founder rejects the interest-bearing overdraft (Quran 2:275; Sahih Muslim 1598) and plans purchasing calendars five days ahead to execute a compliant Murabaha facility or Musharakah equity injection. For Dilemma B, the founder invokes Sahih al-Bukhari 2079 and discloses the grade variance openly, offering buyers either a documented price discount or batch replacement—preserving barakah and long-term B2B trust. For Dilemma C, the founder refuses to delay farmer payments (Sahih al-Bukhari 2400; Sunan Ibn Majah 2443), recognizing that delaying solvent obligations is injustice.",
+      "contentUr": "جامع کیس اسٹڈی — المیزان ایتھیکل اسپائس اینڈ ٹی ایکسپورٹس: ایک بانی انڈونیشیا اور سری لنکا کے چھوٹے کسانوں سے معیاری چائے اور مصالحے خرید کر سعودی عرب، برطانیہ اور کینیڈا کے اسٹورز کو فراہم کرنے کا کاروبار شروع کرتا ہے۔ پہلے ہی سال تین عملی آزمائشیں سامنے آتی ہیں: (الف) ایک روایتی بینک فوری 11 فیصد سودی کریڈٹ لائن پیش کرتا ہے جبکہ اسلامی بینک کا مرابحہ عمل ملکیت و قبضہ کی دستاویزات کے باعث پانچ دن اضافی لیتا ہے۔ (ب) الائچی کی ایک کھیپ کا معیار بل میں درج گریڈ سے قدرے کم نکلتا ہے، حالانکہ عام خریدار فوری طور پر فرق محسوس نہ کر سکے۔ (ج) ایک مشیر تجویز دیتا ہے کہ سرمایہ کاروں کی میٹنگ سے پہلے اکاؤنٹ میں نقدی زیادہ دکھانے کے لیے کسانوں کی ادائیگی 90 دن مؤخر کر دی جائے۔\n\nصفحہ 1 تا 19 کے اصولوں کی روشنی میں تینوں کے دوٹوک حل واضح ہیں: (الف) میں بانی سودی قرض مسترد کر کے خریداری کا شیڈول پانچ دن پہلے ترتیب دیتا ہے تاکہ حقیقی مرابحہ یا مشارکہ پر عمل ہو سکے۔ (ب) میں صحیح بخاری 2079 کے تحت عیب اور معیار کا فرق کھل کر بیان کرتا ہے اور خریدار کو قیمت میں کمی یا متبادل کھیپ کا اختیار دیتا ہے۔ (ج) میں صحیح بخاری 2400 کی رو سے کسانوں کی ادائیگی روکنے سے صاف انکار کر دیتا ہے کیونکہ قدرت کے باوجود ٹال مٹول ظلم ہے۔",
+      "contentAr": "دراسة حالة تطبيقية — شركة الميزان لتصدير التوابل والشاي: يؤسس رائد أعمال شركة تجارية تربط صغار المزارعين في إندونيسيا وسريلانكا بمتاجر التجزئة في السعودية والمملكة المتحدة وكندا. وفي العام الأول يواجه ثلاث معضلات واقعية: (أ) عرض من بنك تقليدي لخط ائتمان سريع بفائدة ١١٪ مقابل تمويل مرابحة إسلامي يستغرق خمسة أيام إضافية لاستيفاء التملك والقبض الحقيقي. (ب) وصول شحنة هيل بدرجة جودة أقل قليلاً من المواصفة المتفق عليها دون أن يلاحظ المستهلك العادي الفارق فوراً. (ج) اقتراح بتأخير مستحقات المزارعين تسعين يوماً لإظهار رصيد نقدي أعلى قبيل اجتماع مستثمرين.\n\nبتطبيق المبادئ المدروسة في الصفحات ١-١٩ تتضح القرارات المنضبطة: في الحالة (أ) يرفض المؤسس الخط الربوي ويعيد جدولة المشتريات مبكراً بخمسة أيام لتنفيذ مرابحة صحيحة أو مشاركة. وفي الحالة (ب) يلتزم بحديث البخاري (٢٠٧٩) فيفصح عن فارق الجودة ويخيّر المشتري بين الخصم أو الاستبدال حفاظاً على البركة والثقة. وفي الحالة (ج) يرفض مطل المزارعين عملاً بحديث «مطل الغني ظلم».",
+      "contentHi": "समग्र केस स्टडी — अल-मीज़ान एथिकल स्पाइस एंड टी एक्सपोर्ट्स: एक संस्थापक इंडोनेशिया और श्रीलंका के छोटे किसानों को सऊदी अरब, ब्रिटेन और कनाडा के रिटेल स्टोर से जोड़ने वाला चाय व जैविक मसाला व्यापार शुरू करता है। पहले वर्ष में तीन वास्तविक दुविधाएँ आती हैं: (क) एक पारंपरिक बैंक तुरंत 11% ब्याज वाली क्रेडिट लाइन देता है, जबकि इस्लामी बैंक के मुराबहा में स्वामित्व व क़ब्ज़ा दस्तावेज़ों के कारण पाँच अतिरिक्त दिन लगते हैं। (ख) इलायची की एक खेप की गुणवत्ता बिल में लिखे ग्रेड से थोड़ी कम निकलती है, जिसे आम ग्राहक तुरंत न पकड़ सके। (ग) एक सलाहकार निवेशक बैठक से पहले खाते में अधिक नकदी दिखाने के लिए किसानों का भुगतान 90 दिन टालने का सुझाव देता है।\n\nपृष्ठ 1 से 19 के सिद्धांतों से स्पष्ट समाधान मिलता है: (क) में संस्थापक ब्याज ऋण अस्वीकार कर क्रय योजना पाँच दिन पहले बनाता है ताकि वैध मुराबहा या मुशारका हो सके। (ख) में सहीह बुखारी 2079 के अनुसार गुणवत्ता अंतर स्पष्ट बताकर छूट या प्रतिस्थापन का विकल्प देता है। (ग) में सहीह बुखारी 2400 के तहत किसानों का भुगतान रोकने से इनकार करता है क्योंकि सक्षम होकर देरी करना अन्याय है।",
+      "keyConcepts": {
+        "en": [
+          "Advance planning eliminates pressure to use interest credit",
+          "Voluntary quality disclosure preserves Barakah and B2B loyalty",
+          "Never improve balance-sheet optics by delaying small suppliers",
+          "All six core international textbooks anchor this foundation"
+        ],
+        "ur": [
+          "پیشگی منصوبہ بندی سودی قرض کے دباؤ کو ختم کر دیتی ہے",
+          "معیار کا فرق خود ظاہر کرنا برکت اور طویل اعتماد بچاتا ہے",
+          "اپنے کھاتے بہتر دکھانے کے لیے چھوٹے سپلائرز کی ادائیگی ہرگز نہ روکیں",
+          "چھوں عالمی علمی کتب اس نصاب کی مستند بنیاد ہیں"
+        ],
+        "ar": [
+          "التخطيط المسبق يزيل ضغط اللجوء للتمويل الربوي",
+          "الإفصاح الطوعي عن فارق الجودة يصون البركة والولاء",
+          "لا يجوز تجميل الميزانية بتأخير مستحقات الموردين",
+          "المراجع الأكاديمية الستة المعتمدة تشكل الأساس العلمي للوحدة"
+        ],
+        "hi": [
+          "अग्रिम योजना ब्याज ऋण का दबाव समाप्त करती है",
+          "स्वैच्छिक गुणवत्ता प्रकटीकरण बरकत और ग्राहक विश्वास बचाता है",
+          "बहीखाता चमकाने के लिए छोटे आपूर्तिकर्ताओं का भुगतान कभी न रोकें",
+          "सभी छह अंतरराष्ट्रीय ग्रंथ इस आधारभूत पुस्तक के संदर्भ हैं"
+        ]
+      },
+      "practicalExample": {
+        "en": "Complete the 3-step self-audit on your own career or enterprise today: review your primary bank account for interest clauses, audit your latest client or employer contract against Surah 2:282 clarity, and verify your annual zakat calculation date.",
+        "ur": "آج ہی اپنے کاروبار یا ملازمت کا تین نکاتی جائزہ لیں: اپنے بینک اکاؤنٹ کو سودی شقوں سے پاک کریں، اپنے حالیہ معاہدے کو آیتِ دین (2:282) کی وضاحت پر پرکھیں، اور اپنی سالانہ زکوٰۃ کی تاریخ مقرر کریں۔",
+        "ar": "طبّق اليوم مراجعةً ذاتية من ثلاث خطوات على عملك: تحقق من خلو حسابك المصرفي من الفوائد الربوية، وراجع أحدث عقد لك على معيار وضوح آية الدَّين، وثبّت تاريخ الحول السنوي للزكاة.",
+        "hi": "आज ही अपने व्यवसाय या कार्य का तीन-चरणीय स्व-ऑडिट करें: अपने बैंक खाते में ब्याज शर्तों की जांच करें, अपने नवीनतम अनुबंध को सूरह 2:282 की स्पष्टता पर परखें, और अपनी वार्षिक ज़कात तिथि तय करें।"
+      },
+      "references": [],
+      "quranReferences": [],
+      "hadithReferences": [
+        "bukhari_2079",
+        "bukhari_2400"
+      ],
+      "academicSources": [],
+      "relatedTopics": [
+        "contract_murabaha",
+        "sector_1_retail",
+        "spec_15_cryptocurrency"
+      ],
+      "reviewStatus": "COMPLETE_VERIFIED"
+    }
+  ],
+  "coreBooksUsed": [
+    {
+      "bookId": "book_usmani",
+      "title": "An Introduction to Islamic Finance",
+      "author": "Mufti Muhammad Taqi Usmani",
+      "publisherOrInstitution": "Kluwer Law International / Maktaba Ma'ariful Quran",
+      "chapterOrStandard": "Preliminary Points & Ch. 1–3",
+      "url": "",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "bookId": "book_saleem",
+      "title": "Islamic Commercial Law",
+      "author": "Muhammad Yusuf Saleem",
+      "publisherOrInstitution": "John Wiley & Sons (ISBN 978-1-118-50406-2)",
+      "chapterOrStandard": "Islamic Commercial Contract Law Scope",
+      "url": "",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "bookId": "book_visser",
+      "title": "Islamic Finance: Principles and Practice (3rd ed.)",
+      "author": "Hans Visser",
+      "publisherOrInstitution": "Edward Elgar Publishing (2019)",
+      "chapterOrStandard": "Ch. 1–3, 5–6",
+      "url": "",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "bookId": "book_ayub",
+      "title": "Understanding Islamic Finance",
+      "author": "Muhammad Ayub",
+      "publisherOrInstitution": "John Wiley & Sons (2007)",
+      "chapterOrStandard": "Ch. 2–6, 10, 15–16",
+      "url": "",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "bookId": "book_warde_1",
+      "title": "Islamic Finance in the Global Economy (1st ed.)",
+      "author": "Ibrahim Warde",
+      "publisherOrInstitution": "Edinburgh University Press (2000)",
+      "chapterOrStandard": "Global Political Economy & Cross-Country Evolution",
+      "url": "",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "bookId": "book_warde_2",
+      "title": "Islamic Finance in the Global Economy (2nd ed.)",
+      "author": "Ibrahim Warde",
+      "publisherOrInstitution": "Edinburgh University Press (2010)",
+      "chapterOrStandard": "Ch. 3, 6, 10, 12 & Conclusion",
+      "url": "",
+      "verificationStatus": "VERIFIED"
+    }
+  ],
+  "relatedItemIds": [
+    "contract_murabaha",
+    "sector_1_retail",
+    "spec_15_cryptocurrency",
+    "lesson_l1_m2"
+  ]
+}
