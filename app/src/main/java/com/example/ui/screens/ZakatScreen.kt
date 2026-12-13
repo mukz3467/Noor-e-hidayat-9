@@ -189,13 +189,12 @@ fun ZakatScreen(
 
     fun buildInputAndCalculate(): GlobalZakatResult {
         val manualFx = ZakatCurrencyFormatter.parseDecimalOrNull(manualExchangeRateText)?.takeIf { it > BigDecimal.ZERO }
-        val resolvedFx = spotQuote?.exchangeRateUsed?.rate ?: manualFx
-        val fxLabel = if (spotQuote?.exchangeRateUsed?.rate != null) {
-            spotQuote!!.exchangeRateUsed!!.sourceName
-        } else if (manualFx != null) {
-            "User-Provided Manual FX"
-        } else {
-            ""
+        val fxQuote = spotQuote?.exchangeRateUsed
+        val resolvedFx = fxQuote?.rate ?: manualFx
+        val fxLabel = when {
+            fxQuote?.rate != null -> fxQuote.sourceName
+            manualFx != null -> "User-Provided Manual FX"
+            else -> ""
         }
         val input = GlobalZakatInput(
             countryIsoCode = selectedCountry.isoCode,

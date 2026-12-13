@@ -76,7 +76,7 @@ fun ProphetBookReaderScreen(
     }
 
     AppDirectionProvider(language = language) {
-        if (book == null) {
+        if (book == null || book.pages.isEmpty()) {
             Scaffold(
                 topBar = {
                     NoorTopBar(

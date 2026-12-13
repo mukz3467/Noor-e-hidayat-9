@@ -3,7 +3,7 @@ package com.example.ui.screens.mosque
 import com.example.data.model.AppLanguage
 
 /**
- * Localized strings for the in-app Google Maps Mosque Finder across
+ * Localized strings for the Mosque-Only Finder across
  * English, Urdu (RTL), Arabic (RTL), and Hindi.
  */
 internal object MosqueStrings {
@@ -16,10 +16,10 @@ internal object MosqueStrings {
     }
 
     fun subtitle(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> "In-App Google Maps"
-        AppLanguage.URDU -> "ایپ کے اندر گوگل میپس"
-        AppLanguage.ARABIC -> "خرائط جوجل داخل التطبيق"
-        AppLanguage.HINDI -> "ऐप के अंदर गूगल मैप्स"
+        AppLanguage.ENGLISH -> "Verified Mosques Only"
+        AppLanguage.URDU -> "صرف مستند قریبی مساجد"
+        AppLanguage.ARABIC -> "مساجد موثّقة فقط"
+        AppLanguage.HINDI -> "केवल सत्यापित मस्जिदें"
     }
 
     fun searchPlaceholder(lang: AppLanguage): String = when (lang) {
@@ -78,6 +78,55 @@ internal object MosqueStrings {
         AppLanguage.HINDI -> "आपका वर्तमान GPS स्थान प्राप्त किया जा रहा है…"
     }
 
+    fun searchingMosques(lang: AppLanguage): String = when (lang) {
+        AppLanguage.ENGLISH -> "Finding verified nearby mosques…"
+        AppLanguage.URDU -> "قریبی مساجد تلاش کی جا رہی ہیں…"
+        AppLanguage.ARABIC -> "جارٍ البحث عن المساجد القريبة…"
+        AppLanguage.HINDI -> "नज़दीकी मस्जिदें खोजी जा रही हैं…"
+    }
+
+    fun mosquesFoundCount(lang: AppLanguage, count: Int): String = when (lang) {
+        AppLanguage.ENGLISH -> if (count == 1) "1 Mosque Found" else "$count Mosques Found"
+        AppLanguage.URDU -> "$count قریبی مساجد ملیں"
+        AppLanguage.ARABIC -> "تم العثور على $count مسجد"
+        AppLanguage.HINDI -> "$count मस्जिदें मिलीं"
+    }
+
+    fun noMosquesFoundTitle(lang: AppLanguage): String = when (lang) {
+        AppLanguage.ENGLISH -> "No nearby mosques found yet"
+        AppLanguage.URDU -> "ابھی کوئی قریبی مسجد نہیں ملی"
+        AppLanguage.ARABIC -> "لم يتم العثور على مساجد قريبة بعد"
+        AppLanguage.HINDI -> "अभी कोई नज़दीकी मस्जिद नहीं मिली"
+    }
+
+    fun noMosquesFoundBody(lang: AppLanguage): String = when (lang) {
+        AppLanguage.ENGLISH -> "Tap Nearby Mosques with GPS enabled, or enter your city/area in the search bar above."
+        AppLanguage.URDU -> "جی پی ایس آن کر کے قریبی مساجد دبائیں یا اوپر سرچ بار میں اپنا شہر یا علاقہ لکھیں۔"
+        AppLanguage.ARABIC -> "اضغط على المساجد القريبة مع تفعيل GPS أو اكتب اسم مدينتك أو منطقتك في شريط البحث أعلاه."
+        AppLanguage.HINDI -> "GPS चालू करके नज़दीकी मस्जिदें दबाएँ या ऊपर सर्च बार में अपना शहर या क्षेत्र लिखें।"
+    }
+
+    fun routeAction(lang: AppLanguage): String = when (lang) {
+        AppLanguage.ENGLISH -> "Route"
+        AppLanguage.URDU -> "راستہ"
+        AppLanguage.ARABIC -> "المسار"
+        AppLanguage.HINDI -> "रास्ता"
+    }
+
+    fun walkMinutesLabel(lang: AppLanguage, minutes: Int): String = when (lang) {
+        AppLanguage.ENGLISH -> "~$minutes min walk"
+        AppLanguage.URDU -> "تقریباً $minutes منٹ پیدل"
+        AppLanguage.ARABIC -> "~$minutes دقيقة مشياً"
+        AppLanguage.HINDI -> "~$minutes मिनट पैदल"
+    }
+
+    fun jamiBadge(lang: AppLanguage): String = when (lang) {
+        AppLanguage.ENGLISH -> "Jami"
+        AppLanguage.URDU -> "جامع"
+        AppLanguage.ARABIC -> "جامع"
+        AppLanguage.HINDI -> "जामा"
+    }
+
     fun gpsReadyCoords(lang: AppLanguage, coords: String): String = when (lang) {
         AppLanguage.ENGLISH -> "GPS: $coords"
         AppLanguage.URDU -> "جی پی ایس: $coords"
@@ -89,22 +138,22 @@ internal object MosqueStrings {
         AppLanguage.ENGLISH -> if (wasDenied) {
             "Location permission denied. Enable in Settings for nearby mosques, or search any city above."
         } else {
-            "Allow Location access to automatically show mosques near you on the map."
+            "Allow Location access to automatically show exact mosques near you."
         }
         AppLanguage.URDU -> if (wasDenied) {
             "لوکیشن کی اجازت بند ہے۔ قریبی مساجد کے لیے سیٹنگز سے آن کریں یا اوپر علاقہ تلاش کریں۔"
         } else {
-            "نقشے پر اپنے قریب مساجد دیکھنے کے لیے لوکیشن کی اجازت دیں۔"
+            "اپنے قریب موجود مساجد دیکھنے کے لیے لوکیشن کی اجازت دیں۔"
         }
         AppLanguage.ARABIC -> if (wasDenied) {
             "تم رفض إذن الموقع. فعّله من الإعدادات للمساجد القريبة أو ابحث عن أي مدينة أعلاه."
         } else {
-            "اسمح بالوصول إلى الموقع لعرض المساجد القريبة منك تلقائياً على الخريطة."
+            "اسمح بالوصول إلى الموقع لعرض المساجد القريبة منك تلقائياً."
         }
         AppLanguage.HINDI -> if (wasDenied) {
             "लोकेशन अनुमति अस्वीकृत है। नज़दीकी मस्जिदों के लिए सेटिंग्स में चालू करें या ऊपर शहर खोजें।"
         } else {
-            "नक्शे पर अपने पास मस्जिदें देखने के लिए लोकेशन अनुमति दें।"
+            "अपने पास की मस्जिदें देखने के लिए लोकेशन अनुमति दें।"
         }
     }
 
@@ -144,10 +193,10 @@ internal object MosqueStrings {
     }
 
     fun offlineBody(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> "Google Maps needs an active internet connection to load nearby mosques. Check your Wi-Fi or mobile data and tap Retry."
-        AppLanguage.URDU -> "قریبی مساجد کا نقشہ لوڈ کرنے کے لیے انٹرنیٹ کنکشن درکار ہے۔ اپنا وائی فائی یا موبائل ڈیٹا چیک کریں اور دوبارہ کوشش کریں۔"
-        AppLanguage.ARABIC -> "تحتاج خرائط جوجل إلى اتصال بالإنترنت لتحميل المساجد القريبة. تحقق من اتصالك وأعد المحاولة."
-        AppLanguage.HINDI -> "नज़दीकी मस्जिदों का नक्शा लोड करने के लिए इंटरनेट कनेक्शन आवश्यक है। अपना कनेक्शन जांचें और पुनः प्रयास करें।"
+        AppLanguage.ENGLISH -> "Mosque Finder needs an active internet connection to load nearby mosques and map tiles. Check Wi-Fi or mobile data and tap Retry."
+        AppLanguage.URDU -> "قریبی مساجد اور نقشہ لوڈ کرنے کے لیے انٹرنیٹ کنکشن درکار ہے۔ اپنا وائی فائی یا موبائل ڈیٹا چیک کریں اور دوبارہ کوشش کریں۔"
+        AppLanguage.ARABIC -> "يحتاج البحث عن المساجد إلى اتصال بالإنترنت لتحميل المساجد القريبة والخريطة. تحقق من اتصالك وأعد المحاولة."
+        AppLanguage.HINDI -> "नज़दीकी मस्जिदें और नक्शा लोड करने के लिए इंटरनेट कनेक्शन आवश्यक है। अपना कनेक्शन जांचें और पुनः प्रयास करें।"
     }
 
     fun retryAction(lang: AppLanguage): String = when (lang) {

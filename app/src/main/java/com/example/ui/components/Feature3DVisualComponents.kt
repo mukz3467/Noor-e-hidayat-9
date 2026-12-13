@@ -30,9 +30,15 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
+import android.graphics.Bitmap
+import androidx.compose.runtime.remember
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
+import coil.compose.AsyncImage
+import coil.request.ImageRequest
+import coil.size.Precision
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -102,8 +108,18 @@ fun Feature3DScrimCard(
         modifier = cardModifier
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
-            Image(
-                painter = painterResource(id = artworkRes),
+            val ctx = LocalContext.current
+            val cardImgRequest = remember(artworkRes, ctx) {
+                ImageRequest.Builder(ctx)
+                    .data(artworkRes)
+                    .size(640, 320)
+                    .precision(Precision.INEXACT)
+                    .bitmapConfig(Bitmap.Config.RGB_565)
+                    .crossfade(false)
+                    .build()
+            }
+            AsyncImage(
+                model = cardImgRequest,
                 contentDescription = contentDescription,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
@@ -155,8 +171,18 @@ fun Feature3DBannerStrip(
             .height(height)
             .background(NoorWarmPearl)
     ) {
-        Image(
-            painter = painterResource(id = artworkRes),
+        val ctx = LocalContext.current
+        val bannerImgRequest = remember(artworkRes, ctx) {
+            ImageRequest.Builder(ctx)
+                .data(artworkRes)
+                .size(640, 220)
+                .precision(Precision.INEXACT)
+                .bitmapConfig(Bitmap.Config.RGB_565)
+                .crossfade(false)
+                .build()
+        }
+        AsyncImage(
+            model = bannerImgRequest,
             contentDescription = contentDescription,
             contentScale = ContentScale.Crop,
             modifier = Modifier
@@ -238,8 +264,18 @@ fun Feature3DThumbnail(
             .background(Feature3DEmeraldBase)
             .border(1.dp, Feature3DGoldBorder.copy(alpha = 0.60f), shape)
     ) {
-        Image(
-            painter = painterResource(id = artworkRes),
+        val ctx = LocalContext.current
+        val thumbRequest = remember(artworkRes, ctx) {
+            ImageRequest.Builder(ctx)
+                .data(artworkRes)
+                .size(160, 160)
+                .precision(Precision.INEXACT)
+                .bitmapConfig(Bitmap.Config.RGB_565)
+                .crossfade(false)
+                .build()
+        }
+        AsyncImage(
+            model = thumbRequest,
             contentDescription = contentDescription,
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()

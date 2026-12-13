@@ -35,9 +35,7 @@ import com.example.data.model.AppTheme
 import com.example.data.notification.PrayerNotificationManager
 import com.example.data.repository.IslamicCalendarRepository
 import com.example.data.repository.PrayerCalculator
-import com.example.data.repository.QuranTranslationTafseerRepository
 import com.example.data.repository.UserPreferencesRepository
-import com.example.data.repository.VerifiedTafseerCatalog
 import com.example.localization.AppLocalization
 import com.example.ui.components.Feature3DEmeraldBase
 import com.example.ui.components.Feature3DGoldAccent
@@ -82,10 +80,6 @@ fun SettingsScreen(
         )
     }
 
-    val catalogRepo = remember(context) { QuranTranslationTafseerRepository.getInstance(context) }
-    val tafseerSources by catalogRepo.observeTafseerSources().collectAsStateWithLifecycle(initialValue = emptyList())
-    val translationCatalog by catalogRepo.observeTranslationCatalog().collectAsStateWithLifecycle(initialValue = emptyList())
-    val selectedTranslatorIds by catalogRepo.selectedTranslatorIds.collectAsStateWithLifecycle()
     val prayerCalcConfig by PrayerCalculator.calcConfig.collectAsStateWithLifecycle()
 
     LaunchedEffect(context) {
@@ -93,7 +87,6 @@ fun SettingsScreen(
         PrayerCalculator.init(context)
         IslamicCalendarRepository.init(context)
         PrayerNotificationManager.init(context)
-        catalogRepo.ensureSeeded()
     }
 
     var searchQuery by remember { mutableStateOf("") }
@@ -117,20 +110,6 @@ fun SettingsScreen(
                 keywords = listOf("language", "urdu", "arabic", "hindi", "english", "rtl", "country", "currency", "date", "number", "timezone", "زبان", "ملک", "اللغة", "भाषा"),
                 icon = Icons.Default.Translate,
                 artworkRes = R.drawable.img_settings_language_3d
-            ),
-            SettingsSectionMeta(
-                id = "quran",
-                titleKey = "settings_sec_quran",
-                keywords = listOf("quran", "arabic font", "uthmani", "rasm", "amiri", "noto", "naskh", "spacing", "ayah", "inline", "bookmark", "قرآن", "خط", "عثمانی", "رسم عثمانی", "القرآن", "العثماني", "क़ुरआन"),
-                icon = Icons.Default.MenuBook,
-                artworkRes = R.drawable.img_btn_quran_3d
-            ),
-            SettingsSectionMeta(
-                id = "tafseer",
-                titleKey = "settings_sec_tafseer",
-                keywords = listOf("tafseer", "tafsir", "translator", "scholar", "ibn kathir", "jalalayn", "maarif", "تفسیر", "ترجمہ", "التفسير", "तफ़सीर"),
-                icon = Icons.Default.AutoStories,
-                artworkRes = R.drawable.img_quran_btn_tafseer_3d
             ),
             SettingsSectionMeta(
                 id = "audio",
@@ -326,35 +305,11 @@ fun SettingsScreen(
                         .testTag("settings_search_input")
                 )
 
-                val showBookmarksCard = remember(trimmedQuery) {
-                    trimmedQuery.isBlank() || listOf(
-                        "bookmark", "bookmarks", "saved", "favorite", "verse", "hadith", "dua",
-                        "بک مارک", "بک مارکس", "محفوظ", "المفضلة", "المحفوظات", "बुकमार्क", "सहेजे"
-                    ).any { it.contains(trimmedQuery, ignoreCase = true) || trimmedQuery.contains(it, ignoreCase = true) }
-                }
-
-                if (showBookmarksCard) {
-                    Bookmarks3DSettingsCard(
-                        language = currentLanguage,
-                        onOpenBookmarks = onNavigateToBookmarks
-                    )
-                }
-
                 filteredSections.forEach { meta ->
                     key(meta.id) {
                         val isExpanded = if (trimmedQuery.isNotBlank()) true else expandedSections.contains(meta.id)
                         val summary = when (meta.id) {
                             "language" -> "${currentLanguage.nativeName} • ${effectiveSettings.dateFormat.id.uppercase()}"
-                            "quran" -> "${effectiveSettings.arabicFontSize.toInt()}sp • ${effectiveSettings.arabicFontOption.name}"
-                            "tafseer" -> {
-                                val langSources = tafseerSources.filter {
-                                    it.onlineAllowed && it.originalLanguage.equals(currentLanguage.code, ignoreCase = true)
-                                }
-                                langSources.firstOrNull { it.id == effectiveSettings.defaultTafseerScholarId }?.bookTitle
-                                    ?: langSources.firstOrNull()?.bookTitle
-                                    ?: VerifiedTafseerCatalog.onlineEditionsFor(currentLanguage).firstOrNull()?.bookTitle
-                                    ?: ""
-                            }
                             "audio" -> loc(
                                 currentLanguage,
                                 "${effectiveSettings.audioPlaybackSpeed}x • Repeat ${effectiveSettings.ayahRepeatCount}x",
@@ -425,21 +380,6 @@ fun SettingsScreen(
                                         prefsRepo.setLanguage(newLang)
                                         onLanguageSelected(newLang)
                                     }
-                                )
-                                "quran" -> QuranReadingSectionContent(
-                                    language = currentLanguage,
-                                    settings = effectiveSettings,
-                                    prefsRepo = prefsRepo,
-                                    onNavigateToBookmarks = onNavigateToBookmarks
-                                )
-                                "tafseer" -> TafseerTranslationSectionContent(
-                                    language = currentLanguage,
-                                    settings = effectiveSettings,
-                                    prefsRepo = prefsRepo,
-                                    tafseerSources = tafseerSources,
-                                    translationCatalog = translationCatalog,
-                                    selectedTranslatorIds = selectedTranslatorIds,
-                                    catalogRepo = catalogRepo
                                 )
                                 "audio" -> AudioPlaybackSectionContent(
                                     language = currentLanguage,
@@ -739,14 +679,14 @@ fun SettingsScreen(
                             "• تبقى إحداثيات الموقع محلياً على جهازك لحساب المواقيت واتجاه القبلة.\n" +
                             "• تبقى المفضلة والتسبيح وتقدم التعلم ورمز القفل محلياً على الجهاز.\n" +
                             "• يُستخدم الإنترنت فقط عند تشغيل التلاوات أو البث المباشر أو تنزيل التفاسير والبيانات."
-                        AppLanguage.HINDI -> "• कोई अकाउंट लॉगिन या एनालिटिक्स ट्रैकिंग नहीं की जाती।\n" +
-                            "• स्थान निर्देशांक केवल आपके डिवाइस पर नमाज़ और क़िबला गणना के लिए रहते हैं।\n" +
-                            "• बुकमार्क, तस्बीह, लर्निंग प्रगति और ऐप पिन हैश पूरी तरह डिवाइस पर सुरक्षित रहते हैं।\n" +
-                            "• इंटरनेट केवल तिलावत, पॉडकास्ट, लाइव हरमैन या तफ़सीर डाउनलोड के लिए उपयोग होता है।"
-                        AppLanguage.ENGLISH -> "• No account login or analytics tracking is used.\n" +
-                            "• Location coordinates stay local on your device for Prayer Times and Qibla calculations (system Geocoder is used only when resolving city names).\n" +
-                            "• Bookmarks, Tasbeeh counts, Academy progress, and App PIN hash (salted SHA-256) remain strictly on device.\n" +
-                            "• Network access is used solely when you choose to stream/download Quran audio, Podcasts, Live Haramain feeds, Tafseer online editions, or Zakat currency rates."
+                        AppLanguage.HINDI -> "• कोई अकाउंट लॉगिन या ट्रैकिंग नहीं की जाती।\n" +
+                            "• आपका स्थान केवल आपके डिवाइस पर नमाज़ और क़िबला गणना के लिए उपयोग होता है।\n" +
+                            "• बुकमार्क, तस्बीह, अध्ययन प्रगति और ऐप पिन पूरी तरह आपके डिवाइस पर सुरक्षित रहते हैं।\n" +
+                            "• इंटरनेट केवल तिलावत, व्याख्यान, लाइव हरमैन या तफ़सीर के लिए उपयोग होता है।"
+                        AppLanguage.ENGLISH -> "• No account login or user tracking is required.\n" +
+                            "• Your location stays private on your device for Prayer Times, Qibla, and nearby mosques.\n" +
+                            "• Bookmarks, Tasbeeh counts, learning progress, and your App PIN stay safely on your device.\n" +
+                            "• Internet is used only when you stream or download recitations, lectures, Live Haramain, Tafseer, or Zakat rates."
                     },
                     color = Settings3DTextSecondary
                 )
@@ -760,76 +700,6 @@ fun SettingsScreen(
                 }
             }
         )
-    }
-}
-
-@Composable
-private fun Bookmarks3DSettingsCard(
-    language: AppLanguage,
-    onOpenBookmarks: () -> Unit
-) {
-    val titleText = AppLocalization.get("bookmarks", language)
-    val subtitleText = loc(
-        language,
-        "Saved Verses, Hadith & Duas",
-        "محفوظ آیات، احادیث اور دعائیں",
-        "الآيات والأحاديث والأدعية المحفوظة",
-        "सहेजी गई आयतें, हदीस और दुआएं"
-    )
-
-    Feature3DScrimCard(
-        artworkRes = R.drawable.img_btn_bookmarks_3d,
-        contentDescription = titleText,
-        shape = RoundedCornerShape(18.dp),
-        borderAlpha = 0.58f,
-        elevation = 4.dp,
-        scrimStartAlpha = 0.90f,
-        scrimMidAlpha = 0.68f,
-        scrimEndAlpha = 0.18f,
-        onClick = onOpenBookmarks,
-        modifier = Modifier
-            .fillMaxWidth()
-            .defaultMinSize(minHeight = 64.dp)
-            .testTag("settings_bookmarks_card")
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 12.dp)
-        ) {
-            Feature3DThumbnail(
-                artworkRes = R.drawable.img_btn_bookmarks_3d,
-                contentDescription = null,
-                size = 46.dp,
-                cornerRadius = 12.dp
-            )
-            Spacer(modifier = Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = titleText,
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = NoorTextOnDark,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(
-                    text = subtitleText,
-                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                    color = Color.Black,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-            Spacer(modifier = Modifier.width(8.dp))
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                contentDescription = titleText,
-                tint = Feature3DGoldAccent,
-                modifier = Modifier.size(20.dp)
-            )
-        }
     }
 }
 

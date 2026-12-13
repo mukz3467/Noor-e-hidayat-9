@@ -953,8 +953,9 @@ fun QuranReaderScreen(
         }
 
         // Tarjuma Bottom Sheet — Strictly follows Global Settings Language
-        if (activeTranslationAyah != null) {
-            val curAyah = activeTranslationAyah!!
+        val transAyah = activeTranslationAyah
+        if (transAyah != null) {
+            val curAyah = transAyah
             val catalogForLang by translationRepo
                 .observeTranslationsByLanguage(language)
                 .collectAsState(initial = emptyList())
@@ -1297,8 +1298,9 @@ fun QuranReaderScreen(
         }
 
         // Tafseer Bottom Sheet — Online Scholarly Exegesis, Auto-Synced to Settings Language, RTL/LTR Aware
-        if (activeTafseerAyah != null) {
-            val curAyah = activeTafseerAyah!!
+        val tafseerAyah = activeTafseerAyah
+        if (tafseerAyah != null) {
+            val curAyah = tafseerAyah
             val scholars = remember(context, language) {
                 QuranTafseerRepository.getTop5Scholars(language, context)
             }

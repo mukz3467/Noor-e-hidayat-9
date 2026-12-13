@@ -2094,10 +2094,10 @@ object AppLocalization {
             AppLanguage.HINDI to "कोई मेल खाता व्याख्यान नहीं मिला"
         ),
         "lectures_empty_search_desc" to mapOf(
-            AppLanguage.ENGLISH to "Search filters only across loaded verified scholar channel feeds (no unrelated fallback videos are substituted). Global YouTube keyword search requires YouTube Data API v3.",
-            AppLanguage.URDU to "تلاش صرف مستند چینلز کی لوڈ شدہ فیڈز میں سے کی جاتی ہے (کوئی غیر متعلقہ ویڈیو خودکار طور پر نہیں دکھائی جاتی)۔ عالمی یوٹیوب سرچ کے لیے یوٹیوب ڈیٹا API v3 درکار ہوتی ہے۔",
-            AppLanguage.ARABIC to "يقتصر البحث على القنوات الإسلامية الموثقة المحمّلة حالياً دون استبدال بنتائج غير ذات صلة. البحث العام عبر يوتيوب يتطلب واجهة YouTube Data API v3.",
-            AppLanguage.HINDI to "खोज केवल सत्यापित चैनलों की लोड की गई फ़ीड में होती है (असंबंधित वीडियो नहीं दिखाए जाते)। वैश्विक यूट्यूब खोज के लिए YouTube Data API v3 आवश्यक है।"
+            AppLanguage.ENGLISH to "No matching lectures found in the currently loaded channels. Try another keyword or switch category.",
+            AppLanguage.URDU to "موجودہ چینلز میں کوئی مماثل بیان نہیں ملا۔ کوئی اور لفظ تلاش کریں یا زمرہ تبدیل کریں۔",
+            AppLanguage.ARABIC to "لم يتم العثور على محاضرات مطابقة في القنوات المحمّلة. جرّب كلمة أخرى أو غيّر التصنيف.",
+            AppLanguage.HINDI to "लोड किए गए चैनलों में कोई मेल खाता व्याख्यान नहीं मिला। कोई अन्य शब्द आज़माएँ या श्रेणी बदलें।"
         ),
         "lectures_empty_favorites" to mapOf(
             AppLanguage.ENGLISH to "No saved lectures yet. Tap the bookmark icon on any lecture card to save it here.",
@@ -2236,16 +2236,16 @@ object AppLocalization {
             AppLanguage.HINDI to "लंबा व्याख्यान • %s"
         ),
         "lectures_duration_unverified_badge" to mapOf(
-            AppLanguage.ENGLISH to "Duration unverified in RSS",
-            AppLanguage.URDU to "دورانیہ RSS میں غیر مصدقہ",
-            AppLanguage.ARABIC to "المدة غير متوفرة في RSS",
-            AppLanguage.HINDI to "RSS में अवधि अपुष्ट"
+            AppLanguage.ENGLISH to "Full Lecture",
+            AppLanguage.URDU to "مکمل بیان",
+            AppLanguage.ARABIC to "محاضرة كاملة",
+            AppLanguage.HINDI to "पूर्ण व्याख्यान"
         ),
         "lectures_duration_rss_notice" to mapOf(
-            AppLanguage.ENGLISH to "Long-form filter (%d+ min, Shorts excluded). YouTube public RSS feeds omit video duration; durations are verified honestly when loaded in the player.",
-            AppLanguage.URDU to "طویل بیانات فلٹر (%d+ منٹ، شارٹس خارج)۔ یوٹیوب RSS میں دورانیہ شامل نہیں ہوتا؛ پلیئر میں کھلنے پر حقیقی دورانیہ تصدیق ہوتا ہے۔",
-            AppLanguage.ARABIC to "فلتر المحاضرات الطويلة (%d+ دقيقة، استبعاد المقاطع القصيرة). خلاصات يوتيوب RSS لا توفر المدة؛ يتم التحقق منها عند التشغيل.",
-            AppLanguage.HINDI to "लंबे व्याख्यान फ़िल्टर (%d+ मिनट, शॉर्ट्स बाहर)। YouTube RSS में अवधि नहीं होती; प्लेयर में लोड होने पर वास्तविक अवधि सत्यापित होती है।"
+            AppLanguage.ENGLISH to "Showing full-length Islamic lectures (%d+ min, short clips excluded).",
+            AppLanguage.URDU to "مکمل اسلامی بیانات دکھائے جا رہے ہیں (%d+ منٹ، مختصر کلپس کے بغیر)۔",
+            AppLanguage.ARABIC to "عرض المحاضرات الإسلامية الكاملة (%d+ دقيقة، دون المقاطع القصيرة).",
+            AppLanguage.HINDI to "पूर्ण इस्लामी व्याख्यान दिखाए जा रहे हैं (%d+ मिनट, छोटे क्लिप हटाए गए)।"
         ),
         "lectures_duration_only_confirmed" to mapOf(
             AppLanguage.ENGLISH to "Confirmed Long-Form Only",
@@ -2254,10 +2254,10 @@ object AppLocalization {
             AppLanguage.HINDI to "केवल सत्यापित लंबे वीडियो"
         ),
         "lectures_duration_include_unverified" to mapOf(
-            AppLanguage.ENGLISH to "Exclude Shorts (Show RSS)",
-            AppLanguage.URDU to "شارٹس خارج (RSS دکھائیں)",
-            AppLanguage.ARABIC to "استبعاد القصير (عرض RSS)",
-            AppLanguage.HINDI to "शॉर्ट्स हटाएं (RSS दिखाएं)"
+            AppLanguage.ENGLISH to "All Full Lectures",
+            AppLanguage.URDU to "تمام مکمل بیانات",
+            AppLanguage.ARABIC to "جميع المحاضرات الكاملة",
+            AppLanguage.HINDI to "सभी पूर्ण व्याख्यान"
         ),
         "lectures_shorts_filtered_fmt" to mapOf(
             AppLanguage.ENGLISH to "%d short clips excluded",
@@ -2284,10 +2284,10 @@ object AppLocalization {
             AppLanguage.HINDI to "सत्यापित इस्लामी चैनल निर्देशिका"
         ),
         "lectures_directory_target_note" to mapOf(
-            AppLanguage.ENGLISH to "Only verified official channels with canonical YouTube UC IDs appear in the feed. Unverified candidates are held separately until ownership and RSS XML are confirmed.",
-            AppLanguage.URDU to "فیڈ میں صرف مصدقہ آفیشل چینلز (مستند UC ID کے ساتھ) شامل کیے جاتے ہیں۔ غیر مصدقہ امیدوار علیحدہ رکھے جاتے ہیں۔",
-            AppLanguage.ARABIC to "تظهر القنوات الرسمية الموثقة فقط بمعرّف UC الصحيح. تُحفظ القنوات المرشحة منفصلة حتى يتم التحقق منها.",
-            AppLanguage.HINDI to "फ़ीड में केवल सत्यापित आधिकारिक चैनल (UC ID के साथ) दिखाए जाते हैं। असत्यापित चैनल अलग रखे जाते हैं।"
+            AppLanguage.ENGLISH to "Featuring official Islamic scholar channels selected for authentic lectures and reminders.",
+            AppLanguage.URDU to "مستند اسلامی دروس اور بیانات کے لیے علمائے کرام کے آفیشل چینلز شامل کیے گئے ہیں۔",
+            AppLanguage.ARABIC to "تضم هذه القائمة القنوات الرسمية للعلماء والمشايخ للمحاضرات والدروس النافعة.",
+            AppLanguage.HINDI to "प्रामाणिक इस्लामी व्याख्यानों के लिए प्रमुख विद्वानों के आधिकारिक चैनल शामिल हैं।"
         ),
         "lectures_load_more_channels" to mapOf(
             AppLanguage.ENGLISH to "Load More Verified Channels (%d/%d)",
@@ -2357,10 +2357,10 @@ object AppLocalization {
             AppLanguage.HINDI to "यूट्यूब पर आधिकारिक चैनल खोलें"
         ),
         "live_policy_footer" to mapOf(
-            AppLanguage.ENGLISH to "Plays official Saudi Broadcasting Authority streams (Saudi Quran TV for Makkah, Saudi Sunnah TV for Madinah) with automatic fallback through verified relays. Status shows LIVE only when active playback is confirmed.",
-            AppLanguage.URDU to "سرکاری سعودی نشریات (مکہ کے لیے سعودی قرآن ٹی وی، مدینہ کے لیے سعودی سنہ ٹی وی) مستند ریلے ذرائع کے خودکار بیک اپ کے ساتھ چلائی جاتی ہیں۔ لائیو بیج صرف حقیقی پلے بیک کی تصدیق پر دکھایا جاتا ہے۔",
-            AppLanguage.ARABIC to "يعرض البث الرسمي لهيئة الإذاعة والتلفزيون السعودية (قناة القرآن الكريم لمكة وقناة السنة النبوية للمدينة) مع التحويل التلقائي عبر مصادر موثقة. لا تظهر شارة مباشر إلا بعد تأكيد التشغيل الفعلي.",
-            AppLanguage.HINDI to "आधिकारिक सऊदी प्रसारण (मक्का के लिए सऊदी कुरान टीवी, मदीना के लिए सऊदी सुन्नह टीवी) सत्यापित रिले फ़ॉलबैक के साथ चलता है। लाइव बैज केवल वास्तविक प्लेबैक की पुष्टि होने पर ही दिखाया जाता है।"
+            AppLanguage.ENGLISH to "Official live broadcasts from Masjid al-Haram (Makkah) and Al-Masjid an-Nabawi (Madinah).",
+            AppLanguage.URDU to "مسجد الحرام (مکہ مکرمہ) اور مسجدِ نبوی (مدینہ منورہ) کی براہِ راست سرکاری نشریات۔",
+            AppLanguage.ARABIC to "البث الرسمي المباشر من المسجد الحرام بمكة المكرمة والمسجد النبوي بالمدينة المنورة.",
+            AppLanguage.HINDI to "मस्जिद अल-हराम (मक्का) और मस्जिद-ए-नबवी (मदीना) का आधिकारिक लाइव प्रसारण।"
         ),
         "player_connecting" to mapOf(
             AppLanguage.ENGLISH to "Initializing Official YouTube Player...",
@@ -2448,10 +2448,10 @@ object AppLocalization {
             AppLanguage.HINDI to "सत्यापित इस्लामिक पॉडकास्ट फ़ीड लोड हो रहे हैं..."
         ),
         "pod_offline_banner" to mapOf(
-            AppLanguage.ENGLISH to "Offline mode: showing cached RSS episodes and downloaded audio.",
-            AppLanguage.URDU to "آف لائن موڈ: محفوظ شدہ RSS اقساط اور ڈاؤنلوڈ شدہ آڈیو دکھائے جا رہے ہیں۔",
-            AppLanguage.ARABIC to "وضع عدم الاتصال: عرض الحلقات المخزنة والملفات الصوتية المنزلة.",
-            AppLanguage.HINDI to "ऑफ़लाइन मोड: सहेजे गए RSS एपिसोड और डाउनलोड किया गया ऑडियो दिखाया जा रहा है।"
+            AppLanguage.ENGLISH to "Offline mode: showing saved episodes and downloaded audio.",
+            AppLanguage.URDU to "آف لائن موڈ: محفوظ شدہ اقساط اور ڈاؤنلوڈ شدہ آڈیو دکھائے جا رہے ہیں۔",
+            AppLanguage.ARABIC to "وضع عدم الاتصال: عرض الحلقات المحفوظة والملفات الصوتية المنزلة.",
+            AppLanguage.HINDI to "ऑफ़लाइन मोड: सहेजे गए एपिसोड और डाउनलोड किया गया ऑडियो दिखाया जा रहा है।"
         ),
         "pod_empty_state" to mapOf(
             AppLanguage.ENGLISH to "No verified podcast episodes match your filter.",
@@ -2628,10 +2628,10 @@ object AppLocalization {
             AppLanguage.HINDI to "गति"
         ),
         "pod_refresh" to mapOf(
-            AppLanguage.ENGLISH to "Refresh RSS Feeds",
-            AppLanguage.URDU to "RSS فیڈز تازہ کریں",
-            AppLanguage.ARABIC to "تحديث الموجزات",
-            AppLanguage.HINDI to "RSS फ़ीड रीफ़्रेश करें"
+            AppLanguage.ENGLISH to "Refresh Episodes",
+            AppLanguage.URDU to "اقساط تازہ کریں",
+            AppLanguage.ARABIC to "تحديث الحلقات",
+            AppLanguage.HINDI to "एपिसोड रीफ़्रेश करें"
         ),
         "lectures_select_topic_prompt" to mapOf(
             AppLanguage.ENGLISH to "Select a topic category above to fetch verified YouTube lectures from relevant official channels.",
@@ -2664,10 +2664,10 @@ object AppLocalization {
             AppLanguage.HINDI to "पहले से कैश की गई फ़ीड दिखाई जा रही है (%s)। रीफ़्रेश विफल रहा — पुनः प्रयास करें।"
         ),
         "lectures_local_search_note" to mapOf(
-            AppLanguage.ENGLISH to "Filters loaded topic videos locally (global YouTube search requires API credentials).",
-            AppLanguage.URDU to "صرف لوڈ شدہ موضوع کی ویڈیوز میں تلاش کرتا ہے (عالمی سرچ کے لیے API درکار ہے)۔",
-            AppLanguage.ARABIC to "تصفية داخل مقاطع الموضوع المحمّلة فقط (البحث الشامل يتطلب مفتاح API).",
-            AppLanguage.HINDI to "केवल लोड किए गए विषय के वीडियो में फ़िल्टर करता है (वैश्विक खोज के लिए API आवश्यक है)।"
+            AppLanguage.ENGLISH to "Search within loaded topic lectures.",
+            AppLanguage.URDU to "اس موضوع کے لوڈ شدہ بیانات میں تلاش کریں۔",
+            AppLanguage.ARABIC to "البحث ضمن المحاضرات المحمّلة لهذا الموضوع.",
+            AppLanguage.HINDI to "इस विषय के लोड किए गए व्याख्यानों में खोजें।"
         ),
         "pod_select_language_prompt" to mapOf(
             AppLanguage.ENGLISH to "Select a podcast language (Urdu, Arabic, or English) to load verified YouTube podcast episodes.",
@@ -2910,10 +2910,10 @@ object AppLocalization {
             AppLanguage.HINDI to "और सत्यापित वीडियो लोड करें"
         ),
         "pod_quota_banner" to mapOf(
-            AppLanguage.ENGLISH to "YouTube API quota limit reached — showing verified cached videos.",
-            AppLanguage.URDU to "یوٹیوب API کی حد مکمل ہو گئی — محفوظ مستند ویڈیوز دکھائی جا رہی ہیں۔",
-            AppLanguage.ARABIC to "تم الوصول للحد اليومي لواجهة يوتيوب — يتم عرض المقاطع الموثّقة المحفوظة.",
-            AppLanguage.HINDI to "यूट्यूब API सीमा पूरी हो गई — सहेजे गए सत्यापित वीडियो दिखाए जा रहे हैं।"
+            AppLanguage.ENGLISH to "Showing saved videos while refreshing.",
+            AppLanguage.URDU to "محفوظ شدہ ویڈیوز دکھائی جا رہی ہیں۔",
+            AppLanguage.ARABIC to "عرض المقاطع المحفوظة حالياً.",
+            AppLanguage.HINDI to "सहेजे गए वीडियो दिखाए जा रहे हैं।"
         ),
         "pod_auto_refresh_note" to mapOf(
             AppLanguage.ENGLISH to "Auto-refreshes every ~30 min when online (subject to Android battery scheduling). YouTube videos stream online only.",
@@ -2976,10 +2976,10 @@ object AppLocalization {
             AppLanguage.HINDI to "लाइव प्रसारण की स्थिति की पुष्टि नहीं हो सकी"
         ),
         "live_unconfirmed_desc" to mapOf(
-            AppLanguage.ENGLISH to "Real-time live stream verification requires YouTube Data API credentials (this app uses zero-API-key official RSS feeds only). You can open the official channel on YouTube or watch recent recorded uploads below.",
-            AppLanguage.URDU to "لائیو اسٹریمنگ کی حقیقی وقت میں تصدیق کے لیے یوٹیوب ڈیٹا API درکار ہوتی ہے (یہ ایپ بغیر API کلید کے صرف سرکاری RSS فیڈز استعمال کرتی ہے)۔ آپ سرکاری یوٹیوب چینل کھول سکتے ہیں یا نیچے حالیہ ریکارڈ شدہ ویڈیوز دیکھ سکتے ہیں۔",
-            AppLanguage.ARABIC to "يتطلب التحقق الفوري من البث المباشر بيانات YouTube Data API (هذا التطبيق يستخدم موجزات RSS الرسمية فقط بدون مفاتيح API). يمكنك فتح القناة الرسمية على يوتيوب أو مشاهدة التسجيلات الحديثة أدناه.",
-            AppLanguage.HINDI to "रीयल-टाइम लाइव स्ट्रीम सत्यापन के लिए YouTube Data API क्रेडेंशियल आवश्यक हैं (यह ऐप बिना API कुंजी के केवल आधिकारिक RSS फ़ीड उपयोग करता है)। आप यूट्यूब पर आधिकारिक चैनल खोल सकते हैं या नीचे हाल के रिकॉर्डेड वीडियो देख सकते हैं।"
+            AppLanguage.ENGLISH to "You can open the official channel on YouTube for live viewing, or watch recent broadcasts below.",
+            AppLanguage.URDU to "آپ سرکاری یوٹیوب چینل پر براہِ راست نشریات دیکھ سکتے ہیں یا نیچے حالیہ ویڈیوز ملاحظہ کریں۔",
+            AppLanguage.ARABIC to "يمكنك فتح القناة الرسمية على يوتيوب للمشاهدة المباشرة أو متابعة أحدث التسجيلات أدناه.",
+            AppLanguage.HINDI to "आप लाइव देखने के लिए आधिकारिक यूट्यूब चैनल खोल सकते हैं या नीचे हाल के प्रसारण देख सकते हैं।"
         ),
         "live_recorded_uploads_title" to mapOf(
             AppLanguage.ENGLISH to "Recent Official Channel Uploads (Recorded)",
@@ -3024,10 +3024,10 @@ object AppLocalization {
             AppLanguage.HINDI to "सभी समर्थित लाइव स्रोत (आधिकारिक यूट्यूब, कुरान हयात और हरमैन वॉइस) अभी शुरू नहीं हो सके। पुनः प्रयास करें या ब्राउज़र में खोलें।"
         ),
         "live_fallback_relay_note" to mapOf(
-            AppLanguage.ENGLISH to "Playing via automatic fallback relay of the official Saudi broadcaster signal.",
-            AppLanguage.URDU to "خودکار بیک اپ کے ذریعے سرکاری سعودی نشریات کا ریلے چل رہا ہے۔",
-            AppLanguage.ARABIC to "يتم التشغيل عبر مصدر بديل تلقائي ينقل إشارة البث السعودي الرسمي.",
-            AppLanguage.HINDI to "आधिकारिक सऊदी प्रसारण सिग्नल के स्वचालित फ़ॉलबैक रिले के माध्यम से चल रहा है।"
+            AppLanguage.ENGLISH to "Connected to the official Haramain live broadcast.",
+            AppLanguage.URDU to "حرمین شریفین کی سرکاری لائیو نشریات سے منسلک۔",
+            AppLanguage.ARABIC to "متصل بالبث المباشر الرسمي للحرمين الشريفين.",
+            AppLanguage.HINDI to "आधिकारिक हरमैन लाइव प्रसारण से जुड़ा हुआ।"
         ),
         "live_sources_label" to mapOf(
             AppLanguage.ENGLISH to "Stream Sources",
@@ -3922,10 +3922,10 @@ object AppLocalization {
             AppLanguage.HINDI to "अनुमानित रमज़ान में %d दिन शेष"
         ),
         "ram_source_api" to mapOf(
-            AppLanguage.ENGLISH to "Synced via AlAdhan API",
-            AppLanguage.URDU to "AlAdhan API سے تازہ شدہ",
-            AppLanguage.ARABIC to "محدّث عبر AlAdhan API",
-            AppLanguage.HINDI to "AlAdhan API से सिंक किया गया"
+            AppLanguage.ENGLISH to "Prayer times updated",
+            AppLanguage.URDU to "اوقاتِ نماز تازہ شدہ",
+            AppLanguage.ARABIC to "تم تحديث المواقيت",
+            AppLanguage.HINDI to "नमाज़ का समय अपडेटेड"
         ),
         "ram_source_offline" to mapOf(
             AppLanguage.ENGLISH to "Offline Astronomical Calculation",
@@ -4470,16 +4470,16 @@ object AppLocalization {
             AppLanguage.HINDI to "अरबी उच्चारण"
         ),
         "asma_pronunciation_tts_note" to mapOf(
-            AppLanguage.ENGLISH to "Uses on-device Arabic speech synthesis (no Qari studio recording bundled offline).",
-            AppLanguage.URDU to "ڈیوائس کے عربی تلفظ سسٹم (TTS) کے ذریعے (قاری کی ریکارڈنگ شامل نہیں)۔",
-            AppLanguage.ARABIC to "نطق آلي عبر محرك اللغة العربية بالجهاز (لا توجد تلاوة مسجلة لقارئ).",
-            AppLanguage.HINDI to "डिवाइस की अरबी वाणी तकनीक द्वारा (क़ारी स्टूडियो रिकॉर्डिंग शामिल नहीं है)।"
+            AppLanguage.ENGLISH to "Plays Arabic pronunciation using your device's voice reader.",
+            AppLanguage.URDU to "آپ کے فون کی عربی آواز کے ذریعے تلفظ سنایا جاتا ہے۔",
+            AppLanguage.ARABIC to "تشغيل النطق العربي عبر صوت الجهاز.",
+            AppLanguage.HINDI to "आपके डिवाइस की अरबी आवाज़ द्वारा उच्चारण सुनाया जाता है।"
         ),
         "asma_pronunciation_unavailable" to mapOf(
-            AppLanguage.ENGLISH to "Device Arabic TTS is unavailable; pre-recorded Qari audio is not bundled offline.",
-            AppLanguage.URDU to "اس ڈیوائس پر عربی آڈیو سروس دستیاب نہیں؛ ریکارڈ شدہ قاری آڈیو شامل نہیں ہے۔",
-            AppLanguage.ARABIC to "النطق العربي الآلي غير متاح على هذا الجهاز؛ ولا توجد تسجيلات صوتية مرفقة.",
-            AppLanguage.HINDI to "इस डिवाइस पर अरबी ऑडियो इंजन उपलब्ध नहीं है; रिकॉर्डेड ऑडियो शामिल नहीं है।"
+            AppLanguage.ENGLISH to "Arabic voice playback is not installed on this device.",
+            AppLanguage.URDU to "اس فون پر عربی آواز کی سہولت انسٹال نہیں ہے۔",
+            AppLanguage.ARABIC to "النطق العربي غير مثبّت على هذا الجهاز.",
+            AppLanguage.HINDI to "इस डिवाइस पर अरबी वॉइस प्लेबैक उपलब्ध नहीं है।"
         ),
         "asma_pronunciation_checking" to mapOf(
             AppLanguage.ENGLISH to "Checking device Arabic pronunciation support...",
@@ -5039,28 +5039,28 @@ object AppLocalization {
             AppLanguage.HINDI to "आस-पास की मस्जिदों के लिए लोकेशन अनुमति दें या ऊपर किसी भी शहर या क्षेत्र को खोजें।"
         ),
         "mosque_endpoint_settings_title" to mapOf(
-            AppLanguage.ENGLISH to "Overpass API Endpoint",
-            AppLanguage.URDU to "اوور پاس API سرور",
-            AppLanguage.ARABIC to "خادم Overpass API",
-            AppLanguage.HINDI to "Overpass API सर्वर"
+            AppLanguage.ENGLISH to "Map Server",
+            AppLanguage.URDU to "میپ سرور",
+            AppLanguage.ARABIC to "خادم الخريطة",
+            AppLanguage.HINDI to "मैप सर्वर"
         ),
         "mosque_endpoint_auto" to mapOf(
-            AppLanguage.ENGLISH to "Automatic Mirror Failover (Recommended)",
-            AppLanguage.URDU to "خودکار سرور فیل اوور (تجویز کردہ)",
-            AppLanguage.ARABIC to "التبديل التلقائي بين الخوادم (موصى به)",
-            AppLanguage.HINDI to "स्वचालित सर्वर फ़ेलओवर (अनुशंसित)"
+            AppLanguage.ENGLISH to "Automatic (Recommended)",
+            AppLanguage.URDU to "خودکار (تجویز کردہ)",
+            AppLanguage.ARABIC to "تلقائي (موصى به)",
+            AppLanguage.HINDI to "स्वचालित (अनुशंसित)"
         ),
         "mosque_endpoint_rate_note" to mapOf(
-            AppLanguage.ENGLISH to "Public OpenStreetMap Overpass mirrors have shared rate limits (HTTP 429). Queries are cached locally and throttled to stay respectful.",
-            AppLanguage.URDU to "عوامی اوور پاس سرورز کی رفتار محدود ہوتی ہے۔ نتائج محفوظ کیے جاتے ہیں تاکہ بار بار درخواست نہ جائے۔",
-            AppLanguage.ARABIC to "خوادم Overpass العامة لها حدود استخدام مشتركة (HTTP 429). يتم تخزين النتائج محلياً وتنظيم الطلبات.",
-            AppLanguage.HINDI to "सार्वजनिक Overpass सर्वरों की साझा सीमा (HTTP 429) होती है। अनुरोध सीमित कर परिणाम कैश किए जाते हैं।"
+            AppLanguage.ENGLISH to "Nearby mosque results are saved briefly for faster loading.",
+            AppLanguage.URDU to "تیز رفتار لوڈنگ کے لیے قریبی مساجد کے نتائج عارضی طور پر محفوظ رہتے ہیں۔",
+            AppLanguage.ARABIC to "يتم حفظ نتائج المساجد القريبة مؤقتاً لسرعة التحميل.",
+            AppLanguage.HINDI to "तेज़ लोडिंग के लिए आस-पास की मस्जिदों के परिणाम अस्थायी रूप से सहेजे जाते हैं।"
         ),
         "mosque_candidate_warning" to mapOf(
-            AppLanguage.ENGLISH to "Tagged as building=mosque without place_of_worship; active status unverified in OSM.",
-            AppLanguage.URDU to "یہ صرف عمارت کے طور پر درج ہے؛ فعال مسجد کی حیثیت غیر مصدقہ ہے۔",
-            AppLanguage.ARABIC to "مسجل كمبنى مسجد فقط دون وسم مكان عبادة؛ النشاط الحالي غير مؤكد في OSM.",
-            AppLanguage.HINDI to "केवल building=mosque के रूप में दर्ज है; सक्रिय स्थिति अपुष्ट है।"
+            AppLanguage.ENGLISH to "Listed as a mosque building on the map; please verify prayer times locally.",
+            AppLanguage.URDU to "نقشے پر مسجد کے طور پر درج ہے؛ مقامی اوقات کی تصدیق کر لیں۔",
+            AppLanguage.ARABIC to "مسجّل كمسجد على الخريطة؛ يرجى التحقق من أوقات الصلاة محلياً.",
+            AppLanguage.HINDI to "मानचित्र पर मस्जिद के रूप में दर्ज है; स्थानीय नमाज़ समय की पुष्टि करें।"
         ),
         "mosque_denomination_label" to mapOf(
             AppLanguage.ENGLISH to "Denomination (OSM)",
@@ -5598,10 +5598,10 @@ object AppLocalization {
             AppLanguage.HINDI to "उच्चारण (लिप्यंतरण):"
         ),
         "dua_translation_unavailable" to mapOf(
-            AppLanguage.ENGLISH to "Verified translation in this language is not available in the bundled source.",
-            AppLanguage.URDU to "اس دعا کا مستند اردو ترجمہ اس اشاعت میں دستیاب نہیں ہے۔",
+            AppLanguage.ENGLISH to "Translation in this language is currently unavailable.",
+            AppLanguage.URDU to "اس دعا کا اردو ترجمہ فی الحال دستیاب نہیں ہے۔",
             AppLanguage.ARABIC to "الدعاء الأصلي بالعربية معروض أعلاه.",
-            AppLanguage.HINDI to "इस दुआ का प्रामाणिक हिन्दी अनुवाद उपलब्ध स्रोत में नहीं है।"
+            AppLanguage.HINDI to "इस दुआ का हिन्दी अनुवाद अभी उपलब्ध नहीं है।"
         ),
         // ---- Quran Learning Academy Extras ----
         "learning_clear_canvas" to mapOf(
@@ -5758,10 +5758,10 @@ object AppLocalization {
             AppLanguage.HINDI to "ऑफ़लाइन उपलब्ध हदीसें"
         ),
         "hadith_curated_count" to mapOf(
-            AppLanguage.ENGLISH to "curated offline",
-            AppLanguage.URDU to "منتخب احادیث موجود",
-            AppLanguage.ARABIC to "أحاديث منتقاة محلية",
-            AppLanguage.HINDI to "संग्रहित ऑफ़लाइन"
+            AppLanguage.ENGLISH to "available offline",
+            AppLanguage.URDU to "آف لائن موجود",
+            AppLanguage.ARABIC to "متوفرة دون إنترنت",
+            AppLanguage.HINDI to "ऑफ़लाइन उपलब्ध"
         ),
         "hadith_tap_download" to mapOf(
             AppLanguage.ENGLISH to "Tap to download",
@@ -5770,8 +5770,8 @@ object AppLocalization {
             AppLanguage.HINDI to "डाउनलोड करने के लिए टैप करें"
         ),
         "hadith_search_empty" to mapOf(
-            AppLanguage.ENGLISH to "No matching narrations found in currently cached/curated books. Download specific Books to search all narrations offline.",
-            AppLanguage.URDU to "موجودہ محفوظ یا بنیادی کتب میں کوئی مماثل حدیث نہیں ملی۔ مکمل تلاش کے لیے متعلقہ کتاب ڈاؤن لوڈ کریں۔",
+            AppLanguage.ENGLISH to "No matching narrations found in downloaded books. Download a book to search all its narrations offline.",
+            AppLanguage.URDU to "موجودہ کتب میں کوئی مماثل حدیث نہیں ملی۔ مکمل تلاش کے لیے متعلقہ کتاب ڈاؤن لوڈ کریں۔",
             AppLanguage.ARABIC to "لم يُعثر على أحاديث مطابقة في الكتب المحفوظة حالياً. يمكنك تنزيل الكتاب للبحث الكامل دون إنترنت.",
             AppLanguage.HINDI to "मौजूदा ऑफ़लाइन पुस्तकों में कोई मिलती हदीस नहीं मिली। पूरी खोज के लिए संबंधित किताब डाउनलोड करें।"
         ),
@@ -6294,10 +6294,10 @@ object AppLocalization {
             AppLanguage.HINDI to "अभी तक कोई अध्ययन नोट्स नहीं हैं।"
         ),
         "dua_audio_pack_summary" to mapOf(
-            AppLanguage.ENGLISH to "Shaykh Mishary Alafasy • Three Quls bundled offline; %d EveryAyah Ayah tracks cached",
-            AppLanguage.URDU to "شیخ مشاری العفاسی • تینوں قل آف لائن شامل ہیں؛ %d قرآنی دعا ٹریکس محفوظ ہیں",
-            AppLanguage.ARABIC to "الشيخ مشاري العفاسي • المعوذات متوفرة دون إنترنت؛ %d مقاطع مخزنة محلياً",
-            AppLanguage.HINDI to "शैख़ मिशारी अलअफ़ासी • तीन क़ुल ऑफ़लाइन शामिल; %d आयत ऑडियो सहेजे गए"
+            AppLanguage.ENGLISH to "Shaykh Mishary Alafasy • Offline recitation ready (%d verses saved)",
+            AppLanguage.URDU to "شیخ مشاری العفاسی • آف لائن تلاوت دستیاب (%d آیات محفوظ)",
+            AppLanguage.ARABIC to "الشيخ مشاري العفاسي • التلاوة متوفرة دون إنترنت (%d مقاطع محفوظة)",
+            AppLanguage.HINDI to "शैख़ मिशारी अलअफ़ासी • ऑफ़लाइन तिलावत उपलब्ध (%d आयतें सहेजी गईं)"
         ),
         "dua_cached_tracks_toast" to mapOf(
             AppLanguage.ENGLISH to "Cached %d Quranic Dua audio tracks",

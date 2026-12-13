@@ -1569,8 +1569,8 @@ fun TasbeehScreen(
         }
 
         // H. Delete Single History Item Confirmation
-        if (itemToDeleteHistory != null) {
-            val item = itemToDeleteHistory!!
+        val item = itemToDeleteHistory
+        if (item != null) {
             AlertDialog(
                 onDismissRequest = { itemToDeleteHistory = null },
                 title = { Text("Delete History Record?", color = NoorPureBlack) },

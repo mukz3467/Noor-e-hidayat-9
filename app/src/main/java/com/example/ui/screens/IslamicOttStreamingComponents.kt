@@ -1630,7 +1630,7 @@ internal fun OttSeeAllChannelsSheet(
 
             OttSearchBar(
                 query = filter,
-                placeholder = "Filter scholars & verified RSS channels...",
+                placeholder = "Search scholars & channels...",
                 onQueryChange = { filter = it },
                 testTag = "ott_see_all_search_input"
             )
@@ -1664,5 +1664,5 @@ internal fun LectureLanguageGroup.shortBadge(): String = when (this) {
     LectureLanguageGroup.URDU_HINDI -> "UR / HI"
     LectureLanguageGroup.ENGLISH -> "EN"
     LectureLanguageGroup.ARABIC -> "AR"
-    LectureLanguageGroup.UNKNOWN -> "RSS"
+    LectureLanguageGroup.UNKNOWN -> "ALL"
 }

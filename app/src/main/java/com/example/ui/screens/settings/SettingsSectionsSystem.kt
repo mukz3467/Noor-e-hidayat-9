@@ -829,10 +829,10 @@ internal fun PrivacySecuritySectionContent(
         },
         subtitle = loc(
             language,
-            "Local salted SHA-256 PIN protection on launch (Biometric hardware prompt not integrated)",
-            "ایپ کھولنے پر مقامی پن حفاظت (بایومیٹرک شامل نہیں)",
-            "حماية محلية برمز PIN عند الفتح (البصمة غير مفعّلة)",
-            "ऐप खोलने पर स्थानीय पिन सुरक्षा (बायोमेट्रिक शामिल नहीं)"
+            "Protect app launch with a private 4-digit PIN",
+            "ایپ کھولنے کے لیے 4 ہندسوں کا نجی پن کوڈ لگائیں",
+            "حماية فتح التطبيق برمز سري من 4 أرقام",
+            "ऐप खोलने के लिए 4 अंकों का निजी पिन लगाएं"
         ),
         icon = Icons.Default.Lock,
         artworkRes = R.drawable.img_settings_privacy_3d,
@@ -864,8 +864,8 @@ internal fun PrivacySecuritySectionContent(
     )
 
     SettingsActionRow(
-        title = loc(language, "Privacy Policy & Data Transparency", "رازداری کی پالیسی اور ڈیٹا شفافیت", "سياسة الخصوصية وشفافية البيانات", "गोपनीयता नीति और डेटा पारदर्शिता"),
-        subtitle = loc(language, "Inspect what stays offline on device vs online content endpoints", "مکمل وضاحت دیکھیں کہ کون سا ڈیٹا صرف ڈیوائس پر رہتا ہے", "اطلع على ما يُخزّن محلياً وما يتصل بالإنترنت", "जानें कि डिवाइस पर क्या ऑफ़लाइन रहता है"),
+        title = loc(language, "Privacy Policy", "رازداری کی پالیسی", "سياسة الخصوصية", "गोपनीयता नीति"),
+        subtitle = loc(language, "See how your data stays private on your device", "جانیں کہ آپ کا ڈیٹا آپ کے فون پر کیسے محفوظ رہتا ہے", "اطلع على كيفية حماية بياناتك على جهازك", "जानें कि आपका डेटा आपके डिवाइस पर कैसे सुरक्षित रहता है"),
         icon = Icons.Default.PrivacyTip,
         onClick = onOpenPrivacyDialog,
         testTag = "privacy_policy_btn"
@@ -994,12 +994,12 @@ internal fun AboutProvenanceSectionContent(
                     "• नमाज़ के समय: कराची, MWL, इस्ना, उम्म अल-क़ुरा पद्धतियाँ\n" +
                     "• हिजरी कैलेंडर: रुअत-ए-हिलाल, उम्म अल-क़ुरा व खगोलीय गणना\n" +
                     "• लाइव प्रसारण: मक्का क़ुरआन टीवी और मदीना सुन्नाह टीवी"
-                AppLanguage.ENGLISH -> "• Quran Text: Tanzil.net verified Uthmani script & authenticated translations\n" +
-                    "• Tafseer: Ibn Kathir, Al-Jalalayn, Ma'ariful Quran & Al-Quran Cloud / Quran Foundation\n" +
-                    "• Hadith: Sahih al-Bukhari & Sahih Muslim structured local editions\n" +
-                    "• Prayer Times: Karachi, MWL, ISNA, Umm Al-Qura, Dubai, Turkey, Egypt formulas\n" +
-                    "• Hijri Calendar: Regional Ruet-e-Hilal / Umm Al-Qura / Astronomical conventions\n" +
-                    "• Live Broadcasts: Saudi Quran TV (Makkah) & Saudi Sunnah TV (Madinah)"
+                AppLanguage.ENGLISH -> "• Quran Text: Authentic Uthmani script (Tanzil.net) & trusted translations\n" +
+                    "• Tafseer: Ibn Kathir, Al-Jalalayn, Ma'ariful Quran & classical exegesis\n" +
+                    "• Hadith: Sahih al-Bukhari & Sahih Muslim collections\n" +
+                    "• Prayer Times: Karachi, MWL, ISNA, Umm Al-Qura, Dubai, Turkey & Egypt methods\n" +
+                    "• Hijri Calendar: Ruet-e-Hilal, Umm Al-Qura & astronomical calculations\n" +
+                    "• Live Broadcasts: Makkah Quran TV & Madinah Sunnah TV"
             },
             style = if (language == AppLanguage.URDU) {
                 MaterialTheme.typography.bodySmall
@@ -1020,7 +1020,7 @@ internal fun AboutProvenanceSectionContent(
                 cm?.setPrimaryClip(ClipData.newPlainText("Noor-e-Hidayat Diagnostics", diagnostics))
                 Toast.makeText(
                     context,
-                    loc(language, "Diagnostics copied to clipboard", "تفصیلات کاپی ہو گئیں", "تم نسخ معلومات التشخيص", "डायग्नोस्टिक्स कॉपी हो गया"),
+                    loc(language, "App info copied", "ایپ کی تفصیل کاپی ہو گئی", "تم نسخ معلومات التطبيق", "ऐप जानकारी कॉपी हो गई"),
                     Toast.LENGTH_SHORT
                 ).show()
             },
@@ -1032,7 +1032,7 @@ internal fun AboutProvenanceSectionContent(
             Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(modifier = Modifier.width(6.dp))
             Text(
-                text = loc(language, "Copy Diagnostics", "تفصیل کاپی کریں", "نسخ التشخيص", "डायग्नोस्टिक्स कॉपी"),
+                text = loc(language, "Copy App Info", "تفصیل کاپی کریں", "نسخ المعلومات", "जानकारी कॉपी करें"),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -1045,7 +1045,7 @@ internal fun AboutProvenanceSectionContent(
                     spec = com.example.ui.components.ShareCardSpec(
                         artworkRes = R.drawable.img_btn_quran_3d,
                         badgeText = "Noor-e-Hidayat",
-                        title = loc(language, "App Summary & Diagnostics", "ایپ کی تفصیلات", "ملخص التطبيق", "ऐप विवरण"),
+                        title = loc(language, "App Information", "ایپ کی تفصیلات", "معلومات التطبيق", "ऐप विवरण"),
                         sections = listOf(
                             com.example.ui.components.ShareCardSection(
                                 body = diagnostics,

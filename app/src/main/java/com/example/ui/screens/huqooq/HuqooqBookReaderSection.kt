@@ -172,6 +172,7 @@ fun HuqooqBookReaderContent(
     onOpenRelatedTopic: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    if (book.pages.isEmpty()) return
     val totalPages = book.pages.size.coerceAtLeast(1)
     var currentPageNum by remember(book.topicId) {
         mutableIntStateOf((pageProgress?.lastReadPage ?: 1).coerceIn(1, totalPages))

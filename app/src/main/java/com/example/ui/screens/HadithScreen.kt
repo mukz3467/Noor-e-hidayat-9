@@ -1482,7 +1482,7 @@ private fun EditionManifestDialog(
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                         modifier = Modifier.defaultMinSize(minWidth = 1.dp, minHeight = 34.dp)
                     ) {
-                        Text("Hadith API", style = MaterialTheme.typography.labelMedium, maxLines = 1, softWrap = false)
+                        Text("Source Archive", style = MaterialTheme.typography.labelMedium, maxLines = 1, softWrap = false)
                     }
                 }
             }

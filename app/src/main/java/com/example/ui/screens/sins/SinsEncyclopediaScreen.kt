@@ -107,9 +107,9 @@ fun SinsEncyclopediaScreen(
                     .fillMaxSize()
                     .padding(innerPadding)
             ) {
+                val activeId = selectedSinId
                 when {
-                    selectedSinId != null -> {
-                        val activeId = selectedSinId!!
+                    activeId != null -> {
                         SinDetailView(
                             sinId = activeId,
                             language = language,

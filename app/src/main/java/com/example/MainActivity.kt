@@ -21,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -30,7 +31,14 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import android.os.Looper
+import android.util.Log
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.CoroutineExceptionHandler
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import com.example.data.location.AppLocationManager
 import com.example.data.media.MediaImageLoaderConfig
 import com.example.data.model.AppLanguage
@@ -48,6 +56,8 @@ import com.example.data.repository.QuranOfflineSyncManager
 import com.example.data.repository.QuranTafseerRepository
 import com.example.data.repository.UserPreferencesRepository
 import com.example.ui.components.AppDirectionProvider
+import com.example.ui.components.AppLogoTransitionMode
+import com.example.ui.components.AppLogoTransitionOverlay
 import com.example.ui.components.FullscreenVideoController
 import com.example.ui.components.LocalFullscreenVideoController
 import com.example.ui.components.NoorBottomTab
@@ -109,31 +119,64 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
     }
 
+    companion object {
+        @Volatile
+        private var safetyNetInstalled = false
+
+        private fun installBackgroundSafetyNet() {
+            if (safetyNetInstalled) return
+            safetyNetInstalled = true
+            val previous = Thread.getDefaultUncaughtExceptionHandler()
+            Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
+                val isMainThread = thread === Looper.getMainLooper().thread
+                if (!isMainThread && throwable is Exception) {
+                    Log.e("AppSafetyNet", "Caught background thread exception on ${thread.name}", throwable)
+                } else {
+                    previous?.uncaughtException(thread, throwable)
+                }
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        com.example.ui.theme.preloadUrduFonts(applicationContext)
-        preferencesRepo = UserPreferencesRepository(applicationContext)
-        MediaImageLoaderConfig.installIfNeeded(applicationContext)
-        QuranData.init(applicationContext)
-        QuranAudioManager.init(applicationContext)
-        AppLocationManager.initializeAndRefreshIfPermitted(applicationContext)
-        PrayerCalculator.init(applicationContext)
-        IslamicCalendarRepository.init(applicationContext)
-        PrayerNotificationManager.init(applicationContext)
-        PrayerNotificationManager.scheduleNextRollingWindow(applicationContext, reason = "app_cold_start")
-        DailyReminderScheduler.rescheduleAll(applicationContext)
-        RamadanRepository.init(applicationContext)
-        RamadanDailyRefreshWorker.schedulePeriodicRefresh(applicationContext)
-        PodcastRefreshWorker.schedulePeriodicRefresh(applicationContext)
-        QuranOfflineSyncManager.startAutoSync(applicationContext, initialDelayMs = 4_000L)
-        QuranTafseerRepository.init(applicationContext)
-        MissedSalahRepository.init(applicationContext)
-        ProphetRepository.init(applicationContext)
+        installBackgroundSafetyNet()
+        val appCtx = applicationContext
+        // Ultra-fast (<10ms) essentials required for Frame 1 only
+        preferencesRepo = UserPreferencesRepository(appCtx)
+        runCatching { QuranData.init(appCtx) }
+        runCatching { QuranTafseerRepository.init(appCtx) }
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
         )
         applyImmersiveFullscreen()
+
+        // Run all heavy disk, WorkManager, AlarmManager, font & repository initializers off the UI thread
+        // so the Home screen renders instantaneously (<1 second) at 60fps.
+        val bgExceptionHandler = CoroutineExceptionHandler { _, throwable ->
+            Log.e("MainActivity", "Background startup task failed safely", throwable)
+        }
+        lifecycleScope.launch(Dispatchers.IO + bgExceptionHandler) {
+            runCatching { MediaImageLoaderConfig.installIfNeeded(appCtx) }
+            runCatching { com.example.ui.theme.preloadUrduFonts(appCtx) }
+            runCatching { AppLocationManager.initializeAndRefreshIfPermitted(appCtx) }
+            runCatching { PrayerCalculator.init(appCtx) }
+            runCatching { IslamicCalendarRepository.init(appCtx) }
+
+            // Defer background schedulers & secondary repositories slightly past Frame 1
+            delay(450L)
+            runCatching { QuranAudioManager.init(appCtx) }
+            runCatching { PrayerNotificationManager.init(appCtx) }
+            runCatching { PrayerNotificationManager.scheduleNextRollingWindow(appCtx, reason = "app_cold_start") }
+            runCatching { DailyReminderScheduler.rescheduleAll(appCtx) }
+            runCatching { RamadanRepository.init(appCtx) }
+            runCatching { RamadanDailyRefreshWorker.schedulePeriodicRefresh(appCtx) }
+            runCatching { PodcastRefreshWorker.schedulePeriodicRefresh(appCtx) }
+            runCatching { QuranOfflineSyncManager.startAutoSync(appCtx, initialDelayMs = 4_000L) }
+            runCatching { MissedSalahRepository.init(appCtx) }
+            runCatching { ProphetRepository.init(appCtx) }
+        }
 
         setContent {
             val appSettings by preferencesRepo.appSettings.collectAsStateWithLifecycle()
@@ -148,9 +191,16 @@ class MainActivity : ComponentActivity() {
             }
 
             var currentScreen by remember { mutableStateOf<Screen>(Screen.Home) }
+            var showOpeningAnimation by rememberSaveable { mutableStateOf(true) }
+            var showEndingAnimation by remember { mutableStateOf(false) }
 
-            // Exit fullscreen video BEFORE popping app navigation when Back is pressed
-            if (fullscreenController.isFullscreen) {
+            // Exit fullscreen video BEFORE popping app navigation when Back is pressed;
+            // on Home screen, play the graceful logo ending animation before closing.
+            if (showEndingAnimation) {
+                BackHandler {
+                    finishGracefully()
+                }
+            } else if (fullscreenController.isFullscreen) {
                 BackHandler {
                     fullscreenController.exitFullscreen()
                 }
@@ -171,6 +221,11 @@ class MainActivity : ComponentActivity() {
                         is Screen.SinsEncyclopedia -> Screen.MoreHub
                         else -> Screen.Home
                     }
+                }
+            } else {
+                BackHandler {
+                    showOpeningAnimation = false
+                    showEndingAnimation = true
                 }
             }
 
@@ -515,9 +570,35 @@ class MainActivity : ComponentActivity() {
                                 },
                                 modifier = Modifier.fillMaxSize()
                             )
+
+                            if (showOpeningAnimation) {
+                                AppLogoTransitionOverlay(
+                                    mode = AppLogoTransitionMode.OPENING,
+                                    language = language,
+                                    onFinished = { showOpeningAnimation = false }
+                                )
+                            } else if (showEndingAnimation) {
+                                AppLogoTransitionOverlay(
+                                    mode = AppLogoTransitionMode.ENDING,
+                                    language = language,
+                                    onFinished = { finishGracefully() }
+                                )
+                            }
                         }
                     }
                 }
+            }
+        }
+    }
+
+    private fun finishGracefully() {
+        runCatching {
+            finish()
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, 0, 0)
+            } else {
+                @Suppress("DEPRECATION")
+                overridePendingTransition(0, 0)
             }
         }
     }

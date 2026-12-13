@@ -23,10 +23,16 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.vector.ImageVector
+import android.graphics.Bitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import coil.compose.AsyncImage
+import coil.request.ImageRequest
+import coil.size.Precision
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -88,9 +94,11 @@ fun HomeScreen(
 ) {
     val context = LocalContext.current
     LaunchedEffect(Unit) {
-        AppLocationManager.initializeAndRefreshIfPermitted(context)
-        PrayerCalculator.init(context)
-        IslamicCalendarRepository.init(context)
+        withContext(Dispatchers.IO) {
+            AppLocationManager.initializeAndRefreshIfPermitted(context)
+            PrayerCalculator.init(context)
+            IslamicCalendarRepository.init(context)
+        }
     }
 
     val userLocation by AppLocationManager.currentLocation.collectAsState()
@@ -208,8 +216,17 @@ fun HomeScreen(
                             .height(videoHeight)
                             .background(NoorWarmPearl)
                     ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.img_kaaba_header),
+                        val posterRequest = remember(context) {
+                            ImageRequest.Builder(context)
+                                .data(R.drawable.img_kaaba_header)
+                                .size(960, 640)
+                                .precision(Precision.INEXACT)
+                                .bitmapConfig(Bitmap.Config.RGB_565)
+                                .crossfade(false)
+                                .build()
+                        }
+                        AsyncImage(
+                            model = posterRequest,
                             contentDescription = "Holy Kaaba, Makkah",
                             contentScale = ContentScale.Crop,
                             modifier = Modifier

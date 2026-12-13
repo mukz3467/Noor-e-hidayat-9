@@ -74,8 +74,9 @@ fun ShifaRuqyahScreen(
         bookmarkedIds,
         onlineRefreshVersion
     ) {
-        if (selectedCategory == ShifaCategory.TREATMENT_INDEX && selectedTopic != null && searchQuery.isBlank()) {
-            val base = selectedTopic!!.matchedItemIds.mapNotNull { id ->
+        val topic = selectedTopic
+        if (selectedCategory == ShifaCategory.TREATMENT_INDEX && topic != null && searchQuery.isBlank()) {
+            val base = topic.matchedItemIds.mapNotNull { id ->
                 ShifaRuqyahRepository.allItems.firstOrNull { it.id == id }
             }
             val filtered = when (savedFilter) {
@@ -108,8 +109,9 @@ fun ShifaRuqyahScreen(
 
     val listState = rememberLazyListState()
     val activeAudioBanner = managerAudioError ?: audioNotice
-    val activeTopics = if (selectedTopic != null) {
-        listOf(selectedTopic!!)
+    val currentTopic = selectedTopic
+    val activeTopics = if (currentTopic != null) {
+        listOf(currentTopic)
     } else if (searchQuery.isNotBlank()) {
         matchingTopics
     } else {

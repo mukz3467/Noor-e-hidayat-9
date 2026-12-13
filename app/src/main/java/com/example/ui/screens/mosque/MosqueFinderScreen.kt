@@ -22,7 +22,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -30,6 +34,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.DirectionsWalk
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.LocationDisabled
 import androidx.compose.material.icons.filled.LocationOff
@@ -41,9 +46,11 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -62,6 +69,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -90,29 +98,33 @@ import com.example.data.mosque.MosqueGoogleMapsHelper
 import com.example.data.mosque.MosqueLocationFix
 import com.example.data.mosque.MosqueLocationProvider
 import com.example.data.mosque.MosqueLocationStatus
+import com.example.data.mosque.MosqueRouteResult
+import com.example.data.mosque.NearbyMosque
+import com.example.data.mosque.NearbyMosqueRepository
 import com.example.localization.AppLocalization
-import com.example.ui.components.Feature3DEmeraldBase
 import com.example.ui.components.Feature3DGoldAccent
 import com.example.ui.components.Feature3DGoldBorder
 import com.example.ui.components.Feature3DThumbnail
 import com.example.ui.screens.QiblaScreen
+import com.example.ui.theme.NoorChampagneGold
+import com.example.ui.theme.NoorChampagneGoldBright
 import com.example.ui.theme.NoorIslamicGreen
-import com.example.ui.theme.NoorMidnightBlue
-import com.example.ui.theme.NoorMidnightBlueDeep
-import com.example.ui.theme.NoorRoyalTeal
-import com.example.ui.theme.NoorSlateBlue
-import com.example.ui.theme.NoorTextOnDark
+import com.example.ui.theme.NoorPureBlack
+import com.example.ui.theme.NoorWarmPearl
+import com.example.ui.theme.NoorWarmPearlCanvas
+import com.example.ui.theme.NoorWarmPearlElevated
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.util.Locale
 
-private val SearchDarkGlass = com.example.ui.theme.NoorWarmPearl.copy(alpha = 0.96f)
+private val SearchSurfacePearl = NoorWarmPearl.copy(alpha = 0.96f)
 
 /**
  * Mosque & Qibla Finder screen.
  *
- * - Tab 0: Mosque Finder with **Google Maps embedded directly inside the app**, complete with
- *   an in-app search bar, quick filters, and real GPS nearby mosque discovery (never leaves the app).
+ * - Tab 0: Dedicated **Mosque-Only Finder** powered by OpenStreetMap Overpass API
+ *   (`amenity=place_of_worship` + `religion=muslim` / `building=mosque`), interactive
+ *   Mosque-Only Leaflet map, sorted nearby mosque list with exact distances & in-app walking routes.
  * - Tab 1: Embedded sensor-free Qibla Finder ([QiblaScreen]).
  */
 @Composable
@@ -125,14 +137,14 @@ fun MosqueFinderScreen(
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
     val scope = rememberCoroutineScope()
+    val listState = rememberLazyListState()
 
     var activeSectionTab by remember { mutableIntStateOf(0) } // 0 = Mosque Finder, 1 = Qibla Finder
     var searchQuery by remember { mutableStateOf("") }
+    var jamiOnlyFilter by remember { mutableStateOf(false) }
     var permissionDeniedByUser by remember { mutableStateOf(false) }
     var lastFix by remember { mutableStateOf<MosqueLocationFix?>(null) }
     var isOffline by remember { mutableStateOf(!MosqueGoogleMapsHelper.isInternetAvailable(context)) }
-    var mapLoadError by remember { mutableStateOf(false) }
-    var currentMapUrl by remember { mutableStateOf(MosqueGoogleMapsHelper.buildGeneralMosquesUrl()) }
     var locationStatus by remember {
         mutableStateOf(
             MosqueLocationProvider.inspectCurrentStatus(
@@ -143,22 +155,73 @@ fun MosqueFinderScreen(
         )
     }
 
-    val mapController = remember { EmbeddedGoogleMapsController() }
-    var activeLocateJob by remember { mutableStateOf<Job?>(null) }
+    var mapCenterLat by remember { mutableStateOf<Double?>(null) }
+    var mapCenterLon by remember { mutableStateOf<Double?>(null) }
+    var activeAreaLabel by remember { mutableStateOf<String?>(null) }
+    var allMosques by remember { mutableStateOf<List<NearbyMosque>>(emptyList()) }
+    var selectedMosqueId by remember { mutableStateOf<String?>(null) }
+    var activeRoute by remember { mutableStateOf<MosqueRouteResult?>(null) }
+    var isLoadingMosques by remember { mutableStateOf(false) }
+    var isLoadingRoute by remember { mutableStateOf(false) }
+    var mosqueErrorMsg by remember { mutableStateOf<String?>(null) }
+    var mapReloadToken by remember { mutableIntStateOf(0) }
 
-    val loadMapUrlInApp: (String) -> Unit = { url ->
-        val online = MosqueGoogleMapsHelper.isInternetAvailable(context)
-        isOffline = !online
-        if (online) {
-            mapLoadError = false
-            currentMapUrl = url
-            mapController.loadUrl(url)
+    var activeLocateJob by remember { mutableStateOf<Job?>(null) }
+    var activeSearchJob by remember { mutableStateOf<Job?>(null) }
+    var activeRouteJob by remember { mutableStateOf<Job?>(null) }
+
+    val displayedMosques = remember(allMosques, jamiOnlyFilter) {
+        if (!jamiOnlyFilter) {
+            allMosques
         } else {
-            locationStatus = MosqueLocationStatus.Offline
+            val jamiList = allMosques.filter { it.isJamiMasjid }
+            jamiList.ifEmpty { allMosques }
         }
     }
 
-    val fetchGpsAndLoadOnMap: (String?) -> Unit = { optionalTerm ->
+    val loadNearbyMosquesForCoords: (Double, Double, String?, Int) -> Unit = { lat, lon, label, radius ->
+        activeSearchJob?.cancel()
+        activeRouteJob?.cancel()
+        activeRoute = null
+        selectedMosqueId = null
+        val online = MosqueGoogleMapsHelper.isInternetAvailable(context)
+        isOffline = !online
+        if (!online) {
+            locationStatus = MosqueLocationStatus.Offline
+        } else {
+            mapCenterLat = lat
+            mapCenterLon = lon
+            activeAreaLabel = label
+            activeSearchJob = scope.launch {
+                isLoadingMosques = true
+                mosqueErrorMsg = null
+                try {
+                    val result = kotlinx.coroutines.withTimeoutOrNull(10_500L) {
+                        NearbyMosqueRepository.fetchNearbyMosques(
+                            latitude = lat,
+                            longitude = lon,
+                            initialRadiusMeters = radius,
+                            areaLabel = label
+                        )
+                    }
+                    if (result != null) {
+                        allMosques = result.mosques
+                        mosqueErrorMsg = result.errorMessage
+                        if (result.mosques.isNotEmpty()) {
+                            selectedMosqueId = result.mosques.first().id
+                        }
+                    } else {
+                        allMosques = emptyList()
+                        mosqueErrorMsg = MosqueStrings.noMosquesFoundBody(language)
+                    }
+                } finally {
+                    isLoadingMosques = false
+                }
+            }
+        }
+    }
+
+    val fetchGpsAndLoadMosques: (Boolean) -> Unit = { onlyJami ->
         activeLocateJob?.cancel()
         val online = MosqueGoogleMapsHelper.isInternetAvailable(context)
         isOffline = !online
@@ -178,19 +241,13 @@ fun MosqueFinderScreen(
                 locationStatus = result
                 if (result is MosqueLocationStatus.FixAvailable) {
                     lastFix = result.fix
-                    val url = if (optionalTerm.isNullOrBlank()) {
-                        MosqueGoogleMapsHelper.buildNearbyMosquesUrl(
-                            result.fix.latitude,
-                            result.fix.longitude
-                        ) ?: MosqueGoogleMapsHelper.buildGeneralMosquesUrl()
-                    } else {
-                        MosqueGoogleMapsHelper.buildTermNearCoordinatesUrl(
-                            term = optionalTerm,
-                            latitude = result.fix.latitude,
-                            longitude = result.fix.longitude
-                        )
-                    }
-                    loadMapUrlInApp(url)
+                    jamiOnlyFilter = onlyJami
+                    loadNearbyMosquesForCoords(
+                        result.fix.latitude,
+                        result.fix.longitude,
+                        null,
+                        if (onlyJami) 10_000 else 5_000
+                    )
                 }
             }
         }
@@ -204,14 +261,14 @@ fun MosqueFinderScreen(
             MosqueLocationProvider.hasAnyLocationPermission(context)
         if (granted) {
             permissionDeniedByUser = false
-            fetchGpsAndLoadOnMap(null)
+            fetchGpsAndLoadMosques(jamiOnlyFilter)
         } else {
             permissionDeniedByUser = true
             locationStatus = MosqueLocationStatus.PermissionRequired(wasDenied = true)
         }
     }
 
-    val requestNearbyGpsWithPermission: (String?) -> Unit = { optionalTerm ->
+    val requestNearbyGpsWithPermission: (Boolean) -> Unit = { onlyJami ->
         keyboardController?.hide()
         focusManager.clearFocus()
         val online = MosqueGoogleMapsHelper.isInternetAvailable(context)
@@ -232,22 +289,84 @@ fun MosqueFinderScreen(
         } else if (!MosqueLocationProvider.isLocationServiceEnabled(context)) {
             locationStatus = MosqueLocationStatus.GpsDisabled
         } else {
-            fetchGpsAndLoadOnMap(optionalTerm)
+            fetchGpsAndLoadMosques(onlyJami)
         }
     }
 
     val submitSearchQuery: () -> Unit = {
         keyboardController?.hide()
         focusManager.clearFocus()
-        val url = MosqueGoogleMapsHelper.buildSearchMosquesUrl(
-            rawQuery = searchQuery,
-            latitude = lastFix?.latitude,
-            longitude = lastFix?.longitude
-        )
-        loadMapUrlInApp(url)
+        val online = MosqueGoogleMapsHelper.isInternetAvailable(context)
+        isOffline = !online
+        if (!online) {
+            locationStatus = MosqueLocationStatus.Offline
+        } else {
+            val cleaned = searchQuery.trim()
+            if (cleaned.isBlank()) {
+                jamiOnlyFilter = false
+                requestNearbyGpsWithPermission(false)
+            } else {
+                activeSearchJob?.cancel()
+                activeRouteJob?.cancel()
+                activeRoute = null
+                selectedMosqueId = null
+                jamiOnlyFilter = false
+                activeSearchJob = scope.launch {
+                    isLoadingMosques = true
+                    mosqueErrorMsg = null
+                    try {
+                        val result = kotlinx.coroutines.withTimeoutOrNull(11_500L) {
+                            NearbyMosqueRepository.searchMosquesByText(
+                                rawQuery = cleaned,
+                                referenceLat = lastFix?.latitude,
+                                referenceLon = lastFix?.longitude
+                            )
+                        }
+                        if (result != null) {
+                            if (MosqueGoogleMapsHelper.isValidCoordinates(result.centerLatitude, result.centerLongitude) &&
+                                !(result.centerLatitude == 0.0 && result.centerLongitude == 0.0)
+                            ) {
+                                mapCenterLat = result.centerLatitude
+                                mapCenterLon = result.centerLongitude
+                            }
+                            activeAreaLabel = result.areaLabel
+                            allMosques = result.mosques
+                            mosqueErrorMsg = result.errorMessage
+                            if (result.mosques.isNotEmpty()) {
+                                selectedMosqueId = result.mosques.first().id
+                            }
+                        } else {
+                            allMosques = emptyList()
+                            mosqueErrorMsg = MosqueStrings.noMosquesFoundBody(language)
+                        }
+                    } finally {
+                        isLoadingMosques = false
+                    }
+                }
+            }
+        }
     }
 
-    // Automatically acquire one-shot GPS on first open when permission + GPS + internet are ready
+    val requestRouteToMosque: (NearbyMosque) -> Unit = { mosque ->
+        selectedMosqueId = mosque.id
+        val originLat = lastFix?.latitude ?: mapCenterLat
+        val originLon = lastFix?.longitude ?: mapCenterLon
+        if (originLat != null && originLon != null) {
+            activeRouteJob?.cancel()
+            activeRouteJob = scope.launch {
+                isLoadingRoute = true
+                activeRoute = NearbyMosqueRepository.fetchWalkingRoute(
+                    fromLat = originLat,
+                    fromLon = originLon,
+                    toLat = mosque.latitude,
+                    toLon = mosque.longitude
+                )
+                isLoadingRoute = false
+            }
+        }
+    }
+
+    // Automatically acquire one-shot GPS + fetch verified nearby mosques when permission & GPS are ready
     LaunchedEffect(Unit) {
         val online = MosqueGoogleMapsHelper.isInternetAvailable(context)
         isOffline = !online
@@ -255,20 +374,16 @@ fun MosqueFinderScreen(
             MosqueLocationProvider.hasAnyLocationPermission(context) &&
             MosqueLocationProvider.isLocationServiceEnabled(context)
         ) {
-            fetchGpsAndLoadOnMap(null)
+            fetchGpsAndLoadMosques(false)
         }
     }
 
-    // Cleanly handle Back: Qibla tab -> Mosque tab; embedded map history -> step back before exiting
-    BackHandler(enabled = activeSectionTab == 1 || mapController.canGoBack) {
-        if (activeSectionTab == 1) {
-            activeSectionTab = 0
-        } else if (!mapController.goBack()) {
-            onBack()
-        }
+    // Cleanly handle Back: Qibla tab -> Mosque tab
+    BackHandler(enabled = activeSectionTab == 1) {
+        activeSectionTab = 0
     }
 
-    // Re-check status on resume and cancel one-shot GPS when leaving screen
+    // Re-check status on resume and cancel background jobs when leaving screen
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
@@ -281,34 +396,42 @@ fun MosqueFinderScreen(
                     locationStatus is MosqueLocationStatus.GpsDisabled ||
                     locationStatus is MosqueLocationStatus.Offline
                 ) {
-                    locationStatus = MosqueLocationProvider.inspectCurrentStatus(
+                    val refreshed = MosqueLocationProvider.inspectCurrentStatus(
                         context = context,
                         wasDeniedByUser = permissionDeniedByUser,
                         lastFix = lastFix
                     )
+                    locationStatus = refreshed
+                    if (refreshed is MosqueLocationStatus.IdleReady && allMosques.isEmpty()) {
+                        fetchGpsAndLoadMosques(jamiOnlyFilter)
+                    }
                 }
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
             activeLocateJob?.cancel()
+            activeSearchJob?.cancel()
+            activeRouteJob?.cancel()
             lifecycleOwner.lifecycle.removeObserver(observer)
         }
     }
 
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = NoorWarmPearlCanvas,
         topBar = {
             MosqueHeaderWithSearchBar(
                 language = language,
                 activeSectionTab = activeSectionTab,
                 searchQuery = searchQuery,
-                isLocating = locationStatus is MosqueLocationStatus.Locating,
+                jamiOnlyFilter = jamiOnlyFilter,
+                isLocating = locationStatus is MosqueLocationStatus.Locating || isLoadingMosques,
                 lastFix = lastFix,
+                mosqueCount = displayedMosques.size,
                 onBack = {
                     if (activeSectionTab == 1) {
                         activeSectionTab = 0
-                    } else if (!mapController.goBack()) {
+                    } else {
                         onBack()
                     }
                 },
@@ -318,34 +441,34 @@ fun MosqueFinderScreen(
                 onClearSearch = { searchQuery = "" },
                 onNearbyMosquesClick = {
                     searchQuery = ""
-                    requestNearbyGpsWithPermission(null)
+                    jamiOnlyFilter = false
+                    requestNearbyGpsWithPermission(false)
                 },
                 onJamiMasjidClick = {
-                    searchQuery = MosqueStrings.chipJamiMasjid(language)
+                    val nextJami = !jamiOnlyFilter
+                    jamiOnlyFilter = nextJami
                     val fix = lastFix
-                    if (fix != null) {
-                        loadMapUrlInApp(
-                            MosqueGoogleMapsHelper.buildTermNearCoordinatesUrl(
-                                term = "Jami Masjid",
-                                latitude = fix.latitude,
-                                longitude = fix.longitude
-                            )
-                        )
-                    } else if (MosqueLocationProvider.hasAnyLocationPermission(context) &&
+                    if (nextJami && fix != null && allMosques.none { it.isJamiMasjid }) {
+                        loadNearbyMosquesForCoords(fix.latitude, fix.longitude, null, 15_000)
+                    } else if (fix == null && MosqueLocationProvider.hasAnyLocationPermission(context) &&
                         MosqueLocationProvider.isLocationServiceEnabled(context)
                     ) {
-                        fetchGpsAndLoadOnMap("Jami Masjid")
-                    } else {
-                        loadMapUrlInApp(MosqueGoogleMapsHelper.buildTermNearCoordinatesUrl("Jami Masjid", null, null))
+                        fetchGpsAndLoadMosques(nextJami)
                     }
                 },
-                onMyGpsClick = { requestNearbyGpsWithPermission(null) },
+                onMyGpsClick = { requestNearbyGpsWithPermission(jamiOnlyFilter) },
                 onReloadClick = {
                     val online = MosqueGoogleMapsHelper.isInternetAvailable(context)
                     isOffline = !online
                     if (online) {
-                        mapLoadError = false
-                        mapController.reload()
+                        mapReloadToken += 1
+                        val cLat = mapCenterLat ?: lastFix?.latitude
+                        val cLon = mapCenterLon ?: lastFix?.longitude
+                        if (cLat != null && cLon != null) {
+                            loadNearbyMosquesForCoords(cLat, cLon, activeAreaLabel, if (jamiOnlyFilter) 10_000 else 5_000)
+                        } else {
+                            requestNearbyGpsWithPermission(jamiOnlyFilter)
+                        }
                     }
                 }
             )
@@ -369,8 +492,9 @@ fun MosqueFinderScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
+                    .background(NoorWarmPearlCanvas)
             ) {
-                // Compact contextual GPS / Permission status bar (non-blocking — map stays visible below)
+                // Compact contextual GPS / Permission status bar
                 CompactLocationStatusBanner(
                     language = language,
                     status = locationStatus,
@@ -384,50 +508,427 @@ fun MosqueFinderScreen(
                     },
                     onOpenAppSettings = { MosqueGoogleMapsHelper.openAppSettings(context) },
                     onOpenLocationSettings = { MosqueGoogleMapsHelper.openLocationSettings(context) },
-                    onRetryGps = { requestNearbyGpsWithPermission(null) }
+                    onRetryGps = { requestNearbyGpsWithPermission(jamiOnlyFilter) }
                 )
 
-                // Full-screen embedded Google Maps WebView (or clean offline/retry state)
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                ) {
-                    if (isOffline || mapLoadError) {
-                        OfflineMapState(
+                if (isOffline) {
+                    OfflineMapState(
+                        language = language,
+                        onRetry = {
+                            val online = MosqueGoogleMapsHelper.isInternetAvailable(context)
+                            isOffline = !online
+                            if (online) {
+                                mapReloadToken += 1
+                                if (MosqueLocationProvider.hasAnyLocationPermission(context) &&
+                                    MosqueLocationProvider.isLocationServiceEnabled(context)
+                                ) {
+                                    fetchGpsAndLoadMosques(jamiOnlyFilter)
+                                }
+                            }
+                        },
+                        modifier = Modifier.fillMaxSize()
+                    )
+                } else {
+                    // Top Half: Interactive Mosque-Only Map (ZERO non-mosque clutter)
+                    Box(
+                        modifier = Modifier
+                            .weight(0.52f)
+                            .fillMaxWidth()
+                    ) {
+                        MosqueOnlyMapWebView(
+                            centerLatitude = mapCenterLat ?: lastFix?.latitude,
+                            centerLongitude = mapCenterLon ?: lastFix?.longitude,
+                            userLatitude = lastFix?.latitude,
+                            userLongitude = lastFix?.longitude,
+                            mosques = displayedMosques,
+                            selectedMosqueId = selectedMosqueId,
+                            routePoints = activeRoute?.points.orEmpty(),
                             language = language,
-                            onRetry = {
-                                val online = MosqueGoogleMapsHelper.isInternetAvailable(context)
-                                isOffline = !online
-                                if (online) {
-                                    mapLoadError = false
-                                    if (lastFix == null &&
-                                        MosqueLocationProvider.hasAnyLocationPermission(context) &&
-                                        MosqueLocationProvider.isLocationServiceEnabled(context)
-                                    ) {
-                                        fetchGpsAndLoadOnMap(null)
+                            isLoadingMosques = isLoadingMosques,
+                            reloadToken = mapReloadToken,
+                            onSelectMosque = { clickedId ->
+                                selectedMosqueId = clickedId
+                                val idx = displayedMosques.indexOfFirst { it.id == clickedId }
+                                if (idx >= 0) {
+                                    scope.launch { listState.animateScrollToItem(idx) }
+                                }
+                            },
+                            modifier = Modifier.fillMaxSize()
+                        )
+
+                        // Floating Mosque-Only Count Pill
+                        if (displayedMosques.isNotEmpty() || isLoadingMosques) {
+                            Surface(
+                                shape = RoundedCornerShape(16.dp),
+                                color = NoorWarmPearl.copy(alpha = 0.94f),
+                                border = BorderStroke(1.dp, NoorChampagneGold),
+                                shadowElevation = 4.dp,
+                                modifier = Modifier
+                                    .align(Alignment.TopEnd)
+                                    .padding(8.dp)
+                                    .testTag("mosque_count_badge")
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Mosque,
+                                        contentDescription = null,
+                                        tint = NoorIslamicGreen,
+                                        modifier = Modifier.size(15.dp)
+                                    )
+                                    Text(
+                                        text = if (isLoadingMosques) {
+                                            MosqueStrings.searchingMosques(language)
+                                        } else {
+                                            MosqueStrings.mosquesFoundCount(language, displayedMosques.size)
+                                        },
+                                        style = MaterialTheme.typography.labelMedium.copy(
+                                            fontWeight = FontWeight.Bold,
+                                            fontSize = 11.5.sp
+                                        ),
+                                        color = NoorPureBlack
+                                    )
+                                }
+                            }
+                        }
+
+                        // Active Walking Route Summary Pill
+                        activeRoute?.let { route ->
+                            Surface(
+                                shape = RoundedCornerShape(16.dp),
+                                color = NoorChampagneGoldBright.copy(alpha = 0.96f),
+                                border = BorderStroke(1.2.dp, NoorIslamicGreen),
+                                shadowElevation = 4.dp,
+                                modifier = Modifier
+                                    .align(Alignment.BottomStart)
+                                    .padding(8.dp)
+                                    .testTag("mosque_active_route_pill")
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    modifier = Modifier.padding(start = 10.dp, end = 4.dp, top = 4.dp, bottom = 4.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.DirectionsWalk,
+                                        contentDescription = null,
+                                        tint = NoorPureBlack,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                    val distLabel = if (route.distanceMeters < 1000.0) {
+                                        "${route.distanceMeters.toInt()} m"
                                     } else {
-                                        loadMapUrlInApp(currentMapUrl)
+                                        String.format(Locale.US, "%.1f km", route.distanceMeters / 1000.0)
+                                    }
+                                    Text(
+                                        text = "$distLabel • ${MosqueStrings.walkMinutesLabel(language, route.durationMinutes)}",
+                                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                        color = NoorPureBlack
+                                    )
+                                    IconButton(
+                                        onClick = { activeRoute = null },
+                                        modifier = Modifier.size(28.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Clear,
+                                            contentDescription = MosqueStrings.clearSearchCd(language),
+                                            tint = NoorPureBlack,
+                                            modifier = Modifier.size(16.dp)
+                                        )
                                     }
                                 }
-                            },
-                            modifier = Modifier.fillMaxSize()
-                        )
-                    } else {
-                        EmbeddedGoogleMapsWebView(
-                            initialUrl = currentMapUrl,
-                            controller = mapController,
-                            onMapError = {
-                                if (!MosqueGoogleMapsHelper.isInternetAvailable(context)) {
-                                    isOffline = true
-                                } else {
-                                    mapLoadError = true
+                            }
+                        }
+                    }
+
+                    HorizontalDivider(thickness = 1.4.dp, color = NoorChampagneGold)
+
+                    // Bottom Half: Exact Verified Nearby Mosques List (Sorted Nearest-First)
+                    Box(
+                        modifier = Modifier
+                            .weight(0.48f)
+                            .fillMaxWidth()
+                            .background(NoorWarmPearlCanvas)
+                    ) {
+                        when {
+                            isLoadingMosques && displayedMosques.isEmpty() -> {
+                                Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.Center,
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .padding(16.dp)
+                                        .testTag("mosque_list_loading")
+                                ) {
+                                    CircularProgressIndicator(
+                                        color = NoorIslamicGreen,
+                                        strokeWidth = 3.dp,
+                                        modifier = Modifier.size(30.dp)
+                                    )
+                                    Spacer(modifier = Modifier.height(10.dp))
+                                    Text(
+                                        text = MosqueStrings.searchingMosques(language),
+                                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                                        color = NoorPureBlack,
+                                        textAlign = TextAlign.Center
+                                    )
                                 }
-                            },
-                            onMapLoaded = { mapLoadError = false },
-                            modifier = Modifier.fillMaxSize()
+                            }
+
+                            displayedMosques.isEmpty() -> {
+                                Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.Center,
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .padding(horizontal = 16.dp, vertical = 12.dp)
+                                        .testTag("mosque_list_empty")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Mosque,
+                                        contentDescription = null,
+                                        tint = NoorIslamicGreen,
+                                        modifier = Modifier.size(32.dp)
+                                    )
+                                    Spacer(modifier = Modifier.height(6.dp))
+                                    Text(
+                                        text = MosqueStrings.noMosquesFoundTitle(language),
+                                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                        color = NoorPureBlack,
+                                        textAlign = TextAlign.Center
+                                    )
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        text = mosqueErrorMsg ?: MosqueStrings.noMosquesFoundBody(language),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = NoorPureBlack,
+                                        textAlign = TextAlign.Center
+                                    )
+                                    Spacer(modifier = Modifier.height(10.dp))
+                                    Button(
+                                        onClick = { requestNearbyGpsWithPermission(jamiOnlyFilter) },
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = NoorChampagneGold,
+                                            contentColor = NoorPureBlack
+                                        ),
+                                        border = BorderStroke(1.dp, NoorIslamicGreen),
+                                        shape = RoundedCornerShape(14.dp),
+                                        modifier = Modifier.defaultMinSize(minHeight = 48.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.NearMe,
+                                            contentDescription = null,
+                                            tint = NoorPureBlack,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Text(
+                                            text = MosqueStrings.chipNearbyMosques(language),
+                                            fontWeight = FontWeight.Bold,
+                                            color = NoorPureBlack
+                                        )
+                                    }
+                                }
+                            }
+
+                            else -> {
+                                LazyColumn(
+                                    state = listState,
+                                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 6.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .testTag("mosque_verified_list")
+                                ) {
+                                    itemsIndexed(
+                                        items = displayedMosques,
+                                        key = { _, item -> item.id }
+                                    ) { index, mosque ->
+                                        VerifiedMosqueCard(
+                                            rank = index + 1,
+                                            mosque = mosque,
+                                            language = language,
+                                            isSelected = mosque.id == selectedMosqueId,
+                                            isLoadingRoute = isLoadingRoute && mosque.id == selectedMosqueId,
+                                            onSelect = {
+                                                selectedMosqueId = mosque.id
+                                                activeRoute = null
+                                            },
+                                            onRouteClick = { requestRouteToMosque(mosque) },
+                                            modifier = Modifier.testTag("mosque_list_item_$index")
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun VerifiedMosqueCard(
+    rank: Int,
+    mosque: NearbyMosque,
+    language: AppLanguage,
+    isSelected: Boolean,
+    isLoadingRoute: Boolean,
+    onSelect: () -> Unit,
+    onRouteClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        onClick = onSelect,
+        shape = RoundedCornerShape(14.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = if (isSelected) NoorChampagneGoldBright.copy(alpha = 0.55f) else NoorWarmPearl,
+            contentColor = NoorPureBlack
+        ),
+        border = BorderStroke(
+            width = if (isSelected) 1.6.dp else 1.dp,
+            color = if (isSelected) NoorIslamicGreen else NoorChampagneGold
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (isSelected) 4.dp else 2.dp),
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 8.dp)
+        ) {
+            // Rank medallion matching the exact numbered pin on the map
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .size(36.dp)
+                    .clip(CircleShape)
+                    .background(if (isSelected) NoorChampagneGold else NoorWarmPearlElevated)
+                    .padding(1.dp)
+            ) {
+                Surface(
+                    shape = CircleShape,
+                    color = if (isSelected) NoorChampagneGold else NoorWarmPearlElevated,
+                    border = BorderStroke(1.2.dp, if (isSelected) NoorIslamicGreen else NoorIslamicGreen),
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Text(
+                            text = rank.toString(),
+                            style = MaterialTheme.typography.labelLarge.copy(
+                                fontWeight = FontWeight.ExtraBold,
+                                fontSize = 13.sp
+                            ),
+                            color = NoorPureBlack
                         )
                     }
+                }
+            }
+
+            Spacer(modifier = Modifier.width(8.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp)
+                ) {
+                    Text(
+                        text = mosque.displayName(language),
+                        style = MaterialTheme.typography.titleSmall.copy(
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 14.sp
+                        ),
+                        color = NoorPureBlack,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false)
+                    )
+                    if (mosque.isJamiMasjid) {
+                        Surface(
+                            shape = RoundedCornerShape(6.dp),
+                            color = NoorChampagneGold,
+                            border = BorderStroke(0.7.dp, NoorIslamicGreen)
+                        ) {
+                            Text(
+                                text = MosqueStrings.jamiBadge(language),
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 10.sp
+                                ),
+                                color = NoorPureBlack,
+                                modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                            )
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(2.dp))
+
+                Text(
+                    text = "${mosque.formattedDistance(language)} • ${mosque.compassCardinal()} • ${MosqueStrings.walkMinutesLabel(language, mosque.walkingMinutes())}",
+                    style = MaterialTheme.typography.labelMedium.copy(
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 11.5.sp
+                    ),
+                    color = NoorPureBlack,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+
+                if (mosque.address.isNotBlank()) {
+                    Text(
+                        text = mosque.address,
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                        color = NoorPureBlack,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.width(6.dp))
+
+            // In-App Walking Route Button (never leaves app)
+            Surface(
+                onClick = onRouteClick,
+                shape = RoundedCornerShape(12.dp),
+                color = NoorChampagneGold,
+                border = BorderStroke(1.dp, NoorIslamicGreen),
+                modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 40.dp)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center,
+                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp)
+                ) {
+                    if (isLoadingRoute) {
+                        CircularProgressIndicator(
+                            color = NoorPureBlack,
+                            strokeWidth = 2.dp,
+                            modifier = Modifier.size(15.dp)
+                        )
+                    } else {
+                        Icon(
+                            imageVector = Icons.Default.DirectionsWalk,
+                            contentDescription = MosqueStrings.routeAction(language),
+                            tint = NoorPureBlack,
+                            modifier = Modifier.size(15.dp)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(
+                        text = MosqueStrings.routeAction(language),
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 11.5.sp
+                        ),
+                        color = NoorPureBlack
+                    )
                 }
             }
         }
@@ -439,8 +940,10 @@ private fun MosqueHeaderWithSearchBar(
     language: AppLanguage,
     activeSectionTab: Int,
     searchQuery: String,
+    jamiOnlyFilter: Boolean,
     isLocating: Boolean,
     lastFix: MosqueLocationFix?,
+    mosqueCount: Int,
     onBack: () -> Unit,
     onSelectTab: (Int) -> Unit,
     onSearchQueryChange: (String) -> Unit,
@@ -452,9 +955,9 @@ private fun MosqueHeaderWithSearchBar(
     onReloadClick: () -> Unit
 ) {
     Surface(
-        color = com.example.ui.theme.NoorWarmPearl,
+        color = NoorWarmPearl,
         contentColor = Color.Black,
-        shadowElevation = 8.dp
+        shadowElevation = 6.dp
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
             Image(
@@ -469,9 +972,9 @@ private fun MosqueHeaderWithSearchBar(
                     .background(
                         Brush.verticalGradient(
                             colors = listOf(
-                                com.example.ui.theme.NoorWarmPearlCanvas.copy(alpha = 0.92f),
-                                com.example.ui.theme.NoorWarmPearl.copy(alpha = 0.88f),
-                                com.example.ui.theme.NoorWarmPearlCanvas.copy(alpha = 0.96f)
+                                NoorWarmPearlCanvas.copy(alpha = 0.92f),
+                                NoorWarmPearl.copy(alpha = 0.88f),
+                                NoorWarmPearlCanvas.copy(alpha = 0.96f)
                             )
                         )
                     )
@@ -480,7 +983,7 @@ private fun MosqueHeaderWithSearchBar(
                 modifier = Modifier
                     .fillMaxWidth()
                     .statusBarsPadding()
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                    .padding(horizontal = 6.dp, vertical = 5.dp),
                 verticalArrangement = Arrangement.spacedBy(5.dp)
             ) {
                 // Row 1: Back + Thumbnail + Title + GPS Shortcut
@@ -528,13 +1031,14 @@ private fun MosqueHeaderWithSearchBar(
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.testTag("mosque_header_title")
                         )
-                        val sub = if (activeSectionTab == 1) {
-                            AppLocalization.get("app_name", language)
-                        } else if (lastFix != null) {
-                            val coords = String.format(Locale.US, "%.4f, %.4f", lastFix.latitude, lastFix.longitude)
-                            MosqueStrings.gpsReadyCoords(language, coords)
-                        } else {
-                            MosqueStrings.subtitle(language)
+                        val sub = when {
+                            activeSectionTab == 1 -> AppLocalization.get("app_name", language)
+                            mosqueCount > 0 -> MosqueStrings.mosquesFoundCount(language, mosqueCount)
+                            lastFix != null -> {
+                                val coords = String.format(Locale.US, "%.4f, %.4f", lastFix.latitude, lastFix.longitude)
+                                MosqueStrings.gpsReadyCoords(language, coords)
+                            }
+                            else -> MosqueStrings.subtitle(language)
                         }
                         Text(
                             text = sub,
@@ -572,11 +1076,11 @@ private fun MosqueHeaderWithSearchBar(
                 // Row 2: Warm Pearl & Champagne Gold 2-Tab Switcher (Mosque Finder | Qibla Finder)
                 Surface(
                     shape = RoundedCornerShape(22.dp),
-                    color = com.example.ui.theme.NoorWarmPearlElevated.copy(alpha = 0.95f),
+                    color = NoorWarmPearlElevated.copy(alpha = 0.95f),
                     border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = 0.65f)),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 4.dp)
+                        .padding(horizontal = 2.dp)
                         .testTag("mosque_qibla_switcher")
                 ) {
                     Row(
@@ -611,18 +1115,18 @@ private fun MosqueHeaderWithSearchBar(
                 if (activeSectionTab == 0) {
                     Surface(
                         shape = RoundedCornerShape(24.dp),
-                        color = SearchDarkGlass,
-                        border = BorderStroke(1.2.dp, Feature3DGoldBorder.copy(alpha = 0.65f)),
-                        shadowElevation = 4.dp,
+                        color = SearchSurfacePearl,
+                        border = BorderStroke(1.2.dp, Feature3DGoldBorder.copy(alpha = 0.7f)),
+                        shadowElevation = 3.dp,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 4.dp)
+                            .padding(horizontal = 2.dp)
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(start = 14.dp, end = 4.dp)
+                                .padding(start = 12.dp, end = 4.dp)
                                 .defaultMinSize(minHeight = 48.dp)
                         ) {
                             Icon(
@@ -707,19 +1211,19 @@ private fun MosqueHeaderWithSearchBar(
                         modifier = Modifier
                             .fillMaxWidth()
                             .horizontalScroll(rememberScrollState())
-                            .padding(horizontal = 4.dp, vertical = 2.dp)
+                            .padding(horizontal = 2.dp, vertical = 2.dp)
                     ) {
                         QuickMapActionChip(
                             label = MosqueStrings.chipNearbyMosques(language),
                             icon = Icons.Default.NearMe,
-                            highlighted = true,
+                            highlighted = !jamiOnlyFilter,
                             onClick = onNearbyMosquesClick,
                             modifier = Modifier.testTag("mosque_chip_nearby")
                         )
                         QuickMapActionChip(
                             label = MosqueStrings.chipJamiMasjid(language),
                             icon = Icons.Default.Mosque,
-                            highlighted = false,
+                            highlighted = jamiOnlyFilter,
                             onClick = onJamiMasjidClick,
                             modifier = Modifier.testTag("mosque_chip_jami")
                         )
@@ -797,10 +1301,10 @@ private fun QuickMapActionChip(
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(18.dp),
-        color = if (highlighted) Feature3DGoldBorder else com.example.ui.theme.NoorWarmPearl.copy(alpha = 0.96f),
+        color = if (highlighted) Feature3DGoldBorder else NoorWarmPearl.copy(alpha = 0.96f),
         border = BorderStroke(
             width = 1.dp,
-            color = if (highlighted) Feature3DGoldAccent else Feature3DGoldBorder.copy(alpha = 0.55f)
+            color = if (highlighted) NoorIslamicGreen else Feature3DGoldBorder.copy(alpha = 0.55f)
         ),
         modifier = modifier.defaultMinSize(minHeight = 36.dp)
     ) {
@@ -840,7 +1344,7 @@ private fun CompactLocationStatusBanner(
     when (status) {
         is MosqueLocationStatus.Locating -> {
             Surface(
-                color = MaterialTheme.colorScheme.secondaryContainer,
+                color = NoorWarmPearlElevated,
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("mosque_locating_banner")
@@ -848,17 +1352,17 @@ private fun CompactLocationStatusBanner(
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)
                 ) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(16.dp),
                         strokeWidth = 2.dp,
-                        color = MaterialTheme.colorScheme.primary
+                        color = NoorIslamicGreen
                     )
                     Text(
                         text = MosqueStrings.locatingGps(language),
                         style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer
+                        color = NoorPureBlack
                     )
                 }
             }
@@ -866,7 +1370,7 @@ private fun CompactLocationStatusBanner(
 
         is MosqueLocationStatus.PermissionRequired -> {
             Surface(
-                color = MaterialTheme.colorScheme.tertiaryContainer,
+                color = NoorChampagneGoldBright.copy(alpha = 0.55f),
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("mosque_permission_card")
@@ -874,18 +1378,18 @@ private fun CompactLocationStatusBanner(
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.LocationOff,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onTertiaryContainer,
+                        tint = NoorPureBlack,
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
                         text = MosqueStrings.permissionBannerText(language, status.wasDenied),
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onTertiaryContainer,
+                        color = NoorPureBlack,
                         modifier = Modifier.weight(1f)
                     )
                     TextButton(
@@ -901,7 +1405,8 @@ private fun CompactLocationStatusBanner(
                             } else {
                                 MosqueStrings.allowLocationAction(language)
                             },
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            color = NoorPureBlack
                         )
                     }
                 }
@@ -910,7 +1415,7 @@ private fun CompactLocationStatusBanner(
 
         is MosqueLocationStatus.GpsDisabled -> {
             Surface(
-                color = MaterialTheme.colorScheme.errorContainer,
+                color = NoorWarmPearlElevated,
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("mosque_gps_disabled_card")
@@ -918,18 +1423,18 @@ private fun CompactLocationStatusBanner(
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.LocationDisabled,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onErrorContainer,
+                        tint = NoorPureBlack,
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
                         text = MosqueStrings.gpsOffBannerText(language),
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onErrorContainer,
+                        color = NoorPureBlack,
                         modifier = Modifier.weight(1f)
                     )
                     TextButton(
@@ -940,7 +1445,7 @@ private fun CompactLocationStatusBanner(
                         Text(
                             text = MosqueStrings.openSettingsAction(language),
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onErrorContainer
+                            color = NoorPureBlack
                         )
                     }
                 }
@@ -949,7 +1454,7 @@ private fun CompactLocationStatusBanner(
 
         is MosqueLocationStatus.Error -> {
             Surface(
-                color = MaterialTheme.colorScheme.errorContainer,
+                color = NoorWarmPearlElevated,
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("mosque_error_card")
@@ -957,18 +1462,18 @@ private fun CompactLocationStatusBanner(
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.Warning,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onErrorContainer,
+                        tint = NoorPureBlack,
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
                         text = MosqueStrings.locationTimeoutBannerText(language),
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onErrorContainer,
+                        color = NoorPureBlack,
                         modifier = Modifier.weight(1f)
                     )
                     TextButton(
@@ -979,7 +1484,7 @@ private fun CompactLocationStatusBanner(
                         Text(
                             text = MosqueStrings.retryAction(language),
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onErrorContainer
+                            color = NoorPureBlack
                         )
                     }
                 }
@@ -998,12 +1503,12 @@ private fun OfflineMapState(
 ) {
     Box(
         contentAlignment = Alignment.Center,
-        modifier = modifier.padding(16.dp)
+        modifier = modifier.padding(12.dp)
     ) {
         Card(
-            shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            shape = RoundedCornerShape(18.dp),
+            colors = CardDefaults.cardColors(containerColor = NoorWarmPearl, contentColor = NoorPureBlack),
+            border = BorderStroke(1.2.dp, NoorChampagneGold),
             modifier = Modifier
                 .fillMaxWidth()
                 .testTag("mosque_offline_card")
@@ -1018,23 +1523,29 @@ private fun OfflineMapState(
                 Icon(
                     imageVector = Icons.Default.WifiOff,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.error,
+                    tint = NoorPureBlack,
                     modifier = Modifier.size(32.dp)
                 )
                 Text(
                     text = MosqueStrings.offlineTitle(language),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    color = NoorPureBlack,
                     textAlign = TextAlign.Center
                 )
                 Text(
                     text = MosqueStrings.offlineBody(language),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = NoorPureBlack,
                     textAlign = TextAlign.Center
                 )
                 Button(
                     onClick = onRetry,
                     shape = RoundedCornerShape(14.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = NoorChampagneGold,
+                        contentColor = NoorPureBlack
+                    ),
+                    border = BorderStroke(1.dp, NoorIslamicGreen),
                     modifier = Modifier
                         .defaultMinSize(minHeight = 48.dp)
                         .testTag("mosque_retry_btn")
@@ -1042,10 +1553,11 @@ private fun OfflineMapState(
                     Icon(
                         imageVector = Icons.Default.Refresh,
                         contentDescription = null,
+                        tint = NoorPureBlack,
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(text = MosqueStrings.retryAction(language))
+                    Text(text = MosqueStrings.retryAction(language), fontWeight = FontWeight.Bold, color = NoorPureBlack)
                 }
             }
         }

@@ -117,7 +117,8 @@ fun MissedSalahScreen(
                 .background(MaterialTheme.colorScheme.background)
                 .testTag("missed_salah_screen_list")
         ) {
-            if (statusMessage != null) {
+            val currentStatusMsg = statusMessage
+            if (currentStatusMsg != null) {
                 item {
                     Surface(
                         shape = RoundedCornerShape(12.dp),
@@ -130,7 +131,7 @@ fun MissedSalahScreen(
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
                         ) {
                             Text(
-                                text = statusMessage!!,
+                                text = currentStatusMsg,
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                                 modifier = Modifier.weight(1f)
@@ -752,10 +753,11 @@ fun MissedSalahScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
 
-                        if (!state.lastBackupFilePath.isNullOrBlank()) {
+                        val backupPath = state.lastBackupFilePath
+                        if (!backupPath.isNullOrBlank()) {
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
-                                text = "Latest backup: ${File(state.lastBackupFilePath!!).name}",
+                                text = "Latest backup: ${runCatching { File(backupPath).name }.getOrDefault(backupPath)}",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = Color.Black
                             )

@@ -26,6 +26,9 @@ import com.example.data.mosque.MosqueLocationFix
 import com.example.data.mosque.MosqueLocationPrecision
 import com.example.data.mosque.MosqueLocationProvider
 import com.example.data.mosque.MosqueLocationStatus
+import com.example.data.mosque.MosqueSearchResult
+import com.example.data.mosque.NearbyMosque
+import com.example.data.mosque.NearbyMosqueRepository
 import com.example.data.seerah.SeerahEra
 import com.example.data.seerah.SeerahRepository
 import com.example.data.seerah.SourceCredibilityTier
@@ -60,6 +63,45 @@ class MosqueFinderAndSeerahTest {
         MosqueGoogleMapsHelper.testInternetOverride = true
         MosqueLocationProvider.testFetcherOverride = null
         QiblaLocationProvider.testFetcherOverride = null
+        NearbyMosqueRepository.testSearchOverride = { lat, lon, label ->
+            MosqueSearchResult(
+                centerLatitude = lat,
+                centerLongitude = lon,
+                areaLabel = label,
+                mosques = listOf(
+                    NearbyMosque(
+                        id = "node_1001",
+                        nameDefault = "Jamia Masjid Al-Noor",
+                        nameEn = "Jamia Masjid Al-Noor",
+                        nameUr = "جامع مسجد النور",
+                        nameAr = "جامع النور",
+                        nameHi = null,
+                        latitude = lat + 0.001,
+                        longitude = lon + 0.001,
+                        distanceMeters = 140.0,
+                        bearingDegrees = 45.0,
+                        address = "Main Boulevard",
+                        isJamiMasjid = true
+                    ),
+                    NearbyMosque(
+                        id = "node_1002",
+                        nameDefault = "Masjid Bilal",
+                        nameEn = "Masjid Bilal",
+                        nameUr = "مسجد بلال",
+                        nameAr = "مسجد بلال",
+                        nameHi = null,
+                        latitude = lat + 0.003,
+                        longitude = lon - 0.001,
+                        distanceMeters = 350.0,
+                        bearingDegrees = 340.0,
+                        address = "Sector B",
+                        isJamiMasjid = false
+                    )
+                ),
+                searchRadiusMeters = 5_000,
+                errorMessage = null
+            )
+        }
         SeerahRepository.resetForTest(appContext)
     }
 
@@ -68,6 +110,7 @@ class MosqueFinderAndSeerahTest {
         MosqueGoogleMapsHelper.testInternetOverride = null
         MosqueLocationProvider.testFetcherOverride = null
         QiblaLocationProvider.testFetcherOverride = null
+        NearbyMosqueRepository.testSearchOverride = null
     }
 
     private fun setGpsProviderEnabled(enabled: Boolean) {
@@ -153,6 +196,134 @@ class MosqueFinderAndSeerahTest {
         assertNull(MosqueGoogleMapsHelper.extractSafeFallbackUrlFromIntentUri(maliciousIntent))
     }
 
+    @Test
+    fun nearbyMosqueParser_returnsOnlyVerifiedMosques_deduplicatesAndRejectsNonMosques() {
+        val sampleOverpassJson = """
+            {
+              "elements": [
+                {
+                  "type": "node",
+                  "id": 101,
+                  "lat": 31.5208,
+                  "lon": 74.3589,
+                  "tags": {
+                    "amenity": "place_of_worship",
+                    "religion": "muslim",
+                    "name": "Jamia Masjid Al-Huda",
+                    "addr:street": "Garden Road"
+                  }
+                },
+                {
+                  "type": "way",
+                  "id": 102,
+                  "center": { "lat": 31.52085, "lon": 74.35895 },
+                  "tags": {
+                    "building": "mosque",
+                    "religion": "muslim"
+                  }
+                },
+                {
+                  "type": "node",
+                  "id": 201,
+                  "lat": 31.5250,
+                  "lon": 74.3600,
+                  "tags": {
+                    "building": "mosque",
+                    "name": "Masjid Quba"
+                  }
+                },
+                {
+                  "type": "node",
+                  "id": 301,
+                  "lat": 31.5210,
+                  "lon": 74.3590,
+                  "tags": {
+                    "amenity": "place_of_worship",
+                    "religion": "christian",
+                    "name": "St. Mary Church"
+                  }
+                },
+                {
+                  "type": "node",
+                  "id": 302,
+                  "lat": 31.5215,
+                  "lon": 74.3592,
+                  "tags": {
+                    "shop": "supermarket",
+                    "name": "Madina Mart"
+                  }
+                }
+              ]
+            }
+        """.trimIndent()
+
+        val mosques = NearbyMosqueRepository.parseOverpassMosquesJson(sampleOverpassJson, 31.5204, 74.3587)
+        // Must contain ONLY the 2 unique verified mosques (node 101 + way 102 deduplicated; church & shop rejected)
+        assertEquals(2, mosques.size)
+        assertEquals("Jamia Masjid Al-Huda", mosques[0].nameDefault)
+        assertTrue(mosques[0].isJamiMasjid)
+        assertEquals("Garden Road", mosques[0].address)
+        assertEquals("Masjid Quba", mosques[1].nameDefault)
+        assertFalse(mosques[1].isJamiMasjid)
+        assertTrue(mosques[0].distanceMeters < mosques[1].distanceMeters)
+    }
+
+    @Test
+    fun photonMosqueParser_acceptsOnlyVerifiedMosques_andRejectsShopsChurchesRoads() {
+        val samplePhotonJson = """
+            {
+              "features": [
+                {
+                  "geometry": { "coordinates": [74.3591, 31.5212] },
+                  "properties": {
+                    "osm_type": "N",
+                    "osm_id": 5001,
+                    "osm_key": "amenity",
+                    "osm_value": "place_of_worship",
+                    "name": "Masjid Al-Falah",
+                    "city": "Lahore"
+                  }
+                },
+                {
+                  "geometry": { "coordinates": [74.3595, 31.5218] },
+                  "properties": {
+                    "osm_type": "W",
+                    "osm_id": 5002,
+                    "osm_key": "shop",
+                    "osm_value": "convenience",
+                    "name": "Masjid Corner Store"
+                  }
+                },
+                {
+                  "geometry": { "coordinates": [74.3599, 31.5220] },
+                  "properties": {
+                    "osm_type": "N",
+                    "osm_id": 5003,
+                    "osm_key": "amenity",
+                    "osm_value": "place_of_worship",
+                    "name": "Grace Baptist Church"
+                  }
+                },
+                {
+                  "geometry": { "coordinates": [74.3602, 31.5222] },
+                  "properties": {
+                    "osm_type": "W",
+                    "osm_id": 5004,
+                    "osm_key": "highway",
+                    "osm_value": "residential",
+                    "name": "Mosque Road"
+                  }
+                }
+              ]
+            }
+        """.trimIndent()
+
+        val mosques = NearbyMosqueRepository.parsePhotonMosquesJson(samplePhotonJson, 31.5204, 74.3587)
+        assertEquals(1, mosques.size)
+        assertEquals("Masjid Al-Falah", mosques[0].nameDefault)
+        assertEquals("Lahore", mosques[0].address)
+    }
+
     // -------------------------------------------------------------------------
     // Mosque Finder — Embedded In-App Google Maps & Search Bar UI Tests
     // -------------------------------------------------------------------------
@@ -190,6 +361,12 @@ class MosqueFinderAndSeerahTest {
         composeRule.onNodeWithTag("mosque_chip_nearby").assertIsDisplayed()
         composeRule.onNodeWithTag("mosque_chip_jami").assertIsDisplayed()
         composeRule.onNodeWithTag("mosque_embedded_google_map").assertIsDisplayed()
+
+        // Verify verified nearby mosques list renders with exact nearest mosque
+        composeRule.waitUntil(3_000L) {
+            composeRule.onAllNodesWithTag("mosque_verified_list").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("mosque_list_item_0").assertIsDisplayed()
 
         // Search inside the in-app search bar
         composeRule.onNodeWithTag("mosque_search_input").performTextInput("Faisal Mosque")

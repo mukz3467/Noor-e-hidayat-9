@@ -241,8 +241,8 @@ fun PodcastsScreen(
             )
 
             // Pinned In-App YouTube Player (stays visible at top while browsing below!)
-            if (state.activePlayableVideoId != null) {
-                val activeId = state.activePlayableVideoId!!
+            val activeId = state.activePlayableVideoId
+            if (activeId != null) {
                 OttPodcastPlayerPanel(
                     videoId = activeId,
                     title = state.activePlayableTitle.orEmpty(),
@@ -568,7 +568,7 @@ fun PodcastsScreen(
                             }
                         } else if (state.selectedScholar != null) {
                             // SCHOLAR / CHANNEL PROFILE VIEW
-                            val scholar = state.selectedScholar!!
+                            val scholar = state.selectedScholar ?: return@LazyColumn
                             val scholarRes = state.scholarResult
                             val nonEmptyCats = state.nonEmptyScholarCategories
                             val videos = state.paginatedScholarVideos
@@ -982,12 +982,13 @@ fun PodcastsScreen(
     }
 
     // See All Channels / Scholars Sheet
-    if (seeAllSheetTitle != null) {
+    val currentSeeAllTitle = seeAllSheetTitle
+    if (currentSeeAllTitle != null) {
         val channelSuggestions = remember(seeAllSheetProfiles) {
             seeAllSheetProfiles.map { it.toOttPodcastSuggestion(includeTestTag = false) }
         }
         OttSeeAllChannelsSheet(
-            title = seeAllSheetTitle!!,
+            title = currentSeeAllTitle,
             channels = channelSuggestions,
             onSelectChannel = { ch ->
                 val prof = seeAllSheetProfiles.firstOrNull { it.id == ch.id }

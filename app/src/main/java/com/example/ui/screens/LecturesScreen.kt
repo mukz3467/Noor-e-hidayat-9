@@ -200,9 +200,10 @@ fun LecturesScreen(
     val hasActiveSelection = uiState.selectedCategory != null || uiState.selectedChannelKey != null
 
     BackHandler(enabled = uiState.activeVideo != null || hasActiveSelection) {
+        val selectedChannelKey = uiState.selectedChannelKey
         when {
             uiState.activeVideo != null -> resolvedViewModel.closeActiveVideo()
-            uiState.selectedChannelKey != null -> resolvedViewModel.selectChannel(uiState.selectedChannelKey!!)
+            selectedChannelKey != null -> resolvedViewModel.selectChannel(selectedChannelKey)
             else -> resolvedViewModel.clearSelectionToIdle()
         }
     }
@@ -420,8 +421,8 @@ fun LecturesScreen(
             }
 
             // Pinned In-App YouTube Player (stays visible at top while browsing below!)
-            if (uiState.activeVideo != null) {
-                val activeVideo = uiState.activeVideo!!
+            val activeVideo = uiState.activeVideo
+            if (activeVideo != null) {
                 OttLecturePlayerPanel(
                     video = activeVideo,
                     language = language,
@@ -1119,9 +1120,10 @@ fun LecturesScreen(
     }
 
     // See All Verified RSS Channels Modal Sheet
-    if (seeAllSheetTitle != null) {
+    val currentSeeAllTitle = seeAllSheetTitle
+    if (currentSeeAllTitle != null) {
         OttSeeAllChannelsSheet(
-            title = seeAllSheetTitle!!,
+            title = currentSeeAllTitle,
             channels = seeAllSheetChannels,
             onSelectChannel = { ch ->
                 resolvedViewModel.selectTab(LectureLibraryTab.ALL_FEEDS)
@@ -1132,12 +1134,13 @@ fun LecturesScreen(
     }
 
     // See All Merged Podcast Scholars & Channels Modal Sheet
-    if (seeAllPodcastSheetTitle != null) {
+    val currentSeeAllPodcastTitle = seeAllPodcastSheetTitle
+    if (currentSeeAllPodcastTitle != null) {
         val podSuggestions = remember(seeAllPodcastProfiles) {
             seeAllPodcastProfiles.map { it.toOttPodcastSuggestion(includeTestTag = false) }
         }
         OttSeeAllChannelsSheet(
-            title = seeAllPodcastSheetTitle!!,
+            title = currentSeeAllPodcastTitle,
             channels = podSuggestions,
             onSelectChannel = { ch ->
                 val prof = seeAllPodcastProfiles.firstOrNull { it.id == ch.id }

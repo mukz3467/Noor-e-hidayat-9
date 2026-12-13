@@ -72,9 +72,7 @@ val UrduLineHeightStyle = LineHeightStyle(
  */
 fun preloadUrduFonts(context: Context) {
     val appCtx = context.applicationContext
-    runCatching { ResourcesCompat.getFont(appCtx, R.font.noto_nastaliq_urdu) }
-    runCatching { ResourcesCompat.getFont(appCtx, R.font.noto_nastaliq_urdu_medium) }
-    runCatching { ResourcesCompat.getFont(appCtx, R.font.noto_nastaliq_urdu_semibold) }
+    // NotoNastaliqUrduFontFamily maps all weights to noto_nastaliq_urdu_bold; only preload this single font.
     runCatching { ResourcesCompat.getFont(appCtx, R.font.noto_nastaliq_urdu_bold) }
 }
 
