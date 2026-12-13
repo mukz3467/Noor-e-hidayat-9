@@ -93,21 +93,21 @@ fun HajjUmrahScreen(
         ) {
             Column(
                 modifier = Modifier
-                    .widthIn(max = 680.dp)
+                    .widthIn(max = 960.dp)
                     .fillMaxSize()
             ) {
                 val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
-                val deepEmerald = com.example.ui.theme.NoorRoyalTeal
-                val richTeal = com.example.ui.theme.NoorIslamicGreen
+                val pearlStart = com.example.ui.theme.NoorWarmPearl
+                val goldEnd = com.example.ui.theme.NoorChampagneGoldBright
                 Card(
                     onClick = { academyOverlayRoute = HajjAcademyRoute.Hub },
                     shape = RoundedCornerShape(14.dp),
-                    colors = CardDefaults.cardColors(containerColor = deepEmerald),
-                    border = BorderStroke(1.2.dp, goldAccent.copy(alpha = 0.65f)),
+                    colors = CardDefaults.cardColors(containerColor = pearlStart),
+                    border = BorderStroke(1.2.dp, com.example.ui.theme.NoorChampagneGold),
                     elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 4.dp)
+                        .padding(horizontal = 6.dp, vertical = 4.dp)
                         .testTag("hajj_open_academy_btn")
                 ) {
                     Row(
@@ -115,20 +115,20 @@ fun HajjUmrahScreen(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(Brush.horizontalGradient(listOf(deepEmerald, richTeal)))
+                            .background(Brush.horizontalGradient(listOf(pearlStart, goldEnd)))
                             .padding(horizontal = 12.dp, vertical = 8.dp)
                     ) {
                         Surface(
                             shape = RoundedCornerShape(10.dp),
-                            color = goldAccent.copy(alpha = 0.22f),
-                            border = BorderStroke(0.8.dp, goldAccent.copy(alpha = 0.7f)),
+                            color = com.example.ui.theme.NoorWarmPearlElevated,
+                            border = BorderStroke(0.8.dp, com.example.ui.theme.NoorChampagneGold),
                             modifier = Modifier.size(36.dp)
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     imageVector = Icons.Default.School,
                                     contentDescription = HajjAcademyStrings.academyTitle(language),
-                                    tint = goldAccent,
+                                    tint = Color.Black,
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
@@ -137,27 +137,27 @@ fun HajjUmrahScreen(
                             Text(
                                 text = HajjAcademyStrings.academyTitle(language),
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                color = Color.White,
+                                color = Color.Black,
                                 maxLines = 1
                             )
                             Text(
                                 text = "${HajjAcademyStrings.openAcademyBtn(language)} • ${academyProgress.studiedLessonIds.size}/$totalAcademyLessons",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                                color = goldAccent,
+                                color = Color.Black,
                                 maxLines = 1
                             )
                         }
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                             contentDescription = null,
-                            tint = goldAccent,
+                            tint = Color.Black,
                             modifier = Modifier.size(20.dp)
                         )
                     }
                 }
 
                 LazyRow(
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {

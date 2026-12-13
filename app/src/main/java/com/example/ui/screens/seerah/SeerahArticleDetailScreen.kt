@@ -253,7 +253,7 @@ fun SeerahArticleDetailScreen(
         ) {
         LazyColumn(
             state = listState,
-            contentPadding = PaddingValues(16.dp),
+            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
             modifier = Modifier
                 .fillMaxSize()
@@ -356,7 +356,7 @@ fun SeerahArticleDetailScreen(
                                         "आगे के अध्ययन के लिए प्रामाणिक ग्रंथ"
                                     ),
                                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = MaterialTheme.colorScheme.primary
+                                    color = Color.Black
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
                                 loadedDeep.furtherReading.forEach { ref ->
@@ -417,7 +417,7 @@ fun SeerahArticleDetailScreen(
                         Text(
                             text = AppLocalization.get("seerah_sec_tier1", language),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.primary
+                            color = Color.Black
                         )
                         tier1Citations.forEach { citation ->
                             CitationCard(citation = citation, language = language, textScale = textScale)
@@ -435,7 +435,7 @@ fun SeerahArticleDetailScreen(
                     Text(
                         text = AppLocalization.get("seerah_sec_tier2_3", language),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.secondary
+                        color = Color.Black
                     )
                     if (secondaryCitations.isEmpty()) {
                         Surface(
@@ -501,7 +501,7 @@ fun SeerahArticleDetailScreen(
                                         "प्रामाणिक सीरत पुस्तकों में विस्तार से पढ़ें"
                                     ),
                                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = MaterialTheme.colorScheme.primary
+                                    color = Color.Black
                                 )
                             }
                             Spacer(modifier = Modifier.height(8.dp))
@@ -551,7 +551,7 @@ fun SeerahArticleDetailScreen(
                                                 Text(
                                                     text = primaryRef,
                                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-                                                    color = MaterialTheme.colorScheme.primary,
+                                                    color = Color.Black,
                                                     maxLines = 2,
                                                     overflow = TextOverflow.Ellipsis
                                                 )
@@ -585,7 +585,7 @@ fun SeerahArticleDetailScreen(
                         Text(
                             text = AppLocalization.get("seerah_sec_verification", language),
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.primary
+                            color = Color.Black
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         article.referenceLinks.forEach { (label, url) ->
@@ -611,7 +611,7 @@ fun SeerahArticleDetailScreen(
                                 Text(
                                     text = label,
                                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                                    color = MaterialTheme.colorScheme.primary,
+                                    color = Color.Black,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
@@ -642,7 +642,7 @@ private fun ReaderSectionCard(
         Text(
             text = title,
             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-            color = com.example.ui.theme.NoorIslamicGreen
+            color = Color.Black
         )
         Spacer(modifier = Modifier.height(6.dp))
         com.example.ui.components.NoorGoldOrnamentalDivider()
@@ -674,7 +674,7 @@ private fun CitationCard(
             Text(
                 text = citation.tier.shortBadge(language),
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = com.example.ui.theme.NoorIslamicGreen,
+                color = Color.Black,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
             )
         }

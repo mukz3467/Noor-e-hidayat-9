@@ -101,7 +101,7 @@ fun AsmaDetailSheet(
                         fontFamily = FontFamily.SansSerif,
                         fontWeight = FontWeight.Bold
                     ),
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
             }
 
@@ -135,7 +135,7 @@ fun AsmaDetailSheet(
                             fontSize = 42.sp,
                             lineHeight = 56.sp
                         ),
-                        color = Feature3DGoldAccent,
+                        color = Color.Black,
                         textAlign = TextAlign.Center
                     )
                     Spacer(modifier = Modifier.height(6.dp))
@@ -145,7 +145,7 @@ fun AsmaDetailSheet(
                             fontFamily = FontFamily.SansSerif,
                             fontWeight = FontWeight.Bold
                         ),
-                        color = Color.White
+                        color = Color.Black
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     val detailMeaning = name.localizedMeaning(language)
@@ -167,7 +167,7 @@ fun AsmaDetailSheet(
                                 fontFamily = FontFamily.SansSerif
                             )
                         },
-                        color = Color.White.copy(alpha = 0.90f),
+                        color = Color.Black,
                         textAlign = TextAlign.Center
                     )
                 }
@@ -236,7 +236,7 @@ fun AsmaDetailSheet(
                 Text(
                     text = AppLocalization.get("asma_meaning_context", language),
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = com.example.ui.theme.NoorIslamicGreen
+                    color = Color.Black
                 )
                 val detailExp = name.localizedExplanation(language)
                 Text(
@@ -276,7 +276,7 @@ fun AsmaDetailSheet(
                 Text(
                     text = AppLocalization.get("asma_sources_label", language),
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = com.example.ui.theme.NoorIslamicGreen
+                    color = Color.Black
                 )
                 if (!name.quranReference.isNullOrBlank()) {
                     Text(
@@ -295,8 +295,8 @@ fun AsmaDetailSheet(
 
                 OutlinedButton(
                     onClick = { runCatching { uriHandler.openUri(name.sourceUrl) } },
-                    border = androidx.compose.foundation.BorderStroke(1.dp, com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.72f)),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = com.example.ui.theme.NoorIslamicGreen),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.Black),
                     modifier = Modifier
                         .height(48.dp)
                         .testTag("asma_detail_source_btn")

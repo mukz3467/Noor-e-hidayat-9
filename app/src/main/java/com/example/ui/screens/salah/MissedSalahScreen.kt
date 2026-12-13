@@ -25,6 +25,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
@@ -108,7 +109,7 @@ fun MissedSalahScreen(
         }
     ) { innerPadding ->
         LazyColumn(
-            contentPadding = PaddingValues(16.dp),
+            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier
                 .fillMaxSize()
@@ -382,7 +383,7 @@ fun MissedSalahScreen(
                                     AppLanguage.ENGLISH -> "Estimated Remaining: ${state.estimate.remainingEstimated} / ${state.estimate.totalEstimated} (Completed: ${state.estimate.totalCompletedAgainstEstimate})"
                                 },
                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                                color = MaterialTheme.colorScheme.primary
+                                color = Color.Black
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             SalahPrayerType.entries.forEach { prayer ->
@@ -583,7 +584,7 @@ fun MissedSalahScreen(
                                 AppLanguage.ENGLISH -> "Islamic Guidance & Verified References"
                             },
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = com.example.ui.theme.NoorIslamicGreen
+                            color = Color.Black
                         )
                     }
                     com.example.ui.components.NoorGoldOrnamentalDivider(
@@ -614,9 +615,9 @@ fun MissedSalahScreen(
                                 label = { Text(mode.title(language)) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     containerColor = androidx.compose.ui.graphics.Color(0xFFDFD6C3),
-                                    labelColor = com.example.ui.theme.NoorTextOnLight,
-                                    selectedContainerColor = com.example.ui.theme.NoorIslamicGreen,
-                                    selectedLabelColor = com.example.ui.theme.NoorTextOnDark
+                                    labelColor = Color.Black,
+                                    selectedContainerColor = com.example.ui.theme.NoorChampagneGold,
+                                    selectedLabelColor = Color.Black
                                 ),
                                 modifier = Modifier.minimumInteractiveComponentSize()
                                     .testTag("salah_guidance_chip_${mode.id}")
@@ -670,7 +671,7 @@ fun MissedSalahScreen(
                                         Text(
                                             text = ref.citationTitle,
                                             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                            color = com.example.ui.theme.NoorIslamicGreen
+                                            color = Color.Black
                                         )
                                     }
                                     Icon(
@@ -756,7 +757,7 @@ fun MissedSalahScreen(
                             Text(
                                 text = "Latest backup: ${File(state.lastBackupFilePath!!).name}",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.primary
+                                color = Color.Black
                             )
                         }
 
@@ -826,7 +827,7 @@ fun MissedSalahScreen(
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedButton(
                             onClick = { showDeleteAllConfirm = true },
-                            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.Black),
                             modifier = Modifier.fillMaxWidth().height(48.dp).testTag("salah_delete_all_btn")
                         ) {
                             Icon(Icons.Default.DeleteForever, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -957,7 +958,10 @@ fun MissedSalahScreen(
                             }
                         }
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.errorContainer,
+                        contentColor = Color.Black
+                    ),
                     modifier = Modifier.testTag("salah_confirm_delete_all_btn")
                 ) {
                     Text(
@@ -1077,7 +1081,7 @@ private fun SalahEntryItemCard(
                     Text(
                         text = "Qada done: ${entry.completedDateKey}",
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary
+                        color = Color.Black
                     )
                 }
             }

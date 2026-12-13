@@ -67,7 +67,7 @@ fun RamadanDuasDeedsTab(
     var showAddChecklistDialog by remember { mutableStateOf(false) }
 
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier.fillMaxSize().testTag("ramadan_duas_deeds_list")
     ) {
@@ -462,7 +462,7 @@ private fun RamadanDuaCard(
 
     Card(
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = com.example.ui.theme.NoorRoyalTeal),
+        colors = CardDefaults.cardColors(containerColor = com.example.ui.theme.NoorWarmPearl),
         border = androidx.compose.foundation.BorderStroke(1.2.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.85f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         modifier = Modifier.fillMaxWidth().testTag("ram_dua_card_${dua.id}")
@@ -478,7 +478,7 @@ private fun RamadanDuaCard(
                         Icon(
                             imageVector = if (isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
                             contentDescription = AppLocalization.get("bookmarks", language),
-                            tint = if (isBookmarked) Feature3DGoldAccent else Color.White
+                            tint = Color.Black
                         )
                     }
                 }
@@ -510,7 +510,7 @@ private fun RamadanDuaCard(
                         Text(
                             text = dua.transliteration,
                             style = MaterialTheme.typography.bodySmall,
-                            color = com.example.ui.theme.NoorIslamicGreen
+                            color = Color.Black
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
@@ -534,7 +534,7 @@ private fun RamadanDuaCard(
                         if (hasGenuineAudio) {
                             TextButton(
                                 onClick = onPlayToggle,
-                                colors = ButtonDefaults.textButtonColors(contentColor = com.example.ui.theme.NoorIslamicGreen),
+                                colors = ButtonDefaults.textButtonColors(contentColor = Color.Black),
                                 modifier = Modifier.heightIn(min = 48.dp).testTag("ram_dua_play_${dua.id}")
                             ) {
                                 Icon(

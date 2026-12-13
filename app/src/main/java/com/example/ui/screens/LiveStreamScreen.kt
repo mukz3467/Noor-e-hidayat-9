@@ -82,16 +82,15 @@ import com.example.ui.components.InAppHlsLivePlayer
 import com.example.ui.components.InAppYouTubeLivePlayer
 import com.example.ui.components.InAppYouTubePlayer
 import com.example.ui.components.NoorTopBar
-import com.example.ui.theme.NoorIslamicGreen
-import com.example.ui.theme.NoorMidnightBlue
-import com.example.ui.theme.NoorMidnightBlueDeep
-import com.example.ui.theme.NoorRoyalTeal
-import com.example.ui.theme.NoorSilverGray
-import com.example.ui.theme.NoorTextOnDark
+import com.example.ui.theme.NoorChampagneGold
+import com.example.ui.theme.NoorPureBlack
+import com.example.ui.theme.NoorWarmPearl
+import com.example.ui.theme.NoorWarmPearlCanvas
+import com.example.ui.theme.NoorWarmPearlElevated
 import com.example.ui.viewmodel.LiveStreamViewModel
 
-private val LiveDeepEmeraldBg = NoorMidnightBlue
-private val LiveGlassEmerald = NoorRoyalTeal.copy(alpha = 0.90f)
+private val LiveDeepEmeraldBg = NoorWarmPearlCanvas
+private val LiveGlassEmerald = NoorWarmPearl
 
 @Composable
 fun LiveStreamScreen(
@@ -145,9 +144,9 @@ fun LiveStreamScreen(
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
-                            NoorMidnightBlue,
-                            NoorMidnightBlue,
-                            NoorMidnightBlueDeep
+                            NoorWarmPearlCanvas,
+                            NoorWarmPearlCanvas,
+                            NoorWarmPearl
                         )
                     )
                 )
@@ -156,7 +155,7 @@ fun LiveStreamScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
-                    .padding(16.dp)
+                    .padding(horizontal = 6.dp, vertical = 10.dp)
             ) {
                 // 3D Makkah & Madinah Official Channel Switcher Cards
                 Row(
@@ -218,7 +217,7 @@ fun LiveStreamScreen(
                             Text(
                                 text = "${AppLocalization.get("live_recorded_badge", language)}: ${activeRecorded.title}",
                                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                                color = Color.White,
+                                color = NoorPureBlack,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.weight(1f)
@@ -230,7 +229,7 @@ fun LiveStreamScreen(
                                 Text(
                                     text = AppLocalization.get("live_return_to_live", language),
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = Feature3DGoldAccent
+                                    color = NoorPureBlack
                                 )
                             }
                         }
@@ -315,7 +314,7 @@ fun LiveStreamScreen(
                             contentAlignment = Alignment.Center,
                             modifier = Modifier
                                 .fillMaxSize()
-                                .background(Color.Black.copy(alpha = 0.72f))
+                                .background(NoorWarmPearl.copy(alpha = 0.94f))
                                 .padding(horizontal = 16.dp, vertical = 12.dp)
                         ) {
                             when (uiState.phase) {
@@ -338,7 +337,7 @@ fun LiveStreamScreen(
                                         )
                                     ) {
                                         CircularProgressIndicator(
-                                            color = Feature3DGoldAccent,
+                                            color = NoorChampagneGold,
                                             strokeWidth = 2.5.dp,
                                             modifier = Modifier.size(32.dp)
                                         )
@@ -346,7 +345,7 @@ fun LiveStreamScreen(
                                         Text(
                                             text = phaseText,
                                             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
-                                            color = Color.White.copy(alpha = 0.92f),
+                                            color = NoorPureBlack,
                                             textAlign = TextAlign.Center,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis
@@ -362,14 +361,14 @@ fun LiveStreamScreen(
                                         Icon(
                                             imageVector = Icons.Default.CloudOff,
                                             contentDescription = null,
-                                            tint = Color(0xFFFECACA),
+                                            tint = Color(0xFFB91C1C),
                                             modifier = Modifier.size(28.dp)
                                         )
                                         Spacer(modifier = Modifier.height(8.dp))
                                         Text(
                                             text = AppLocalization.get("live_status_offline", language),
                                             style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
-                                            color = Color.White,
+                                            color = NoorPureBlack,
                                             textAlign = TextAlign.Center
                                         )
                                         Spacer(modifier = Modifier.height(10.dp))
@@ -377,10 +376,10 @@ fun LiveStreamScreen(
                                             onClick = { viewModel.retryAllSources() },
                                             shape = RoundedCornerShape(10.dp),
                                             colors = ButtonDefaults.outlinedButtonColors(
-                                                containerColor = NoorIslamicGreen.copy(alpha = 0.85f),
-                                                contentColor = NoorTextOnDark
+                                                containerColor = NoorChampagneGold,
+                                                contentColor = NoorPureBlack
                                             ),
-                                            border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = 0.7f)),
+                                            border = BorderStroke(1.dp, Feature3DGoldBorder),
                                             modifier = Modifier
                                                 .sizeIn(minHeight = 48.dp)
                                                 .testTag("live_retry_btn")
@@ -389,6 +388,7 @@ fun LiveStreamScreen(
                                             Spacer(modifier = Modifier.width(6.dp))
                                             Text(
                                                 text = AppLocalization.get("retry", language),
+                                                color = NoorPureBlack,
                                                 maxLines = 1,
                                                 overflow = TextOverflow.Ellipsis
                                             )
@@ -404,14 +404,14 @@ fun LiveStreamScreen(
                                         Icon(
                                             imageVector = Icons.Default.WarningAmber,
                                             contentDescription = null,
-                                            tint = Feature3DGoldAccent,
+                                            tint = NoorPureBlack,
                                             modifier = Modifier.size(26.dp)
                                         )
                                         Spacer(modifier = Modifier.height(6.dp))
                                         Text(
                                             text = AppLocalization.get("live_phase_source_unavailable", language),
                                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                            color = Color.White,
+                                            color = NoorPureBlack,
                                             textAlign = TextAlign.Center,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis
@@ -425,10 +425,10 @@ fun LiveStreamScreen(
                                                 onClick = { openExternalUrl(context, HarameynLiveSources.QURAN_HAYAT_PAGE_URL) },
                                                 shape = RoundedCornerShape(10.dp),
                                                 colors = ButtonDefaults.outlinedButtonColors(
-                                                    containerColor = NoorIslamicGreen.copy(alpha = 0.85f),
-                                                    contentColor = NoorTextOnDark
+                                                    containerColor = NoorChampagneGold,
+                                                    contentColor = NoorPureBlack
                                                 ),
-                                                border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = 0.6f)),
+                                                border = BorderStroke(1.dp, Feature3DGoldBorder),
                                                 modifier = Modifier
                                                     .weight(1f)
                                                     .sizeIn(minHeight = 48.dp)
@@ -438,6 +438,7 @@ fun LiveStreamScreen(
                                                 Spacer(modifier = Modifier.width(4.dp))
                                                 Text(
                                                     text = AppLocalization.get("live_open_quranhayat", language),
+                                                    color = NoorPureBlack,
                                                     maxLines = 1,
                                                     overflow = TextOverflow.Ellipsis
                                                 )
@@ -446,10 +447,10 @@ fun LiveStreamScreen(
                                                 onClick = { openExternalUrl(context, HarameynLiveSources.HARAMAIN_VOICE_PAGE_URL) },
                                                 shape = RoundedCornerShape(10.dp),
                                                 colors = ButtonDefaults.outlinedButtonColors(
-                                                    containerColor = NoorIslamicGreen.copy(alpha = 0.85f),
-                                                    contentColor = NoorTextOnDark
+                                                    containerColor = NoorChampagneGold,
+                                                    contentColor = NoorPureBlack
                                                 ),
-                                                border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = 0.6f)),
+                                                border = BorderStroke(1.dp, Feature3DGoldBorder),
                                                 modifier = Modifier
                                                     .weight(1f)
                                                     .sizeIn(minHeight = 48.dp)
@@ -459,6 +460,7 @@ fun LiveStreamScreen(
                                                 Spacer(modifier = Modifier.width(4.dp))
                                                 Text(
                                                     text = AppLocalization.get("live_open_haramainvoice", language),
+                                                    color = NoorPureBlack,
                                                     maxLines = 1,
                                                     overflow = TextOverflow.Ellipsis
                                                 )
@@ -572,7 +574,7 @@ fun LiveStreamScreen(
                                     Text(
                                         text = upload.title,
                                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                                        color = Color.White,
+                                        color = NoorPureBlack,
                                         maxLines = 2,
                                         overflow = TextOverflow.Ellipsis
                                     )
@@ -581,7 +583,7 @@ fun LiveStreamScreen(
                                         Text(
                                             text = upload.publishedDisplay,
                                             style = MaterialTheme.typography.labelSmall,
-                                            color = Color.White.copy(alpha = 0.72f)
+                                            color = NoorPureBlack
                                         )
                                     }
                                 }
@@ -631,15 +633,15 @@ private fun Harameyn3DChannelCard(
                         Brush.verticalGradient(
                             colors = if (selected) {
                                 listOf(
-                                    NoorMidnightBlue.copy(alpha = 0.22f),
-                                    NoorMidnightBlue.copy(alpha = 0.55f),
-                                    NoorMidnightBlueDeep.copy(alpha = 0.92f)
+                                    Color.Transparent,
+                                    NoorWarmPearl.copy(alpha = 0.65f),
+                                    NoorChampagneGold.copy(alpha = 0.94f)
                                 )
                             } else {
                                 listOf(
-                                    NoorMidnightBlue.copy(alpha = 0.58f),
-                                    NoorMidnightBlue.copy(alpha = 0.72f),
-                                    NoorMidnightBlueDeep.copy(alpha = 0.94f)
+                                    Color.Transparent,
+                                    NoorWarmPearl.copy(alpha = 0.70f),
+                                    NoorWarmPearl.copy(alpha = 0.96f)
                                 )
                             }
                         )
@@ -654,8 +656,8 @@ private fun Harameyn3DChannelCard(
                         .padding(8.dp)
                         .size(10.dp)
                         .clip(CircleShape)
-                        .background(if (isLiveActive) Color(0xFFEF4444) else Feature3DGoldAccent)
-                        .border(1.dp, Color.White.copy(alpha = 0.85f), CircleShape)
+                        .background(if (isLiveActive) Color(0xFFEF4444) else NoorChampagneGold)
+                        .border(1.dp, NoorWarmPearl, CircleShape)
                 )
             }
 
@@ -670,7 +672,7 @@ private fun Harameyn3DChannelCard(
                     style = MaterialTheme.typography.titleSmall.copy(
                         fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.SemiBold
                     ),
-                    color = if (selected) Feature3DGoldAccent else Color.White.copy(alpha = 0.82f),
+                    color = NoorPureBlack,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )

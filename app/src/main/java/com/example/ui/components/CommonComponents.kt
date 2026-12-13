@@ -81,7 +81,7 @@ fun NoorTopBar(
             .fillMaxWidth()
             .background(
                 Brush.horizontalGradient(
-                    colors = listOf(NoorMidnightBlue, NoorRoyalTeal, NoorMidnightBlue)
+                    colors = listOf(NoorWarmPearl, NoorChampagneGoldBright.copy(alpha = 0.55f), NoorWarmPearl)
                 )
             )
     ) {
@@ -98,7 +98,7 @@ fun NoorTopBar(
                             fontSize = 20.sp
                         )
                     },
-                    color = NoorChampagneGold,
+                    color = Color.Black,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -113,22 +113,26 @@ fun NoorTopBar(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = "Back",
+                            tint = Color.Black
                         )
                     }
                 }
             },
             actions = actions,
+            windowInsets = WindowInsets.statusBars
+                .union(WindowInsets.displayCutout)
+                .only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
             colors = TopAppBarDefaults.topAppBarColors(
                 containerColor = Color.Transparent,
-                titleContentColor = NoorChampagneGold,
-                navigationIconContentColor = NoorChampagneGold,
-                actionIconContentColor = NoorChampagneGold
+                titleContentColor = Color.Black,
+                navigationIconContentColor = Color.Black,
+                actionIconContentColor = Color.Black
             )
         )
         HorizontalDivider(
-            thickness = 1.2.dp,
-            color = NoorChampagneGold.copy(alpha = 0.65f)
+            thickness = 1.4.dp,
+            color = NoorChampagneGold
         )
     }
 }
@@ -152,7 +156,7 @@ fun NoorBrandHeaderBanner(
     }
     Surface(
         shape = RoundedCornerShape(18.dp),
-        color = NoorRoyalTeal,
+        color = NoorWarmPearl,
         border = BorderStroke(1.3.dp, NoorChampagneGold),
         shadowElevation = 6.dp,
         modifier = modifier
@@ -166,7 +170,7 @@ fun NoorBrandHeaderBanner(
                 .fillMaxWidth()
                 .background(
                     Brush.horizontalGradient(
-                        colors = listOf(NoorMidnightBlue, NoorRoyalTeal, NoorMidnightBlue)
+                        colors = listOf(NoorWarmPearl, NoorChampagneGoldBright.copy(alpha = 0.55f), NoorWarmPearl)
                     )
                 )
                 .padding(horizontal = 14.dp, vertical = 10.dp)
@@ -192,7 +196,7 @@ fun NoorBrandHeaderBanner(
                 )
             }
 
-            // Center: Champagne Gold Title + Subtitle
+            // Center: Pure Black Title + Subtitle
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
@@ -214,7 +218,7 @@ fun NoorBrandHeaderBanner(
                             letterSpacing = 0.4.sp
                         )
                     },
-                    color = NoorChampagneGold,
+                    color = Color.Black,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -227,7 +231,7 @@ fun NoorBrandHeaderBanner(
                         fontWeight = FontWeight.Medium,
                         fontSize = 11.5.sp
                     ),
-                    color = NoorChampagneGoldBright.copy(alpha = 0.90f),
+                    color = Color.Black,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -240,13 +244,13 @@ fun NoorBrandHeaderBanner(
                 modifier = Modifier
                     .size(40.dp)
                     .clip(CircleShape)
-                    .background(NoorSlateBlue.copy(alpha = 0.65f))
-                    .border(1.dp, NoorChampagneGold.copy(alpha = 0.72f), CircleShape)
+                    .background(NoorChampagneGoldBright.copy(alpha = 0.65f))
+                    .border(1.dp, NoorChampagneGold, CircleShape)
             ) {
                 Icon(
                     imageVector = Icons.Default.NightsStay,
                     contentDescription = null,
-                    tint = NoorChampagneGold,
+                    tint = NoorIslamicGreen,
                     modifier = Modifier.size(21.dp)
                 )
             }
@@ -277,12 +281,12 @@ fun NoorLuxuryHorizontalButtonCard(
         onClick = onClick,
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = NoorRoyalTeal,
-            contentColor = NoorTextOnDark
+            containerColor = NoorWarmPearl,
+            contentColor = Color.Black
         ),
         border = BorderStroke(
             width = if (isHighlighted) 1.5.dp else 1.2.dp,
-            color = NoorChampagneGold.copy(alpha = if (isHighlighted) 0.95f else 0.78f)
+            color = NoorChampagneGold.copy(alpha = if (isHighlighted) 0.98f else 0.85f)
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         modifier = modifier
@@ -295,9 +299,9 @@ fun NoorLuxuryHorizontalButtonCard(
                 .background(
                     Brush.horizontalGradient(
                         colors = listOf(
-                            NoorRoyalTeal,
-                            if (isHighlighted) NoorIslamicGreen.copy(alpha = 0.85f) else NoorRoyalTealDeep,
-                            NoorMidnightBlue
+                            NoorWarmPearl,
+                            if (isHighlighted) NoorChampagneGoldBright.copy(alpha = 0.65f) else Color(0xFFEEE7D8),
+                            NoorWarmPearl
                         )
                     )
                 )
@@ -312,7 +316,7 @@ fun NoorLuxuryHorizontalButtonCard(
                         Brush.horizontalGradient(
                             colors = listOf(
                                 Color.Transparent,
-                                NoorChampagneGoldBright.copy(alpha = 0.55f),
+                                NoorChampagneGold,
                                 Color.Transparent
                             )
                         )
@@ -323,16 +327,16 @@ fun NoorLuxuryHorizontalButtonCard(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 8.dp, vertical = 8.dp)
+                    .padding(horizontal = 6.dp, vertical = 6.dp)
             ) {
                 // Left: Crisp 3D Artwork Medallion framed in Champagne Gold
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
-                        .size(54.dp)
+                        .size(56.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .background(NoorMidnightBlueDeep)
-                        .border(1.dp, NoorChampagneGold.copy(alpha = 0.82f), RoundedCornerShape(12.dp))
+                        .border(1.dp, NoorChampagneGold, RoundedCornerShape(12.dp))
                 ) {
                     Image(
                         painter = painterResource(id = imageRes),
@@ -360,9 +364,9 @@ fun NoorLuxuryHorizontalButtonCard(
                     }
                 }
 
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(6.dp))
 
-                // Center: Warm Ivory Title
+                // Center: Pure Black Bold Title
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleSmall.copy(
@@ -375,18 +379,18 @@ fun NoorLuxuryHorizontalButtonCard(
                         fontSize = if (isUrduTitle) 12.sp else 12.5.sp,
                         lineHeight = if (isUrduTitle) 19.sp else 15.5.sp
                     ),
-                    color = NoorTextOnDark,
+                    color = Color.Black,
                     textAlign = TextAlign.Start,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
                 )
 
-                // Right: Champagne Gold Chevron (>)
+                // Right: Deep Islamic Green Chevron (>)
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
-                    tint = NoorChampagneGold,
+                    tint = NoorIslamicGreen,
                     modifier = Modifier.size(18.dp)
                 )
             }
@@ -456,10 +460,10 @@ fun NoorLuxuryPillButton(
         onClick = onClick,
         shape = RoundedCornerShape(999.dp),
         colors = CardDefaults.cardColors(
-            containerColor = NoorIslamicGreen,
-            contentColor = NoorTextOnDark
+            containerColor = NoorChampagneGold,
+            contentColor = Color.Black
         ),
-        border = BorderStroke(1.3.dp, NoorChampagneGold),
+        border = BorderStroke(1.3.dp, NoorIslamicGreen),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         modifier = modifier
             .heightIn(min = 48.dp)
@@ -473,9 +477,8 @@ fun NoorLuxuryPillButton(
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
-                            NoorIslamicGreen,
-                            NoorRoyalTeal,
-                            NoorIslamicGreenDeep
+                            NoorChampagneGoldBright,
+                            NoorChampagneGold
                         )
                     )
                 )
@@ -490,7 +493,7 @@ fun NoorLuxuryPillButton(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = NoorChampagneGold,
+                    tint = NoorIslamicGreen,
                     modifier = Modifier.size(19.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
@@ -501,7 +504,7 @@ fun NoorLuxuryPillButton(
                         fontWeight = FontWeight.Bold,
                         fontSize = 14.sp
                     ),
-                    color = NoorTextOnDark,
+                    color = Color.Black,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -511,7 +514,7 @@ fun NoorLuxuryPillButton(
 }
 
 /**
- * Exact 5-tab Champagne Gold arched bottom navigation bar matching the reference design:
+ * 5-tab Warm Pearl & Champagne Gold bottom navigation bar with pure Black labels:
  * Home | Quran | Islamic | Duas | Settings
  */
 @Composable
@@ -522,7 +525,7 @@ fun NoorLuxuryBottomNavBar(
     modifier: Modifier = Modifier
 ) {
     Surface(
-        color = NoorMidnightBlue,
+        color = NoorWarmPearl,
         shadowElevation = 12.dp,
         modifier = modifier
             .fillMaxWidth()
@@ -533,7 +536,7 @@ fun NoorLuxuryBottomNavBar(
                 .fillMaxWidth()
                 .background(
                     Brush.verticalGradient(
-                        colors = listOf(NoorMidnightBlue, NoorMidnightBlueDeep)
+                        colors = listOf(NoorWarmPearl, Color(0xFFDFD6C3))
                     )
                 )
                 .navigationBarsPadding()
@@ -546,11 +549,11 @@ fun NoorLuxuryBottomNavBar(
                     .background(
                         Brush.horizontalGradient(
                             colors = listOf(
-                                NoorChampagneGold.copy(alpha = 0.45f),
+                                NoorChampagneGold.copy(alpha = 0.55f),
                                 NoorChampagneGold,
-                                NoorChampagneGoldBright,
+                                NoorIslamicGreen.copy(alpha = 0.7f),
                                 NoorChampagneGold,
-                                NoorChampagneGold.copy(alpha = 0.45f)
+                                NoorChampagneGold.copy(alpha = 0.55f)
                             )
                         )
                     )
@@ -561,7 +564,7 @@ fun NoorLuxuryBottomNavBar(
                 horizontalArrangement = Arrangement.SpaceEvenly,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 4.dp)
+                    .padding(horizontal = 4.dp, vertical = 4.dp)
             ) {
                 NoorBottomTab.entries.forEach { tab ->
                     val isSelected = tab == activeTab
@@ -610,12 +613,12 @@ fun NoorLuxuryBottomNavBar(
                                     Modifier
                                         .background(
                                             Brush.verticalGradient(
-                                                colors = listOf(NoorIslamicGreen, NoorRoyalTeal)
+                                                colors = listOf(NoorChampagneGoldBright, NoorChampagneGold)
                                             )
                                         )
                                         .border(
                                             width = 1.3.dp,
-                                            color = NoorChampagneGold,
+                                            color = NoorIslamicGreen,
                                             shape = RoundedCornerShape(16.dp)
                                         )
                                 } else {
@@ -633,7 +636,7 @@ fun NoorLuxuryBottomNavBar(
                             Icon(
                                 imageVector = tab.icon,
                                 contentDescription = label,
-                                tint = if (isSelected) NoorChampagneGoldBright else NoorChampagneGold.copy(alpha = 0.78f),
+                                tint = if (isSelected) NoorIslamicGreen else Color.Black,
                                 modifier = Modifier.size(22.dp)
                             )
                             Spacer(modifier = Modifier.height(2.dp))
@@ -644,7 +647,7 @@ fun NoorLuxuryBottomNavBar(
                                     fontSize = if (language == AppLanguage.URDU) 10.sp else 11.sp,
                                     lineHeight = if (language == AppLanguage.URDU) 15.sp else 13.sp
                                 ),
-                                color = if (isSelected) NoorChampagneGoldBright else NoorSilverGray,
+                                color = Color.Black,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -681,10 +684,10 @@ fun FeatureCard(
         onClick = onClick,
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = NoorRoyalTeal,
-            contentColor = NoorTextOnDark
+            containerColor = NoorWarmPearl,
+            contentColor = Color.Black
         ),
-        border = BorderStroke(1.2.dp, NoorChampagneGold.copy(alpha = 0.72f)),
+        border = BorderStroke(1.2.dp, NoorChampagneGold.copy(alpha = 0.85f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         modifier = modifier
             .minimumInteractiveComponentSize()
@@ -696,10 +699,10 @@ fun FeatureCard(
                 .fillMaxWidth()
                 .background(
                     Brush.horizontalGradient(
-                        colors = listOf(NoorRoyalTeal, NoorRoyalTealDeep, NoorMidnightBlue)
+                        colors = listOf(NoorWarmPearl, Color(0xFFEEE7D8), NoorWarmPearl)
                     )
                 )
-                .padding(16.dp)
+                .padding(horizontal = 10.dp, vertical = 12.dp)
         ) {
             Box(
                 contentAlignment = Alignment.Center,
@@ -725,21 +728,21 @@ fun FeatureCard(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = NoorTextOnDark
+                    color = Color.Black
                 )
                 if (!subtitle.isNullOrBlank()) {
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = subtitle,
                         style = MaterialTheme.typography.bodySmall,
-                        color = NoorSilverGray
+                        color = Color.Black
                     )
                 }
             }
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                 contentDescription = null,
-                tint = NoorChampagneGold,
+                tint = NoorIslamicGreen,
                 modifier = Modifier.size(22.dp)
             )
         }
@@ -747,14 +750,14 @@ fun FeatureCard(
 }
 
 /**
- * Shared Islamic Green primary action button colors matching the permanent Noor-e-Hidayat palette.
+ * Shared Champagne Gold primary action button colors ensuring crisp pure Black text.
  */
 @Composable
 fun noorIslamicGreenButtonColors(): ButtonColors = ButtonDefaults.buttonColors(
-    containerColor = NoorIslamicGreen,
-    contentColor = NoorTextOnDark,
-    disabledContainerColor = NoorSlateBlue.copy(alpha = 0.55f),
-    disabledContentColor = NoorSilverGray.copy(alpha = 0.55f)
+    containerColor = NoorChampagneGold,
+    contentColor = Color.Black,
+    disabledContainerColor = Color(0xFFDFD6C3),
+    disabledContentColor = Color.Black.copy(alpha = 0.55f)
 )
 
 /**
@@ -764,16 +767,17 @@ fun noorGoldBorder(width: Dp = 1.2.dp, alpha: Float = 0.72f): BorderStroke =
     BorderStroke(width, NoorChampagneGold.copy(alpha = alpha))
 
 /**
- * Shared selectable chip color configuration using the active app theme's existing
- * `primary` / `onPrimary` tokens. Only the selected chip renders in the full active color;
- * unselected chips retain their exact default surface/border/label appearance.
+ * Shared selectable chip colors with pure Black labels on Warm Pearl / Champagne Gold containers.
  */
 @Composable
 fun noorSelectableChipColors(): SelectableChipColors = FilterChipDefaults.filterChipColors(
-    selectedContainerColor = MaterialTheme.colorScheme.primary,
-    selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-    selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimary,
-    selectedTrailingIconColor = MaterialTheme.colorScheme.onPrimary
+    containerColor = NoorWarmPearl,
+    labelColor = Color.Black,
+    iconColor = NoorIslamicGreen,
+    selectedContainerColor = NoorChampagneGold,
+    selectedLabelColor = Color.Black,
+    selectedLeadingIconColor = Color.Black,
+    selectedTrailingIconColor = Color.Black
 )
 
 /**
@@ -792,25 +796,25 @@ val LocalNoorWarmPearlReading = compositionLocalOf { false }
 @Composable
 fun NoorWarmPearlReadingFrame(
     modifier: Modifier = Modifier,
-    innerPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
+    innerPadding: PaddingValues = PaddingValues(horizontal = 10.dp, vertical = 12.dp),
     verticalArrangement: Arrangement.Vertical = Arrangement.Top,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(14.dp),
         color = NoorRoyalTeal,
-        border = BorderStroke(1.2.dp, NoorChampagneGold.copy(alpha = 0.85f)),
-        shadowElevation = 4.dp,
+        border = BorderStroke(1.1.dp, NoorChampagneGold.copy(alpha = 0.85f)),
+        shadowElevation = 3.dp,
         modifier = modifier.fillMaxWidth()
     ) {
         Surface(
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(12.dp),
             color = NoorWarmPearl,
             contentColor = NoorTextOnLight,
-            border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.78f)),
+            border = BorderStroke(0.9.dp, NoorChampagneGold.copy(alpha = 0.78f)),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(5.dp)
+                .padding(2.5.dp)
         ) {
             CompositionLocalProvider(
                 LocalContentColor provides NoorTextOnLight,

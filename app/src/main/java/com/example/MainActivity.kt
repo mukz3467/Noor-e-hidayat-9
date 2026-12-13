@@ -1,13 +1,18 @@
 package com.example
 
+import android.os.Build
 import android.os.Bundle
+import android.view.View
+import android.view.WindowManager
+import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import android.view.View
-import android.widget.FrameLayout
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -125,9 +130,10 @@ class MainActivity : ComponentActivity() {
         MissedSalahRepository.init(applicationContext)
         ProphetRepository.init(applicationContext)
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+            statusBarStyle = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
         )
+        applyImmersiveFullscreen()
 
         setContent {
             val appSettings by preferencesRepo.appSettings.collectAsStateWithLifecycle()
@@ -184,8 +190,13 @@ class MainActivity : ComponentActivity() {
                                     )
                                 } else {
                                 Column(modifier = Modifier.fillMaxSize()) {
-                                    val showBottomNav = !fullscreenController.isFullscreen &&
-                                        currentScreen !is Screen.QuranReader
+                                    val showBottomNav = !fullscreenController.isFullscreen && (
+                                        currentScreen is Screen.Home ||
+                                            currentScreen is Screen.QuranList ||
+                                            currentScreen is Screen.MoreHub ||
+                                            (currentScreen is Screen.Duas && (currentScreen as Screen.Duas).initialDuaId == null) ||
+                                            currentScreen is Screen.Settings
+                                        )
                                     Box(
                                         modifier = Modifier
                                             .weight(1f)
@@ -510,6 +521,29 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            applyImmersiveFullscreen()
+        }
+    }
+
+    private fun applyImmersiveFullscreen() {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                window.attributes = window.attributes.apply {
+                    layoutInDisplayCutoutMode =
+                        WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                }
+            }
+            val controller = WindowCompat.getInsetsController(window, window.decorView)
+            controller.systemBarsBehavior =
+                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            controller.hide(WindowInsetsCompat.Type.systemBars())
+        } catch (_: Exception) {
+        }
+    }
 }
 
 @Composable
@@ -596,7 +630,7 @@ private fun PinUnlockOverlay(
                             AppLanguage.HINDI -> "गलत पिन, पुनः प्रयास करें"
                             AppLanguage.ENGLISH -> "Incorrect PIN. Try again."
                         },
-                        color = MaterialTheme.colorScheme.error,
+                        color = Color.Black,
                         style = MaterialTheme.typography.bodySmall
                     )
                 }
@@ -611,10 +645,10 @@ private fun PinUnlockOverlay(
                         }
                     },
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = com.example.ui.theme.NoorIslamicGreen,
-                        contentColor = com.example.ui.theme.NoorTextOnDark
+                        containerColor = com.example.ui.theme.NoorChampagneGold,
+                        contentColor = Color.Black
                     ),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.65f)),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.65f)),
                     modifier = Modifier.fillMaxWidth().height(48.dp).testTag("app_pin_unlock_btn")
                 ) {
                     Text(
@@ -624,7 +658,8 @@ private fun PinUnlockOverlay(
                             AppLanguage.HINDI -> "अनलॉक करें"
                             AppLanguage.ENGLISH -> "Unlock"
                         },
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        color = Color.Black
                     )
                 }
             }

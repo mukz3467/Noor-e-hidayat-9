@@ -1093,7 +1093,7 @@ private fun OttScholarProfileHeader(
                 Surface(
                     onClick = onBackToDirectory,
                     shape = RoundedCornerShape(50),
-                    color = Color(0x22FFFFFF),
+                    color = OttPalette.CardSurface,
                     modifier = Modifier
                         .sizeIn(minHeight = 40.dp)
                         .testTag("podcast_back_to_directory_btn")

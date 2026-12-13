@@ -65,14 +65,12 @@ import com.example.ui.components.NoorTopBar
 import com.example.ui.theme.NoorChampagneGold
 import com.example.ui.theme.NoorChampagneGoldBright
 import com.example.ui.theme.NoorIslamicGreen
-import com.example.ui.theme.NoorIslamicGreenDeep
-import com.example.ui.theme.NoorMidnightBlue
 import com.example.ui.theme.NoorMidnightBlueDeep
+import com.example.ui.theme.NoorPureBlack
 import com.example.ui.theme.NoorRoyalTeal
-import com.example.ui.theme.NoorRoyalTealDeep
-import com.example.ui.theme.NoorSilverGray
-import com.example.ui.theme.NoorSlateBlue
-import com.example.ui.theme.NoorTextOnDark
+import com.example.ui.theme.NoorWarmPearl
+import com.example.ui.theme.NoorWarmPearlCanvas
+import com.example.ui.theme.NoorWarmPearlElevated
 import com.example.ui.theme.QuranNaskhFontFamily
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -82,8 +80,8 @@ import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
-private val TasbeehStageDeep = NoorMidnightBlue
-private val TasbeehGlassSurface = NoorRoyalTeal.copy(alpha = 0.90f)
+private val TasbeehStageDeep = NoorWarmPearlCanvas
+private val TasbeehGlassSurface = NoorWarmPearl
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -293,9 +291,9 @@ fun TasbeehScreen(
                     .background(
                         Brush.verticalGradient(
                             colors = listOf(
-                                NoorMidnightBlue.copy(alpha = 0.88f),
-                                NoorRoyalTealDeep.copy(alpha = 0.78f),
-                                NoorMidnightBlueDeep.copy(alpha = 0.94f)
+                                NoorWarmPearlCanvas.copy(alpha = 0.90f),
+                                NoorWarmPearl.copy(alpha = 0.86f),
+                                NoorWarmPearlCanvas.copy(alpha = 0.95f)
                             )
                         )
                     )
@@ -305,7 +303,7 @@ fun TasbeehScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
+                    .padding(horizontal = 6.dp, vertical = 8.dp)
             ) {
                 // 1. Selected Zikr Display Card with Context-Matched 3D Artwork
                 val activeDhikrArt = remember(activeDhikr.id, activeDhikr.translit, activeDhikr.arabic) {
@@ -315,11 +313,11 @@ fun TasbeehScreen(
                     artworkRes = activeDhikrArt,
                     contentDescription = activeDhikr.translit,
                     shape = RoundedCornerShape(20.dp),
-                    borderAlpha = 0.65f,
-                    elevation = 6.dp,
-                    scrimStartAlpha = 0.88f,
-                    scrimMidAlpha = 0.78f,
-                    scrimEndAlpha = 0.35f,
+                    borderAlpha = 0.85f,
+                    elevation = 4.dp,
+                    scrimStartAlpha = 0.92f,
+                    scrimMidAlpha = 0.86f,
+                    scrimEndAlpha = 0.72f,
                     onClick = { showDhikrPickerSheet = true },
                     modifier = Modifier
                         .fillMaxWidth()
@@ -340,7 +338,7 @@ fun TasbeehScreen(
                                 fontSize = if (activeDhikr.arabic.length > 40) 22.sp else 28.sp,
                                 lineHeight = if (activeDhikr.arabic.length > 40) 34.sp else 40.sp
                             ),
-                            color = Feature3DGoldAccent,
+                            color = NoorPureBlack,
                             textAlign = TextAlign.Center,
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -350,7 +348,7 @@ fun TasbeehScreen(
                         Text(
                             text = activeDhikr.translit,
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = Color.White,
+                            color = NoorPureBlack,
                             textAlign = TextAlign.Center
                         )
 
@@ -365,7 +363,7 @@ fun TasbeehScreen(
                         Text(
                             text = meaningText,
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color.White.copy(alpha = 0.85f),
+                            color = NoorPureBlack,
                             textAlign = TextAlign.Center,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
@@ -376,8 +374,8 @@ fun TasbeehScreen(
                         // Change Zikr Pill
                         Surface(
                             shape = RoundedCornerShape(12.dp),
-                            color = Color.White.copy(alpha = 0.14f),
-                            border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.65f)),
+                            color = NoorChampagneGold,
+                            border = BorderStroke(0.9.dp, NoorIslamicGreen),
                             modifier = Modifier.clickable { showDhikrPickerSheet = true }
                         ) {
                             Row(
@@ -387,14 +385,14 @@ fun TasbeehScreen(
                                 Icon(
                                     imageVector = Icons.Default.SwapHoriz,
                                     contentDescription = null,
-                                    tint = Feature3DGoldAccent,
+                                    tint = NoorPureBlack,
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
                                     text = AppLocalization.get("change_dhikr", language),
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = Feature3DGoldAccent
+                                    color = NoorPureBlack
                                 )
                             }
                         }
@@ -403,7 +401,7 @@ fun TasbeehScreen(
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                // 2. 3D Emerald-Gold Target, Round & Today Stats Pill Row
+                // 2. Warm Pearl Target, Round & Today Stats Pill Row
                 Row(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
@@ -414,8 +412,8 @@ fun TasbeehScreen(
                         onClick = { showCustomTargetDialog = true },
                         shape = RoundedCornerShape(14.dp),
                         color = TasbeehGlassSurface,
-                        border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = 0.6f)),
-                        shadowElevation = 4.dp,
+                        border = BorderStroke(1.dp, NoorChampagneGold),
+                        shadowElevation = 2.dp,
                         modifier = Modifier.testTag("tasbeeh_target_pill")
                     ) {
                         Row(
@@ -425,14 +423,14 @@ fun TasbeehScreen(
                             Icon(
                                 imageVector = Icons.Default.GpsFixed,
                                 contentDescription = null,
-                                tint = Feature3DGoldAccent,
+                                tint = NoorIslamicGreen,
                                 modifier = Modifier.size(15.dp)
                             )
                             Spacer(modifier = Modifier.width(5.dp))
                             Text(
                                 text = "${AppLocalization.get("target", language)}: $currentTarget",
                                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                color = Color.White
+                                color = NoorPureBlack
                             )
                         }
                     }
@@ -441,14 +439,14 @@ fun TasbeehScreen(
                     Surface(
                         shape = RoundedCornerShape(14.dp),
                         color = TasbeehGlassSurface,
-                        border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = 0.42f)),
-                        shadowElevation = 4.dp,
+                        border = BorderStroke(1.dp, NoorChampagneGold),
+                        shadowElevation = 2.dp,
                         modifier = Modifier.testTag("tasbeeh_rounds_pill")
                     ) {
                         Text(
                             text = "${AppLocalization.get("rounds", language)}: ${currentRounds + 1}",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                            color = Feature3DGoldAccent,
+                            color = NoorPureBlack,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                         )
                     }
@@ -457,14 +455,14 @@ fun TasbeehScreen(
                     Surface(
                         shape = RoundedCornerShape(14.dp),
                         color = TasbeehGlassSurface,
-                        border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = 0.6f)),
-                        shadowElevation = 4.dp,
+                        border = BorderStroke(1.dp, NoorChampagneGold),
+                        shadowElevation = 2.dp,
                         modifier = Modifier.testTag("tasbeeh_today_pill")
                     ) {
                         Text(
                             text = "${AppLocalization.get("today_total", language)}: $todayTotal",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = Color.White,
+                            color = NoorPureBlack,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                         )
                     }
@@ -634,14 +632,14 @@ fun TasbeehScreen(
                         }
                     }
 
-                    // 3D Domed Emerald-Jade Center Medallion
+                    // 3D Domed Warm Pearl & Champagne Gold Center Medallion
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
                             .size(200.dp)
-                            .shadow(14.dp, CircleShape, ambientColor = Color.Black, spotColor = Color.Black)
+                            .shadow(12.dp, CircleShape, ambientColor = Color.Black, spotColor = Color.Black)
                             .clip(CircleShape)
-                            .background(Feature3DEmeraldBase)
+                            .background(NoorWarmPearl)
                             .border(
                                 width = 2.4.dp,
                                 brush = Brush.linearGradient(
@@ -660,39 +658,22 @@ fun TasbeehScreen(
                             painter = painterResource(id = R.drawable.img_btn_tasbeeh_3d),
                             contentDescription = null,
                             contentScale = ContentScale.Crop,
-                            alpha = 0.28f,
+                            alpha = 0.14f,
                             modifier = Modifier.fillMaxSize()
                         )
-                        // Domed 3D Royal Teal & Islamic Green radial lighting
+                        // Warm Pearl radial dome lighting so pure black numbers are razor-sharp
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
                                 .background(
                                     Brush.radialGradient(
                                         colors = listOf(
-                                            NoorIslamicGreen.copy(alpha = 0.78f),
-                                            NoorRoyalTeal.copy(alpha = 0.88f),
-                                            NoorMidnightBlueDeep.copy(alpha = 0.96f)
+                                            NoorWarmPearlCanvas.copy(alpha = 0.92f),
+                                            NoorWarmPearl.copy(alpha = 0.94f),
+                                            NoorWarmPearlElevated.copy(alpha = 0.98f)
                                         ),
                                         center = Offset(180f, 140f),
                                         radius = 420f
-                                    )
-                                )
-                        )
-                        // Subtle upper glass dome sheen
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth(0.76f)
-                                .height(68.dp)
-                                .align(Alignment.TopCenter)
-                                .padding(top = 8.dp)
-                                .clip(RoundedCornerShape(50))
-                                .background(
-                                    Brush.verticalGradient(
-                                        colors = listOf(
-                                            Color.White.copy(alpha = 0.16f),
-                                            Color.Transparent
-                                        )
                                     )
                                 )
                         )
@@ -708,12 +689,12 @@ fun TasbeehScreen(
                             Text(
                                 text = "${(progressFraction * 100).toInt()}% • ${AppLocalization.get("rounds", language)} ${currentRounds + 1}",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = Feature3DGoldAccent
+                                color = NoorPureBlack
                             )
 
                             Spacer(modifier = Modifier.height(2.dp))
 
-                            // Embossed 3D Golden Digital Number
+                            // Bold Pure Black Digital Number
                             AnimatedContent(
                                 targetState = currentCount,
                                 label = "counter_number"
@@ -723,12 +704,7 @@ fun TasbeehScreen(
                                     style = MaterialTheme.typography.headlineLarge.copy(
                                         fontSize = 58.sp,
                                         fontWeight = FontWeight.ExtraBold,
-                                        color = Color.White,
-                                        shadow = Shadow(
-                                            color = Color(0xCC000000),
-                                            offset = Offset(0f, 4f),
-                                            blurRadius = 10f
-                                        )
+                                        color = NoorPureBlack
                                     ),
                                     textAlign = TextAlign.Center
                                 )
@@ -738,21 +714,21 @@ fun TasbeehScreen(
                             Text(
                                 text = "/ $currentTarget",
                                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                                color = Feature3DGoldAccent.copy(alpha = 0.88f)
+                                color = NoorPureBlack
                             )
 
                             Spacer(modifier = Modifier.height(7.dp))
 
-                            // TAP TO COUNT 3D Gold-Rimmed Pill
+                            // TAP TO COUNT Champagne Gold Pill
                             Surface(
                                 shape = RoundedCornerShape(14.dp),
-                                color = NoorIslamicGreen.copy(alpha = 0.88f),
-                                border = BorderStroke(0.9.dp, Feature3DGoldBorder.copy(alpha = 0.75f))
+                                color = NoorChampagneGold,
+                                border = BorderStroke(0.9.dp, NoorIslamicGreen)
                             ) {
                                 Text(
                                     text = AppLocalization.get("tap_to_count", language),
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = Feature3DGoldAccent,
+                                    color = NoorPureBlack,
                                     modifier = Modifier.padding(horizontal = 11.dp, vertical = 3.dp)
                                 )
                             }
@@ -776,20 +752,20 @@ fun TasbeehScreen(
                         },
                         modifier = Modifier
                             .size(52.dp)
-                            .shadow(6.dp, CircleShape)
+                            .shadow(5.dp, CircleShape)
                             .clip(CircleShape)
                             .background(
                                 Brush.verticalGradient(
-                                    colors = listOf(NoorIslamicGreen, NoorRoyalTealDeep)
+                                    colors = listOf(NoorWarmPearlCanvas, NoorWarmPearlElevated)
                                 )
                             )
-                            .border(1.2.dp, Feature3DGoldBorder.copy(alpha = 0.65f), CircleShape)
+                            .border(1.2.dp, NoorChampagneGold, CircleShape)
                             .testTag("tasbeeh_undo_btn")
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.Undo,
                             contentDescription = "Undo",
-                            tint = Feature3DGoldAccent
+                            tint = NoorIslamicGreen
                         )
                     }
 
@@ -800,7 +776,7 @@ fun TasbeehScreen(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
                             .size(76.dp)
-                            .shadow(12.dp, CircleShape)
+                            .shadow(10.dp, CircleShape)
                             .clip(CircleShape)
                             .background(
                                 Brush.radialGradient(
@@ -826,7 +802,7 @@ fun TasbeehScreen(
                         Icon(
                             imageVector = Icons.Default.Add,
                             contentDescription = "Count +1",
-                            tint = Feature3DEmeraldBase,
+                            tint = NoorPureBlack,
                             modifier = Modifier.size(38.dp)
                         )
                     }
@@ -845,32 +821,32 @@ fun TasbeehScreen(
                         },
                         modifier = Modifier
                             .size(52.dp)
-                            .shadow(6.dp, CircleShape)
+                            .shadow(5.dp, CircleShape)
                             .clip(CircleShape)
                             .background(
                                 Brush.verticalGradient(
-                                    colors = listOf(NoorIslamicGreen, NoorRoyalTealDeep)
+                                    colors = listOf(NoorWarmPearlCanvas, NoorWarmPearlElevated)
                                 )
                             )
-                            .border(1.2.dp, Feature3DGoldBorder.copy(alpha = 0.65f), CircleShape)
+                            .border(1.2.dp, NoorChampagneGold, CircleShape)
                             .testTag("tasbeeh_save_session_btn")
                     ) {
                         Icon(
                             imageVector = Icons.Default.BookmarkAdd,
                             contentDescription = "Save Session",
-                            tint = Feature3DGoldAccent
+                            tint = NoorIslamicGreen
                         )
                     }
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                // 5. 3D Emerald-Gold Target Selector Row (33, 34, 99, 100, 500, 1000, Custom)
+                // 5. Target Selector Row (33, 34, 99, 100, 500, 1000, Custom)
                 val tasbeehChipColors = FilterChipDefaults.filterChipColors(
                     containerColor = TasbeehGlassSurface,
-                    labelColor = Color.White,
-                    selectedContainerColor = Feature3DGoldBorder,
-                    selectedLabelColor = Feature3DEmeraldBase
+                    labelColor = NoorPureBlack,
+                    selectedContainerColor = NoorChampagneGold,
+                    selectedLabelColor = NoorPureBlack
                 )
                 LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -885,12 +861,12 @@ fun TasbeehScreen(
                         FilterChip(
                             selected = isSelectedTarget,
                             onClick = {
-                                // User changes target without losing current count
                                 repository.setTarget(tgt)
                             },
                             label = {
                                 Text(
                                     text = "$tgt",
+                                    color = NoorPureBlack,
                                     fontWeight = if (isSelectedTarget) FontWeight.ExtraBold else FontWeight.SemiBold
                                 )
                             },
@@ -898,7 +874,8 @@ fun TasbeehScreen(
                             border = FilterChipDefaults.filterChipBorder(
                                 enabled = true,
                                 selected = isSelectedTarget,
-                                borderColor = Feature3DGoldBorder.copy(alpha = 0.45f)
+                                borderColor = NoorChampagneGold,
+                                selectedBorderColor = NoorIslamicGreen
                             ),
                             modifier = Modifier.testTag("tasbeeh_target_chip_$tgt")
                         )
@@ -910,21 +887,21 @@ fun TasbeehScreen(
                                 Icon(
                                     Icons.Default.Edit,
                                     contentDescription = null,
-                                    tint = Feature3DGoldAccent,
+                                    tint = NoorIslamicGreen,
                                     modifier = Modifier.size(15.dp)
                                 )
                             },
                             label = {
                                 Text(
                                     text = AppLocalization.get("custom_target", language),
-                                    color = Feature3DGoldAccent,
+                                    color = NoorPureBlack,
                                     fontWeight = FontWeight.SemiBold
                                 )
                             },
                             colors = AssistChipDefaults.assistChipColors(
                                 containerColor = TasbeehGlassSurface
                             ),
-                            border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = 0.55f)),
+                            border = BorderStroke(1.dp, NoorChampagneGold),
                             modifier = Modifier.testTag("tasbeeh_custom_target_chip")
                         )
                     }
@@ -934,10 +911,10 @@ fun TasbeehScreen(
                 Surface(
                     onClick = { repository.toggleKeepScreenOn() },
                     shape = RoundedCornerShape(14.dp),
-                    color = if (keepScreenOn) NoorIslamicGreen else TasbeehGlassSurface,
+                    color = if (keepScreenOn) NoorChampagneGold else TasbeehGlassSurface,
                     border = BorderStroke(
                         1.dp,
-                        if (keepScreenOn) Feature3DGoldBorder else Feature3DGoldBorder.copy(alpha = 0.4f)
+                        if (keepScreenOn) NoorIslamicGreen else NoorChampagneGold
                     ),
                     modifier = Modifier.padding(top = 4.dp)
                 ) {
@@ -948,14 +925,14 @@ fun TasbeehScreen(
                         Icon(
                             imageVector = if (keepScreenOn) Icons.Default.Visibility else Icons.Default.VisibilityOff,
                             contentDescription = null,
-                            tint = if (keepScreenOn) Feature3DGoldAccent else Color.White.copy(alpha = 0.72f),
+                            tint = if (keepScreenOn) NoorPureBlack else NoorIslamicGreen,
                             modifier = Modifier.size(15.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = "${AppLocalization.get("screen_awake", language)}: ${if (keepScreenOn) "ON" else "OFF"}",
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                            color = if (keepScreenOn) Feature3DGoldAccent else Color.White.copy(alpha = 0.78f)
+                            color = NoorPureBlack
                         )
                     }
                 }
@@ -968,18 +945,18 @@ fun TasbeehScreen(
         if (showResetDialog) {
             AlertDialog(
                 onDismissRequest = { showResetDialog = false },
-                title = { Text(AppLocalization.get("reset", language)) },
-                text = { Text("Are you sure you want to reset current count to 0? (Daily statistics will remain saved)") },
+                title = { Text(AppLocalization.get("reset", language), color = NoorPureBlack) },
+                text = { Text("Are you sure you want to reset current count to 0? (Daily statistics will remain saved)", color = NoorPureBlack) },
                 confirmButton = {
                     TextButton(onClick = {
                         repository.reset()
                         showResetDialog = false
                     }) {
-                        Text(AppLocalization.get("reset", language), color = MaterialTheme.colorScheme.error)
+                        Text(AppLocalization.get("reset", language), color = NoorPureBlack, fontWeight = FontWeight.Bold)
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { showResetDialog = false }) { Text("Cancel") }
+                    TextButton(onClick = { showResetDialog = false }) { Text("Cancel", color = NoorPureBlack) }
                 }
             )
         }
@@ -992,13 +969,14 @@ fun TasbeehScreen(
                     Icon(
                         imageVector = Icons.Default.CheckCircle,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = NoorIslamicGreen,
                         modifier = Modifier.size(36.dp)
                     )
                 },
                 title = {
                     Text(
                         text = AppLocalization.get("target_completed", language),
+                        color = NoorPureBlack,
                         textAlign = TextAlign.Center
                     )
                 },
@@ -1008,25 +986,27 @@ fun TasbeehScreen(
                             text = activeDhikr.arabic,
                             fontFamily = QuranNaskhFontFamily,
                             fontSize = 24.sp,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = NoorPureBlack,
                             textAlign = TextAlign.Center
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             text = "Target of $currentTarget completed! (Total rounds: $currentRounds)",
                             style = MaterialTheme.typography.bodyMedium,
+                            color = NoorPureBlack,
                             textAlign = TextAlign.Center
                         )
                         if (activeDhikr.virtueOrHadith.isNotBlank()) {
                             Spacer(modifier = Modifier.height(8.dp))
                             Surface(
                                 shape = RoundedCornerShape(8.dp),
-                                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)
+                                color = NoorWarmPearlElevated,
+                                border = BorderStroke(0.8.dp, NoorChampagneGold)
                             ) {
                                 Text(
                                     text = activeDhikr.virtueOrHadith,
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.primary,
+                                    color = NoorPureBlack,
                                     textAlign = TextAlign.Center,
                                     modifier = Modifier.padding(8.dp)
                                 )
@@ -1040,12 +1020,12 @@ fun TasbeehScreen(
                         repository.nextRound()
                         showTargetReachedDialog = false
                     }) {
-                        Text("Next Round")
+                        Text("Next Round", color = NoorPureBlack)
                     }
                 },
                 dismissButton = {
                     TextButton(onClick = { showTargetReachedDialog = false }) {
-                        Text("Continue Counting")
+                        Text("Continue Counting", color = NoorPureBlack)
                     }
                 }
             )
@@ -1055,8 +1035,8 @@ fun TasbeehScreen(
         if (showDhikrPickerSheet) {
             ModalBottomSheet(
                 onDismissRequest = { showDhikrPickerSheet = false },
-                containerColor = Feature3DEmeraldBase,
-                contentColor = Color.White
+                containerColor = NoorWarmPearlCanvas,
+                contentColor = NoorPureBlack
             ) {
                 Column(
                     modifier = Modifier
@@ -1071,7 +1051,7 @@ fun TasbeehScreen(
                         Text(
                             text = "Preset & Custom Zikr",
                             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                            color = Feature3DGoldAccent
+                            color = NoorPureBlack
                         )
                         Button(
                             onClick = {
@@ -1080,15 +1060,16 @@ fun TasbeehScreen(
                             },
                             shape = RoundedCornerShape(12.dp),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = NoorIslamicGreen,
-                                contentColor = NoorTextOnDark
+                                containerColor = NoorChampagneGold,
+                                contentColor = NoorPureBlack
                             ),
-                            border = BorderStroke(1.dp, Feature3DGoldBorder)
+                            border = BorderStroke(1.dp, NoorIslamicGreen)
                         ) {
-                            Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Default.Add, contentDescription = null, tint = NoorPureBlack, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
                                 text = AppLocalization.get("add_custom_dhikr", language),
+                                color = NoorPureBlack,
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -1107,10 +1088,10 @@ fun TasbeehScreen(
                                 artworkRes = artRes,
                                 contentDescription = dhikr.translit,
                                 shape = RoundedCornerShape(16.dp),
-                                borderAlpha = if (isSelected) 0.95f else 0.42f,
+                                borderAlpha = if (isSelected) 0.95f else 0.55f,
                                 scrimStartAlpha = 0.93f,
-                                scrimMidAlpha = 0.84f,
-                                scrimEndAlpha = 0.42f,
+                                scrimMidAlpha = 0.86f,
+                                scrimEndAlpha = 0.72f,
                                 onClick = {
                                     repository.selectDhikr(dhikr)
                                     showDhikrPickerSheet = false
@@ -1137,13 +1118,13 @@ fun TasbeehScreen(
                                                 fontFamily = QuranNaskhFontFamily,
                                                 fontSize = 20.sp
                                             ),
-                                            color = Feature3DGoldAccent
+                                            color = NoorPureBlack
                                         )
                                         Spacer(modifier = Modifier.height(2.dp))
                                         Text(
                                             text = dhikr.translit,
                                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                            color = Color.White
+                                            color = NoorPureBlack
                                         )
                                         val m = when (language) {
                                             AppLanguage.URDU -> dhikr.meaningUrdu
@@ -1154,14 +1135,14 @@ fun TasbeehScreen(
                                         Text(
                                             text = m,
                                             style = MaterialTheme.typography.bodySmall,
-                                            color = Color.White.copy(alpha = 0.78f)
+                                            color = NoorPureBlack
                                         )
                                     }
                                     if (isSelected) {
                                         Icon(
                                             imageVector = Icons.Default.CheckCircle,
                                             contentDescription = "Selected",
-                                            tint = Feature3DGoldAccent,
+                                            tint = NoorIslamicGreen,
                                             modifier = Modifier.size(24.dp)
                                         )
                                     }
@@ -1181,15 +1162,15 @@ fun TasbeehScreen(
             var inputTarget by remember { mutableStateOf(currentTarget.toString()) }
             AlertDialog(
                 onDismissRequest = { showCustomTargetDialog = false },
-                title = { Text(AppLocalization.get("custom_target", language)) },
+                title = { Text(AppLocalization.get("custom_target", language), color = NoorPureBlack) },
                 text = {
                     Column {
-                        Text("Enter your desired counting target (e.g. 33, 100, 500, 1000):")
+                        Text("Enter your desired counting target (e.g. 33, 100, 500, 1000):", color = NoorPureBlack)
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedTextField(
                             value = inputTarget,
                             onValueChange = { inputTarget = it.filter { ch -> ch.isDigit() } },
-                            label = { Text("Target count") },
+                            label = { Text("Target count", color = NoorPureBlack) },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -1203,11 +1184,11 @@ fun TasbeehScreen(
                         }
                         showCustomTargetDialog = false
                     }) {
-                        Text("Save")
+                        Text("Save", color = NoorPureBlack)
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { showCustomTargetDialog = false }) { Text("Cancel") }
+                    TextButton(onClick = { showCustomTargetDialog = false }) { Text("Cancel", color = NoorPureBlack) }
                 }
             )
         }
@@ -1221,32 +1202,32 @@ fun TasbeehScreen(
 
             AlertDialog(
                 onDismissRequest = { showCustomDhikrDialog = false },
-                title = { Text(AppLocalization.get("add_custom_dhikr", language)) },
+                title = { Text(AppLocalization.get("add_custom_dhikr", language), color = NoorPureBlack) },
                 text = {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedTextField(
                             value = customArabic,
                             onValueChange = { customArabic = it },
-                            label = { Text("Arabic Text") },
+                            label = { Text("Arabic Text", color = NoorPureBlack) },
                             modifier = Modifier.fillMaxWidth()
                         )
                         OutlinedTextField(
                             value = customTranslit,
                             onValueChange = { customTranslit = it },
-                            label = { Text("Title / Transliteration") },
+                            label = { Text("Title / Transliteration", color = NoorPureBlack) },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth()
                         )
                         OutlinedTextField(
                             value = customMeaning,
                             onValueChange = { customMeaning = it },
-                            label = { Text("Meaning / Translation") },
+                            label = { Text("Meaning / Translation", color = NoorPureBlack) },
                             modifier = Modifier.fillMaxWidth()
                         )
                         OutlinedTextField(
                             value = customTargetText,
                             onValueChange = { customTargetText = it.filter { ch -> ch.isDigit() } },
-                            label = { Text("Recommended Target (e.g. 33)") },
+                            label = { Text("Recommended Target (e.g. 33)", color = NoorPureBlack) },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -1265,11 +1246,11 @@ fun TasbeehScreen(
                         }
                         showCustomDhikrDialog = false
                     }) {
-                        Text("Add")
+                        Text("Add", color = NoorPureBlack)
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { showCustomDhikrDialog = false }) { Text("Cancel") }
+                    TextButton(onClick = { showCustomDhikrDialog = false }) { Text("Cancel", color = NoorPureBlack) }
                 }
             )
         }
@@ -1278,8 +1259,8 @@ fun TasbeehScreen(
         if (showStatsSheet) {
             ModalBottomSheet(
                 onDismissRequest = { showStatsSheet = false },
-                containerColor = Feature3DEmeraldBase,
-                contentColor = Color.White
+                containerColor = NoorWarmPearlCanvas,
+                contentColor = NoorPureBlack
             ) {
                 Column(
                     modifier = Modifier
@@ -1289,7 +1270,7 @@ fun TasbeehScreen(
                     Text(
                         text = AppLocalization.get("statistics", language),
                         style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                        color = Feature3DGoldAccent
+                        color = NoorPureBlack
                     )
                     Spacer(modifier = Modifier.height(14.dp))
 
@@ -1302,23 +1283,23 @@ fun TasbeehScreen(
                             artworkRes = R.drawable.img_btn_tasbeeh_3d,
                             contentDescription = AppLocalization.get("today_total", language),
                             shape = RoundedCornerShape(16.dp),
-                            borderAlpha = 0.6f,
-                            scrimStartAlpha = 0.92f,
-                            scrimMidAlpha = 0.84f,
-                            scrimEndAlpha = 0.45f,
+                            borderAlpha = 0.75f,
+                            scrimStartAlpha = 0.94f,
+                            scrimMidAlpha = 0.88f,
+                            scrimEndAlpha = 0.75f,
                             modifier = Modifier.weight(1f)
                         ) {
                             Column(modifier = Modifier.padding(14.dp)) {
                                 Text(
                                     text = AppLocalization.get("today_total", language),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = Color.White.copy(alpha = 0.85f)
+                                    color = NoorPureBlack
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
                                     text = "$todayTotal",
                                     style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = Feature3DGoldAccent
+                                    color = NoorPureBlack
                                 )
                             }
                         }
@@ -1327,23 +1308,23 @@ fun TasbeehScreen(
                             artworkRes = R.drawable.img_btn_tasbeeh_3d,
                             contentDescription = "Completed Targets",
                             shape = RoundedCornerShape(16.dp),
-                            borderAlpha = 0.6f,
-                            scrimStartAlpha = 0.92f,
-                            scrimMidAlpha = 0.84f,
-                            scrimEndAlpha = 0.45f,
+                            borderAlpha = 0.75f,
+                            scrimStartAlpha = 0.94f,
+                            scrimMidAlpha = 0.88f,
+                            scrimEndAlpha = 0.75f,
                             modifier = Modifier.weight(1f)
                         ) {
                             Column(modifier = Modifier.padding(14.dp)) {
                                 Text(
                                     text = "Completed Targets",
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = Color.White.copy(alpha = 0.85f)
+                                    color = NoorPureBlack
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
                                     text = "$todayCompletedTargets",
                                     style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = Feature3DGoldAccent
+                                    color = NoorPureBlack
                                 )
                             }
                         }
@@ -1356,10 +1337,10 @@ fun TasbeehScreen(
                         artworkRes = R.drawable.img_btn_tasbeeh_3d,
                         contentDescription = AppLocalization.get("all_time_total", language),
                         shape = RoundedCornerShape(16.dp),
-                        borderAlpha = 0.65f,
-                        scrimStartAlpha = 0.93f,
-                        scrimMidAlpha = 0.84f,
-                        scrimEndAlpha = 0.45f,
+                        borderAlpha = 0.75f,
+                        scrimStartAlpha = 0.94f,
+                        scrimMidAlpha = 0.88f,
+                        scrimEndAlpha = 0.75f,
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Row(
@@ -1373,18 +1354,18 @@ fun TasbeehScreen(
                                 Text(
                                     text = AppLocalization.get("all_time_total", language),
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = Color.White
+                                    color = NoorPureBlack
                                 )
                                 Text(
                                     text = "All recorded Tasbeeh on device",
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = Color.White.copy(alpha = 0.72f)
+                                    color = NoorPureBlack
                                 )
                             }
                             Text(
                                 text = "$allTimeTotal",
                                 style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
-                                color = Feature3DGoldAccent
+                                color = NoorPureBlack
                             )
                         }
                     }
@@ -1394,7 +1375,7 @@ fun TasbeehScreen(
                     Text(
                         text = "Zikr-wise Breakdown",
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = Feature3DGoldAccent
+                        color = NoorPureBlack
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
@@ -1403,7 +1384,7 @@ fun TasbeehScreen(
                         Text(
                             text = "No recitations recorded yet. Start tapping to view breakdown.",
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color.White.copy(alpha = 0.75f),
+                            color = NoorPureBlack,
                             modifier = Modifier.padding(vertical = 12.dp)
                         )
                     } else {
@@ -1415,7 +1396,7 @@ fun TasbeehScreen(
                                 Surface(
                                     shape = RoundedCornerShape(12.dp),
                                     color = TasbeehGlassSurface,
-                                    border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.35f)),
+                                    border = BorderStroke(0.9.dp, NoorChampagneGold),
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Row(
@@ -1428,12 +1409,12 @@ fun TasbeehScreen(
                                         Text(
                                             text = title,
                                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                                            color = Color.White
+                                            color = NoorPureBlack
                                         )
                                         Text(
                                             text = "$count",
                                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                            color = Feature3DGoldAccent
+                                            color = NoorPureBlack
                                         )
                                     }
                                 }
@@ -1449,8 +1430,8 @@ fun TasbeehScreen(
         if (showHistorySheet) {
             ModalBottomSheet(
                 onDismissRequest = { showHistorySheet = false },
-                containerColor = Feature3DEmeraldBase,
-                contentColor = Color.White
+                containerColor = NoorWarmPearlCanvas,
+                contentColor = NoorPureBlack
             ) {
                 Column(
                     modifier = Modifier
@@ -1465,11 +1446,11 @@ fun TasbeehScreen(
                         Text(
                             text = AppLocalization.get("history", language),
                             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                            color = Feature3DGoldAccent
+                            color = NoorPureBlack
                         )
                         if (history.isNotEmpty()) {
                             TextButton(onClick = { showClearHistoryDialog = true }) {
-                                Text("Clear All", color = Color(0xFFFCA5A5))
+                                Text("Clear All", color = NoorPureBlack, fontWeight = FontWeight.Bold)
                             }
                         }
                     }
@@ -1486,19 +1467,19 @@ fun TasbeehScreen(
                             Icon(
                                 imageVector = Icons.Default.History,
                                 contentDescription = null,
-                                tint = Feature3DGoldBorder.copy(alpha = 0.45f),
+                                tint = NoorIslamicGreen,
                                 modifier = Modifier.size(48.dp)
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
                                 text = "No saved Tasbeeh sessions yet.",
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = Color.White
+                                color = NoorPureBlack
                             )
                             Text(
                                 text = "Tap the bookmark icon to save your current counting session.",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = Color.White.copy(alpha = 0.72f),
+                                color = NoorPureBlack,
                                 textAlign = TextAlign.Center
                             )
                         }
@@ -1515,10 +1496,10 @@ fun TasbeehScreen(
                                     artworkRes = R.drawable.img_btn_tasbeeh_3d,
                                     contentDescription = item.dhikrTitle,
                                     shape = RoundedCornerShape(14.dp),
-                                    borderAlpha = 0.45f,
-                                    scrimStartAlpha = 0.93f,
-                                    scrimMidAlpha = 0.85f,
-                                    scrimEndAlpha = 0.45f,
+                                    borderAlpha = 0.65f,
+                                    scrimStartAlpha = 0.94f,
+                                    scrimMidAlpha = 0.88f,
+                                    scrimEndAlpha = 0.75f,
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Row(
@@ -1532,17 +1513,17 @@ fun TasbeehScreen(
                                             Text(
                                                 text = item.dhikrArabic,
                                                 style = MaterialTheme.typography.titleSmall.copy(fontFamily = QuranNaskhFontFamily),
-                                                color = Feature3DGoldAccent
+                                                color = NoorPureBlack
                                             )
                                             Text(
                                                 text = item.dhikrTitle,
                                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                                color = Color.White
+                                                color = NoorPureBlack
                                             )
                                             Text(
                                                 text = "$dateStr • Count: ${item.count} / ${item.target}",
                                                 style = MaterialTheme.typography.labelSmall,
-                                                color = Color.White.copy(alpha = 0.78f)
+                                                color = NoorPureBlack
                                             )
                                         }
 
@@ -1550,13 +1531,13 @@ fun TasbeehScreen(
                                             if (item.isTargetCompleted) {
                                                 Surface(
                                                     shape = RoundedCornerShape(6.dp),
-                                                    color = Feature3DGoldBorder.copy(alpha = 0.22f),
-                                                    border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.65f))
+                                                    color = NoorChampagneGold,
+                                                    border = BorderStroke(0.8.dp, NoorIslamicGreen)
                                                 ) {
                                                     Text(
                                                         text = "Completed",
                                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                                        color = Feature3DGoldAccent,
+                                                        color = NoorPureBlack,
                                                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                                                     )
                                                 }
@@ -1570,7 +1551,7 @@ fun TasbeehScreen(
                                                 Icon(
                                                     imageVector = Icons.Default.Delete,
                                                     contentDescription = "Delete record",
-                                                    tint = Color(0xFFFCA5A5),
+                                                    tint = MaterialTheme.colorScheme.error,
                                                     modifier = Modifier.size(18.dp)
                                                 )
                                             }
@@ -1592,18 +1573,18 @@ fun TasbeehScreen(
             val item = itemToDeleteHistory!!
             AlertDialog(
                 onDismissRequest = { itemToDeleteHistory = null },
-                title = { Text("Delete History Record?") },
-                text = { Text("Delete session for '${item.dhikrTitle}' (${item.count} counts)?") },
+                title = { Text("Delete History Record?", color = NoorPureBlack) },
+                text = { Text("Delete session for '${item.dhikrTitle}' (${item.count} counts)?", color = NoorPureBlack) },
                 confirmButton = {
                     TextButton(onClick = {
                         repository.deleteHistoryItem(item.id)
                         itemToDeleteHistory = null
                     }) {
-                        Text("Delete", color = MaterialTheme.colorScheme.error)
+                        Text("Delete", color = NoorPureBlack, fontWeight = FontWeight.Bold)
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { itemToDeleteHistory = null }) { Text("Cancel") }
+                    TextButton(onClick = { itemToDeleteHistory = null }) { Text("Cancel", color = NoorPureBlack) }
                 }
             )
         }
@@ -1612,18 +1593,18 @@ fun TasbeehScreen(
         if (showClearHistoryDialog) {
             AlertDialog(
                 onDismissRequest = { showClearHistoryDialog = false },
-                title = { Text("Clear All History?") },
-                text = { Text("Are you sure you want to permanently clear all saved Tasbeeh sessions?") },
+                title = { Text("Clear All History?", color = NoorPureBlack) },
+                text = { Text("Are you sure you want to permanently clear all saved Tasbeeh sessions?", color = NoorPureBlack) },
                 confirmButton = {
                     TextButton(onClick = {
                         repository.clearAllHistory()
                         showClearHistoryDialog = false
                     }) {
-                        Text("Clear All", color = MaterialTheme.colorScheme.error)
+                        Text("Clear All", color = NoorPureBlack, fontWeight = FontWeight.Bold)
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { showClearHistoryDialog = false }) { Text("Cancel") }
+                    TextButton(onClick = { showClearHistoryDialog = false }) { Text("Cancel", color = NoorPureBlack) }
                 }
             )
         }

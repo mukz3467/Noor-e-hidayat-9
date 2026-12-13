@@ -52,14 +52,17 @@ import com.example.ui.theme.NoorRoyalTeal
 import com.example.ui.theme.NoorSilverGray
 import com.example.ui.theme.NoorSlateBlue
 import com.example.ui.theme.NoorTextOnDark
+import com.example.ui.theme.NoorWarmPearl
+import com.example.ui.theme.NoorWarmPearlCanvas
+import com.example.ui.theme.NoorWarmPearlElevated
 import java.util.Locale
 
-internal val Settings3DSurfaceDeep = NoorMidnightBlue
-internal val Settings3DSurfaceBody = NoorRoyalTeal
-internal val Settings3DSurfaceTile = NoorSlateBlue
-internal val Settings3DTextPrimary = NoorTextOnDark
-internal val Settings3DTextSecondary = NoorSilverGray
-internal val Settings3DDangerTint = Color(0xFFFF8A80)
+internal val Settings3DSurfaceDeep = NoorWarmPearlCanvas
+internal val Settings3DSurfaceBody = NoorWarmPearl
+internal val Settings3DSurfaceTile = NoorWarmPearlElevated
+internal val Settings3DTextPrimary = Color.Black
+internal val Settings3DTextSecondary = Color.Black
+internal val Settings3DDangerTint = Color.Black
 
 internal fun loc(
     lang: AppLanguage,
@@ -89,34 +92,34 @@ internal fun formatBytesReadable(bytes: Long): String {
 @Composable
 internal fun settings3DChipColors(): SelectableChipColors = FilterChipDefaults.filterChipColors(
     containerColor = Settings3DSurfaceTile,
-    labelColor = Settings3DTextPrimary,
-    iconColor = Feature3DGoldAccent,
+    labelColor = Color.Black,
+    iconColor = Color.Black,
     selectedContainerColor = Feature3DGoldBorder,
-    selectedLabelColor = Feature3DEmeraldBase,
-    selectedLeadingIconColor = Feature3DEmeraldBase,
+    selectedLabelColor = Color.Black,
+    selectedLeadingIconColor = Color.Black,
     disabledContainerColor = Settings3DSurfaceTile.copy(alpha = 0.45f),
-    disabledLabelColor = Settings3DTextSecondary.copy(alpha = 0.5f)
+    disabledLabelColor = Color.Black.copy(alpha = 0.55f)
 )
 
 @Composable
 internal fun settings3DChipBorder(selected: Boolean): BorderStroke = BorderStroke(
     width = if (selected) 1.2.dp else 0.8.dp,
-    color = if (selected) Feature3DGoldAccent else Feature3DGoldBorder.copy(alpha = 0.35f)
+    color = if (selected) NoorIslamicGreen else Feature3DGoldBorder.copy(alpha = 0.65f)
 )
 
 @Composable
 internal fun settings3DSliderColors(): SliderColors = SliderDefaults.colors(
-    thumbColor = Feature3DGoldAccent,
+    thumbColor = NoorIslamicGreen,
     activeTrackColor = Feature3DGoldBorder,
-    inactiveTrackColor = Feature3DGoldBorder.copy(alpha = 0.25f),
-    activeTickColor = Feature3DEmeraldBase,
-    inactiveTickColor = Feature3DGoldAccent.copy(alpha = 0.45f)
+    inactiveTrackColor = Feature3DGoldBorder.copy(alpha = 0.35f),
+    activeTickColor = Color.Black,
+    inactiveTickColor = Feature3DGoldBorder
 )
 
 @Composable
 internal fun settings3DOutlinedButtonColors(): ButtonColors = ButtonDefaults.outlinedButtonColors(
-    containerColor = Settings3DSurfaceTile.copy(alpha = 0.85f),
-    contentColor = Feature3DGoldAccent
+    containerColor = Settings3DSurfaceTile,
+    contentColor = Color.Black
 )
 
 @Composable
@@ -226,7 +229,7 @@ internal fun SettingsSectionCard(
                             Text(
                                 text = summary,
                                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                                color = Feature3DGoldAccent.copy(alpha = 0.92f),
+                                color = Color.Black,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -309,14 +312,14 @@ internal fun SettingsSwitchRow(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = if (enabled) Settings3DTextPrimary else Settings3DTextPrimary.copy(alpha = 0.45f)
+                    color = Color.Black
                 )
                 if (!subtitle.isNullOrBlank()) {
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = subtitle,
                         style = MaterialTheme.typography.bodySmall,
-                        color = if (enabled) Settings3DTextSecondary else Settings3DTextSecondary.copy(alpha = 0.45f)
+                        color = Color.Black
                     )
                 }
             }
@@ -482,8 +485,8 @@ internal fun Settings3DOptionRow(
                 if (selected) {
                     Brush.horizontalGradient(
                         listOf(
-                            NoorIslamicGreen,
-                            NoorIslamicGreenDeep
+                            NoorChampagneGoldBright,
+                            NoorChampagneGold
                         )
                     )
                 } else {
@@ -524,7 +527,7 @@ internal fun Settings3DOptionRow(
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
-                    color = if (selected) NoorTextOnDark.copy(alpha = 0.90f) else Settings3DTextSecondary
+                    color = Color.Black
                 )
             }
         }

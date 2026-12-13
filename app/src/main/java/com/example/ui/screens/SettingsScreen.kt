@@ -47,10 +47,10 @@ import com.example.ui.components.Feature3DThumbnail
 import com.example.ui.components.NoorTopBar
 import com.example.ui.screens.settings.*
 import com.example.ui.theme.LocalAppSettings
-import com.example.ui.theme.NoorIslamicGreen
-import com.example.ui.theme.NoorMidnightBlue
-import com.example.ui.theme.NoorMidnightBlueDeep
+import com.example.ui.theme.NoorChampagneGold
 import com.example.ui.theme.NoorTextOnDark
+import com.example.ui.theme.NoorWarmPearl
+import com.example.ui.theme.NoorWarmPearlCanvas
 
 private data class SettingsSectionMeta(
     val id: String,
@@ -222,21 +222,21 @@ fun SettingsScreen(
                 .background(
                     Brush.verticalGradient(
                         listOf(
-                            NoorMidnightBlue,
-                            NoorMidnightBlue,
-                            NoorMidnightBlueDeep
+                            NoorWarmPearlCanvas,
+                            NoorWarmPearlCanvas,
+                            NoorWarmPearl
                         )
                     )
                 )
         ) {
             val scrollState = rememberScrollState()
             Column(
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier
                     .fillMaxSize()
-                    .widthIn(max = 680.dp)
+                    .widthIn(max = 960.dp)
                     .verticalScroll(scrollState)
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
+                    .padding(horizontal = 6.dp, vertical = 8.dp)
                     .testTag("settings_list")
             ) {
                 // Luxury 3D Settings Hero Card matching app-wide 3D aesthetic
@@ -275,7 +275,7 @@ fun SettingsScreen(
                             Text(
                                 text = "${currentLanguage.nativeName} • ${prayerCalcConfig.method.defaultCountry} • v${com.example.BuildConfig.VERSION_NAME}",
                                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                                color = Feature3DGoldAccent.copy(alpha = 0.92f),
+                                color = Color.Black,
                                 maxLines = 1
                             )
                         }
@@ -307,7 +307,7 @@ fun SettingsScreen(
                     placeholder = {
                         Text(
                             text = AppLocalization.get("settings_search_hint", currentLanguage),
-                            color = Settings3DTextSecondary.copy(alpha = 0.78f),
+                            color = Color.Black,
                             maxLines = 1
                         )
                     },
@@ -542,7 +542,7 @@ fun SettingsScreen(
                             cursorColor = Feature3DGoldAccent
                         ),
                         isError = pinError != null,
-                        supportingText = pinError?.let { err -> { Text(err, color = Settings3DDangerTint) } },
+                        supportingText = pinError?.let { err -> { Text(err, color = Color.Black) } },
                         modifier = Modifier.fillMaxWidth().testTag("pin_setup_input")
                     )
                     if (effectiveSettings.isPinLockEnabled) {
@@ -561,7 +561,7 @@ fun SettingsScreen(
                         ) {
                             Text(
                                 loc(currentLanguage, "Disable Existing PIN", "موجودہ پن ہٹائیں", "إلغاء الرمز الحالي", "मौजूदा पिन हटाएं"),
-                                color = Settings3DDangerTint
+                                color = Color.Black
                             )
                         }
                     }
@@ -570,8 +570,8 @@ fun SettingsScreen(
             confirmButton = {
                 Button(
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = NoorIslamicGreen,
-                        contentColor = NoorTextOnDark
+                        containerColor = NoorChampagneGold,
+                        contentColor = Color.Black
                     ),
                     border = BorderStroke(1.dp, Feature3DGoldBorder),
                     onClick = {
@@ -630,8 +630,8 @@ fun SettingsScreen(
             confirmButton = {
                 Button(
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = NoorIslamicGreen,
-                        contentColor = NoorTextOnDark
+                        containerColor = NoorChampagneGold,
+                        contentColor = Color.Black
                     ),
                     border = BorderStroke(1.dp, Feature3DGoldBorder),
                     onClick = {
@@ -686,8 +686,8 @@ fun SettingsScreen(
             confirmButton = {
                 Button(
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFFB91C1C),
-                        contentColor = NoorTextOnDark
+                        containerColor = NoorChampagneGold,
+                        contentColor = Color.Black
                     ),
                     onClick = {
                         prefsRepo.resetPreferencesOnly()
@@ -817,7 +817,7 @@ private fun Bookmarks3DSettingsCard(
                 Text(
                     text = subtitleText,
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                    color = Feature3DGoldAccent.copy(alpha = 0.92f),
+                    color = Color.Black,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )

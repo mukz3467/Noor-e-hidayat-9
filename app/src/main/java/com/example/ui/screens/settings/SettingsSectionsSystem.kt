@@ -801,17 +801,17 @@ internal fun PrivacySecuritySectionContent(
                 )
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = if (granted) NoorIslamicGreen else Color(0xFF4C1D1B),
+                    color = if (granted) com.example.ui.theme.NoorChampagneGold else com.example.ui.theme.NoorWarmPearlElevated,
                     border = BorderStroke(
                         width = 0.7.dp,
-                        color = if (granted) Color(0xFF4ADE80).copy(alpha = 0.55f) else Settings3DDangerTint.copy(alpha = 0.55f)
+                        color = Feature3DGoldBorder
                     )
                 ) {
                     Text(
                         text = if (granted) loc(language, "Granted", "اجازت ہے", "ممنوح", "स्वीकृत")
                         else loc(language, "Manage", "ترتیب دیں", "إدارة", "प्रबंधित करें"),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = if (granted) Color(0xFF86EFAC) else Settings3DDangerTint,
+                        color = Color.Black,
                         modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
                     )
                 }
@@ -1059,8 +1059,8 @@ internal fun AboutProvenanceSectionContent(
                 )
             },
             colors = ButtonDefaults.buttonColors(
-                containerColor = NoorIslamicGreen,
-                contentColor = NoorTextOnDark
+                containerColor = com.example.ui.theme.NoorChampagneGold,
+                contentColor = Color.Black
             ),
             border = BorderStroke(1.dp, Feature3DGoldBorder),
             shape = RoundedCornerShape(13.dp),

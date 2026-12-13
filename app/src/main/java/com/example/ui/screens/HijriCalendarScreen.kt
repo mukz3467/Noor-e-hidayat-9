@@ -118,13 +118,13 @@ fun HijriCalendarScreen(
                     else -> 0
                 },
                 containerColor = MaterialTheme.colorScheme.surface,
-                contentColor = MaterialTheme.colorScheme.primary
+                contentColor = Color.Black
             ) {
                 Tab(
                     selected = activeTab == "calendar",
                     onClick = { activeTab = "calendar" },
-                    selectedContentColor = MaterialTheme.colorScheme.primary,
-                    unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    selectedContentColor = Color.Black,
+                    unselectedContentColor = Color.Black,
                     text = {
                         Text(
                             text = when (language) {
@@ -133,6 +133,7 @@ fun HijriCalendarScreen(
                                 AppLanguage.HINDI -> "द्वि-कैलेंडर"
                                 AppLanguage.ENGLISH -> "Dual Calendar"
                             },
+                            color = Color.Black,
                             fontWeight = if (activeTab == "calendar") FontWeight.Bold else FontWeight.Normal
                         )
                     },
@@ -142,8 +143,8 @@ fun HijriCalendarScreen(
                 Tab(
                     selected = activeTab == "events",
                     onClick = { activeTab = "events" },
-                    selectedContentColor = MaterialTheme.colorScheme.primary,
-                    unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    selectedContentColor = Color.Black,
+                    unselectedContentColor = Color.Black,
                     text = {
                         Text(
                             text = when (language) {
@@ -152,6 +153,7 @@ fun HijriCalendarScreen(
                                 AppLanguage.HINDI -> "इस्लामी दिवस"
                                 AppLanguage.ENGLISH -> "Islamic Events"
                             },
+                            color = Color.Black,
                             fontWeight = if (activeTab == "events") FontWeight.Bold else FontWeight.Normal
                         )
                     },
@@ -161,8 +163,8 @@ fun HijriCalendarScreen(
                 Tab(
                     selected = activeTab == "ramadan",
                     onClick = { activeTab = "ramadan" },
-                    selectedContentColor = MaterialTheme.colorScheme.primary,
-                    unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    selectedContentColor = Color.Black,
+                    unselectedContentColor = Color.Black,
                     text = {
                         Text(
                             text = when (language) {
@@ -171,6 +173,7 @@ fun HijriCalendarScreen(
                                 AppLanguage.HINDI -> "रमज़ान सारणी"
                                 AppLanguage.ENGLISH -> "Ramadan Schedule"
                             },
+                            color = Color.Black,
                             fontWeight = if (activeTab == "ramadan") FontWeight.Bold else FontWeight.Normal
                         )
                     },
@@ -269,7 +272,7 @@ fun CalendarView(
     val leadingEmptySpaces = (firstDayOfWeek - 1) % 7
 
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -299,8 +302,8 @@ fun CalendarView(
                 ) {
                     Surface(
                         shape = RoundedCornerShape(12.dp),
-                        color = com.example.ui.theme.NoorMidnightBlue.copy(alpha = 0.82f),
-                        border = BorderStroke(0.7.dp, Feature3DGoldBorder.copy(alpha = 0.55f)),
+                        color = com.example.ui.theme.NoorWarmPearl.copy(alpha = 0.94f),
+                        border = BorderStroke(0.7.dp, Feature3DGoldBorder.copy(alpha = 0.65f)),
                         modifier = Modifier.padding(bottom = 8.dp)
                     ) {
                         Row(
@@ -310,7 +313,7 @@ fun CalendarView(
                             Icon(
                                 imageVector = if (userLocation.isGpsFix) Icons.Default.GpsFixed else Icons.Default.LocationOn,
                                 contentDescription = null,
-                                tint = Feature3DGoldAccent,
+                                tint = Color.Black,
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
@@ -319,7 +322,7 @@ fun CalendarView(
                                 text = "$cityDisplay${if (userLocation.countryName.isNotBlank()) ", " + userLocation.countryName else ""} • ${userLocation.timeZoneId}",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
-                                color = Color.White
+                                color = Color.Black
                             )
                         }
                     }
@@ -327,21 +330,21 @@ fun CalendarView(
                     Text(
                         text = AppLocalization.get("hijri_hero_title", language),
                         style = MaterialTheme.typography.labelMedium,
-                        color = Color.White.copy(alpha = 0.85f)
+                        color = Color.Black
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = currentTodayHijri.formatted(language),
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color.White
+                        color = Color.Black
                     )
                     if (language != AppLanguage.ARABIC) {
                         Text(
                             text = "${currentTodayHijri.day} ${currentTodayHijri.monthNameAr} ${currentTodayHijri.year} هـ",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
-                            color = Feature3DGoldAccent
+                            color = Color.Black
                         )
                     }
                     Spacer(modifier = Modifier.height(4.dp))
@@ -364,7 +367,7 @@ fun CalendarView(
                             todayCal.get(Calendar.YEAR)
                         ),
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color.White.copy(alpha = 0.82f)
+                        color = Color.Black
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
@@ -377,13 +380,13 @@ fun CalendarView(
                     }
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = Color.White.copy(alpha = 0.14f),
-                        border = BorderStroke(0.6.dp, Feature3DGoldBorder.copy(alpha = 0.45f))
+                        color = com.example.ui.theme.NoorWarmPearlElevated,
+                        border = BorderStroke(0.6.dp, Feature3DGoldBorder.copy(alpha = 0.65f))
                     ) {
                         Text(
                             text = "$srcLabel: ${currentTodayHijri.sourceDescription}",
                             style = MaterialTheme.typography.labelSmall,
-                            color = Color.White,
+                            color = Color.Black,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                         )
                     }
@@ -403,7 +406,7 @@ fun CalendarView(
                         text = AppLocalization.get("hijri_convention_title", language),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
+                        color = Color.Black
                     )
                     Spacer(modifier = Modifier.height(8.dp))
 
@@ -489,7 +492,7 @@ fun CalendarView(
                                 }
                             },
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.primary
+                            color = Color.Black
                         )
                     }
 
@@ -583,7 +586,7 @@ fun CalendarView(
                                 textAlign = TextAlign.Center,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.sp,
-                                color = if (idx == 5) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = Color.Black,
                                 modifier = Modifier.weight(1f)
                             )
                         }
@@ -638,12 +641,12 @@ fun CalendarView(
                                                 text = "$dayNum",
                                                 fontWeight = if (isToday) FontWeight.Bold else FontWeight.Medium,
                                                 fontSize = 12.sp,
-                                                color = if (isToday) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                                                color = Color.Black
                                             )
                                             Text(
                                                 text = "${cellHijri.day}",
                                                 fontSize = 9.sp,
-                                                color = com.example.ui.theme.NoorChampagneGoldBright,
+                                                color = Color.Black,
                                                 fontWeight = FontWeight.Bold
                                             )
                                         }
@@ -663,7 +666,7 @@ fun CalendarView(
 @Composable
 fun IslamicEventsView(language: AppLanguage) {
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -674,7 +677,7 @@ fun IslamicEventsView(language: AppLanguage) {
                 text = AppLocalization.get("hijri_events_title", language),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
+                color = Color.Black
             )
             Text(
                 text = AppLocalization.get("hijri_events_disclaimer", language),
@@ -746,7 +749,7 @@ fun IslamicEventsView(language: AppLanguage) {
                                         }
                                     },
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = if (event.isMoonSightingDependent) com.example.ui.theme.NoorChampagneGoldBright else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    color = Color.Black,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                 )
                             }
@@ -795,7 +798,7 @@ fun RamadanScheduleView(
     }
 
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -813,14 +816,14 @@ fun RamadanScheduleView(
                         text = AppLocalization.get("hijri_ramadan_title", language),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Feature3DGoldAccent
+                        color = Color.Black
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     val ramadanCity = AppLocationManager.localizedCityDisplay(userLocation, language)
                     Text(
                         text = "$ramadanCity (${userLocation.countryName}) • ${AppLocalization.get("hijri_ramadan_note", language)}",
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color.White.copy(alpha = 0.88f)
+                        color = Color.Black
                     )
                 }
             }
@@ -858,8 +861,8 @@ fun RamadanScheduleView(
                 ) {
                     Text(dayLabel, modifier = Modifier.weight(0.7f), fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     Text("${day.dayOfWeek}, ${day.gregorianDateStr}", modifier = Modifier.weight(1.3f), fontSize = 12.sp)
-                    Text(day.sehriTime, modifier = Modifier.weight(1.3f), fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
-                    Text(day.iftarTime, modifier = Modifier.weight(1.3f), fontWeight = FontWeight.Bold, fontSize = 12.sp, color = com.example.ui.theme.NoorChampagneGoldBright)
+                    Text(day.sehriTime, modifier = Modifier.weight(1.3f), fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = Color.Black)
+                    Text(day.iftarTime, modifier = Modifier.weight(1.3f), fontWeight = FontWeight.Bold, fontSize = 12.sp, color = Color.Black)
                 }
             }
         }

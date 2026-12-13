@@ -18,6 +18,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -74,7 +75,7 @@ fun RamadanFastingAndGoalsTab(
     val progressFrac = (pagesTotal.toFloat() / quranGoal.totalMushafPages.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
 
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier.fillMaxSize().testTag("ramadan_fasting_quran_list")
     ) {
@@ -124,17 +125,12 @@ fun RamadanFastingAndGoalsTab(
                             rowPairs.forEach { (rDay, dKey) ->
                                 val status = state.fastingEntries[dKey]?.status ?: FastingStatus.NOT_RECORDED
                                 val bg = when (status) {
-                                    FastingStatus.COMPLETED -> MaterialTheme.colorScheme.primary
-                                    FastingStatus.MISSED -> MaterialTheme.colorScheme.error
-                                    FastingStatus.EXCUSED -> MaterialTheme.colorScheme.tertiary
+                                    FastingStatus.COMPLETED -> com.example.ui.theme.NoorChampagneGold
+                                    FastingStatus.MISSED -> MaterialTheme.colorScheme.errorContainer
+                                    FastingStatus.EXCUSED -> com.example.ui.theme.NoorWarmPearlElevated
                                     FastingStatus.NOT_RECORDED -> MaterialTheme.colorScheme.surfaceVariant
                                 }
-                                val fg = when (status) {
-                                    FastingStatus.COMPLETED -> MaterialTheme.colorScheme.onPrimary
-                                    FastingStatus.MISSED -> MaterialTheme.colorScheme.onError
-                                    FastingStatus.EXCUSED -> MaterialTheme.colorScheme.onTertiary
-                                    FastingStatus.NOT_RECORDED -> MaterialTheme.colorScheme.onSurfaceVariant
-                                }
+                                val fg = Color.Black
                                 Box(
                                     contentAlignment = Alignment.Center,
                                     modifier = Modifier
@@ -239,7 +235,7 @@ fun RamadanFastingAndGoalsTab(
                     Text(
                         text = "$pagesTotal / ${quranGoal.totalMushafPages} ${AppLocalization.get("ram_pages_read", language)} (${(progressFrac * 100).toInt()}%)",
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary
+                        color = Color.Black
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     LinearProgressIndicator(
@@ -542,7 +538,7 @@ private fun StatPill(label: String, count: String, modifier: Modifier = Modifier
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.padding(vertical = 8.dp, horizontal = 4.dp)
         ) {
-            Text(count, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.primary)
+            Text(count, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = Color.Black)
             Text(label, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, maxLines = 1)
         }
     }

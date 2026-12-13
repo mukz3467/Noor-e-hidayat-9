@@ -22,6 +22,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -572,7 +573,7 @@ fun AddEditSalahSheet(
                 if (editingEntry != null && onDelete != null) {
                     OutlinedButton(
                         onClick = { onDelete(editingEntry.id) },
-                        colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.Black),
                         modifier = Modifier.height(48.dp).testTag("salah_delete_entry_btn")
                     ) {
                         Icon(Icons.Default.Delete, contentDescription = "Delete Entry")
@@ -978,7 +979,7 @@ fun QadaPlannerSheet(
                         AppLanguage.ENGLISH -> "Gentle Pace Projection ($pendingRecorded pending logged): ~$estDays days"
                     },
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
             }
 

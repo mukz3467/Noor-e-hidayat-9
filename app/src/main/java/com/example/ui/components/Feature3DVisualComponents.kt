@@ -45,15 +45,16 @@ import com.example.ui.theme.NoorMidnightBlue
 import com.example.ui.theme.NoorRoyalTeal
 import com.example.ui.theme.NoorSilverGray
 import com.example.ui.theme.NoorTextOnDark
+import com.example.ui.theme.NoorWarmPearl
 
-val Feature3DEmeraldBase = NoorMidnightBlue
-val Feature3DCardSurface = NoorRoyalTeal
+val Feature3DEmeraldBase = NoorWarmPearl
+val Feature3DCardSurface = NoorWarmPearl
 val Feature3DGoldBorder = NoorChampagneGold
-val Feature3DGoldAccent = NoorChampagneGoldBright
+val Feature3DGoldAccent = Color.Black
 
 /**
- * Full-bleed luxury Midnight Blue & Royal Teal 3D artwork card with Champagne Gold border
- * and RTL-aware directional scrim for crisp legibility across all feature screens.
+ * Full-bleed Warm Pearl & Champagne Gold 3D artwork card with RTL-aware Warm Pearl scrim
+ * for razor-sharp pure Black typography across all feature screens.
  */
 @Composable
 fun Feature3DScrimCard(
@@ -61,26 +62,26 @@ fun Feature3DScrimCard(
     contentDescription: String?,
     modifier: Modifier = Modifier,
     shape: Shape = RoundedCornerShape(16.dp),
-    borderAlpha: Float = 0.50f,
+    borderAlpha: Float = 0.75f,
     elevation: Dp = 3.dp,
-    scrimStartAlpha: Float = 0.90f,
-    scrimMidAlpha: Float = 0.72f,
-    scrimEndAlpha: Float = 0.22f,
+    scrimStartAlpha: Float = 0.94f,
+    scrimMidAlpha: Float = 0.84f,
+    scrimEndAlpha: Float = 0.35f,
     onClick: (() -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit
 ) {
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val scrimColors = if (isRtl) {
         listOf(
-            Feature3DEmeraldBase.copy(alpha = scrimEndAlpha),
-            Feature3DCardSurface.copy(alpha = scrimMidAlpha),
-            Feature3DEmeraldBase.copy(alpha = scrimStartAlpha)
+            NoorWarmPearl.copy(alpha = scrimEndAlpha),
+            NoorWarmPearl.copy(alpha = scrimMidAlpha),
+            NoorWarmPearl.copy(alpha = scrimStartAlpha)
         )
     } else {
         listOf(
-            Feature3DEmeraldBase.copy(alpha = scrimStartAlpha),
-            Feature3DCardSurface.copy(alpha = scrimMidAlpha),
-            Feature3DEmeraldBase.copy(alpha = scrimEndAlpha)
+            NoorWarmPearl.copy(alpha = scrimStartAlpha),
+            NoorWarmPearl.copy(alpha = scrimMidAlpha),
+            NoorWarmPearl.copy(alpha = scrimEndAlpha)
         )
     }
 
@@ -93,8 +94,8 @@ fun Feature3DScrimCard(
     Card(
         shape = shape,
         colors = CardDefaults.cardColors(
-            containerColor = Feature3DCardSurface,
-            contentColor = NoorTextOnDark
+            containerColor = NoorWarmPearl,
+            contentColor = Color.Black
         ),
         border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = borderAlpha)),
         elevation = CardDefaults.cardElevation(defaultElevation = elevation),
@@ -120,7 +121,7 @@ fun Feature3DScrimCard(
 }
 
 /**
- * Compact 3D visual header banner strip in Midnight Blue, Royal Teal & Champagne Gold.
+ * Compact 3D visual header banner strip in Warm Pearl & Champagne Gold with pure Black text.
  */
 @Composable
 fun Feature3DBannerStrip(
@@ -136,15 +137,15 @@ fun Feature3DBannerStrip(
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val scrimColors = if (isRtl) {
         listOf(
-            Feature3DEmeraldBase.copy(alpha = 0.24f),
-            Feature3DCardSurface.copy(alpha = 0.76f),
-            Feature3DEmeraldBase.copy(alpha = 0.92f)
+            NoorWarmPearl.copy(alpha = 0.35f),
+            NoorWarmPearl.copy(alpha = 0.86f),
+            NoorWarmPearl.copy(alpha = 0.96f)
         )
     } else {
         listOf(
-            Feature3DEmeraldBase.copy(alpha = 0.92f),
-            Feature3DCardSurface.copy(alpha = 0.76f),
-            Feature3DEmeraldBase.copy(alpha = 0.24f)
+            NoorWarmPearl.copy(alpha = 0.96f),
+            NoorWarmPearl.copy(alpha = 0.86f),
+            NoorWarmPearl.copy(alpha = 0.35f)
         )
     }
 
@@ -152,7 +153,7 @@ fun Feature3DBannerStrip(
         modifier = modifier
             .fillMaxWidth()
             .height(height)
-            .background(Feature3DCardSurface)
+            .background(NoorWarmPearl)
     ) {
         Image(
             painter = painterResource(id = artworkRes),
@@ -181,13 +182,13 @@ fun Feature3DBannerStrip(
                 if (!badgeText.isNullOrBlank()) {
                     Surface(
                         shape = RoundedCornerShape(6.dp),
-                        color = NoorIslamicGreen.copy(alpha = 0.90f),
-                        border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.72f))
+                        color = NoorChampagneGoldBright,
+                        border = BorderStroke(0.8.dp, Feature3DGoldBorder)
                     ) {
                         Text(
                             text = badgeText,
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = Feature3DGoldAccent,
+                            color = Color.Black,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
@@ -197,7 +198,7 @@ fun Feature3DBannerStrip(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = NoorTextOnDark,
+                    color = Color.Black,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -205,7 +206,7 @@ fun Feature3DBannerStrip(
                     Text(
                         text = subtitle,
                         style = MaterialTheme.typography.labelSmall,
-                        color = NoorSilverGray,
+                        color = Color.Black,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )

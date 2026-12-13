@@ -162,7 +162,7 @@ fun LearningScreen(
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 16.sp
                                 ),
-                                color = MaterialTheme.colorScheme.primary,
+                                color = Color.Black,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -332,7 +332,7 @@ private fun AcademyRoadmapContent(
     }
 
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -340,18 +340,18 @@ private fun AcademyRoadmapContent(
     ) {
         item {
             val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-            val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
-            val deepEmerald = com.example.ui.theme.NoorMidnightBlue
+            val goldAccent = com.example.ui.theme.NoorChampagneGold
+            val deepEmerald = com.example.ui.theme.NoorWarmPearl
             val dashboardScrim = if (isRtl) {
-                listOf(deepEmerald.copy(alpha = 0.42f), deepEmerald.copy(alpha = 0.80f), deepEmerald.copy(alpha = 0.94f))
+                listOf(deepEmerald.copy(alpha = 0.64f), deepEmerald.copy(alpha = 0.88f), deepEmerald.copy(alpha = 0.96f))
             } else {
-                listOf(deepEmerald.copy(alpha = 0.94f), deepEmerald.copy(alpha = 0.80f), deepEmerald.copy(alpha = 0.42f))
+                listOf(deepEmerald.copy(alpha = 0.96f), deepEmerald.copy(alpha = 0.88f), deepEmerald.copy(alpha = 0.64f))
             }
 
             Card(
                 shape = RoundedCornerShape(18.dp),
                 colors = CardDefaults.cardColors(containerColor = deepEmerald),
-                border = BorderStroke(1.dp, goldAccent.copy(alpha = 0.50f)),
+                border = BorderStroke(1.dp, goldAccent.copy(alpha = 0.70f)),
                 elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -381,19 +381,19 @@ private fun AcademyRoadmapContent(
                                 Text(
                                     text = dashboardTitle,
                                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = Color.White
+                                    color = Color.Black
                                 )
                                 Text(
                                     text = statsLine,
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = Color.White.copy(alpha = 0.84f)
+                                    color = Color.Black
                                 )
                             }
 
                             Surface(
                                 shape = RoundedCornerShape(8.dp),
-                                color = goldAccent.copy(alpha = 0.22f),
-                                border = BorderStroke(0.8.dp, goldAccent.copy(alpha = 0.65f)),
+                                color = goldAccent.copy(alpha = 0.35f),
+                                border = BorderStroke(0.8.dp, goldAccent),
                                 modifier = Modifier.padding(start = 8.dp)
                             ) {
                                 val streakLabel = when (language) {
@@ -405,7 +405,7 @@ private fun AcademyRoadmapContent(
                                 Text(
                                     text = streakLabel,
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = goldAccent,
+                                    color = Color.Black,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                 )
                             }
@@ -421,7 +421,7 @@ private fun AcademyRoadmapContent(
                                 .height(7.dp)
                                 .clip(RoundedCornerShape(4.dp)),
                             color = goldAccent,
-                            trackColor = Color.White.copy(alpha = 0.22f)
+                            trackColor = com.example.ui.theme.NoorWarmPearlElevated
                         )
 
                         Spacer(modifier = Modifier.height(10.dp))
@@ -438,8 +438,8 @@ private fun AcademyRoadmapContent(
                         Surface(
                             onClick = onContinueLearning,
                             shape = RoundedCornerShape(12.dp),
-                            color = com.example.ui.theme.NoorIslamicGreen,
-                            border = BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold),
+                            color = com.example.ui.theme.NoorChampagneGold,
+                            border = BorderStroke(1.dp, com.example.ui.theme.NoorWarmPearlBorder),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .heightIn(min = 48.dp)
@@ -457,14 +457,14 @@ private fun AcademyRoadmapContent(
                                     Icon(
                                         imageVector = Icons.Default.PlayCircleFilled,
                                         contentDescription = null,
-                                        tint = com.example.ui.theme.NoorChampagneGoldBright,
+                                        tint = Color.Black,
                                         modifier = Modifier.size(22.dp)
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
                                         text = "$continuePrefix$continueTitle",
                                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                        color = com.example.ui.theme.NoorTextOnDark,
+                                        color = Color.Black,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
@@ -472,7 +472,7 @@ private fun AcademyRoadmapContent(
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                     contentDescription = null,
-                                    tint = com.example.ui.theme.NoorChampagneGoldBright,
+                                    tint = Color.Black,
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -530,19 +530,19 @@ private fun AcademyRoadmapContent(
             } else {
                 items(searchResults, key = { it.id }) { lesson ->
                     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-                    val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
-                    val deepEmerald = com.example.ui.theme.NoorMidnightBlue
+                    val goldAccent = com.example.ui.theme.NoorChampagneGold
+                    val deepEmerald = com.example.ui.theme.NoorWarmPearl
                     val artRes = remember(lesson.id) { LearningVisualThemeResolver.forLesson(lesson) }
                     val scrim = if (isRtl) {
-                        listOf(deepEmerald.copy(alpha = 0.22f), deepEmerald.copy(alpha = 0.72f), deepEmerald.copy(alpha = 0.92f))
+                        listOf(deepEmerald.copy(alpha = 0.54f), deepEmerald.copy(alpha = 0.86f), deepEmerald.copy(alpha = 0.96f))
                     } else {
-                        listOf(deepEmerald.copy(alpha = 0.92f), deepEmerald.copy(alpha = 0.72f), deepEmerald.copy(alpha = 0.22f))
+                        listOf(deepEmerald.copy(alpha = 0.96f), deepEmerald.copy(alpha = 0.86f), deepEmerald.copy(alpha = 0.54f))
                     }
                     Card(
                         onClick = { onOpenSearchResult(lesson.stageNumber, lesson.id) },
                         shape = RoundedCornerShape(16.dp),
                         colors = CardDefaults.cardColors(containerColor = deepEmerald),
-                        border = BorderStroke(1.dp, goldAccent.copy(alpha = 0.40f)),
+                        border = BorderStroke(1.dp, goldAccent.copy(alpha = 0.70f)),
                         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -566,13 +566,13 @@ private fun AcademyRoadmapContent(
                                 Text(
                                     text = "${com.example.localization.AppLocalization.get("learning_stage_prefix", language)} ${lesson.stageNumber} · ${lesson.titleFor(language)}",
                                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = goldAccent
+                                    color = Color.Black
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
                                     text = lesson.summaryFor(language),
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = Color.White.copy(alpha = 0.88f),
+                                    color = Color.Black,
                                     maxLines = 2,
                                     overflow = TextOverflow.Ellipsis
                                 )
@@ -586,7 +586,7 @@ private fun AcademyRoadmapContent(
                 Text(
                     text = roadmapHeading,
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
             }
 
@@ -595,13 +595,13 @@ private fun AcademyRoadmapContent(
                 val totalCount = stage.lessons.size
                 val isStageComplete = totalCount > 0 && doneCount == totalCount
                 val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-                val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
-                val deepEmerald = com.example.ui.theme.NoorMidnightBlue
+                val goldAccent = com.example.ui.theme.NoorChampagneGold
+                val deepEmerald = com.example.ui.theme.NoorWarmPearl
                 val stageArtRes = remember(stage.stageNumber) { LearningVisualThemeResolver.forStage(stage) }
                 val scrim = if (isRtl) {
-                    listOf(deepEmerald.copy(alpha = 0.18f), deepEmerald.copy(alpha = 0.72f), deepEmerald.copy(alpha = 0.92f))
+                    listOf(deepEmerald.copy(alpha = 0.52f), deepEmerald.copy(alpha = 0.86f), deepEmerald.copy(alpha = 0.96f))
                 } else {
-                    listOf(deepEmerald.copy(alpha = 0.92f), deepEmerald.copy(alpha = 0.72f), deepEmerald.copy(alpha = 0.18f))
+                    listOf(deepEmerald.copy(alpha = 0.96f), deepEmerald.copy(alpha = 0.86f), deepEmerald.copy(alpha = 0.52f))
                 }
 
                 Card(
@@ -611,7 +611,7 @@ private fun AcademyRoadmapContent(
                     elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
                     border = BorderStroke(
                         width = if (isStageComplete) 1.5.dp else 1.dp,
-                        color = if (isStageComplete) Color(0xFF4ADE80).copy(alpha = 0.80f) else goldAccent.copy(alpha = 0.42f)
+                        color = goldAccent.copy(alpha = 0.85f)
                     ),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -642,8 +642,8 @@ private fun AcademyRoadmapContent(
                                     .size(46.dp)
                                     .clip(CircleShape)
                                     .background(
-                                        if (isStageComplete) Color(0xFF16A34A)
-                                        else deepEmerald.copy(alpha = 0.78f)
+                                        if (isStageComplete) goldAccent
+                                        else com.example.ui.theme.NoorWarmPearlElevated
                                     )
                             ) {
                                 Surface(
@@ -656,7 +656,7 @@ private fun AcademyRoadmapContent(
                                         Text(
                                             text = "${stage.stageNumber}",
                                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                            color = if (isStageComplete) Color.White else goldAccent
+                                            color = Color.Black
                                         )
                                     }
                                 }
@@ -673,18 +673,18 @@ private fun AcademyRoadmapContent(
                                     Text(
                                         text = stage.titleFor(language),
                                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                        color = Color.White,
+                                        color = Color.Black,
                                         modifier = Modifier.weight(1f)
                                     )
                                     Surface(
                                         shape = RoundedCornerShape(8.dp),
-                                        color = goldAccent.copy(alpha = 0.22f),
-                                        border = BorderStroke(0.6.dp, goldAccent.copy(alpha = 0.58f))
+                                        color = goldAccent.copy(alpha = 0.32f),
+                                        border = BorderStroke(0.6.dp, goldAccent)
                                     ) {
                                         Text(
                                             text = "$doneCount/$totalCount",
                                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                            color = goldAccent,
+                                            color = Color.Black,
                                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                                         )
                                     }
@@ -693,13 +693,13 @@ private fun AcademyRoadmapContent(
                                 Text(
                                     text = stage.subtitleFor(language),
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = goldAccent.copy(alpha = 0.94f)
+                                    color = Color.Black
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
                                     text = stage.overviewFor(language),
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = Color.White.copy(alpha = 0.84f),
+                                    color = Color.Black,
                                     maxLines = 2,
                                     overflow = TextOverflow.Ellipsis
                                 )
@@ -754,7 +754,7 @@ private fun StageDetailContent(
     }
 
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -762,18 +762,18 @@ private fun StageDetailContent(
     ) {
         item {
             val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-            val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
-            val deepEmerald = com.example.ui.theme.NoorMidnightBlue
+            val goldAccent = com.example.ui.theme.NoorChampagneGold
+            val deepEmerald = com.example.ui.theme.NoorWarmPearl
             val stageArtRes = remember(stage.stageNumber) { LearningVisualThemeResolver.forStage(stage) }
             val scrim = if (isRtl) {
-                listOf(deepEmerald.copy(alpha = 0.25f), deepEmerald.copy(alpha = 0.76f), deepEmerald.copy(alpha = 0.94f))
+                listOf(deepEmerald.copy(alpha = 0.56f), deepEmerald.copy(alpha = 0.88f), deepEmerald.copy(alpha = 0.96f))
             } else {
-                listOf(deepEmerald.copy(alpha = 0.94f), deepEmerald.copy(alpha = 0.76f), deepEmerald.copy(alpha = 0.25f))
+                listOf(deepEmerald.copy(alpha = 0.96f), deepEmerald.copy(alpha = 0.88f), deepEmerald.copy(alpha = 0.56f))
             }
             Card(
                 shape = RoundedCornerShape(18.dp),
                 colors = CardDefaults.cardColors(containerColor = deepEmerald),
-                border = BorderStroke(1.dp, goldAccent.copy(alpha = 0.50f)),
+                border = BorderStroke(1.dp, goldAccent.copy(alpha = 0.75f)),
                 elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -795,13 +795,13 @@ private fun StageDetailContent(
                         Text(
                             text = stage.titleFor(language),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = goldAccent
+                            color = Color.Black
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = stage.overviewFor(language),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = Color.White.copy(alpha = 0.92f)
+                            color = Color.Black
                         )
                     }
                 }
@@ -812,20 +812,20 @@ private fun StageDetailContent(
             Text(
                 text = lessonsHeading,
                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.primary
+                color = Color.Black
             )
         }
 
         items(stage.lessons, key = { it.id }) { lesson ->
             val isDone = progress.completedLessonIds.contains(lesson.id)
             val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-            val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
-            val deepEmerald = com.example.ui.theme.NoorMidnightBlue
+            val goldAccent = com.example.ui.theme.NoorChampagneGold
+            val deepEmerald = com.example.ui.theme.NoorWarmPearl
             val lessonArtRes = remember(lesson.id) { LearningVisualThemeResolver.forLesson(lesson) }
             val scrim = if (isRtl) {
-                listOf(deepEmerald.copy(alpha = 0.08f), deepEmerald.copy(alpha = 0.56f), deepEmerald.copy(alpha = 0.84f))
+                listOf(deepEmerald.copy(alpha = 0.50f), deepEmerald.copy(alpha = 0.85f), deepEmerald.copy(alpha = 0.96f))
             } else {
-                listOf(deepEmerald.copy(alpha = 0.84f), deepEmerald.copy(alpha = 0.56f), deepEmerald.copy(alpha = 0.08f))
+                listOf(deepEmerald.copy(alpha = 0.96f), deepEmerald.copy(alpha = 0.85f), deepEmerald.copy(alpha = 0.50f))
             }
             Card(
                 onClick = { onOpenLesson(lesson.id) },
@@ -833,7 +833,7 @@ private fun StageDetailContent(
                 colors = CardDefaults.cardColors(containerColor = deepEmerald),
                 border = BorderStroke(
                     width = if (isDone) 1.4.dp else 1.dp,
-                    color = if (isDone) Color(0xFF4ADE80).copy(alpha = 0.78f) else goldAccent.copy(alpha = 0.38f)
+                    color = goldAccent.copy(alpha = 0.85f)
                 ),
                 elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
                 modifier = Modifier
@@ -861,15 +861,15 @@ private fun StageDetailContent(
                     ) {
                         Surface(
                             shape = CircleShape,
-                            color = if (isDone) Color(0xFF16A34A) else deepEmerald.copy(alpha = 0.78f),
-                            border = BorderStroke(1.dp, goldAccent.copy(alpha = 0.75f)),
+                            color = if (isDone) goldAccent else com.example.ui.theme.NoorWarmPearlElevated,
+                            border = BorderStroke(1.dp, goldAccent),
                             modifier = Modifier.size(40.dp)
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Text(
                                     text = "${lesson.lessonNumber}",
                                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                    color = if (isDone) Color.White else goldAccent
+                                    color = Color.Black
                                 )
                             }
                         }
@@ -880,7 +880,7 @@ private fun StageDetailContent(
                             Text(
                                 text = lesson.titleFor(language),
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                color = Color.White,
+                                color = Color.Black,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -888,7 +888,7 @@ private fun StageDetailContent(
                             Text(
                                 text = lesson.summaryFor(language),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = Color.White.copy(alpha = 0.84f),
+                                color = Color.Black,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -900,30 +900,27 @@ private fun StageDetailContent(
                             ) {
                                 Surface(
                                     shape = RoundedCornerShape(6.dp),
-                                    color = if (isDone) Color(0xFF16A34A).copy(alpha = 0.28f) else goldAccent.copy(alpha = 0.18f),
-                                    border = BorderStroke(
-                                        0.6.dp,
-                                        if (isDone) Color(0xFF4ADE80).copy(alpha = 0.65f) else goldAccent.copy(alpha = 0.50f)
-                                    )
+                                    color = if (isDone) goldAccent.copy(alpha = 0.45f) else com.example.ui.theme.NoorWarmPearlElevated,
+                                    border = BorderStroke(0.6.dp, goldAccent)
                                 ) {
                                     Text(
                                         text = if (isDone) completedLabel else notCompletedLabel,
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                        color = if (isDone) Color(0xFF86EFAC) else goldAccent,
+                                        color = Color.Black,
                                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                                     )
                                 }
                                 if (lessonManifest?.isCompleteVerified == true) {
                                     Surface(
                                         shape = RoundedCornerShape(6.dp),
-                                        color = com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.92f),
-                                        border = BorderStroke(0.6.dp, goldAccent.copy(alpha = 0.78f)),
+                                        color = goldAccent,
+                                        border = BorderStroke(0.6.dp, com.example.ui.theme.NoorWarmPearlBorder),
                                         modifier = Modifier.testTag("lesson_verified_book_badge_${lesson.id}")
                                     ) {
                                         Text(
                                             text = QuranLearningBookStrings.verifiedBookBadge(language, lessonManifest.englishPageCount),
                                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                            color = goldAccent,
+                                            color = Color.Black,
                                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                                         )
                                     }
@@ -934,13 +931,13 @@ private fun StageDetailContent(
                         Spacer(modifier = Modifier.width(8.dp))
                         Surface(
                             shape = RoundedCornerShape(10.dp),
-                            color = deepEmerald.copy(alpha = 0.62f),
-                            border = BorderStroke(0.6.dp, goldAccent.copy(alpha = 0.45f))
+                            color = com.example.ui.theme.NoorWarmPearlElevated,
+                            border = BorderStroke(0.6.dp, goldAccent)
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                 contentDescription = null,
-                                tint = goldAccent,
+                                tint = Color.Black,
                                 modifier = Modifier.padding(6.dp).size(18.dp)
                             )
                         }
@@ -1127,7 +1124,7 @@ private fun LessonDetailContent(
 
     com.example.ui.components.LessonReaderBackdrop(artworkRes = backdropArtRes) {
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -1252,14 +1249,14 @@ private fun LessonDetailContent(
                     Text(
                         text = examplesHeading,
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = com.example.ui.theme.NoorIslamicGreen
+                        color = Color.Black
                     )
                     com.example.ui.components.NoorGoldOrnamentalDivider()
                     examples.forEach { eg ->
                         Text(
                             text = "• $eg",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = com.example.ui.theme.NoorTextOnLight,
+                            color = Color.Black,
                             modifier = Modifier.padding(vertical = 2.dp)
                         )
                     }
@@ -1276,12 +1273,12 @@ private fun LessonDetailContent(
                     Text(
                         text = fiqhHeading,
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = com.example.ui.theme.NoorIslamicGreen
+                        color = Color.Black
                     )
                     Text(
                         text = fiqhNote,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = com.example.ui.theme.NoorTextOnLight
+                        color = Color.Black
                     )
                 }
             }
@@ -1296,12 +1293,12 @@ private fun LessonDetailContent(
                     Text(
                         text = taskHeading,
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = com.example.ui.theme.NoorIslamicGreen
+                        color = Color.Black
                     )
                     Text(
                         text = taskNote,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = com.example.ui.theme.NoorTextOnLight
+                        color = Color.Black
                     )
                 }
             }

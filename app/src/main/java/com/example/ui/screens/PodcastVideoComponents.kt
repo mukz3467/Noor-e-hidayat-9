@@ -129,7 +129,7 @@ internal fun ActivePodcastPlayerSection(
                     Text(
                         text = channelName,
                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
-                        color = MaterialTheme.colorScheme.primary,
+                        color = Color.Black,
                         modifier = Modifier.weight(1f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -371,7 +371,7 @@ internal fun VerifiedPodcastVideoCard(
                 if (video.durationDisplay.isNotBlank()) {
                     Surface(
                         shape = RoundedCornerShape(4.dp),
-                        color = Color.Black.copy(alpha = 0.82f),
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
                         modifier = Modifier
                             .align(Alignment.BottomEnd)
                             .padding(4.dp)
@@ -382,7 +382,7 @@ internal fun VerifiedPodcastVideoCard(
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.SemiBold
                             ),
-                            color = Color.White,
+                            color = Color.Black,
                             modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
                         )
                     }
@@ -427,7 +427,7 @@ internal fun VerifiedPodcastVideoCard(
                             video.channelName
                         },
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary,
+                        color = Color.Black,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -591,7 +591,7 @@ internal fun LegacySavedPodcastCard(
                 Text(
                     text = episode.channel,
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = Color.Black,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )

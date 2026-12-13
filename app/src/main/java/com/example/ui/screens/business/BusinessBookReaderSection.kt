@@ -83,7 +83,7 @@ private fun ModeSegmentPill(
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(10.dp),
-        color = if (selected) AcademyEmerald else Color.Transparent,
+        color = if (selected) AcademyGold else Color.Transparent,
         modifier = modifier.defaultMinSize(minHeight = 44.dp)
     ) {
         Box(
@@ -95,7 +95,7 @@ private fun ModeSegmentPill(
                 style = MaterialTheme.typography.labelMedium.copy(
                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                 ),
-                color = if (selected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                color = Color.Black,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -135,7 +135,7 @@ fun BusinessStagedBookNoticeCard(
                 Text(
                     text = BusinessBookStrings.stagedExpansionBadge(language),
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
                 Text(
                     text = BusinessBookStrings.stagedExpansionNotice(language),
@@ -264,7 +264,7 @@ fun BusinessBookReaderContent(
         modifier = modifier
     ) {
     LazyColumn(
-        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 14.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -281,7 +281,7 @@ fun BusinessBookReaderContent(
                     Text(
                         text = BusinessBookStrings.pageOf(language, activePage.pageNumber, totalPages),
                         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary,
+                        color = Color.Black,
                         modifier = Modifier.testTag("book_page_indicator")
                     )
                     Text(
@@ -407,7 +407,7 @@ fun BusinessBookReaderContent(
                                         Text(
                                             text = "${BusinessBookStrings.pageOf(language, hit.pageNumber, totalPages)} — ${hit.pageTitle}",
                                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                            color = MaterialTheme.colorScheme.primary
+                                            color = Color.Black
                                         )
                                         Text(
                                             text = hit.snippet,
@@ -578,7 +578,7 @@ fun BusinessBookReaderContent(
                         Text(
                             text = BusinessBookStrings.savedOffline(language),
                             style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.primary
+                            color = Color.Black
                         )
                     } else {
                         Spacer(modifier = Modifier.width(4.dp))
@@ -660,7 +660,7 @@ fun BusinessBookReaderContent(
                                 Text(
                                     text = "${pg.pageNumber}.",
                                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                    color = MaterialTheme.colorScheme.primary
+                                    color = Color.Black
                                 )
                                 Text(
                                     text = pg.title.get(language),

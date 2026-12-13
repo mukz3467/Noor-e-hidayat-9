@@ -104,7 +104,7 @@ fun BusinessLessonDetailScreen(
                     modifier = Modifier.weight(1f).fillMaxWidth()
                 ) {
                 LazyColumn(
-                    contentPadding = PaddingValues(16.dp),
+                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.fillMaxSize()
                 ) {
@@ -210,7 +210,7 @@ fun BusinessLessonDetailScreen(
                                     Text(
                                         text = "✓ ${row.halalPractice.get(language)}",
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = com.example.ui.theme.NoorIslamicGreen,
+                                        color = Color.Black,
                                         modifier = Modifier.padding(10.dp)
                                     )
                                 }
@@ -222,7 +222,7 @@ fun BusinessLessonDetailScreen(
                                     Text(
                                         text = "✕ ${row.prohibitedPractice.get(language)}",
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = androidx.compose.ui.graphics.Color(0xFF8E1B1B),
+                                        color = Color.Black,
                                         modifier = Modifier.padding(10.dp)
                                     )
                                 }

@@ -210,23 +210,21 @@ object VisualCardShareEngine {
         }
         val rtlUiLineSpacing = if (isUrduLang) 1.65f else 1.35f
 
-        // Paints
+        // Paints — 100% pure black ink for crisp readability on Warm Pearl surfaces
         val badgePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#FDE68A")
+            color = Color.BLACK
             textSize = if (isUrduLang) 24f else 26f
             typeface = if (isRtl) rtlBoldTypeface else boldSans
         }
         val titlePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.WHITE
+            color = Color.BLACK
             textSize = if (isUrduLang) 38f else 42f
             typeface = if (isRtl) rtlBoldTypeface else boldSans
-            setShadowLayer(8f, 0f, 3f, Color.argb(210, 0, 0, 0))
         }
         val subtitlePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#FEF3C7")
+            color = Color.BLACK
             textSize = if (isUrduLang) 25f else 28f
             typeface = if (isRtl) rtlUiTypeface else normalSans
-            setShadowLayer(6f, 0f, 2f, Color.argb(190, 0, 0, 0))
         }
         val arabicLength = spec.arabicText?.length ?: 0
         val arabicFontSize = when {
@@ -236,42 +234,42 @@ object VisualCardShareEngine {
             else -> 54f
         }
         val arabicPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#FFFDF5")
+            color = Color.BLACK
             textSize = arabicFontSize
             typeface = uthmaniTypeface
         }
         val sectionLabelPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#FDE68A")
+            color = Color.BLACK
             textSize = if (isUrduLang) 24f else 26f
             typeface = if (isRtl) rtlBoldTypeface else boldSans
         }
         val bodyPaintLtr = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#F0FDF4")
+            color = Color.BLACK
             textSize = 31f
             typeface = normalSans
         }
         val bodyPaintRtl = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#F0FDF4")
+            color = Color.BLACK
             textSize = if (isUrduLang) 30f else 33f
             typeface = rtlUiTypeface
         }
         val bodyPaintUrdu = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#F0FDF4")
+            color = Color.BLACK
             textSize = 30f
             typeface = nastaliqRegularTypeface
         }
         val highlightBodyPaintLtr = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#FEF3C7")
+            color = Color.BLACK
             textSize = 29f
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.ITALIC)
         }
         val referencePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#D4AF37")
+            color = Color.BLACK
             textSize = if (isUrduLang) 23f else 25f
             typeface = if (isRtl) rtlBoldTypeface else boldSans
         }
         val footerPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#A7F3D0")
+            color = Color.BLACK
             textSize = if (isUrduLang) 24f else 26f
             typeface = if (isRtl) rtlBoldTypeface else boldSans
         }
@@ -369,14 +367,14 @@ object VisualCardShareEngine {
         val bitmap = Bitmap.createBitmap(CARD_WIDTH_PX, finalHeight, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
 
-        // 1. Deep Obsidian-Emerald Outer Canvas Backdrop
+        // 1. Warm Pearl Outer Canvas Backdrop
         val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
                 0f, 0f, 0f, finalHeight.toFloat(),
                 intArrayOf(
-                    Color.parseColor("#02110C"),
-                    Color.parseColor("#06231A"),
-                    Color.parseColor("#031710")
+                    Color.parseColor("#F3ECE0"),
+                    Color.parseColor("#E8E1D2"),
+                    Color.parseColor("#DFD6C3")
                 ),
                 floatArrayOf(0f, 0.5f, 1f),
                 Shader.TileMode.CLAMP
@@ -398,12 +396,12 @@ object VisualCardShareEngine {
         canvas.save()
         canvas.clipPath(cardClipPath)
 
-        // Card interior gradient
+        // Card interior gradient — Warm Pearl
         val cardFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
                 cardRect.left, cardRect.top, cardRect.left, cardRect.bottom,
-                Color.parseColor("#07271D"),
-                Color.parseColor("#041912"),
+                Color.parseColor("#F3ECE0"),
+                Color.parseColor("#E8E1D2"),
                 Shader.TileMode.CLAMP
             )
         }
@@ -418,23 +416,23 @@ object VisualCardShareEngine {
         )
         drawCenterCroppedDrawable(context, canvas, spec.artworkRes, heroRect)
 
-        // Hero emerald-obsidian vignette for crisp badge/title legibility
+        // Warm Pearl hero scrim for crisp black badge/title legibility
         val heroScrimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
                 heroRect.left, heroRect.top, heroRect.left, heroRect.bottom,
                 intArrayOf(
-                    Color.argb(150, 3, 23, 16),
-                    Color.argb(45, 3, 23, 16),
-                    Color.argb(185, 4, 25, 18),
-                    Color.argb(255, 7, 39, 29)
+                    Color.argb(115, 243, 236, 224),
+                    Color.argb(75, 232, 225, 210),
+                    Color.argb(220, 232, 225, 210),
+                    Color.argb(255, 243, 236, 224)
                 ),
-                floatArrayOf(0f, 0.35f, 0.78f, 1f),
+                floatArrayOf(0f, 0.35f, 0.72f, 1f),
                 Shader.TileMode.CLAMP
             )
         }
         canvas.drawRect(heroRect, heroScrimPaint)
 
-        // Top Gold Badge Pill inside Hero Banner
+        // Top Champagne Gold Badge Pill inside Hero Banner
         spec.badgeText?.takeIf { it.isNotBlank() }?.let { badge ->
             val badgeTextW = badgePaint.measureText(badge).coerceAtMost(contentWidth - 80f)
             val pillW = badgeTextW + 52f
@@ -444,12 +442,12 @@ object VisualCardShareEngine {
             val pillRect = RectF(pillLeft, pillTop, pillLeft + pillW, pillTop + pillH)
 
             val pillBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.argb(215, 5, 34, 24)
+                color = Color.parseColor("#D6B66E")
             }
             val pillBorder = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.STROKE
                 strokeWidth = 2.2f
-                color = Color.argb(190, 212, 175, 55)
+                color = Color.parseColor("#B59148")
             }
             canvas.drawRoundRect(pillRect, 26f, 26f, pillBg)
             canvas.drawRoundRect(pillRect, 26f, 26f, pillBorder)
@@ -492,12 +490,12 @@ object VisualCardShareEngine {
                 drawY + boxHeight
             )
             val boxFill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.argb(185, 10, 52, 39)
+                color = Color.parseColor("#E8E1D2")
             }
             val boxStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.STROKE
                 strokeWidth = 2.2f
-                color = Color.argb(145, 212, 175, 55)
+                color = Color.parseColor("#D6B66E")
             }
             canvas.drawRoundRect(arabicBox, 26f, 26f, boxFill)
             canvas.drawRoundRect(arabicBox, 26f, 26f, boxStroke)
@@ -512,15 +510,15 @@ object VisualCardShareEngine {
 
         // 5. Content Sections (Translation, Transliteration, Tafseer/Context, Lessons, etc.)
         val sectionFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb(145, 8, 43, 32)
+            color = Color.parseColor("#E8E1D2")
         }
         val sectionHighlightPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb(165, 16, 60, 44)
+            color = Color.parseColor("#DFD6C3")
         }
         val sectionBorderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             strokeWidth = 1.6f
-            color = Color.argb(95, 212, 175, 55)
+            color = Color.parseColor("#D6B66E")
         }
 
         for (ms in measuredSections) {
@@ -564,17 +562,17 @@ object VisualCardShareEngine {
                 CARD_WIDTH_PX - contentLeft,
                 min(drawY + tableTotalHeight, cardRect.bottom - footerHeight - 24f)
             )
-            val tableBg = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(170, 6, 36, 27) }
-            val tableHeaderBg = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(225, 16, 74, 54) }
-            val tableAltRowBg = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(85, 212, 175, 55) }
+            val tableBg = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#E8E1D2") }
+            val tableHeaderBg = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#D6B66E") }
+            val tableAltRowBg = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#DFD6C3") }
             val tableHeaderTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.parseColor("#FDE68A")
+                color = Color.BLACK
                 textSize = 23f
                 typeface = boldSans
                 textAlign = Paint.Align.CENTER
             }
             val tableCellPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.WHITE
+                color = Color.BLACK
                 textSize = 22f
                 typeface = normalSans
                 textAlign = Paint.Align.CENTER
@@ -603,7 +601,7 @@ object VisualCardShareEngine {
                 val baseline = rowY + tableRowHeight / 2f - (cellFm.ascent + cellFm.descent) / 2f
                 for (cIdx in 0 until min(cols, rowValues.size)) {
                     val cx = tableRect.left + cIdx * colW + colW / 2f
-                    tableCellPaint.color = if (cIdx == 0) Color.parseColor("#FDE68A") else Color.WHITE
+                    tableCellPaint.color = Color.BLACK
                     canvas.drawText(rowValues[cIdx], cx, baseline, tableCellPaint)
                 }
                 rowY += tableRowHeight
@@ -620,10 +618,10 @@ object VisualCardShareEngine {
             canvas.restore()
         }
 
-        // 8. Branded Emerald-Gold Footer Strip
+        // 8. Branded Champagne Gold Footer Strip
         val footerTop = cardRect.bottom - footerHeight
         val footerBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb(235, 3, 21, 15)
+            color = Color.parseColor("#D6B66E")
         }
         canvas.drawRect(cardRect.left, footerTop, cardRect.right, cardRect.bottom, footerBg)
         drawGoldOrnamentalDivider(canvas, cardRect.left + 40f, cardRect.right - 40f, footerTop)
@@ -675,7 +673,7 @@ object VisualCardShareEngine {
 
         if (bmp == null || bmp.width <= 0 || bmp.height <= 0) {
             val fallback = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.parseColor("#0B3B2B")
+                color = Color.parseColor("#E8E1D2")
             }
             canvas.drawRect(dest, fallback)
             return

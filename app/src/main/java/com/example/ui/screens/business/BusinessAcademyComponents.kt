@@ -30,15 +30,16 @@ fun EvidenceCategoryBadge(
     language: AppLanguage,
     modifier: Modifier = Modifier
 ) {
-    val (bg, fg) = when (category) {
-        EvidenceCategory.DIRECT_QURAN -> MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer
-        EvidenceCategory.AUTHENTIC_HADITH -> MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
-        EvidenceCategory.CLASSICAL_FIQH -> MaterialTheme.colorScheme.tertiaryContainer to MaterialTheme.colorScheme.onTertiaryContainer
-        EvidenceCategory.CONTEMPORARY_RESOLUTION -> MaterialTheme.colorScheme.primary.copy(alpha = 0.14f) to MaterialTheme.colorScheme.primary
-        EvidenceCategory.REGULATORY_LEGAL -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
-        EvidenceCategory.EDUCATIONAL_BUSINESS -> MaterialTheme.colorScheme.secondary.copy(alpha = 0.14f) to MaterialTheme.colorScheme.secondary
-        EvidenceCategory.SCHOLARLY_REVIEW_REQUIRED -> MaterialTheme.colorScheme.errorContainer to MaterialTheme.colorScheme.onErrorContainer
+    val bg = when (category) {
+        EvidenceCategory.DIRECT_QURAN -> MaterialTheme.colorScheme.primaryContainer
+        EvidenceCategory.AUTHENTIC_HADITH -> MaterialTheme.colorScheme.secondaryContainer
+        EvidenceCategory.CLASSICAL_FIQH -> MaterialTheme.colorScheme.tertiaryContainer
+        EvidenceCategory.CONTEMPORARY_RESOLUTION -> com.example.ui.theme.NoorChampagneGoldBright.copy(alpha = 0.55f)
+        EvidenceCategory.REGULATORY_LEGAL -> MaterialTheme.colorScheme.surfaceVariant
+        EvidenceCategory.EDUCATIONAL_BUSINESS -> com.example.ui.theme.NoorWarmPearlElevated
+        EvidenceCategory.SCHOLARLY_REVIEW_REQUIRED -> MaterialTheme.colorScheme.errorContainer
     }
+    val fg = Color.Black
     Surface(
         shape = RoundedCornerShape(8.dp),
         color = bg,
@@ -76,7 +77,7 @@ fun BusinessSectionCard(
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                color = com.example.ui.theme.NoorIslamicGreen
+                color = Color.Black
             )
         }
         Spacer(modifier = Modifier.height(6.dp))
@@ -248,7 +249,7 @@ fun InteractiveMcqSection(
                 Text(
                     text = mcq.explanation.get(language),
                     style = MaterialTheme.typography.bodySmall,
-                    color = com.example.ui.theme.NoorIslamicGreen
+                    color = Color.Black
                 )
             }
             Spacer(modifier = Modifier.height(10.dp))
@@ -330,9 +331,15 @@ fun DetailActionAndNotesBar(
             Button(
                 onClick = onToggleCompleted,
                 colors = if (isCompleted) {
-                    ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
+                    ButtonDefaults.buttonColors(
+                        containerColor = com.example.ui.theme.NoorChampagneGold,
+                        contentColor = Color.Black
+                    )
                 } else {
-                    ButtonDefaults.buttonColors()
+                    ButtonDefaults.buttonColors(
+                        containerColor = com.example.ui.theme.NoorChampagneGoldBright,
+                        contentColor = Color.Black
+                    )
                 },
                 modifier = Modifier.weight(1f).height(48.dp).testTag("btn_complete_$itemId")
             ) {
@@ -373,7 +380,7 @@ fun DetailActionAndNotesBar(
                     Text(
                         text = AppLocalization.get("ba_saved_offline", language),
                         style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary
+                        color = Color.Black
                     )
                 } else {
                     Spacer(modifier = Modifier.width(4.dp))
@@ -400,7 +407,7 @@ fun BulletListSection(items: List<String>, bulletPrefix: String = "•") {
                 Text(
                     text = bulletPrefix,
                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary,
+                    color = Color.Black,
                     modifier = Modifier.padding(end = 8.dp)
                 )
                 Text(

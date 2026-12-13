@@ -16,6 +16,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
@@ -65,7 +66,7 @@ fun HajjAcademyLessonReaderView(
 
     com.example.ui.components.LessonReaderBackdrop(artworkRes = lessonArtRes) {
     LazyColumn(
-        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 14.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -365,7 +366,7 @@ fun HajjComparativeFiqhView(
     onToggleBookmark: (String) -> Unit
 ) {
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -411,7 +412,7 @@ fun HajjComparativeFiqhView(
                             Text(
                                 text = item.issue.get(language),
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                color = MaterialTheme.colorScheme.primary
+                                color = Color.Black
                             )
                         }
                         IconButton(
@@ -474,7 +475,7 @@ fun HajjComparativeFiqhView(
                     Text(
                         text = item.reference,
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary
+                        color = Color.Black
                     )
                 }
             }
@@ -503,7 +504,7 @@ fun HajjAcademyDuaListView(
     }
 
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -602,7 +603,7 @@ fun HajjAcademyDuaCard(
                             Text(
                                 text = dua.grading,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.primary
+                                color = Color.Black
                             )
                         }
                     }
@@ -639,7 +640,7 @@ fun HajjAcademyDuaCard(
                 Text(
                     text = dua.transliteration,
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
             }
             Spacer(modifier = Modifier.height(6.dp))
@@ -690,7 +691,7 @@ fun HajjReferencesAndOfficialView(
 ) {
     val uriHandler = LocalUriHandler.current
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -744,7 +745,7 @@ fun HajjReferencesAndOfficialView(
                     Text(
                         text = book.title,
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary
+                        color = Color.Black
                     )
                     Text(
                         text = "${book.author} • ${book.publisherOrInstitution}",
@@ -805,7 +806,7 @@ fun OfficialGovernmentNoticeCard(
                 Text(
                     text = notice.authority.get(language),
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.tertiary,
+                    color = Color.Black,
                     modifier = Modifier.weight(1f)
                 )
                 Icon(Icons.Default.OpenInNew, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary)
@@ -831,14 +832,14 @@ fun OfficialGovernmentNoticeCard(
                 Text(
                     text = "${notice.applicableSeason} • ${notice.lastVerifiedDate}",
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = Color.Black,
                     modifier = Modifier.weight(1f)
                 )
                 if (notice.sourceUrl.startsWith("https://")) {
                     Text(
                         text = com.example.ui.components.bookOpenSourceLabel(language),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                        color = MaterialTheme.colorScheme.tertiary
+                        color = Color.Black
                     )
                 }
             }
@@ -852,7 +853,7 @@ fun OfficialGovernmentNoticeCard(
             Text(
                 text = notice.confirmationNotice.get(language),
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                color = MaterialTheme.colorScheme.error
+                color = Color.Black
             )
         }
     }

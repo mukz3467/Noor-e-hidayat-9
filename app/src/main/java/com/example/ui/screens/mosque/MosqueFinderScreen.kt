@@ -106,7 +106,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.util.Locale
 
-private val SearchDarkGlass = NoorSlateBlue.copy(alpha = 0.94f)
+private val SearchDarkGlass = com.example.ui.theme.NoorWarmPearl.copy(alpha = 0.96f)
 
 /**
  * Mosque & Qibla Finder screen.
@@ -452,8 +452,8 @@ private fun MosqueHeaderWithSearchBar(
     onReloadClick: () -> Unit
 ) {
     Surface(
-        color = Feature3DEmeraldBase,
-        contentColor = Color.White,
+        color = com.example.ui.theme.NoorWarmPearl,
+        contentColor = Color.Black,
         shadowElevation = 8.dp
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
@@ -469,9 +469,9 @@ private fun MosqueHeaderWithSearchBar(
                     .background(
                         Brush.verticalGradient(
                             colors = listOf(
-                                NoorMidnightBlue.copy(alpha = 0.92f),
-                                NoorRoyalTeal.copy(alpha = 0.86f),
-                                NoorMidnightBlueDeep.copy(alpha = 0.96f)
+                                com.example.ui.theme.NoorWarmPearlCanvas.copy(alpha = 0.92f),
+                                com.example.ui.theme.NoorWarmPearl.copy(alpha = 0.88f),
+                                com.example.ui.theme.NoorWarmPearlCanvas.copy(alpha = 0.96f)
                             )
                         )
                     )
@@ -497,7 +497,7 @@ private fun MosqueHeaderWithSearchBar(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = AppLocalization.get("back_cd", language),
-                            tint = Feature3DGoldAccent
+                            tint = Color.Black
                         )
                     }
 
@@ -523,7 +523,7 @@ private fun MosqueHeaderWithSearchBar(
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 15.sp
                             ),
-                            color = Color.White,
+                            color = Color.Black,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.testTag("mosque_header_title")
@@ -539,7 +539,7 @@ private fun MosqueHeaderWithSearchBar(
                         Text(
                             text = sub,
                             style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp),
-                            color = Feature3DGoldAccent.copy(alpha = 0.9f),
+                            color = Color.Black,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -556,23 +556,23 @@ private fun MosqueHeaderWithSearchBar(
                                 CircularProgressIndicator(
                                     modifier = Modifier.size(18.dp),
                                     strokeWidth = 2.dp,
-                                    color = Feature3DGoldAccent
+                                    color = Color.Black
                                 )
                             } else {
                                 Icon(
                                     imageVector = Icons.Default.MyLocation,
                                     contentDescription = MosqueStrings.chipMyLocation(language),
-                                    tint = Feature3DGoldAccent
+                                    tint = Color.Black
                                 )
                             }
                         }
                     }
                 }
 
-                // Row 2: Midnight Blue & Champagne Gold 2-Tab Switcher (Mosque Finder | Qibla Finder)
+                // Row 2: Warm Pearl & Champagne Gold 2-Tab Switcher (Mosque Finder | Qibla Finder)
                 Surface(
                     shape = RoundedCornerShape(22.dp),
-                    color = NoorMidnightBlueDeep.copy(alpha = 0.86f),
+                    color = com.example.ui.theme.NoorWarmPearlElevated.copy(alpha = 0.95f),
                     border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = 0.65f)),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -628,7 +628,7 @@ private fun MosqueHeaderWithSearchBar(
                             Icon(
                                 imageVector = Icons.Default.Search,
                                 contentDescription = null,
-                                tint = Feature3DGoldAccent,
+                                tint = Color.Black,
                                 modifier = Modifier.size(20.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
@@ -640,7 +640,7 @@ private fun MosqueHeaderWithSearchBar(
                                     Text(
                                         text = MosqueStrings.searchPlaceholder(language),
                                         style = MaterialTheme.typography.bodyMedium,
-                                        color = Color.White.copy(alpha = 0.62f),
+                                        color = Color.Black,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
@@ -650,11 +650,11 @@ private fun MosqueHeaderWithSearchBar(
                                     onValueChange = onSearchQueryChange,
                                     singleLine = true,
                                     textStyle = TextStyle(
-                                        color = Color.White,
+                                        color = Color.Black,
                                         fontSize = 14.5.sp,
                                         fontWeight = FontWeight.Medium
                                     ),
-                                    cursorBrush = SolidColor(Feature3DGoldAccent),
+                                    cursorBrush = SolidColor(Color.Black),
                                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                                     keyboardActions = KeyboardActions(onSearch = { onSubmitSearch() }),
                                     modifier = Modifier
@@ -672,7 +672,7 @@ private fun MosqueHeaderWithSearchBar(
                                     Icon(
                                         imageVector = Icons.Default.Clear,
                                         contentDescription = MosqueStrings.clearSearchCd(language),
-                                        tint = Color.White.copy(alpha = 0.8f),
+                                        tint = Color.Black,
                                         modifier = Modifier.size(18.dp)
                                     )
                                 }
@@ -693,7 +693,7 @@ private fun MosqueHeaderWithSearchBar(
                                     Icon(
                                         imageVector = Icons.Default.Search,
                                         contentDescription = MosqueStrings.searchButtonCd(language),
-                                        tint = Feature3DEmeraldBase,
+                                        tint = Color.Black,
                                         modifier = Modifier.size(19.dp)
                                     )
                                 }
@@ -768,7 +768,7 @@ private fun HeaderTabChip(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = if (isSelected) Feature3DEmeraldBase else Feature3DGoldAccent,
+                tint = Color.Black,
                 modifier = Modifier.size(16.dp)
             )
             Spacer(modifier = Modifier.width(6.dp))
@@ -778,7 +778,7 @@ private fun HeaderTabChip(
                     fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.SemiBold,
                     fontSize = 12.5.sp
                 ),
-                color = if (isSelected) Feature3DEmeraldBase else Color.White,
+                color = Color.Black,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -797,10 +797,10 @@ private fun QuickMapActionChip(
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(18.dp),
-        color = if (highlighted) Feature3DGoldBorder else NoorRoyalTeal.copy(alpha = 0.92f),
+        color = if (highlighted) Feature3DGoldBorder else com.example.ui.theme.NoorWarmPearl.copy(alpha = 0.96f),
         border = BorderStroke(
             width = 1.dp,
-            color = if (highlighted) Feature3DGoldAccent else Feature3DGoldBorder.copy(alpha = 0.45f)
+            color = if (highlighted) Feature3DGoldAccent else Feature3DGoldBorder.copy(alpha = 0.55f)
         ),
         modifier = modifier.defaultMinSize(minHeight = 36.dp)
     ) {
@@ -812,7 +812,7 @@ private fun QuickMapActionChip(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = if (highlighted) Feature3DEmeraldBase else Feature3DGoldAccent,
+                tint = Color.Black,
                 modifier = Modifier.size(15.dp)
             )
             Text(
@@ -821,7 +821,7 @@ private fun QuickMapActionChip(
                     fontWeight = if (highlighted) FontWeight.Bold else FontWeight.Medium,
                     fontSize = 12.sp
                 ),
-                color = if (highlighted) Feature3DEmeraldBase else Color.White,
+                color = Color.Black,
                 maxLines = 1
             )
         }

@@ -85,7 +85,7 @@ class FullscreenVideoController {
             releaseCurrentViewOnly(notifyCallback = true)
             boundActivity?.let { activity ->
                 activity.requestedOrientation = previousOrientation
-                showSystemBars(activity)
+                hideSystemBars(activity)
             }
             isFullscreen = false
         } finally {
@@ -101,7 +101,7 @@ class FullscreenVideoController {
             releaseCurrentViewOnly(notifyCallback = false)
             boundActivity?.let { activity ->
                 activity.requestedOrientation = previousOrientation
-                showSystemBars(activity)
+                hideSystemBars(activity)
             }
             isFullscreen = false
         } finally {

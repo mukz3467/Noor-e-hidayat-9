@@ -20,6 +20,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -157,7 +158,7 @@ fun SeerahScreen(
         }
     ) { innerPadding ->
         LazyColumn(
-            contentPadding = PaddingValues(16.dp),
+            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier
                 .fillMaxSize()
@@ -188,7 +189,7 @@ fun SeerahScreen(
                                     Text(
                                         text = "$readCount / $totalCount",
                                         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                        color = MaterialTheme.colorScheme.primary,
+                                        color = Color.Black,
                                         modifier = Modifier.testTag("seerah_progress_count")
                                     )
                                 }
@@ -374,15 +375,15 @@ private fun SeerahArticleCard(
                 )
                 Surface(
                     shape = RoundedCornerShape(6.dp),
-                    color = Feature3DEmeraldBase.copy(alpha = 0.90f),
-                    border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.75f)),
+                    color = com.example.ui.theme.NoorChampagneGoldBright,
+                    border = BorderStroke(0.8.dp, Feature3DGoldBorder),
                     modifier = Modifier.padding(2.dp)
                 ) {
                     if (isRead) {
                         Icon(
                             imageVector = Icons.Default.CheckCircle,
                             contentDescription = "Read",
-                            tint = Feature3DGoldAccent,
+                            tint = Color.Black,
                             modifier = Modifier
                                 .padding(2.dp)
                                 .size(13.dp)
@@ -391,7 +392,7 @@ private fun SeerahArticleCard(
                         Text(
                             text = article.orderIndex.toString(),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = Feature3DGoldAccent,
+                            color = Color.Black,
                             modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
                         )
                     }
@@ -402,7 +403,7 @@ private fun SeerahArticleCard(
                 Text(
                     text = "${article.era.orderNumber}. ${article.era.title(language)} • ${article.era.periodLabel(language)}",
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = Color.Black,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )

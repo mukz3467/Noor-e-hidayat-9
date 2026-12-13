@@ -104,13 +104,13 @@ fun SeerahBookReaderScreen(
                     Text(
                         text = "${seerahBooksLoc(language, "Languages", "زبانیں", "اللغات المتوفرة", "उपलब्ध भाषाएँ")}: ${book.textFor(book.languagesAvailable, language)}",
                         style = MaterialTheme.typography.labelSmall,
-                        color = Color.White.copy(alpha = 0.90f)
+                        color = Color.Black
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = "${seerahBooksLoc(language, "Publisher / Library", "ناشر / کتب خانہ", "الناشر / المكتبة", "प्रकाशक / पुस्तकालय")}: ${book.textFor(book.publisherOrLibrary, language)}",
                         style = MaterialTheme.typography.labelSmall,
-                        color = Color.White.copy(alpha = 0.85f)
+                        color = Color.Black
                     )
                 }
             )
@@ -148,7 +148,7 @@ fun SeerahBookReaderScreen(
                         "पुस्तक के विस्तृत अध्याय (${book.chapters.size})"
                     ),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
             }
 
@@ -181,7 +181,7 @@ private fun BookInfoSectionCard(
         Text(
             text = title,
             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-            color = com.example.ui.theme.NoorIslamicGreen
+            color = Color.Black
         )
         Spacer(modifier = Modifier.height(6.dp))
         com.example.ui.components.NoorGoldOrnamentalDivider()
@@ -230,14 +230,14 @@ private fun SeerahBookChapterCard(
                 )
                 Surface(
                     shape = RoundedCornerShape(6.dp),
-                    color = com.example.ui.theme.NoorIslamicGreen,
-                    border = BorderStroke(0.7.dp, Feature3DGoldBorder.copy(alpha = 0.85f)),
+                    color = com.example.ui.theme.NoorChampagneGoldBright,
+                    border = BorderStroke(0.7.dp, Feature3DGoldBorder),
                     modifier = Modifier.padding(2.dp)
                 ) {
                     Text(
                         text = "${chapter.number}",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = Feature3DGoldAccent,
+                        color = Color.Black,
                         modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
                     )
                 }
@@ -253,7 +253,7 @@ private fun SeerahBookChapterCard(
                 Text(
                     text = chapter.textFor(chapter.volumeOrRef, language),
                     style = MaterialTheme.typography.labelSmall,
-                    color = com.example.ui.theme.NoorIslamicGreen,
+                    color = Color.Black,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -299,7 +299,7 @@ private fun SeerahBookChapterCard(
                                 "प्रमुख संदर्भ:"
                             ),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = com.example.ui.theme.NoorIslamicGreen
+                            color = Color.Black
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         chapter.keyReferences.forEach { ref ->

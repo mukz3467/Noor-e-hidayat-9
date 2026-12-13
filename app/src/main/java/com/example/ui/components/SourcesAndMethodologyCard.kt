@@ -11,6 +11,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
@@ -106,7 +107,7 @@ fun SourcesAndMethodologyCard(
                     text = AppLocalization.get("sources_section_title", language),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
             }
 
@@ -144,7 +145,7 @@ fun SourcesAndMethodologyCard(
                             text = AppLocalization.get(ref.titleKey, language),
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.primary
+                            color = Color.Black
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
@@ -162,7 +163,7 @@ fun SourcesAndMethodologyCard(
                             text = openLabel,
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.primary
+                            color = Color.Black
                         )
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.OpenInNew,

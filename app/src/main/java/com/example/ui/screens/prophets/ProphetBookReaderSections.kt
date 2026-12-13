@@ -267,7 +267,7 @@ internal fun AcademyAssessmentQuizCard(
                 Text(
                     text = ProphetAcademyStrings.assessmentTitle(language) + if (alreadyPassed) " ✓" else "",
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
             }
             quizItems.forEachIndexed { qIdx, item ->

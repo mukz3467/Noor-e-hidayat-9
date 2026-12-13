@@ -25,14 +25,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.model.AppLanguage
 import com.example.ui.theme.NoorChampagneGold
-import com.example.ui.theme.NoorChampagneGoldBright
-import com.example.ui.theme.NoorIslamicGreen
-import com.example.ui.theme.NoorMidnightBlue
-import com.example.ui.theme.NoorMidnightBlueDeep
-import com.example.ui.theme.NoorRoyalTeal
-import com.example.ui.theme.NoorSilverGray
-import com.example.ui.theme.NoorSlateBlue
-import com.example.ui.theme.NoorTextOnDark
+import com.example.ui.theme.NoorWarmPearl
+import com.example.ui.theme.NoorWarmPearlElevated
 import com.example.ui.theme.QuranNaskhFontFamily
 
 /**
@@ -66,10 +60,10 @@ fun LessonArtworkHero(
         Card(
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(
-                containerColor = NoorRoyalTeal,
-                contentColor = NoorTextOnDark
+                containerColor = NoorWarmPearl,
+                contentColor = Color.Black
             ),
-            border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.55f)),
+            border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.65f)),
             elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -85,7 +79,7 @@ fun LessonArtworkHero(
                             .weight(1.12f)
                             .height(216.dp)
                             .clip(RoundedCornerShape(14.dp))
-                            .background(NoorMidnightBlueDeep)
+                            .background(NoorWarmPearlElevated)
                     ) {
                         Image(
                             painter = painterResource(id = artworkRes),
@@ -106,7 +100,7 @@ fun LessonArtworkHero(
                         verticalArrangement = Arrangement.Center,
                         modifier = Modifier
                             .weight(1f)
-                            .background(NoorRoyalTeal)
+                            .background(NoorWarmPearl)
                             .padding(horizontal = 18.dp, vertical = 12.dp)
                     ) {
                         HeroHeaderTextContent(
@@ -134,7 +128,7 @@ fun LessonArtworkHero(
                             .height(162.dp)
                             .padding(start = 8.dp, end = 8.dp, top = 8.dp)
                             .clip(RoundedCornerShape(14.dp))
-                            .background(NoorMidnightBlueDeep)
+                            .background(NoorWarmPearlElevated)
                     ) {
                         Image(
                             painter = painterResource(id = artworkRes),
@@ -152,11 +146,11 @@ fun LessonArtworkHero(
                         )
                     }
 
-                    // Lower Royal Teal editorial strip with Warm Ivory & Champagne Gold typography
+                    // Lower Warm Pearl editorial strip with crisp pure black typography
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(NoorRoyalTeal)
+                            .background(NoorWarmPearl)
                             .padding(horizontal = 14.dp, vertical = 12.dp)
                     ) {
                         HeroHeaderTextContent(
@@ -196,8 +190,8 @@ private fun HeroFloatingBadges(
         if (!badgeText.isNullOrBlank()) {
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = NoorIslamicGreen.copy(alpha = 0.94f),
-                border = BorderStroke(0.9.dp, NoorChampagneGold.copy(alpha = 0.78f))
+                color = NoorChampagneGold.copy(alpha = 0.96f),
+                border = BorderStroke(0.9.dp, NoorChampagneGold)
             ) {
                 Text(
                     text = badgeText,
@@ -205,7 +199,7 @@ private fun HeroFloatingBadges(
                         fontWeight = FontWeight.Bold,
                         letterSpacing = if (isUrdu) 0.sp else 0.35.sp
                     ),
-                    color = NoorTextOnDark,
+                    color = Color.Black,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
@@ -215,13 +209,13 @@ private fun HeroFloatingBadges(
         if (!secondaryBadgeText.isNullOrBlank()) {
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = NoorSlateBlue.copy(alpha = 0.94f),
-                border = BorderStroke(0.8.dp, NoorChampagneGold.copy(alpha = 0.55f))
+                color = NoorWarmPearl.copy(alpha = 0.96f),
+                border = BorderStroke(0.8.dp, NoorChampagneGold)
             ) {
                 Text(
                     text = secondaryBadgeText,
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = NoorChampagneGoldBright,
+                    color = Color.Black,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -257,7 +251,7 @@ private fun HeroHeaderTextContent(
                 lineHeight = (28f * textScale).sp,
                 textDirection = TextDirection.Rtl
             ),
-            color = NoorChampagneGoldBright,
+            color = Color.Black,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )
@@ -271,7 +265,7 @@ private fun HeroHeaderTextContent(
             fontSize = (if (isUrdu) 20f else 19f * textScale).sp,
             lineHeight = (if (isUrdu) 34f else 26f * textScale).sp
         ),
-        color = NoorTextOnDark,
+        color = Color.Black,
         maxLines = 3,
         overflow = TextOverflow.Ellipsis
     )
@@ -284,7 +278,7 @@ private fun HeroHeaderTextContent(
                 fontSize = (13f * textScale.coerceAtMost(1.15f)).sp,
                 lineHeight = (if (isUrdu) 24f else 19f).sp
             ),
-            color = NoorSilverGray,
+            color = Color.Black,
             maxLines = maxSubtitleLines,
             overflow = TextOverflow.Ellipsis
         )
@@ -346,8 +340,8 @@ fun LessonInlineChapterIllustration(
 ) {
     Surface(
         shape = RoundedCornerShape(cornerRadius),
-        color = NoorRoyalTeal,
-        border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.52f)),
+        color = NoorWarmPearl,
+        border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.62f)),
         shadowElevation = 3.dp,
         modifier = modifier
             .fillMaxWidth()
@@ -358,7 +352,7 @@ fun LessonInlineChapterIllustration(
                 .fillMaxSize()
                 .padding(6.dp)
                 .clip(RoundedCornerShape((cornerRadius - 4.dp).coerceAtLeast(8.dp)))
-                .background(NoorMidnightBlueDeep)
+                .background(NoorWarmPearlElevated)
         ) {
             Image(
                 painter = painterResource(id = artworkRes),
@@ -369,8 +363,8 @@ fun LessonInlineChapterIllustration(
             if (!badgeText.isNullOrBlank()) {
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = NoorIslamicGreen.copy(alpha = 0.94f),
-                    border = BorderStroke(0.8.dp, NoorChampagneGold.copy(alpha = 0.75f)),
+                    color = NoorChampagneGold.copy(alpha = 0.95f),
+                    border = BorderStroke(0.8.dp, NoorChampagneGold),
                     modifier = Modifier
                         .align(Alignment.TopStart)
                         .padding(8.dp)
@@ -378,7 +372,7 @@ fun LessonInlineChapterIllustration(
                     Text(
                         text = badgeText,
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = NoorTextOnDark,
+                        color = Color.Black,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
@@ -390,7 +384,7 @@ fun LessonInlineChapterIllustration(
 }
 
 /**
- * Clean framed 3D thumbnail with Royal Teal mat and Champagne Gold border for topic list rows.
+ * Clean framed 3D thumbnail with Warm Pearl mat and Champagne Gold border for topic list rows.
  */
 @Composable
 fun LessonArtworkThumbnail(
@@ -403,8 +397,8 @@ fun LessonArtworkThumbnail(
 ) {
     Surface(
         shape = RoundedCornerShape(cornerRadius),
-        color = NoorRoyalTeal,
-        border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.58f)),
+        color = NoorWarmPearl,
+        border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.65f)),
         shadowElevation = 2.dp,
         modifier = modifier.size(width = width, height = height)
     ) {

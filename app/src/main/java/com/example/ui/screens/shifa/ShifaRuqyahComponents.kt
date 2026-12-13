@@ -74,13 +74,13 @@ fun ShifaScopeNoticeBanner(
                 Text(
                     text = AppLocalization.get("shifa_scope_title", language),
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = Feature3DGoldAccent
+                    color = Color.Black
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = AppLocalization.get("shifa_scope_body", language),
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color.White.copy(alpha = 0.92f)
+                    color = Color.Black
                 )
             }
         }
@@ -203,7 +203,7 @@ fun ShifaEntryCard(
 
     Card(
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = com.example.ui.theme.NoorRoyalTeal),
+        colors = CardDefaults.cardColors(containerColor = com.example.ui.theme.NoorWarmPearl),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         border = BorderStroke(1.2.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.85f)),
         modifier = modifier
@@ -288,7 +288,7 @@ fun ShifaEntryCard(
                                 Text(
                                     text = AppLocalization.get("shifa_section_arabic", language),
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = com.example.ui.theme.NoorIslamicGreen
+                                    color = Color.Black
                                 )
                                 Spacer(modifier = Modifier.height(6.dp))
                                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
@@ -315,9 +315,9 @@ fun ShifaEntryCard(
                         OutlinedButton(
                             onClick = onToggleAudio,
                             shape = RoundedCornerShape(12.dp),
-                            border = BorderStroke(1.dp, com.example.ui.theme.NoorIslamicGreen),
+                            border = BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold),
                             colors = ButtonDefaults.outlinedButtonColors(
-                                contentColor = com.example.ui.theme.NoorIslamicGreen
+                                contentColor = Color.Black
                             ),
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -362,7 +362,7 @@ fun ShifaEntryCard(
                                 Text(
                                     text = AppLocalization.get("shifa_section_translation", language),
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = com.example.ui.theme.NoorIslamicGreen
+                                    color = Color.Black
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 val transDir = if (language.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
@@ -401,7 +401,7 @@ fun ShifaEntryCard(
                                 Text(
                                     text = AppLocalization.get("shifa_section_tafseer", language),
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = com.example.ui.theme.NoorIslamicGreen
+                                    color = Color.Black
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 val activeTafseerText = entry.onlineTafseerText ?: entry.offlineTafseerText
@@ -418,7 +418,7 @@ fun ShifaEntryCard(
                                         Text(
                                             text = activeTafseerAttr,
                                             style = MaterialTheme.typography.labelSmall,
-                                            color = com.example.ui.theme.NoorIslamicGreen
+                                            color = Color.Black
                                         )
                                     }
                                 } else {
@@ -435,9 +435,9 @@ fun ShifaEntryCard(
                                         onClick = onLoadOnlineTafseer,
                                         enabled = !entry.isLoadingOnlineTafseer,
                                         shape = RoundedCornerShape(10.dp),
-                                        border = BorderStroke(1.dp, com.example.ui.theme.NoorIslamicGreen),
+                                        border = BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold),
                                         colors = ButtonDefaults.outlinedButtonColors(
-                                            contentColor = com.example.ui.theme.NoorIslamicGreen
+                                            contentColor = Color.Black
                                         ),
                                         modifier = Modifier
                                             .minimumInteractiveComponentSize()
@@ -459,7 +459,7 @@ fun ShifaEntryCard(
                                     Text(
                                         text = entry.onlineTafseerError,
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = Color(0xFFB71C1C)
+                                        color = Color.Black
                                     )
                                 }
                             }
@@ -478,7 +478,7 @@ fun ShifaEntryCard(
                         Text(
                             text = AppLocalization.get("shifa_section_context", language),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = com.example.ui.theme.NoorIslamicGreen
+                            color = Color.Black
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
@@ -504,7 +504,7 @@ fun ShifaEntryCard(
                                     Text(
                                         text = AppLocalization.get("shifa_prophetic_action_heading", language),
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                        color = com.example.ui.theme.NoorIslamicGreen
+                                        color = Color.Black
                                     )
                                     Spacer(modifier = Modifier.height(3.dp))
                                     Text(
@@ -528,7 +528,7 @@ fun ShifaEntryCard(
                                     Text(
                                         text = AppLocalization.get("shifa_scholar_explanation_heading", language),
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                        color = com.example.ui.theme.NoorIslamicGreen
+                                        color = Color.Black
                                     )
                                     Spacer(modifier = Modifier.height(3.dp))
                                     Text(
@@ -554,7 +554,7 @@ fun ShifaEntryCard(
                                     Text(
                                         text = AppLocalization.get("shifa_recitation_method_heading", language),
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                        color = com.example.ui.theme.NoorIslamicGreen
+                                        color = Color.Black
                                     )
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
@@ -568,7 +568,7 @@ fun ShifaEntryCard(
                                     Text(
                                         text = count.get(language),
                                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                                        color = com.example.ui.theme.NoorIslamicGreen
+                                        color = Color.Black
                                     )
                                 }
                             }
@@ -633,7 +633,7 @@ private fun ShifaReferenceChip(
                 Text(
                     text = ref.bookAndNumber,
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = com.example.ui.theme.NoorIslamicGreen
+                    color = Color.Black
                 )
                 Text(
                     text = ref.authenticityGrade,

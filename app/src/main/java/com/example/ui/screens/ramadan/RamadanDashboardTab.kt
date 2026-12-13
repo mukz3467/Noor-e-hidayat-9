@@ -82,7 +82,7 @@ fun RamadanDashboardTab(
     val totalDeeds = state.deeds.size.coerceAtLeast(1)
 
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -105,12 +105,12 @@ fun RamadanDashboardTab(
                         Text(
                             text = state.periodStatus.activeHijriDate.formatted(language),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = Feature3DGoldAccent
+                            color = Color.Black
                         )
                         Icon(
                             imageVector = Icons.Default.NightsStay,
                             contentDescription = AppLocalization.get("ramadan_companion", language),
-                            tint = Feature3DGoldAccent
+                            tint = Color.Black
                         )
                     }
                     Spacer(modifier = Modifier.height(6.dp))
@@ -133,7 +133,7 @@ fun RamadanDashboardTab(
                     Text(
                         text = statusText,
                         style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.ExtraBold),
-                        color = Color.White
+                        color = Color.Black
                     )
                     if (state.periodStatus.isRamadanActive) {
                         Spacer(modifier = Modifier.height(8.dp))
@@ -146,14 +146,14 @@ fun RamadanDashboardTab(
                                 .height(8.dp)
                                 .clip(RoundedCornerShape(4.dp)),
                             color = Feature3DGoldBorder,
-                            trackColor = Color.White.copy(alpha = 0.22f)
+                            trackColor = com.example.ui.theme.NoorWarmPearlElevated
                         )
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = Feature3DGoldBorder.copy(alpha = 0.22f),
-                        border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.65f))
+                        color = Feature3DGoldBorder,
+                        border = BorderStroke(0.8.dp, Feature3DGoldBorder)
                     ) {
                         val badgeKey = if (state.periodStatus.activeSource == PeriodConfirmationSource.LOCALLY_CONFIRMED_START) {
                             "ram_confirmed_start_badge"
@@ -163,7 +163,7 @@ fun RamadanDashboardTab(
                         Text(
                             text = AppLocalization.get(badgeKey, language),
                             style = MaterialTheme.typography.labelSmall,
-                            color = Feature3DGoldAccent,
+                            color = Color.Black,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                         )
                     }
@@ -195,13 +195,13 @@ fun RamadanDashboardTab(
                                 Text(
                                     text = AppLocalization.get("ram_sehri_ends", language),
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = Feature3DGoldAccent
+                                    color = Color.Black
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
                                     text = timing?.fajrDisplay ?: "--:--",
                                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                                    color = Color.White,
+                                    color = Color.Black,
                                     modifier = Modifier.testTag("ram_sehri_time_text")
                                 )
                             }
@@ -216,13 +216,13 @@ fun RamadanDashboardTab(
                                 Text(
                                     text = AppLocalization.get("ram_iftar_time", language),
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = Feature3DGoldAccent
+                                    color = Color.Black
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
                                     text = timing?.maghribDisplay ?: "--:--",
                                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                                    color = Color.White,
+                                    color = Color.Black,
                                     modifier = Modifier.testTag("ram_iftar_time_text")
                                 )
                             }
@@ -348,7 +348,7 @@ fun RamadanDashboardTab(
                             Text(
                                 text = countdownText,
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
-                                color = MaterialTheme.colorScheme.primary
+                                color = Color.Black
                             )
                         }
                     }
@@ -440,7 +440,7 @@ private fun DashboardMiniCard(
             Text(
                 text = value,
                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.primary
+                color = Color.Black
             )
             Text(
                 text = subtitle,

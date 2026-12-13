@@ -15,6 +15,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -274,14 +275,14 @@ fun ZakatScreen(
         }
     ) { innerPadding ->
         Column(
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
                 .background(MaterialTheme.colorScheme.background)
                 .verticalScroll(scrollState)
-                .padding(16.dp)
-                .widthIn(max = 640.dp)
+                .padding(horizontal = 6.dp, vertical = 10.dp)
+                .widthIn(max = 960.dp)
         ) {
             Feature3DBannerStrip(
                 artworkRes = R.drawable.img_btn_zakat_3d,
@@ -403,7 +404,7 @@ fun ZakatScreen(
                                         ?: AppLocalization.get("zakat_metal_auto_badge", language)
                                 },
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.primary
+                                color = Color.Black
                             )
                         }
                         FilledTonalButton(
@@ -444,7 +445,7 @@ fun ZakatScreen(
                             Text(
                                 text = AppLocalization.get("zakat_stale_warning", language),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.error
+                                color = Color.Black
                             )
                         }
                         if (!useManualMetalPrices && (sq.gold24kPerGramLocal == null || sq.silverPurePerGramLocal == null)) {
@@ -482,7 +483,7 @@ fun ZakatScreen(
                         Text(
                             text = "24K Gold: ${ZakatCurrencyFormatter.formatAmount(effectiveGoldPrice, selectedCurrency.code)}/g  |  Pure Silver: ${ZakatCurrencyFormatter.formatAmount(effectiveSilverPrice, selectedCurrency.code)}/g",
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                            color = MaterialTheme.colorScheme.primary
+                            color = Color.Black
                         )
                     }
 
@@ -625,7 +626,7 @@ fun ZakatScreen(
                         Text(
                             text = "${AppLocalization.get("zakat_hawl_anniversary_label", language)}: ${prev.anniversaryGregorianIso} (${prev.anniversaryHijriFormatted})",
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary
+                            color = Color.Black
                         )
                     }
                 }

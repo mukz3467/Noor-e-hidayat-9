@@ -66,18 +66,11 @@ import com.example.ui.components.noorSelectableChipColors
 import com.example.ui.theme.NoorChampagneGold
 import com.example.ui.theme.NoorChampagneGoldBright
 import com.example.ui.theme.NoorIslamicGreen
-import com.example.ui.theme.NoorIslamicGreenDeep
-import com.example.ui.theme.NoorMidnightBlue
-import com.example.ui.theme.NoorMidnightBlueDeep
-import com.example.ui.theme.NoorRoyalTeal
-import com.example.ui.theme.NoorRoyalTealDeep
-import com.example.ui.theme.NoorSilverGray
-import com.example.ui.theme.NoorSlateBlue
-import com.example.ui.theme.NoorTextOnDark
-import com.example.ui.theme.NoorTextOnLight
-import com.example.ui.theme.NoorTextSecondaryOnLight
+import com.example.ui.theme.NoorPureBlack
 import com.example.ui.theme.NoorWarmPearl
 import com.example.ui.theme.NoorWarmPearlBorder
+import com.example.ui.theme.NoorWarmPearlCanvas
+import com.example.ui.theme.NoorWarmPearlElevated
 import com.example.ui.theme.QuranNaskhFontFamily
 import kotlinx.coroutines.launch
 
@@ -136,50 +129,52 @@ fun QuranListScreen(
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
-                placeholder = { Text(AppLocalization.get("search_hint", language), color = NoorSilverGray) },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search", tint = NoorChampagneGold) },
+                placeholder = { Text(AppLocalization.get("search_hint", language), color = NoorPureBlack) },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search", tint = NoorIslamicGreen) },
                 trailingIcon = {
                     if (searchQuery.isNotBlank()) {
                         IconButton(onClick = { searchQuery = "" }) {
-                            Icon(Icons.Default.Clear, contentDescription = "Clear", tint = NoorSilverGray)
+                            Icon(Icons.Default.Clear, contentDescription = "Clear", tint = NoorPureBlack)
                         }
                     }
                 },
                 singleLine = true,
                 shape = RoundedCornerShape(14.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = NoorSlateBlue,
-                    unfocusedContainerColor = NoorSlateBlue,
-                    focusedBorderColor = NoorChampagneGold,
-                    unfocusedBorderColor = NoorChampagneGold.copy(alpha = 0.35f),
-                    focusedTextColor = NoorTextOnDark,
-                    unfocusedTextColor = NoorTextOnDark,
-                    cursorColor = NoorChampagneGold
+                    focusedContainerColor = NoorWarmPearl,
+                    unfocusedContainerColor = NoorWarmPearl,
+                    focusedBorderColor = NoorIslamicGreen,
+                    unfocusedBorderColor = NoorChampagneGold,
+                    focusedTextColor = NoorPureBlack,
+                    unfocusedTextColor = NoorPureBlack,
+                    cursorColor = NoorPureBlack
                 ),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
+                    .padding(horizontal = 6.dp, vertical = 6.dp)
                     .testTag("quran_search_field")
             )
 
             // Tabs: Surahs (114) vs Paras (30)
             TabRow(
                 selectedTabIndex = selectedTab,
-                containerColor = NoorSlateBlue,
-                contentColor = NoorChampagneGold,
+                containerColor = NoorWarmPearlElevated,
+                contentColor = NoorPureBlack,
                 modifier = Modifier
-                    .padding(horizontal = 16.dp, vertical = 4.dp)
+                    .padding(horizontal = 6.dp, vertical = 4.dp)
                     .clip(RoundedCornerShape(12.dp))
+                    .border(1.dp, NoorChampagneGold, RoundedCornerShape(12.dp))
             ) {
                 Tab(
                     selected = selectedTab == 0,
                     onClick = { selectedTab = 0 },
-                    selectedContentColor = NoorChampagneGoldBright,
-                    unselectedContentColor = NoorSilverGray,
+                    selectedContentColor = NoorPureBlack,
+                    unselectedContentColor = NoorPureBlack,
                     text = {
                         Text(
                             text = "${AppLocalization.get("surah", language)} (114)",
-                            fontWeight = if (selectedTab == 0) FontWeight.Bold else FontWeight.Normal
+                            color = NoorPureBlack,
+                            fontWeight = if (selectedTab == 0) FontWeight.Bold else FontWeight.Medium
                         )
                     },
                     modifier = Modifier.testTag("tab_surahs")
@@ -187,12 +182,13 @@ fun QuranListScreen(
                 Tab(
                     selected = selectedTab == 1,
                     onClick = { selectedTab = 1 },
-                    selectedContentColor = NoorChampagneGoldBright,
-                    unselectedContentColor = NoorSilverGray,
+                    selectedContentColor = NoorPureBlack,
+                    unselectedContentColor = NoorPureBlack,
                     text = {
                         Text(
                             text = "${AppLocalization.get("para", language)} (30)",
-                            fontWeight = if (selectedTab == 1) FontWeight.Bold else FontWeight.Normal
+                            color = NoorPureBlack,
+                            fontWeight = if (selectedTab == 1) FontWeight.Bold else FontWeight.Medium
                         )
                     },
                     modifier = Modifier.testTag("tab_paras")
@@ -202,8 +198,8 @@ fun QuranListScreen(
             // List Content
             if (selectedTab == 0) {
                 LazyColumn(
-                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 6.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = 8.dp, bottom = 6.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.fillMaxSize()
                 ) {
                     items(filteredSurahs, key = { it.number }) { surah ->
@@ -216,8 +212,8 @@ fun QuranListScreen(
                 }
             } else {
                 LazyColumn(
-                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 6.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = 8.dp, bottom = 6.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.fillMaxSize()
                 ) {
                     items(filteredParas, key = { it.number }) { para ->
@@ -250,9 +246,9 @@ fun SurahListItem(
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = NoorRoyalTeal, contentColor = NoorTextOnDark),
-        border = BorderStroke(1.2.dp, NoorChampagneGold.copy(alpha = 0.78f)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+        colors = CardDefaults.cardColors(containerColor = NoorWarmPearl, contentColor = NoorPureBlack),
+        border = BorderStroke(1.2.dp, NoorChampagneGold),
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("surah_item_${surah.number}")
@@ -263,20 +259,20 @@ fun SurahListItem(
                 .fillMaxWidth()
                 .background(
                     Brush.horizontalGradient(
-                        colors = listOf(NoorRoyalTeal, NoorRoyalTealDeep, NoorMidnightBlue)
+                        colors = listOf(NoorWarmPearlCanvas, NoorWarmPearl, NoorWarmPearlElevated)
                     )
                 )
                 .heightIn(min = 92.dp)
                 .padding(horizontal = 14.dp, vertical = 12.dp)
         ) {
-            // Islamic Green + Champagne Gold Number Medallion
+            // Champagne Gold Number Medallion with pure black numeral
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(NoorIslamicGreen)
-                    .border(1.1.dp, NoorChampagneGold.copy(alpha = 0.78f), CircleShape)
+                    .background(NoorChampagneGold)
+                    .border(1.1.dp, NoorIslamicGreen, CircleShape)
             ) {
                 Text(
                     text = surah.number.toString(),
@@ -286,7 +282,7 @@ fun SurahListItem(
                         fontSize = 15.sp,
                         lineHeight = 20.sp
                     ),
-                    color = NoorChampagneGoldBright
+                    color = NoorPureBlack
                 )
             }
 
@@ -302,7 +298,7 @@ fun SurahListItem(
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold
                     ),
-                    color = NoorTextOnDark,
+                    color = NoorPureBlack,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -310,20 +306,20 @@ fun SurahListItem(
                     Text(
                         text = if (surah.revelationType == RevelationType.MAKKI) AppLocalization.get("makki", language) else AppLocalization.get("madani", language),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = NoorChampagneGoldBright
+                        color = NoorPureBlack
                     )
                     Text(
                         text = " • ${surah.ayahCount} ${AppLocalization.get("ayah_count", language)} • ${AppLocalization.get("para", language)} ${surah.startingPara}",
                         style = MaterialTheme.typography.bodySmall,
-                        color = NoorSilverGray,
+                        color = NoorPureBlack,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
                 Surface(
                     shape = RoundedCornerShape(999.dp),
-                    color = NoorSlateBlue,
-                    border = BorderStroke(0.8.dp, NoorChampagneGold.copy(alpha = 0.42f))
+                    color = NoorWarmPearlElevated,
+                    border = BorderStroke(0.9.dp, NoorChampagneGold)
                 ) {
                     Text(
                         text = visualTheme.localizedLabel(language),
@@ -331,7 +327,7 @@ fun SurahListItem(
                             fontSize = 10.sp,
                             lineHeight = if (language == AppLanguage.URDU) 16.sp else 14.sp
                         ),
-                        color = NoorChampagneGoldBright,
+                        color = NoorPureBlack,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
@@ -349,7 +345,7 @@ fun SurahListItem(
                     fontWeight = FontWeight.Bold,
                     fontSize = 23.sp
                 ),
-                color = NoorChampagneGoldBright
+                color = NoorPureBlack
             )
         }
     }
@@ -371,9 +367,9 @@ fun ParaListItem(
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = NoorRoyalTeal, contentColor = NoorTextOnDark),
-        border = BorderStroke(1.2.dp, NoorChampagneGold.copy(alpha = 0.78f)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+        colors = CardDefaults.cardColors(containerColor = NoorWarmPearl, contentColor = NoorPureBlack),
+        border = BorderStroke(1.2.dp, NoorChampagneGold),
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("para_item_${para.number}")
@@ -384,7 +380,7 @@ fun ParaListItem(
                 .fillMaxWidth()
                 .background(
                     Brush.horizontalGradient(
-                        colors = listOf(NoorRoyalTeal, NoorRoyalTealDeep, NoorMidnightBlue)
+                        colors = listOf(NoorWarmPearlCanvas, NoorWarmPearl, NoorWarmPearlElevated)
                     )
                 )
                 .heightIn(min = 84.dp)
@@ -395,8 +391,8 @@ fun ParaListItem(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(NoorIslamicGreen)
-                    .border(1.1.dp, NoorChampagneGold.copy(alpha = 0.78f), CircleShape)
+                    .background(NoorChampagneGold)
+                    .border(1.1.dp, NoorIslamicGreen, CircleShape)
             ) {
                 Text(
                     text = para.number.toString(),
@@ -406,7 +402,7 @@ fun ParaListItem(
                         fontSize = 15.sp,
                         lineHeight = 20.sp
                     ),
-                    color = NoorChampagneGoldBright
+                    color = NoorPureBlack
                 )
             }
             Spacer(modifier = Modifier.width(14.dp))
@@ -417,7 +413,7 @@ fun ParaListItem(
                 Text(
                     text = paraTitle,
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = NoorTextOnDark,
+                    color = NoorPureBlack,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -430,7 +426,7 @@ fun ParaListItem(
                 Text(
                     text = startsAtText,
                     style = MaterialTheme.typography.bodySmall,
-                    color = NoorSilverGray,
+                    color = NoorPureBlack,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -443,7 +439,7 @@ fun ParaListItem(
                     fontWeight = FontWeight.Bold,
                     fontSize = 21.sp
                 ),
-                color = NoorChampagneGoldBright
+                color = NoorPureBlack
             )
         }
     }
@@ -536,15 +532,15 @@ fun QuranReaderScreen(
             Surface(
                 tonalElevation = 6.dp,
                 shadowElevation = 8.dp,
-                color = NoorSlateBlue,
+                color = NoorWarmPearlElevated,
                 modifier = Modifier
                     .fillMaxWidth()
                     .navigationBarsPadding()
             ) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     HorizontalDivider(
-                        thickness = 0.8.dp,
-                        color = NoorChampagneGold.copy(alpha = 0.35f)
+                        thickness = 1.dp,
+                        color = NoorChampagneGold
                     )
                     Column(
                         modifier = Modifier
@@ -568,14 +564,14 @@ fun QuranReaderScreen(
                                 Icon(
                                     imageVector = Icons.Default.ErrorOutline,
                                     contentDescription = AppLocalization.get("close", language),
-                                    tint = MaterialTheme.colorScheme.onErrorContainer,
+                                    tint = NoorPureBlack,
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
                                     text = audioErr,
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onErrorContainer,
+                                    color = NoorPureBlack,
                                     modifier = Modifier.weight(1f)
                                 )
                                 IconButton(
@@ -585,7 +581,7 @@ fun QuranReaderScreen(
                                     Icon(
                                         imageVector = Icons.Default.Close,
                                         contentDescription = AppLocalization.get("close", language),
-                                        tint = MaterialTheme.colorScheme.onErrorContainer,
+                                        tint = NoorPureBlack,
                                         modifier = Modifier.size(16.dp)
                                     )
                                 }
@@ -624,7 +620,7 @@ fun QuranReaderScreen(
                                         fontSize = 14.sp,
                                         lineHeight = 22.sp
                                     ),
-                                    color = MaterialTheme.colorScheme.onSurface,
+                                    color = NoorPureBlack,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.weight(1f, fill = false)
@@ -632,7 +628,7 @@ fun QuranReaderScreen(
                                 Icon(
                                     imageVector = Icons.Default.ArrowDropDown,
                                     contentDescription = AppLocalization.get("reciter", language),
-                                    tint = MaterialTheme.colorScheme.primary,
+                                    tint = NoorIslamicGreen,
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
@@ -649,7 +645,7 @@ fun QuranReaderScreen(
                                 ),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
-                                color = if (QuranAudioManager.isAudioPlaying.value && QuranAudioManager.currentPlayingSurahNumber.value == surah.number) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                                color = NoorPureBlack
                             )
 
                             DropdownMenu(
@@ -660,8 +656,8 @@ fun QuranReaderScreen(
                                     DropdownMenuItem(
                                         text = {
                                             Column {
-                                                Text(reciter.nameEnglish, fontWeight = FontWeight.Bold)
-                                                Text(reciter.style, style = MaterialTheme.typography.labelSmall)
+                                                Text(reciter.nameEnglish, fontWeight = FontWeight.Bold, color = NoorPureBlack)
+                                                Text(reciter.style, style = MaterialTheme.typography.labelSmall, color = NoorPureBlack)
                                             }
                                         },
                                         onClick = {
@@ -705,21 +701,21 @@ fun QuranReaderScreen(
                             modifier = Modifier
                                 .size(44.dp)
                                 .clip(CircleShape)
-                                .background(NoorIslamicGreen)
-                                .border(1.dp, NoorChampagneGold.copy(alpha = 0.78f), CircleShape)
+                                .background(NoorChampagneGold)
+                                .border(1.dp, NoorIslamicGreen, CircleShape)
                                 .testTag("play_pause_audio_btn")
                         ) {
                             if (isSurahBuffering) {
                                 CircularProgressIndicator(
                                     modifier = Modifier.size(22.dp),
                                     strokeWidth = 2.dp,
-                                    color = NoorChampagneGoldBright
+                                    color = NoorIslamicGreen
                                 )
                             } else {
                                 Icon(
                                     imageVector = if (isSurahPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
                                     contentDescription = if (isSurahPlaying) "Pause" else "Play",
-                                    tint = NoorChampagneGoldBright
+                                    tint = NoorPureBlack
                                 )
                             }
                         }
@@ -747,12 +743,12 @@ fun QuranReaderScreen(
                             modifier = Modifier.testTag("download_surah_audio_btn")
                         ) {
                             if (isDownloadingAudio) {
-                                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = NoorChampagneGold)
+                                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = NoorIslamicGreen)
                             } else {
                                 Icon(
                                     imageVector = if (isDownloadedOffline) Icons.Default.CheckCircle else Icons.Default.Download,
                                     contentDescription = AppLocalization.get("audio_download", language),
-                                    tint = if (isDownloadedOffline) NoorChampagneGoldBright else NoorSilverGray
+                                    tint = if (isDownloadedOffline) NoorIslamicGreen else NoorPureBlack
                                 )
                             }
                         }
@@ -763,22 +759,22 @@ fun QuranReaderScreen(
         }
     ) { innerPadding ->
         LazyColumn(
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
                 .background(MaterialTheme.colorScheme.background)
                 .testTag("quran_reader_ayah_list")
         ) {
-            // 3D Visual Surah Hero Banner (Midnight Blue & Royal Teal with Champagne Gold Calligraphy)
+            // 3D Visual Surah Hero Banner (Warm Pearl frosted veil with pure black calligraphy)
             item {
                 val surahTheme = remember(surah.number) { QuranAyahVisualThemeResolver.resolveForSurah(surah) }
                 Card(
                     shape = RoundedCornerShape(22.dp),
-                    colors = CardDefaults.cardColors(containerColor = NoorRoyalTeal),
-                    border = BorderStroke(1.2.dp, NoorChampagneGold.copy(alpha = 0.65f)),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 5.dp),
+                    colors = CardDefaults.cardColors(containerColor = NoorWarmPearl),
+                    border = BorderStroke(1.2.dp, NoorChampagneGold),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("surah_header_3d_card")
@@ -795,9 +791,9 @@ fun QuranReaderScreen(
                                 .matchParentSize()
                                 .background(
                                     Brush.verticalGradient(
-                                        0.0f to NoorMidnightBlue.copy(alpha = 0.68f),
-                                        0.5f to NoorRoyalTeal.copy(alpha = 0.80f),
-                                        1.0f to NoorMidnightBlueDeep.copy(alpha = 0.94f)
+                                        0.0f to NoorWarmPearlCanvas.copy(alpha = 0.84f),
+                                        0.5f to NoorWarmPearl.copy(alpha = 0.88f),
+                                        1.0f to NoorWarmPearlElevated.copy(alpha = 0.94f)
                                     )
                                 )
                         )
@@ -809,8 +805,8 @@ fun QuranReaderScreen(
                         ) {
                             Surface(
                                 shape = RoundedCornerShape(999.dp),
-                                color = NoorIslamicGreen.copy(alpha = 0.90f),
-                                border = BorderStroke(0.9.dp, NoorChampagneGold.copy(alpha = 0.72f))
+                                color = NoorChampagneGold,
+                                border = BorderStroke(0.9.dp, NoorIslamicGreen)
                             ) {
                                 Text(
                                     text = surahTheme.localizedLabel(language),
@@ -818,7 +814,7 @@ fun QuranReaderScreen(
                                         fontWeight = FontWeight.Bold,
                                         lineHeight = if (language == AppLanguage.URDU) 22.sp else 16.sp
                                     ),
-                                    color = NoorChampagneGoldBright,
+                                    color = NoorPureBlack,
                                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
                                 )
                             }
@@ -828,14 +824,9 @@ fun QuranReaderScreen(
                                 style = MaterialTheme.typography.headlineLarge.copy(
                                     fontFamily = QuranNaskhFontFamily,
                                     fontWeight = FontWeight.Bold,
-                                    fontSize = 36.sp,
-                                    shadow = Shadow(
-                                        color = NoorMidnightBlueDeep.copy(alpha = 0.85f),
-                                        offset = Offset(0f, 2f),
-                                        blurRadius = 6f
-                                    )
+                                    fontSize = 36.sp
                                 ),
-                                color = NoorTextOnDark
+                                color = NoorPureBlack
                             )
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
@@ -845,7 +836,7 @@ fun QuranReaderScreen(
                                     localizedSurahName
                                 },
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                                color = NoorChampagneGoldBright
+                                color = NoorPureBlack
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             val revTypeLabel = if (surah.revelationType == RevelationType.MAKKI) {
@@ -856,7 +847,7 @@ fun QuranReaderScreen(
                             Text(
                                 text = "$revTypeLabel • ${surah.ayahCount} ${AppLocalization.get("ayah_count", language)} • ${AppLocalization.get("para", language)} ${surah.startingPara}",
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = NoorSilverGray
+                                color = NoorPureBlack
                             )
                             if (surah.number != 9 && surah.number != 1) {
                                 Spacer(modifier = Modifier.height(14.dp))
@@ -865,14 +856,9 @@ fun QuranReaderScreen(
                                     style = MaterialTheme.typography.titleLarge.copy(
                                         fontFamily = QuranNaskhFontFamily,
                                         fontWeight = FontWeight.Bold,
-                                        fontSize = 26.sp,
-                                        shadow = Shadow(
-                                            color = NoorMidnightBlueDeep.copy(alpha = 0.78f),
-                                            offset = Offset(0f, 1.5f),
-                                            blurRadius = 4f
-                                        )
+                                        fontSize = 26.sp
                                     ),
-                                    color = NoorChampagneGoldBright
+                                    color = NoorPureBlack
                                 )
                             }
                         }
@@ -939,11 +925,14 @@ fun QuranReaderScreen(
                     if (surah.number > 1) {
                         OutlinedButton(
                             onClick = { onNavigateToSurah(surah.number - 1) },
-                            border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.68f)),
-                            colors = ButtonDefaults.outlinedButtonColors(contentColor = NoorChampagneGoldBright),
+                            border = BorderStroke(1.dp, NoorChampagneGold),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                containerColor = NoorWarmPearl,
+                                contentColor = NoorPureBlack
+                            ),
                             modifier = Modifier.testTag("prev_surah_btn")
                         ) {
-                            Text(AppLocalization.get("quran_prev_surah", language))
+                            Text(AppLocalization.get("quran_prev_surah", language), color = NoorPureBlack)
                         }
                     } else {
                         Spacer(modifier = Modifier.width(10.dp))
@@ -953,10 +942,10 @@ fun QuranReaderScreen(
                         Button(
                             onClick = { onNavigateToSurah(surah.number + 1) },
                             colors = noorIslamicGreenButtonColors(),
-                            border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.68f)),
+                            border = BorderStroke(1.dp, NoorIslamicGreen),
                             modifier = Modifier.testTag("next_surah_btn")
                         ) {
-                            Text(AppLocalization.get("quran_next_surah", language))
+                            Text(AppLocalization.get("quran_next_surah", language), color = NoorPureBlack)
                         }
                     }
                 }
@@ -993,8 +982,8 @@ fun QuranReaderScreen(
             val tarjumaSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
             ModalBottomSheet(
                 sheetState = tarjumaSheetState,
-                containerColor = NoorMidnightBlue,
-                contentColor = NoorTextOnDark,
+                containerColor = NoorWarmPearlCanvas,
+                contentColor = NoorPureBlack,
                 onDismissRequest = { activeTranslationAyah = null }
             ) {
                 LazyColumn(
@@ -1013,7 +1002,7 @@ fun QuranReaderScreen(
                                 AppLanguage.ENGLISH -> "Tarjuma & Study: Ayah ${curAyah.surahNumber}:${curAyah.ayahNumber}"
                             },
                             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                            color = NoorTextOnDark
+                            color = NoorPureBlack
                         )
                     }
 
@@ -1025,12 +1014,12 @@ fun QuranReaderScreen(
                         Text(
                             text = AppLocalization.get("quran_sec_1_arabic", language),
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = NoorChampagneGoldBright
+                            color = NoorPureBlack
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Card(
                             shape = RoundedCornerShape(16.dp),
-                            border = BorderStroke(1.2.dp, NoorChampagneGold.copy(alpha = 0.72f)),
+                            border = BorderStroke(1.2.dp, NoorChampagneGold),
                             colors = CardDefaults.cardColors(containerColor = NoorWarmPearl),
                             modifier = Modifier.fillMaxWidth()
                         ) {
@@ -1041,13 +1030,13 @@ fun QuranReaderScreen(
                             ) {
                                 Surface(
                                     shape = RoundedCornerShape(999.dp),
-                                    color = NoorIslamicGreen,
-                                    border = BorderStroke(0.8.dp, NoorChampagneGold.copy(alpha = 0.72f))
+                                    color = NoorChampagneGold,
+                                    border = BorderStroke(0.8.dp, NoorIslamicGreen)
                                 ) {
                                     Text(
                                         text = curTheme.localizedLabel(language),
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                        color = NoorChampagneGoldBright,
+                                        color = NoorPureBlack,
                                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
                                     )
                                 }
@@ -1060,7 +1049,7 @@ fun QuranReaderScreen(
                                         lineHeight = 44.sp,
                                         textDirection = TextDirection.Rtl
                                     ),
-                                    color = NoorTextOnLight,
+                                    color = NoorPureBlack,
                                     textAlign = TextAlign.End,
                                     modifier = Modifier.fillMaxWidth()
                                 )
@@ -1073,7 +1062,7 @@ fun QuranReaderScreen(
                         Text(
                             text = AppLocalization.get("quran_sec_2_translation", language),
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = NoorChampagneGoldBright
+                            color = NoorPureBlack
                         )
                         if (catalogForLang.size > 1) {
                             Spacer(modifier = Modifier.height(6.dp))
@@ -1087,7 +1076,7 @@ fun QuranReaderScreen(
                                         onClick = {
                                             translationRepo.selectTranslator(language, option.translationId)
                                         },
-                                        label = { Text(option.translator, style = MaterialTheme.typography.labelSmall) },
+                                        label = { Text(option.translator, style = MaterialTheme.typography.labelSmall, color = NoorPureBlack) },
                                         colors = noorSelectableChipColors()
                                     )
                                 }
@@ -1097,18 +1086,18 @@ fun QuranReaderScreen(
                         val trans = resolvedTranslation
                         Card(
                             shape = RoundedCornerShape(16.dp),
-                            border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.65f)),
+                            border = BorderStroke(1.dp, NoorChampagneGold),
                             colors = CardDefaults.cardColors(containerColor = NoorWarmPearl),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(modifier = Modifier.fillMaxWidth()) {
-                                // Royal Teal Translation Header Strip
+                                // Warm Pearl Elevated Translation Header Strip
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .background(NoorRoyalTeal)
+                                        .background(NoorWarmPearlElevated)
                                         .padding(horizontal = 14.dp, vertical = 10.dp)
                                 ) {
                                     Box(
@@ -1116,26 +1105,26 @@ fun QuranReaderScreen(
                                         modifier = Modifier
                                             .size(34.dp)
                                             .clip(RoundedCornerShape(10.dp))
-                                            .background(NoorIslamicGreen)
-                                            .border(0.8.dp, NoorChampagneGold.copy(alpha = 0.72f), RoundedCornerShape(10.dp))
+                                            .background(NoorChampagneGold)
+                                            .border(0.8.dp, NoorIslamicGreen, RoundedCornerShape(10.dp))
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Translate,
                                             contentDescription = null,
-                                            tint = NoorChampagneGoldBright,
+                                            tint = NoorPureBlack,
                                             modifier = Modifier.size(18.dp)
                                         )
                                     }
                                     Text(
                                         text = trans?.translatorName ?: AppLocalization.get("translation_btn", language),
                                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                        color = NoorTextOnDark,
+                                        color = NoorPureBlack,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
                                         modifier = Modifier.weight(1f)
                                     )
                                 }
-                                HorizontalDivider(thickness = 0.8.dp, color = NoorChampagneGold.copy(alpha = 0.50f))
+                                HorizontalDivider(thickness = 0.8.dp, color = NoorChampagneGold)
                                 Column(modifier = Modifier.padding(16.dp)) {
                                     if (trans != null) {
                                         val transBodyText = trans.isUnavailableNotice ?: trans.translatedText
@@ -1153,14 +1142,14 @@ fun QuranReaderScreen(
                                             } else {
                                                 MaterialTheme.typography.bodyLarge.copy(fontSize = 17.sp, lineHeight = 26.sp)
                                             },
-                                            color = NoorTextOnLight,
+                                            color = NoorPureBlack,
                                             modifier = Modifier.fillMaxWidth()
                                         )
                                         Spacer(modifier = Modifier.height(6.dp))
                                         Text(
                                             text = "${trans.publisher} • ${trans.editionVersion}",
                                             style = MaterialTheme.typography.labelSmall,
-                                            color = NoorTextSecondaryOnLight
+                                            color = NoorPureBlack
                                         )
                                     } else {
                                         val fallback = curAyah.translations.firstOrNull { it.language == language }
@@ -1185,7 +1174,7 @@ fun QuranReaderScreen(
                                                 )
                                                 else -> MaterialTheme.typography.bodyLarge
                                             },
-                                            color = NoorTextOnLight,
+                                            color = NoorPureBlack,
                                             modifier = Modifier.fillMaxWidth()
                                         )
                                     }
@@ -1202,18 +1191,18 @@ fun QuranReaderScreen(
                                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                                 modifier = Modifier.padding(vertical = 12.dp)
                             ) {
-                                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-                                Text(AppLocalization.get("quran_loading_context", language), style = MaterialTheme.typography.bodySmall)
+                                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = NoorIslamicGreen)
+                                Text(AppLocalization.get("quran_loading_context", language), style = MaterialTheme.typography.bodySmall, color = NoorPureBlack)
                             }
                         }
                     } else {
-                        // 3. WHEN WAS THIS AYAH REVEALED? (Shaan-e-Nuzool removed per user request; lives in Tafseer)
+                        // 3. WHEN WAS THIS AYAH REVEALED?
                         item {
                             ContextInfoCard(
                                 title = AppLocalization.get("quran_sec_4_when", language),
                                 body = ctx.zamanaNuzool,
                                 icon = Icons.Default.Schedule,
-                                accentColor = Color(0xFFD97706)
+                                accentColor = NoorIslamicGreen
                             )
                         }
 
@@ -1223,7 +1212,7 @@ fun QuranReaderScreen(
                                 title = AppLocalization.get("quran_sec_5_wisdom", language),
                                 body = ctx.maqsadHikmat,
                                 icon = Icons.Default.Lightbulb,
-                                accentColor = Color(0xFF0F766E)
+                                accentColor = NoorIslamicGreen
                             )
                         }
 
@@ -1233,7 +1222,7 @@ fun QuranReaderScreen(
                                 title = AppLocalization.get("quran_sec_6_lessons", language),
                                 body = ctx.fazaailBenefits,
                                 icon = Icons.Default.Star,
-                                accentColor = Color(0xFF7C3AED)
+                                accentColor = NoorIslamicGreen
                             )
                         }
 
@@ -1241,18 +1230,15 @@ fun QuranReaderScreen(
                         item {
                             Card(
                                 shape = RoundedCornerShape(14.dp),
-                                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                                border = androidx.compose.foundation.BorderStroke(
-                                    1.dp,
-                                    MaterialTheme.colorScheme.outlineVariant
-                                ),
+                                colors = CardDefaults.cardColors(containerColor = NoorWarmPearl),
+                                border = BorderStroke(1.dp, NoorChampagneGold),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Column(modifier = Modifier.padding(16.dp)) {
                                     Text(
                                         text = AppLocalization.get("quran_sec_7_refs", language),
                                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                        color = MaterialTheme.colorScheme.primary
+                                        color = NoorPureBlack
                                     )
                                     Spacer(modifier = Modifier.height(8.dp))
                                     Text(
@@ -1267,7 +1253,7 @@ fun QuranReaderScreen(
                                         } else {
                                             MaterialTheme.typography.bodySmall.copy(lineHeight = 20.sp)
                                         },
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        color = NoorPureBlack
                                     )
                                     if (ctx.referenceLinks.isNotEmpty()) {
                                         Spacer(modifier = Modifier.height(10.dp))
@@ -1285,14 +1271,14 @@ fun QuranReaderScreen(
                                             ) {
                                                 Text(
                                                     text = label,
-                                                    style = MaterialTheme.typography.labelMedium,
-                                                    color = MaterialTheme.colorScheme.primary,
+                                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                                                    color = NoorPureBlack,
                                                     modifier = Modifier.weight(1f)
                                                 )
                                                 Icon(
                                                     imageVector = Icons.AutoMirrored.Filled.OpenInNew,
                                                     contentDescription = label,
-                                                    tint = MaterialTheme.colorScheme.primary,
+                                                    tint = NoorIslamicGreen,
                                                     modifier = Modifier.size(16.dp)
                                                 )
                                             }
@@ -1351,8 +1337,8 @@ fun QuranReaderScreen(
             val tafseerSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
             ModalBottomSheet(
                 sheetState = tafseerSheetState,
-                containerColor = NoorMidnightBlue,
-                contentColor = NoorTextOnDark,
+                containerColor = NoorWarmPearlCanvas,
+                contentColor = NoorPureBlack,
                 onDismissRequest = { activeTafseerAyah = null }
             ) {
                 CompositionLocalProvider(LocalLayoutDirection provides sheetLayoutDirection) {
@@ -1380,7 +1366,7 @@ fun QuranReaderScreen(
                                         fontWeight = FontWeight.Bold,
                                         textDirection = contentTextDirection
                                     ),
-                                    color = NoorTextOnDark,
+                                    color = NoorPureBlack,
                                     modifier = Modifier.weight(1f)
                                 )
                                 Row(
@@ -1398,7 +1384,7 @@ fun QuranReaderScreen(
                                     ) {
                                         Icon(
                                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                            tint = if (hasPrevAyah) NoorChampagneGold else NoorSilverGray.copy(alpha = 0.4f),
+                                            tint = if (hasPrevAyah) NoorIslamicGreen else NoorPureBlack.copy(alpha = 0.35f),
                                             contentDescription = when (language) {
                                                 AppLanguage.URDU -> "پچھلی آیت"
                                                 AppLanguage.ARABIC -> "الآية السابقة"
@@ -1418,7 +1404,7 @@ fun QuranReaderScreen(
                                     ) {
                                         Icon(
                                             imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                            tint = if (hasNextAyah) NoorChampagneGold else NoorSilverGray.copy(alpha = 0.4f),
+                                            tint = if (hasNextAyah) NoorIslamicGreen else NoorPureBlack.copy(alpha = 0.35f),
                                             contentDescription = when (language) {
                                                 AppLanguage.URDU -> "اگلی آیت"
                                                 AppLanguage.ARABIC -> "الآية التالية"
@@ -1433,7 +1419,7 @@ fun QuranReaderScreen(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Close,
-                                            tint = NoorChampagneGold,
+                                            tint = NoorPureBlack,
                                             contentDescription = AppLocalization.get("close", language)
                                         )
                                     }
@@ -1449,7 +1435,7 @@ fun QuranReaderScreen(
                             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                                 Card(
                                     shape = RoundedCornerShape(16.dp),
-                                    border = BorderStroke(1.2.dp, NoorChampagneGold.copy(alpha = 0.72f)),
+                                    border = BorderStroke(1.2.dp, NoorChampagneGold),
                                     colors = CardDefaults.cardColors(containerColor = NoorWarmPearl),
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -1462,13 +1448,13 @@ fun QuranReaderScreen(
                                     ) {
                                         Surface(
                                             shape = RoundedCornerShape(999.dp),
-                                            color = NoorIslamicGreen,
-                                            border = BorderStroke(0.8.dp, NoorChampagneGold.copy(alpha = 0.72f))
+                                            color = NoorChampagneGold,
+                                            border = BorderStroke(0.8.dp, NoorIslamicGreen)
                                         ) {
                                             Text(
                                                 text = curTheme.localizedLabel(language),
                                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                                color = NoorChampagneGoldBright,
+                                                color = NoorPureBlack,
                                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
                                             )
                                         }
@@ -1481,7 +1467,7 @@ fun QuranReaderScreen(
                                                 lineHeight = 42.sp,
                                                 textDirection = TextDirection.Rtl
                                             ),
-                                            color = NoorTextOnLight,
+                                            color = NoorPureBlack,
                                             textAlign = TextAlign.Start,
                                             modifier = Modifier.fillMaxWidth()
                                         )
@@ -1501,9 +1487,9 @@ fun QuranReaderScreen(
                                     FilterChip(
                                         selected = isSelected,
                                         onClick = { selectedScholarKey = scholar.key },
-                                        label = { Text(scholar.bookTitle, fontWeight = FontWeight.SemiBold) },
+                                        label = { Text(scholar.bookTitle, fontWeight = FontWeight.SemiBold, color = NoorPureBlack) },
                                         leadingIcon = if (isSelected) {
-                                            { Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                                            { Icon(Icons.Default.Check, contentDescription = null, tint = NoorPureBlack, modifier = Modifier.size(16.dp)) }
                                         } else null,
                                         colors = noorSelectableChipColors(),
                                         modifier = Modifier.testTag("scholar_chip_${scholar.key}")
@@ -1520,7 +1506,8 @@ fun QuranReaderScreen(
                             item {
                                 Card(
                                     shape = RoundedCornerShape(14.dp),
-                                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                                    colors = CardDefaults.cardColors(containerColor = NoorWarmPearl),
+                                    border = BorderStroke(1.dp, NoorChampagneGold),
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .testTag("tafseer_loading_card")
@@ -1531,6 +1518,7 @@ fun QuranReaderScreen(
                                         modifier = Modifier.padding(18.dp)
                                     ) {
                                         CircularProgressIndicator(
+                                            color = NoorIslamicGreen,
                                             modifier = Modifier
                                                 .size(22.dp)
                                                 .testTag("tafseer_loading_indicator"),
@@ -1543,7 +1531,7 @@ fun QuranReaderScreen(
                                                     fontWeight = FontWeight.Bold,
                                                     textDirection = contentTextDirection
                                                 ),
-                                                color = MaterialTheme.colorScheme.primary
+                                                color = NoorPureBlack
                                             )
                                             Spacer(modifier = Modifier.height(2.dp))
                                             Text(
@@ -1556,7 +1544,7 @@ fun QuranReaderScreen(
                                                 style = MaterialTheme.typography.bodySmall.copy(
                                                     textDirection = contentTextDirection
                                                 ),
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                color = NoorPureBlack
                                             )
                                         }
                                     }
@@ -1567,8 +1555,9 @@ fun QuranReaderScreen(
                                 Card(
                                     shape = RoundedCornerShape(14.dp),
                                     colors = CardDefaults.cardColors(
-                                        containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f)
+                                        containerColor = MaterialTheme.colorScheme.errorContainer
                                     ),
+                                    border = BorderStroke(1.dp, NoorChampagneGold),
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .testTag("tafseer_error_card")
@@ -1592,7 +1581,7 @@ fun QuranReaderScreen(
                                                     fontWeight = FontWeight.Bold,
                                                     textDirection = contentTextDirection
                                                 ),
-                                                color = MaterialTheme.colorScheme.onErrorContainer
+                                                color = NoorPureBlack
                                             )
                                         }
                                         Text(
@@ -1603,10 +1592,11 @@ fun QuranReaderScreen(
                                                 lineHeight = if (language == AppLanguage.URDU) 32.sp else 24.sp,
                                                 textDirection = contentTextDirection
                                             ),
-                                            color = MaterialTheme.colorScheme.onErrorContainer
+                                            color = NoorPureBlack
                                         )
                                         Button(
                                             onClick = { retryTrigger++ },
+                                            colors = noorIslamicGreenButtonColors(),
                                             modifier = Modifier
                                                 .defaultMinSize(minHeight = 48.dp)
                                                 .testTag("tafseer_retry_btn")
@@ -1614,6 +1604,7 @@ fun QuranReaderScreen(
                                             Icon(
                                                 imageVector = Icons.Default.Refresh,
                                                 contentDescription = null,
+                                                tint = NoorPureBlack,
                                                 modifier = Modifier.size(18.dp)
                                             )
                                             Spacer(modifier = Modifier.width(8.dp))
@@ -1624,6 +1615,7 @@ fun QuranReaderScreen(
                                                     AppLanguage.HINDI -> "पुनः प्रयास करें"
                                                     AppLanguage.ENGLISH -> "Retry"
                                                 },
+                                                color = NoorPureBlack,
                                                 fontWeight = FontWeight.Bold
                                             )
                                         }
@@ -1635,20 +1627,20 @@ fun QuranReaderScreen(
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Card(
                                         shape = RoundedCornerShape(16.dp),
-                                        border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.65f)),
+                                        border = BorderStroke(1.dp, NoorChampagneGold),
                                         colors = CardDefaults.cardColors(containerColor = NoorWarmPearl),
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .testTag("tafseer_only_passage_card")
                                     ) {
                                         Column(modifier = Modifier.fillMaxWidth()) {
-                                            // Royal Teal Scholarly Tafseer Header Strip
+                                            // Warm Pearl Elevated Scholarly Tafseer Header Strip
                                             Row(
                                                 verticalAlignment = Alignment.CenterVertically,
                                                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                                                 modifier = Modifier
                                                     .fillMaxWidth()
-                                                    .background(NoorRoyalTeal)
+                                                    .background(NoorWarmPearlElevated)
                                                     .padding(horizontal = 14.dp, vertical = 10.dp)
                                             ) {
                                                 Box(
@@ -1656,13 +1648,13 @@ fun QuranReaderScreen(
                                                     modifier = Modifier
                                                         .size(36.dp)
                                                         .clip(RoundedCornerShape(10.dp))
-                                                        .background(NoorIslamicGreen)
-                                                        .border(0.8.dp, NoorChampagneGold.copy(alpha = 0.72f), RoundedCornerShape(10.dp))
+                                                        .background(NoorChampagneGold)
+                                                        .border(0.8.dp, NoorIslamicGreen, RoundedCornerShape(10.dp))
                                                 ) {
                                                     Icon(
                                                         imageVector = Icons.Default.AutoStories,
                                                         contentDescription = null,
-                                                        tint = NoorChampagneGoldBright,
+                                                        tint = NoorPureBlack,
                                                         modifier = Modifier.size(18.dp)
                                                     )
                                                 }
@@ -1676,7 +1668,7 @@ fun QuranReaderScreen(
                                                             fontWeight = FontWeight.Bold,
                                                             textDirection = contentTextDirection
                                                         ),
-                                                        color = NoorTextOnDark,
+                                                        color = NoorPureBlack,
                                                         maxLines = 1,
                                                         overflow = TextOverflow.Ellipsis
                                                     )
@@ -1688,13 +1680,13 @@ fun QuranReaderScreen(
                                                         style = MaterialTheme.typography.bodySmall.copy(
                                                             textDirection = contentTextDirection
                                                         ),
-                                                        color = NoorChampagneGoldBright,
+                                                        color = NoorPureBlack,
                                                         maxLines = 1,
                                                         overflow = TextOverflow.Ellipsis
                                                     )
                                                 }
                                             }
-                                            HorizontalDivider(thickness = 0.8.dp, color = NoorChampagneGold.copy(alpha = 0.50f))
+                                            HorizontalDivider(thickness = 0.8.dp, color = NoorChampagneGold)
 
                                             Column(modifier = Modifier.padding(18.dp)) {
                                                 Text(
@@ -1708,7 +1700,7 @@ fun QuranReaderScreen(
                                                         fontWeight = FontWeight.Bold,
                                                         textDirection = contentTextDirection
                                                     ),
-                                                    color = NoorIslamicGreen
+                                                    color = NoorPureBlack
                                                 )
                                                 Spacer(modifier = Modifier.height(8.dp))
                                                 val isUrduPassage = language == AppLanguage.URDU ||
@@ -1729,7 +1721,7 @@ fun QuranReaderScreen(
                                                             textDirection = contentTextDirection
                                                         )
                                                     },
-                                                    color = NoorTextOnLight,
+                                                    color = NoorPureBlack,
                                                     modifier = Modifier.fillMaxWidth()
                                                 )
                                                 val attribution = detail.editionAttribution.takeIf { it.isNotBlank() }
@@ -1742,7 +1734,7 @@ fun QuranReaderScreen(
                                                         style = MaterialTheme.typography.labelSmall.copy(
                                                             textDirection = contentTextDirection
                                                         ),
-                                                        color = NoorTextSecondaryOnLight
+                                                        color = NoorPureBlack
                                                     )
                                                 }
                                             }
@@ -1754,8 +1746,9 @@ fun QuranReaderScreen(
                                         Card(
                                             shape = RoundedCornerShape(12.dp),
                                             colors = CardDefaults.cardColors(
-                                                containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.5f)
+                                                containerColor = NoorWarmPearlElevated
                                             ),
+                                            border = BorderStroke(1.dp, NoorChampagneGold),
                                             modifier = Modifier
                                                 .fillMaxWidth()
                                                 .testTag("tafseer_language_scope_note")
@@ -1768,7 +1761,7 @@ fun QuranReaderScreen(
                                                 Icon(
                                                     imageVector = Icons.Default.Info,
                                                     contentDescription = null,
-                                                    tint = MaterialTheme.colorScheme.secondary,
+                                                    tint = NoorIslamicGreen,
                                                     modifier = Modifier.size(18.dp)
                                                 )
                                                 Text(
@@ -1777,7 +1770,7 @@ fun QuranReaderScreen(
                                                         lineHeight = if (language == AppLanguage.URDU) 28.sp else 20.sp,
                                                         textDirection = contentTextDirection
                                                     ),
-                                                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                                                    color = NoorPureBlack
                                                 )
                                             }
                                         }
@@ -1798,7 +1791,7 @@ fun QuranReaderScreen(
                                     },
                                     body = detail.asbabDisplayText,
                                     icon = Icons.Default.History,
-                                    accentColor = MaterialTheme.colorScheme.primary,
+                                    accentColor = NoorIslamicGreen,
                                     modifier = Modifier.testTag("tafseer_asbab_section")
                                 )
                             }
@@ -1814,7 +1807,7 @@ fun QuranReaderScreen(
                                     },
                                     body = detail.historicalBackground,
                                     icon = Icons.Default.Schedule,
-                                    accentColor = Color(0xFFD97706),
+                                    accentColor = NoorIslamicGreen,
                                     modifier = Modifier.testTag("tafseer_historical_section")
                                 )
                             }
@@ -1849,7 +1842,7 @@ fun QuranReaderScreen(
                                             },
                                             body = hadithAndBenefitsBody,
                                             icon = Icons.Default.AutoStories,
-                                            accentColor = Color(0xFF0F766E),
+                                            accentColor = NoorIslamicGreen,
                                             modifier = Modifier.testTag("tafseer_hadith_benefits_section")
                                         )
                                     }
@@ -1869,22 +1862,22 @@ fun QuranReaderScreen(
         if (showFontSizeDialog) {
             AlertDialog(
                 onDismissRequest = { showFontSizeDialog = false },
-                containerColor = NoorRoyalTeal,
-                titleContentColor = NoorTextOnDark,
-                textContentColor = NoorTextOnDark,
+                containerColor = NoorWarmPearl,
+                titleContentColor = NoorPureBlack,
+                textContentColor = NoorPureBlack,
                 title = {
                     Text(
                         text = AppLocalization.get("font_size", language),
                         fontWeight = FontWeight.Bold,
-                        color = NoorChampagneGoldBright
+                        color = NoorPureBlack
                     )
                 },
                 text = {
                     Column {
                         Surface(
                             shape = RoundedCornerShape(12.dp),
-                            color = NoorWarmPearl,
-                            border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.65f)),
+                            color = NoorWarmPearlCanvas,
+                            border = BorderStroke(1.dp, NoorChampagneGold),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text(
@@ -1892,7 +1885,7 @@ fun QuranReaderScreen(
                                 fontFamily = QuranNaskhFontFamily,
                                 fontSize = arabicFontSize.sp,
                                 lineHeight = (arabicFontSize * 1.95f).sp,
-                                color = NoorTextOnLight,
+                                color = NoorPureBlack,
                                 textAlign = TextAlign.Center,
                                 style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Rtl),
                                 modifier = Modifier
@@ -1907,9 +1900,9 @@ fun QuranReaderScreen(
                             valueRange = 18f..36f,
                             steps = 8,
                             colors = SliderDefaults.colors(
-                                thumbColor = NoorChampagneGold,
+                                thumbColor = NoorIslamicGreen,
                                 activeTrackColor = NoorChampagneGold,
-                                inactiveTrackColor = NoorSlateBlue
+                                inactiveTrackColor = NoorWarmPearlElevated
                             )
                         )
                     }
@@ -1918,9 +1911,9 @@ fun QuranReaderScreen(
                     Button(
                         onClick = { showFontSizeDialog = false },
                         colors = noorIslamicGreenButtonColors(),
-                        border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.72f))
+                        border = BorderStroke(1.dp, NoorIslamicGreen)
                     ) {
-                        Text(AppLocalization.get("done", language))
+                        Text(AppLocalization.get("done", language), color = NoorPureBlack)
                     }
                 }
             )
@@ -1950,21 +1943,21 @@ fun AyahCard(
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
             containerColor = NoorWarmPearl,
-            contentColor = NoorTextOnLight
+            contentColor = NoorPureBlack
         ),
-        border = BorderStroke(1.2.dp, NoorChampagneGold.copy(alpha = 0.75f)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+        border = BorderStroke(1.2.dp, NoorChampagneGold),
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("ayah_card_${ayah.ayahNumber}")
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            // 1. Clean Royal Teal Toolbar Strip (zero busy 3D image behind Quran Arabic text)
+            // 1. Clean Warm Pearl Elevated Toolbar Strip (zero busy 3D image behind Quran Arabic text)
             Column(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(NoorRoyalTeal)
+                    .background(NoorWarmPearlElevated)
                     .padding(horizontal = 12.dp, vertical = 10.dp)
             ) {
                 Row(
@@ -1972,11 +1965,11 @@ fun AyahCard(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    // Illuminated Ayah Index Pill (compact SansSerif so digits never inflate vertically in Urdu Nastaliq)
+                    // Illuminated Champagne Gold Ayah Index Pill with pure black digits
                     Surface(
                         shape = RoundedCornerShape(10.dp),
-                        color = NoorIslamicGreen,
-                        border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.78f))
+                        color = NoorChampagneGold,
+                        border = BorderStroke(1.dp, NoorIslamicGreen)
                     ) {
                         Text(
                             text = "${ayah.surahNumber}:${ayah.ayahNumber}",
@@ -1986,7 +1979,7 @@ fun AyahCard(
                                 fontSize = 12.sp,
                                 lineHeight = 16.sp
                             ),
-                            color = NoorChampagneGoldBright,
+                            color = NoorPureBlack,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                         )
                     }
@@ -1996,8 +1989,8 @@ fun AyahCard(
                     // Action Pill (Play, Bookmark, Copy, Share — preserving 48dp touch targets)
                     Surface(
                         shape = RoundedCornerShape(999.dp),
-                        color = NoorMidnightBlue.copy(alpha = 0.78f),
-                        border = BorderStroke(0.8.dp, NoorChampagneGold.copy(alpha = 0.45f))
+                        color = NoorWarmPearlCanvas,
+                        border = BorderStroke(0.9.dp, NoorChampagneGold)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             // Play Ayah
@@ -2008,7 +2001,7 @@ fun AyahCard(
                                 Icon(
                                     imageVector = if (isPlaying) Icons.Default.PauseCircle else Icons.Default.PlayCircle,
                                     contentDescription = "Play Ayah",
-                                    tint = NoorChampagneGoldBright
+                                    tint = NoorIslamicGreen
                                 )
                             }
 
@@ -2022,7 +2015,7 @@ fun AyahCard(
                                 Icon(
                                     imageVector = if (isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
                                     contentDescription = AppLocalization.get("bookmarks", language),
-                                    tint = if (isBookmarked) NoorChampagneGoldBright else NoorTextOnDark.copy(alpha = 0.90f)
+                                    tint = if (isBookmarked) NoorIslamicGreen else NoorPureBlack
                                 )
                             }
 
@@ -2039,7 +2032,7 @@ fun AyahCard(
                                 Icon(
                                     imageVector = Icons.Default.ContentCopy,
                                     contentDescription = AppLocalization.get("copy", language),
-                                    tint = NoorTextOnDark.copy(alpha = 0.90f)
+                                    tint = NoorPureBlack
                                 )
                             }
 
@@ -2078,7 +2071,7 @@ fun AyahCard(
                                 Icon(
                                     imageVector = Icons.Default.Share,
                                     contentDescription = AppLocalization.get("share", language),
-                                    tint = NoorTextOnDark.copy(alpha = 0.90f)
+                                    tint = NoorPureBlack
                                 )
                             }
                         }
@@ -2088,8 +2081,8 @@ fun AyahCard(
                 // Revelation Context Theme Pill (cleanly spaced below toolbar)
                 Surface(
                     shape = RoundedCornerShape(999.dp),
-                    color = NoorSlateBlue,
-                    border = BorderStroke(0.8.dp, NoorChampagneGold.copy(alpha = 0.55f)),
+                    color = NoorWarmPearlCanvas,
+                    border = BorderStroke(0.9.dp, NoorChampagneGold),
                     modifier = Modifier
                         .align(Alignment.Start)
                         .testTag("ayah_${ayah.ayahNumber}_theme_badge")
@@ -2102,7 +2095,7 @@ fun AyahCard(
                         Icon(
                             imageVector = Icons.Default.AutoAwesome,
                             contentDescription = null,
-                            tint = NoorChampagneGoldBright,
+                            tint = NoorIslamicGreen,
                             modifier = Modifier.size(13.dp)
                         )
                         Text(
@@ -2112,7 +2105,7 @@ fun AyahCard(
                                 fontSize = 11.sp,
                                 lineHeight = if (language == AppLanguage.URDU) 18.sp else 15.sp
                             ),
-                            color = NoorChampagneGoldBright,
+                            color = NoorPureBlack,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -2120,7 +2113,7 @@ fun AyahCard(
                 }
             }
 
-            HorizontalDivider(thickness = 1.dp, color = NoorChampagneGold.copy(alpha = 0.65f))
+            HorizontalDivider(thickness = 1.dp, color = NoorChampagneGold)
 
             // 2. Serene Warm Pearl (#E8E1D2) Ayah Text & Primary Translation Reading Surface
             Column(
@@ -2139,7 +2132,7 @@ fun AyahCard(
                         textDirection = TextDirection.Rtl,
                         fontWeight = FontWeight.Normal
                     ),
-                    color = NoorTextOnLight,
+                    color = NoorPureBlack,
                     textAlign = TextAlign.End,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -2174,7 +2167,7 @@ fun AyahCard(
                                 lineHeight = 22.sp
                             )
                         },
-                        color = NoorTextOnLight,
+                        color = NoorPureBlack,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 2.dp, bottom = 12.dp)
@@ -2183,7 +2176,7 @@ fun AyahCard(
                     Spacer(modifier = Modifier.height(6.dp))
                 }
 
-                // 3. Full-Width Glossy Islamic Green (#0F5D4E) + Champagne Gold (#D6B66E) Tafseer Pill Button
+                // 3. Full-Width Luxury Champagne Gold Tafseer Pill Button with pure black text
                 com.example.ui.components.NoorLuxuryPillButton(
                     label = AppLocalization.get("tafseer_btn", language),
                     icon = Icons.Default.AutoStories,
@@ -2211,8 +2204,8 @@ private fun Ayah3DActionButton(
         onClick = onClick,
         shape = RoundedCornerShape(999.dp),
         colors = CardDefaults.cardColors(
-            containerColor = NoorIslamicGreen,
-            contentColor = NoorTextOnDark
+            containerColor = NoorChampagneGold,
+            contentColor = NoorPureBlack
         ),
         border = BorderStroke(1.2.dp, borderColor),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
@@ -2226,7 +2219,7 @@ private fun Ayah3DActionButton(
                 .heightIn(min = 48.dp)
                 .background(
                     Brush.verticalGradient(
-                        colors = listOf(NoorIslamicGreen, NoorIslamicGreenDeep)
+                        colors = listOf(NoorChampagneGoldBright, NoorChampagneGold)
                     )
                 ),
             contentAlignment = Alignment.Center
@@ -2241,7 +2234,7 @@ private fun Ayah3DActionButton(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = NoorChampagneGoldBright,
+                    tint = NoorPureBlack,
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
@@ -2250,7 +2243,7 @@ private fun Ayah3DActionButton(
                     style = MaterialTheme.typography.labelLarge.copy(
                         fontWeight = FontWeight.Bold
                     ),
-                    color = NoorTextOnDark,
+                    color = NoorPureBlack,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -2270,10 +2263,10 @@ private fun ContextInfoCard(
     Card(
         shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(
-            containerColor = NoorRoyalTeal,
-            contentColor = NoorTextOnDark
+            containerColor = NoorWarmPearl,
+            contentColor = NoorPureBlack
         ),
-        border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.42f)),
+        border = BorderStroke(1.dp, NoorChampagneGold),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         modifier = modifier.fillMaxWidth()
     ) {
@@ -2284,15 +2277,15 @@ private fun ContextInfoCard(
             ) {
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = NoorIslamicGreen,
-                    border = BorderStroke(0.8.dp, NoorChampagneGold.copy(alpha = 0.65f)),
+                    color = NoorChampagneGold,
+                    border = BorderStroke(0.8.dp, NoorIslamicGreen),
                     modifier = Modifier.size(34.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = icon,
                             contentDescription = null,
-                            tint = NoorChampagneGoldBright,
+                            tint = NoorPureBlack,
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -2301,7 +2294,7 @@ private fun ContextInfoCard(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = NoorChampagneGoldBright
+                    color = NoorPureBlack
                 )
             }
             Spacer(modifier = Modifier.height(10.dp))
@@ -2322,7 +2315,7 @@ private fun ContextInfoCard(
                         lineHeight = 24.sp
                     )
                 },
-                color = NoorTextOnDark,
+                color = NoorPureBlack,
                 modifier = Modifier.fillMaxWidth()
             )
         }

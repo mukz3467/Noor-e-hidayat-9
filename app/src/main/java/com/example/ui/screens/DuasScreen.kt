@@ -202,7 +202,7 @@ fun DuasScreen(
                     Text(
                         text = AppLocalization.get("search_duas_hint", language),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+                        color = Color.Black
                     )
                 },
                 leadingIcon = {
@@ -229,14 +229,14 @@ fun DuasScreen(
                 ),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 4.dp)
+                    .padding(horizontal = 6.dp, vertical = 4.dp)
                     .testTag("duas_search_input")
             )
 
             // 20 Category Filter Chips + All / Favorites / Recent
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 2.dp),
+                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 item {
@@ -323,7 +323,7 @@ fun DuasScreen(
 
             // Duas List
             LazyColumn(
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 6.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
                 modifier = Modifier.fillMaxSize()
             ) {
@@ -361,7 +361,7 @@ fun DuasScreen(
                                 Text(
                                     text = AppLocalization.get("dua_genuine_audio_badge", language),
                                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = MaterialTheme.colorScheme.primary
+                                    color = Color.Black
                                 )
                                 Text(
                                     text = String.format(AppLocalization.get("dua_audio_pack_summary", language), cachedTrackCount),
@@ -538,7 +538,7 @@ fun DuasScreen(
                             textDirection = TextDirection.Rtl
                         ),
                         textAlign = TextAlign.Center,
-                        color = MaterialTheme.colorScheme.primary,
+                        color = Color.Black,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(vertical = 12.dp)
@@ -613,13 +613,13 @@ fun DailyFeaturedDuaCard(
                 trailingContent = {
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = com.example.ui.theme.NoorMidnightBlue.copy(alpha = 0.84f),
-                        border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.65f))
+                        color = com.example.ui.theme.NoorWarmPearl.copy(alpha = 0.94f),
+                        border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.85f))
                     ) {
                         Text(
                             text = dua.grade,
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = Feature3DGoldAccent,
+                            color = Color.Black,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
@@ -682,7 +682,7 @@ fun DailyFeaturedDuaCard(
                 Text(
                     text = dua.reference,
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = Color.Black,
                     fontWeight = FontWeight.Medium,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -763,7 +763,7 @@ fun DuaCard(
 
     Card(
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = com.example.ui.theme.NoorRoyalTeal),
+        colors = CardDefaults.cardColors(containerColor = com.example.ui.theme.NoorWarmPearlElevated),
         border = BorderStroke(1.2.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.85f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         modifier = Modifier
@@ -786,7 +786,7 @@ fun DuaCard(
                         Icon(
                             imageVector = if (isFavorite) Icons.Default.Favorite else Icons.Outlined.FavoriteBorder,
                             contentDescription = AppLocalization.get("favorite_duas", language),
-                            tint = if (isFavorite) Color(0xFFFF6B6B) else Color.White,
+                            tint = if (isFavorite) Color(0xFFB91C1C) else Color.Black,
                             modifier = Modifier.size(22.dp)
                         )
                     }
@@ -865,7 +865,7 @@ fun DuaCard(
                         text = resolvedTranslation.unavailableNotice
                             ?: AppLocalization.get("dua_translation_unavailable", language),
                         style = MaterialTheme.typography.labelSmall,
-                        color = com.example.ui.theme.NoorIslamicGreen,
+                        color = Color.Black,
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -877,7 +877,7 @@ fun DuaCard(
                 Text(
                     text = "${AppLocalization.get("hadith_narrator_label", language)}: ${dua.narrator}",
                     style = MaterialTheme.typography.labelSmall,
-                    color = com.example.ui.theme.NoorTextSecondaryOnLight
+                    color = Color.Black
                 )
             }
 
@@ -885,7 +885,7 @@ fun DuaCard(
                 text = dua.reference,
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
-                color = com.example.ui.theme.NoorIslamicGreen,
+                color = Color.Black,
                 modifier = Modifier
                     .fillMaxWidth()
                     .let { mod ->
@@ -945,7 +945,7 @@ fun DuaCard(
                                     Text(
                                         text = AppLocalization.get("dua_buffering", language),
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = com.example.ui.theme.NoorIslamicGreen
+                                        color = Color.Black
                                     )
                                 } else if (isPlaying) {
                                     Text(
@@ -955,7 +955,7 @@ fun DuaCard(
                                             targetRepeat
                                         ),
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = com.example.ui.theme.NoorIslamicGreen,
+                                        color = Color.Black,
                                         fontWeight = FontWeight.Bold
                                     )
                                 } else {
@@ -966,10 +966,10 @@ fun DuaCard(
                                                 contentAlignment = Alignment.Center,
                                                 modifier = Modifier
                                                     .clip(RoundedCornerShape(6.dp))
-                                                    .background(if (isCur) com.example.ui.theme.NoorIslamicGreen else Color.Transparent)
+                                                    .background(if (isCur) com.example.ui.theme.NoorChampagneGold else Color.Transparent)
                                                     .border(
                                                         width = 1.dp,
-                                                        color = if (isCur) com.example.ui.theme.NoorIslamicGreen else com.example.ui.theme.NoorWarmPearlBorder,
+                                                        color = if (isCur) com.example.ui.theme.NoorChampagneGold else com.example.ui.theme.NoorWarmPearlBorder,
                                                         shape = RoundedCornerShape(6.dp)
                                                     )
                                                     .clickable { selectedRepeat = times }
@@ -978,7 +978,7 @@ fun DuaCard(
                                                 Text(
                                                     text = "${times}x",
                                                     style = MaterialTheme.typography.labelSmall,
-                                                    color = if (isCur) com.example.ui.theme.NoorTextOnDark else com.example.ui.theme.NoorTextOnLight
+                                                    color = Color.Black
                                                 )
                                             }
                                         }
@@ -987,7 +987,7 @@ fun DuaCard(
                                         Text(
                                             text = "${dua.audioReciter} • ${AppLocalization.get("dua_audio_offline_ready", language)}",
                                             style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-                                            color = com.example.ui.theme.NoorIslamicGreen
+                                            color = Color.Black
                                         )
                                     }
                                 }
@@ -1183,7 +1183,7 @@ fun DuaDetailBottomSheet(
                             text = dua.grade,
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = Color.Black,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
@@ -1192,13 +1192,13 @@ fun DuaDetailBottomSheet(
 
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.18f),
-                        border = BorderStroke(0.7.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.50f))
+                        color = com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.25f),
+                        border = BorderStroke(0.7.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.65f))
                     ) {
                         Text(
                             text = dua.hadithOrAyahNumber.ifBlank { dua.reference },
                             style = MaterialTheme.typography.labelSmall,
-                            color = com.example.ui.theme.NoorChampagneGoldBright,
+                            color = Color.Black,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
@@ -1227,7 +1227,7 @@ fun DuaDetailBottomSheet(
                     fontWeight = FontWeight.Bold,
                     textDirection = if (isRtl) TextDirection.Rtl else TextDirection.Ltr
                 ),
-                color = MaterialTheme.colorScheme.primary,
+                color = Color.Black,
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -1238,7 +1238,7 @@ fun DuaDetailBottomSheet(
                     style = MaterialTheme.typography.bodySmall.copy(
                         textDirection = if (isRtl) TextDirection.Rtl else TextDirection.Ltr
                     ),
-                    color = MaterialTheme.colorScheme.secondary,
+                    color = Color.Black,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -1269,12 +1269,12 @@ fun DuaDetailBottomSheet(
                     text = AppLocalization.get("dua_transliteration_label", language),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
-                    color = com.example.ui.theme.NoorIslamicGreen
+                    color = Color.Black
                 )
                 Text(
                     text = dua.transliteration,
                     style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
-                    color = com.example.ui.theme.NoorTextSecondaryOnLight
+                    color = Color.Black
                 )
 
                 if (language != AppLanguage.ARABIC) {
@@ -1290,7 +1290,7 @@ fun DuaDetailBottomSheet(
                             text = "${AppLocalization.get("dua_active_translation", language)}:",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
-                            color = com.example.ui.theme.NoorIslamicGreen,
+                            color = Color.Black,
                             modifier = Modifier.fillMaxWidth(),
                             textAlign = if (language == AppLanguage.URDU) TextAlign.End else TextAlign.Start
                         )
@@ -1334,7 +1334,7 @@ fun DuaDetailBottomSheet(
                             text = AppLocalization.get("dua_method_label", language),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
-                            color = com.example.ui.theme.NoorIslamicGreen
+                            color = Color.Black
                         )
                         Spacer(modifier = Modifier.height(3.dp))
                         Text(
@@ -1343,7 +1343,7 @@ fun DuaDetailBottomSheet(
                                 textDirection = if (isRtl) TextDirection.Rtl else TextDirection.Ltr,
                                 lineHeight = 20.sp
                             ),
-                            color = com.example.ui.theme.NoorTextOnLight,
+                            color = Color.Black,
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
@@ -1359,13 +1359,13 @@ fun DuaDetailBottomSheet(
                             .padding(horizontal = 12.dp, vertical = 10.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.Verified, contentDescription = null, tint = com.example.ui.theme.NoorIslamicGreen, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Default.Verified, contentDescription = null, tint = Color.Black, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = AppLocalization.get("virtues_benefits", language),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = com.example.ui.theme.NoorIslamicGreen
+                                color = Color.Black
                             )
                         }
                         Spacer(modifier = Modifier.height(4.dp))
@@ -1375,7 +1375,7 @@ fun DuaDetailBottomSheet(
                                 textDirection = if (isRtl) TextDirection.Rtl else TextDirection.Ltr,
                                 lineHeight = 20.sp
                             ),
-                            color = com.example.ui.theme.NoorTextOnLight,
+                            color = Color.Black,
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
@@ -1389,21 +1389,21 @@ fun DuaDetailBottomSheet(
                         Text(
                             text = "${AppLocalization.get("hadith_narrator_label", language)}: ${dua.narrator}",
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = com.example.ui.theme.NoorIslamicGreen
+                            color = Color.Black
                         )
                     }
                     Text(
                         text = "${dua.bookName} • ${dua.reference} (${dua.grade})",
                         style = MaterialTheme.typography.labelSmall,
-                        color = com.example.ui.theme.NoorTextSecondaryOnLight
+                        color = Color.Black
                     )
                     if (dua.sourceUrl.isNotBlank()) {
                         Spacer(modifier = Modifier.height(4.dp))
                         OutlinedButton(
                             onClick = { onOpenUrl(dua.sourceUrl) },
                             shape = RoundedCornerShape(10.dp),
-                            border = BorderStroke(1.dp, com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.7f)),
-                            colors = ButtonDefaults.outlinedButtonColors(contentColor = com.example.ui.theme.NoorIslamicGreen),
+                            border = BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.Black),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                             modifier = Modifier.defaultMinSize(minWidth = 1.dp, minHeight = 32.dp)
                         ) {
@@ -1435,7 +1435,7 @@ fun DuaDetailBottomSheet(
                             text = "${AppLocalization.get("dua_genuine_audio_badge", language)} • ${dua.audioReciter}",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
+                            color = Color.Black
                         )
                         if (dua.audioSourceName.isNotBlank()) {
                             Text(
@@ -1525,7 +1525,7 @@ fun DuaDetailBottomSheet(
                                     targetRepeat
                                 ),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.primary,
+                                color = Color.Black,
                                 modifier = Modifier.padding(top = 4.dp)
                             )
                         }

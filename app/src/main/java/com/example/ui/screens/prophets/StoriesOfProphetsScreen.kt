@@ -21,6 +21,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -148,7 +149,7 @@ fun StoriesOfProphetsScreen(
             }
         ) { innerPadding ->
             LazyColumn(
-                contentPadding = PaddingValues(16.dp),
+                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier
                     .fillMaxSize()
@@ -182,7 +183,7 @@ fun StoriesOfProphetsScreen(
                             Text(
                                 text = "$readCount / $totalCount",
                                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                color = MaterialTheme.colorScheme.primary,
+                                color = Color.Black,
                                 modifier = Modifier.testTag("prophets_progress_count")
                             )
                         }
@@ -419,7 +420,7 @@ private fun ProphetListCard(
                                 style = MaterialTheme.typography.labelLarge.copy(
                                     fontFamily = QuranNaskhFontFamily
                                 ),
-                                color = MaterialTheme.colorScheme.primary
+                                color = Color.Black
                             )
                             if (isRead) {
                                 Icon(
@@ -438,7 +439,7 @@ private fun ProphetListCard(
                         Text(
                             text = story.localizedTitle(language),
                             style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.primary
+                            color = Color.Black
                         )
                     }
                 }
@@ -476,7 +477,7 @@ private fun ProphetListCard(
                         "अकादमी पुस्तक • $readBookPagesCount पढ़े"
                     ),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
                 FilledTonalButton(
                     onClick = onOpenBook,

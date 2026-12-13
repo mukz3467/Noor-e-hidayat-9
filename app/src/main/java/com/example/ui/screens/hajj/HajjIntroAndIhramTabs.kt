@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
@@ -48,7 +49,7 @@ fun HajjIntroTab(
     }
 
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -134,7 +135,7 @@ fun HajjIntroTab(
                                     OutlinedButton(
                                         onClick = { runCatching { uriHandler.openUri("https://www.haj.gov.sa/") } },
                                         border = BorderStroke(1.dp, com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.72f)),
-                                        colors = ButtonDefaults.outlinedButtonColors(contentColor = com.example.ui.theme.NoorIslamicGreen),
+                                        colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.Black),
                                         modifier = Modifier
                                             .heightIn(min = 48.dp)
                                             .testTag("hajj_intro_moha_btn")
@@ -146,7 +147,7 @@ fun HajjIntroTab(
                                     OutlinedButton(
                                         onClick = { runCatching { uriHandler.openUri("https://www.nusuk.sa/") } },
                                         border = BorderStroke(1.dp, com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.72f)),
-                                        colors = ButtonDefaults.outlinedButtonColors(contentColor = com.example.ui.theme.NoorIslamicGreen),
+                                        colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.Black),
                                         modifier = Modifier
                                             .heightIn(min = 48.dp)
                                             .testTag("hajj_intro_nusuk_btn")
@@ -180,7 +181,7 @@ fun HajjIntroTab(
                             "चरण 1: संपूर्ण बुनियादी पाठ्यक्रम (${stage1Lessons.size} विस्तृत पाठ)"
                         ),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary,
+                        color = Color.Black,
                         modifier = Modifier.testTag("hajj_intro_inline_stage1_header")
                     )
                     Spacer(modifier = Modifier.height(2.dp))
@@ -243,7 +244,7 @@ fun HajjIntroTab(
                             Text(
                                 text = term.term,
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                color = MaterialTheme.colorScheme.primary
+                                color = Color.Black
                             )
                             Text(
                                 text = term.arabic,
@@ -279,7 +280,7 @@ fun HajjIhramTab(
     }
 
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -348,7 +349,7 @@ fun HajjIhramTab(
                         Text(
                             text = point.name.get(language),
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.primary,
+                            color = Color.Black,
                             modifier = Modifier.weight(1f)
                         )
                         Text(
@@ -421,7 +422,7 @@ fun HajjIhramTab(
                         Text(
                             text = rule.reference,
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.primary
+                            color = Color.Black
                         )
                     }
                 }
@@ -448,7 +449,7 @@ fun HajjIhramTab(
                             "चरण 2: इहराम के विस्तृत पाठ (${stage2Lessons.size} पाठ)"
                         ),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary,
+                        color = Color.Black,
                         modifier = Modifier.testTag("hajj_ihram_inline_stage2_header")
                     )
                     Spacer(modifier = Modifier.height(2.dp))
@@ -526,7 +527,7 @@ internal fun HajjInlineAcademyLessonCard(
                 Text(
                     text = lesson.moduleTitle.get(language),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = MaterialTheme.colorScheme.primary,
+                    color = Color.Black,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )

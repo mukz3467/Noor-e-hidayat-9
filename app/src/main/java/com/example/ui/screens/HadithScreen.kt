@@ -252,7 +252,7 @@ fun HadithScreen(
                 // Independent Collection Switcher
                 LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 2.dp),
+                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     item {
@@ -296,7 +296,7 @@ fun HadithScreen(
                         Text(
                             text = "Downloading: $status",
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = Color.Black,
                             modifier = Modifier.padding(horizontal = 16.dp)
                         )
                     }
@@ -304,7 +304,7 @@ fun HadithScreen(
 
                 if (searchQuery.isNotBlank()) {
                     LazyColumn(
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 8.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.fillMaxSize()
                     ) {
@@ -312,7 +312,7 @@ fun HadithScreen(
                             Text(
                                 text = "${searchResults.size}",
                                 style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.primary
+                                color = Color.Black
                             )
                         }
                         if (searchResults.isEmpty()) {
@@ -375,7 +375,7 @@ fun HadithScreen(
                     val muslimBooks = remember { HadithCatalog.muslim57Books }
 
                     LazyColumn(
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 8.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier
                             .fillMaxSize()
@@ -421,14 +421,14 @@ fun HadithScreen(
                                                 text = "${last.collection} • #${last.hadithNumber}",
                                                 style = MaterialTheme.typography.titleSmall,
                                                 fontWeight = FontWeight.Bold,
-                                                color = Color.White
+                                                color = Color.Black
                                             )
                                             Text(
                                                 text = last.bookTitle,
                                                 style = MaterialTheme.typography.bodySmall,
                                                 maxLines = 1,
                                                 overflow = TextOverflow.Ellipsis,
-                                                color = Color.White.copy(alpha = 0.85f)
+                                                color = Color.Black
                                             )
                                         }
                                         Icon(Icons.Default.ChevronRight, contentDescription = null, tint = Feature3DGoldAccent)
@@ -464,7 +464,7 @@ fun HadithScreen(
                                     Text(
                                         text = "${AppLocalization.get("bukhari", language)} — 97",
                                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                        color = MaterialTheme.colorScheme.primary
+                                        color = Color.Black
                                     )
                                     Spacer(modifier = Modifier.height(6.dp))
                                     LazyRow(
@@ -597,7 +597,7 @@ fun HadithScreen(
                                     Text(
                                         text = "${AppLocalization.get("muslim", language)} — ${AppLocalization.get("hadith_sections_57", language)}",
                                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                        color = MaterialTheme.colorScheme.primary
+                                        color = Color.Black
                                     )
                                     Text(
                                         text = AppLocalization.get("hadith_independent_muslim_note", language),
@@ -690,12 +690,12 @@ private fun CollectionProgressCard(
                     Text(
                         text = "${AppLocalization.get("hadith_collection_progress", language)}: ${progress.downloadedFullBooksCount}/${progress.totalBooks} • $sizeText",
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color.White
+                        color = Color.Black
                     )
                     Text(
                         text = "${AppLocalization.get("hadith_offline_narrations", language)}: ${progress.totalNarrationsAvailableOffline} / ${progress.canonicalTotalNarrations}",
                         style = MaterialTheme.typography.labelSmall,
-                        color = Color.White.copy(alpha = 0.82f)
+                        color = Color.Black
                     )
                 }
                 TextButton(
@@ -706,7 +706,7 @@ private fun CollectionProgressCard(
                     Text(
                         text = AppLocalization.get("hadith_manifest_btn", language),
                         style = MaterialTheme.typography.labelMedium,
-                        color = Feature3DGoldAccent,
+                        color = Color.Black,
                         maxLines = 1,
                         softWrap = false,
                         overflow = TextOverflow.Ellipsis
@@ -720,7 +720,7 @@ private fun CollectionProgressCard(
                         progress.canonicalTotalNarrations.toFloat().coerceAtLeast(1f)).coerceIn(0f, 1f)
                 },
                 color = Feature3DGoldBorder,
-                trackColor = Color.White.copy(alpha = 0.22f),
+                trackColor = com.example.ui.theme.NoorWarmPearlElevated,
                 modifier = Modifier.fillMaxWidth()
             )
         }
@@ -768,13 +768,13 @@ private fun HadithBookRowCard(
                 )
                 Surface(
                     shape = RoundedCornerShape(6.dp),
-                    color = com.example.ui.theme.NoorMidnightBlue.copy(alpha = 0.90f),
+                    color = com.example.ui.theme.NoorWarmPearl.copy(alpha = 0.94f),
                     border = BorderStroke(0.6.dp, Feature3DGoldBorder.copy(alpha = 0.7f))
                 ) {
                     Text(
                         text = "${book.bookNumber}",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = 10.sp),
-                        color = Feature3DGoldAccent,
+                        color = Color.Black,
                         modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
                     )
                 }
@@ -809,7 +809,7 @@ private fun HadithBookRowCard(
                 Text(
                     text = statusLabel,
                     style = MaterialTheme.typography.labelSmall,
-                    color = if (isDownloaded) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
+                    color = Color.Black
                 )
             }
 
@@ -881,7 +881,7 @@ private fun HadithBookReaderView(
 
     LazyColumn(
         state = listState,
-        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 6.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -945,7 +945,7 @@ private fun HadithBookReaderView(
                         text = "${book.collection} • ${AppLocalization.get("hadith_book_prefix", language)} ${book.bookNumber}",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
+                        color = Color.Black
                     )
                     Text(
                         text = "${book.localizedTitle(language)} — ${book.titleAr}",
@@ -1051,7 +1051,7 @@ private fun HadithBookReaderView(
                         Text(
                             text = AppLocalization.get("hadith_curated_only_badge", language),
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.secondary
+                            color = Color.Black
                         )
                     }
 
@@ -1182,9 +1182,9 @@ fun HadithCard(
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(
             containerColor = if (isHighlighted) {
-                com.example.ui.theme.NoorIslamicGreen
+                com.example.ui.theme.NoorChampagneGold
             } else {
-                com.example.ui.theme.NoorRoyalTeal
+                com.example.ui.theme.NoorWarmPearlElevated
             }
         ),
         border = BorderStroke(1.2.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.85f)),
@@ -1203,13 +1203,13 @@ fun HadithCard(
                 trailingContent = {
                     Surface(
                         shape = RoundedCornerShape(6.dp),
-                        color = com.example.ui.theme.NoorMidnightBlue.copy(alpha = 0.84f),
-                        border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.65f))
+                        color = com.example.ui.theme.NoorWarmPearl.copy(alpha = 0.94f),
+                        border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.85f))
                     ) {
                         Text(
                             text = hadith.grade,
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = Feature3DGoldAccent,
+                            color = Color.Black,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
@@ -1282,7 +1282,7 @@ fun HadithCard(
                             text = resolvedTranslation.unavailableNotice
                                 ?: AppLocalization.get("hadith_hindi_unavailable_notice", language),
                             style = MaterialTheme.typography.labelSmall,
-                            color = com.example.ui.theme.NoorIslamicGreen,
+                            color = Color.Black,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .testTag("hadith_translation_unavailable_${hadith.id}")
@@ -1295,19 +1295,19 @@ fun HadithCard(
                 Text(
                     text = "${AppLocalization.get("hadith_narrator_label", language)}: ${hadith.narrator}",
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = com.example.ui.theme.NoorIslamicGreen
+                    color = Color.Black
                 )
                 if (hadith.editionName.isNotBlank()) {
                     Text(
                         text = hadith.editionName,
                         style = MaterialTheme.typography.labelSmall,
-                        color = com.example.ui.theme.NoorTextSecondaryOnLight
+                        color = Color.Black
                     )
                 }
                 Text(
                     text = hadith.sourceAttribution,
                     style = MaterialTheme.typography.labelSmall,
-                    color = com.example.ui.theme.NoorTextSecondaryOnLight.copy(alpha = 0.85f)
+                    color = Color.Black
                 )
 
                 HorizontalDivider(
@@ -1325,7 +1325,7 @@ fun HadithCard(
                             Text(
                                 text = AppLocalization.get("hadith_open_source_link", language),
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = com.example.ui.theme.NoorIslamicGreen,
+                                color = Color.Black,
                                 modifier = Modifier
                                     .clickable { onOpenUrl(hadith.sourceUrl) }
                                     .padding(vertical = 4.dp, horizontal = 4.dp)
@@ -1445,13 +1445,13 @@ private fun EditionManifestDialog(
                 Text(
                     text = manifest.collection,
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
                 Text(
                     text = manifest.titleArabic,
                     fontFamily = QuranNaskhFontFamily,
                     style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Rtl),
-                    color = MaterialTheme.colorScheme.primary,
+                    color = Color.Black,
                     modifier = Modifier.fillMaxWidth()
                 )
                 Text("${AppLocalization.get("hadith_compiler", language)}: ${manifest.compiler}", style = MaterialTheme.typography.bodySmall)
@@ -1459,7 +1459,7 @@ private fun EditionManifestDialog(
                 Text("${AppLocalization.get("hadith_edition", language)}: ${manifest.volumeEditionName}", style = MaterialTheme.typography.bodySmall)
                 Text("${AppLocalization.get("hadith_english_translator", language)}: ${manifest.englishTranslator}", style = MaterialTheme.typography.bodySmall)
                 Text("${AppLocalization.get("hadith_urdu_translator", language)}: ${manifest.urduTranslator}", style = MaterialTheme.typography.bodySmall)
-                Text("${AppLocalization.get("hadith_hindi_status", language)}: ${manifest.hindiStatusNote}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
+                Text("${AppLocalization.get("hadith_hindi_status", language)}: ${manifest.hindiStatusNote}", style = MaterialTheme.typography.bodySmall, color = Color.Black)
                 Text("${AppLocalization.get("hadith_licence", language)}: ${manifest.openDatasetLicense}", style = MaterialTheme.typography.bodySmall)
                 Text(manifest.attributionNotice, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 

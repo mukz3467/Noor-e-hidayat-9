@@ -105,7 +105,7 @@ fun BusinessContractDetailScreen(
                     modifier = Modifier.weight(1f).fillMaxWidth()
                 ) {
                 LazyColumn(
-                    contentPadding = PaddingValues(16.dp),
+                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.fillMaxSize()
                 ) {
@@ -314,7 +314,7 @@ fun BusinessSectorDetailScreen(
                     modifier = Modifier.weight(1f).fillMaxWidth()
                 ) {
                 LazyColumn(
-                    contentPadding = PaddingValues(16.dp),
+                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.fillMaxSize()
                 ) {
@@ -508,7 +508,7 @@ fun SpecializedTopicDetailScreen(
                     modifier = Modifier.weight(1f).fillMaxWidth()
                 ) {
                 LazyColumn(
-                    contentPadding = PaddingValues(16.dp),
+                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.fillMaxSize()
                 ) {

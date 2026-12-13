@@ -74,7 +74,7 @@ fun LearningBookLibraryStatusBanner(
                 Text(
                     text = QuranLearningBookStrings.libraryProgressTitle(language),
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
             }
             Text(
@@ -145,7 +145,7 @@ private fun LearningModeSegmentPill(
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(10.dp),
-        color = if (selected) AcademyEmerald else Color.Transparent,
+        color = if (selected) AcademyGold else Color.Transparent,
         modifier = modifier.defaultMinSize(minHeight = 48.dp)
     ) {
         Box(
@@ -157,7 +157,7 @@ private fun LearningModeSegmentPill(
                 style = MaterialTheme.typography.labelMedium.copy(
                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                 ),
-                color = if (selected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                color = Color.Black,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -196,7 +196,7 @@ fun LearningStagedBookNoticeCard(
                 Text(
                     text = QuranLearningBookStrings.stagedExpansionBadge(language),
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
                 Text(
                     text = QuranLearningBookStrings.stagedExpansionNotice(language),
@@ -249,7 +249,7 @@ fun LazyListScope.learningBookReaderItems(
                 Text(
                     text = QuranLearningBookStrings.pageOf(language, activePage.pageNumber, totalPages),
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary,
+                    color = Color.Black,
                     modifier = Modifier.testTag("ql_book_page_indicator")
                 )
                 Row(
@@ -388,7 +388,7 @@ fun LazyListScope.learningBookReaderItems(
                                     Text(
                                         text = "${QuranLearningBookStrings.pageOf(language, hit.pageNumber, totalPages)} — ${hit.pageTitle}",
                                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                        color = MaterialTheme.colorScheme.primary
+                                        color = Color.Black
                                     )
                                     Text(
                                         text = hit.snippet,
@@ -607,7 +607,7 @@ fun LazyListScope.learningBookReaderItems(
                     Text(
                         text = QuranLearningBookStrings.savedOffline(language),
                         style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary
+                        color = Color.Black
                     )
                 } else {
                     Spacer(modifier = Modifier.width(4.dp))
@@ -694,7 +694,7 @@ fun LearningBookTocDialog(
                             Text(
                                 text = "${pg.pageNumber}.",
                                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                color = MaterialTheme.colorScheme.primary
+                                color = Color.Black
                             )
                             Text(
                                 text = pg.title.get(language),
@@ -766,7 +766,7 @@ private fun LearningBookSectionCard(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
             }
             content()

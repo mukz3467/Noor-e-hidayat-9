@@ -247,7 +247,7 @@ internal fun AppearanceSectionContent(
                     .fillMaxWidth()
                     .minimumInteractiveComponentSize()
                     .clip(RoundedCornerShape(12.dp))
-                    .background(if (isSelected) NoorIslamicGreen else Settings3DSurfaceTile.copy(alpha = 0.72f))
+                    .background(if (isSelected) com.example.ui.theme.NoorChampagneGold else Settings3DSurfaceTile)
                     .border(
                         width = if (isSelected) 1.4.dp else 0.8.dp,
                         color = if (isSelected) Feature3DGoldBorder else Feature3DGoldBorder.copy(alpha = 0.2f),
@@ -283,7 +283,7 @@ internal fun AppearanceSectionContent(
                             style = MaterialTheme.typography.titleSmall.copy(
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold
                             ),
-                            color = if (isSelected) Feature3DGoldAccent else Settings3DTextPrimary
+                            color = Color.Black
                         )
                         Text(
                             text = if (themeItem.isDarkDefault) {
@@ -292,7 +292,7 @@ internal fun AppearanceSectionContent(
                                 loc(language, "Light Palette", "روشن تھیم", "مظهر نهاري", "लाइट पैलेट")
                             },
                             style = MaterialTheme.typography.labelSmall,
-                            color = Settings3DTextSecondary
+                            color = Color.Black
                         )
                     }
                 }

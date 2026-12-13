@@ -15,6 +15,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -109,7 +110,7 @@ fun HajjAcademyCourseOverlay(
         ) {
             Column(
                 modifier = Modifier
-                    .widthIn(max = 680.dp)
+                    .widthIn(max = 960.dp)
                     .fillMaxSize()
             ) {
                 when (val r = route) {
@@ -229,7 +230,7 @@ private fun HajjAcademyHubView(
     }
 
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -265,7 +266,7 @@ private fun HajjAcademyHubView(
                             Text(
                                 text = "${progress.studiedLessonIds.size} / $totalLessons",
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                color = MaterialTheme.colorScheme.primary,
+                                color = Color.Black,
                                 modifier = Modifier.testTag("hajj_academy_progress_count")
                             )
                         }
@@ -378,7 +379,7 @@ private fun HajjAcademyHubView(
                             Text(
                                 text = hit.title,
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                color = MaterialTheme.colorScheme.primary
+                                color = Color.Black
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
@@ -506,7 +507,7 @@ private fun HajjAcademyStageBrowserView(
     }
 
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -538,7 +539,7 @@ private fun HajjAcademyStageBrowserView(
                     Text(
                         text = first.moduleTitle.get(language),
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary,
+                        color = Color.Black,
                         modifier = Modifier.padding(top = 6.dp)
                     )
                 }

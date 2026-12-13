@@ -16,6 +16,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -145,15 +146,15 @@ fun ShifaRuqyahScreen(
         ) {
             Column(
                 modifier = Modifier
-                    .widthIn(max = 720.dp)
+                    .widthIn(max = 960.dp)
                     .fillMaxSize()
                     .align(Alignment.TopCenter)
             ) {
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 6.dp)
+                        .padding(start = 6.dp, end = 6.dp, top = 8.dp, bottom = 6.dp)
                 ) {
                     // Search Bar (pinned so scrolling results never recycles/unmounts the input)
                     OutlinedTextField(
@@ -231,7 +232,7 @@ fun ShifaRuqyahScreen(
 
                 LazyColumn(
                     state = listState,
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier
                         .weight(1f)
@@ -329,7 +330,7 @@ fun ShifaRuqyahScreen(
                             Text(
                                 text = AppLocalization.get("shifa_index_heading", language),
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                color = MaterialTheme.colorScheme.primary
+                                color = Color.Black
                             )
                             Row(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),

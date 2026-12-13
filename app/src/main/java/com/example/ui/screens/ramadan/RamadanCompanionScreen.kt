@@ -9,6 +9,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -83,20 +84,20 @@ fun RamadanCompanionScreen(
             ) {
                 Column(
                     modifier = Modifier
-                        .widthIn(max = 680.dp)
+                        .widthIn(max = 960.dp)
                         .fillMaxSize()
                 ) {
                     ScrollableTabRow(
                         selectedTabIndex = selectedTab,
-                        edgePadding = 12.dp,
+                        edgePadding = 6.dp,
                         containerColor = MaterialTheme.colorScheme.surface
                     ) {
                         tabKeys.forEachIndexed { idx, key ->
                             Tab(
                                 selected = selectedTab == idx,
                                 onClick = { selectedTab = idx },
-                                selectedContentColor = MaterialTheme.colorScheme.primary,
-                                unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                selectedContentColor = Color.Black,
+                                unselectedContentColor = Color.Black,
                                 text = {
                                     Text(
                                         text = AppLocalization.get(key, language),
@@ -167,7 +168,7 @@ private fun RamadanInternalPrefsTab(
     var invalidDateError by remember { mutableStateOf(false) }
 
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier.fillMaxSize().testTag("ramadan_prefs_list")
     ) {

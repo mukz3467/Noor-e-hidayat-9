@@ -14,6 +14,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
@@ -86,7 +87,7 @@ fun ProphetAcademyReferenceScreen(
                     }
                 } else {
                     LazyColumn(
-                        contentPadding = PaddingValues(16.dp),
+                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         modifier = Modifier.fillMaxSize().testTag("prophets_ref_list")
                     ) {
@@ -106,7 +107,7 @@ fun ProphetAcademyReferenceScreen(
                                                 Text(
                                                     text = book.title,
                                                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                                    color = MaterialTheme.colorScheme.primary
+                                                    color = Color.Black
                                                 )
                                             }
                                             Spacer(modifier = Modifier.height(2.dp))
@@ -165,7 +166,7 @@ fun ProphetAcademyReferenceScreen(
                                             Text(
                                                 text = guide.category.badgeLabel(language),
                                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                                color = MaterialTheme.colorScheme.primary
+                                                color = Color.Black
                                             )
                                             Spacer(modifier = Modifier.height(4.dp))
                                             Text(text = guide.description.get(language), style = MaterialTheme.typography.bodySmall)
@@ -190,13 +191,13 @@ fun ProphetAcademyReferenceScreen(
                                             Text(
                                                 text = row.prophetName.get(language),
                                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                                color = MaterialTheme.colorScheme.primary
+                                                color = Color.Black
                                             )
                                             Spacer(modifier = Modifier.height(4.dp))
                                             Text(text = row.primarySources, style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold))
                                             Text(text = row.tafsirSources, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                             Spacer(modifier = Modifier.height(3.dp))
-                                            Text(text = row.historicalNote.get(language), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                                            Text(text = row.historicalNote.get(language), style = MaterialTheme.typography.labelSmall, color = Color.Black)
                                         }
                                     }
                                 }

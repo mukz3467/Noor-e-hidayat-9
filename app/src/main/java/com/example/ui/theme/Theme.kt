@@ -2,8 +2,8 @@ package com.example.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -20,45 +20,43 @@ import kotlin.math.min
 val LocalAppSettings = staticCompositionLocalOf { AppSettingsState() }
 
 /**
- * Permanent Noor-e-Hidayat Luxury Islamic ColorScheme:
- * - Primary Background: Midnight Blue (#101B35)
- * - Cards / Surface: Royal Teal (#123E50)
- * - Secondary Panels: Slate Blue (#263653)
- * - Interactive Containers / Buttons: Islamic Green (#0F5D4E)
- * - Highlights, Borders, Icons: Champagne Gold (#D6B66E)
- * - Main Text on Dark: #F7F2E8
- * - Secondary Text: Silver Gray (#C5CCDA)
+ * Noor-e-Hidayat Unified Pure-Black Typography ColorScheme:
+ * - Screen Backdrop: Warm Pearl Canvas (#F3ECE0)
+ * - Cards / Primary Surfaces: Warm Pearl (#E8E1D2)
+ * - Secondary Panels / Chips / Inputs: Warm Pearl Elevated (#DFD6C3)
+ * - Interactive Buttons / Highlights: Champagne Gold (#D6B66E / #E8CE8E)
+ * - ALL text, numbers & alphabets across every surface: Pure Black (#000000)
  */
-val NoorLuxuryColorScheme: ColorScheme = darkColorScheme(
+val NoorLuxuryColorScheme: ColorScheme = lightColorScheme(
     primary = NoorChampagneGold,
-    onPrimary = NoorMidnightBlue,
-    primaryContainer = NoorIslamicGreen,
-    onPrimaryContainer = NoorTextOnDark,
-    secondary = NoorIslamicGreen,
-    onSecondary = NoorTextOnDark,
-    secondaryContainer = NoorSlateBlue,
-    onSecondaryContainer = NoorTextOnDark,
+    onPrimary = NoorPureBlack,
+    primaryContainer = NoorChampagneGoldBright,
+    onPrimaryContainer = NoorPureBlack,
+    secondary = NoorWarmPearlElevated,
+    onSecondary = NoorPureBlack,
+    secondaryContainer = NoorWarmPearlElevated,
+    onSecondaryContainer = NoorPureBlack,
     tertiary = NoorChampagneGoldBright,
-    onTertiary = NoorMidnightBlue,
-    tertiaryContainer = NoorRoyalTeal,
-    onTertiaryContainer = NoorChampagneGold,
-    background = NoorMidnightBlue,
-    onBackground = NoorTextOnDark,
-    surface = NoorRoyalTeal,
-    onSurface = NoorTextOnDark,
-    surfaceVariant = NoorSlateBlue,
-    onSurfaceVariant = NoorSilverGray,
-    surfaceContainerLowest = NoorMidnightBlueDeep,
-    surfaceContainerLow = NoorMidnightBlue,
-    surfaceContainer = NoorRoyalTeal,
-    surfaceContainerHigh = NoorSlateBlue,
-    surfaceContainerHighest = Color(0xFF2F4264),
+    onTertiary = NoorPureBlack,
+    tertiaryContainer = NoorWarmPearl,
+    onTertiaryContainer = NoorPureBlack,
+    background = NoorWarmPearlCanvas,
+    onBackground = NoorPureBlack,
+    surface = NoorWarmPearl,
+    onSurface = NoorPureBlack,
+    surfaceVariant = NoorWarmPearlElevated,
+    onSurfaceVariant = NoorPureBlack,
+    surfaceContainerLowest = Color(0xFFF8F3EA),
+    surfaceContainerLow = NoorWarmPearlCanvas,
+    surfaceContainer = NoorWarmPearl,
+    surfaceContainerHigh = NoorWarmPearlElevated,
+    surfaceContainerHighest = Color(0xFFD5C9B2),
     outline = NoorChampagneGold,
-    outlineVariant = Color(0xFF3B516E),
-    error = Color(0xFFFF8A80),
-    onError = Color(0xFF2D0A0A),
-    errorContainer = Color(0xFF5C1D24),
-    onErrorContainer = Color(0xFFFFDAD6)
+    outlineVariant = NoorWarmPearlBorder,
+    error = Color(0xFFE7B6B0),
+    onError = NoorPureBlack,
+    errorContainer = Color(0xFFF3DAD6),
+    onErrorContainer = NoorPureBlack
 )
 
 object ThemeContrastUtils {
@@ -72,11 +70,7 @@ object ThemeContrastUtils {
     }
 
     fun bestOnColor(background: Color): Color {
-        val lightInk = NoorTextOnDark
-        val darkInk = NoorTextOnLight
-        val lightRatio = contrastRatio(lightInk, background)
-        val darkRatio = contrastRatio(darkInk, background)
-        return if (lightRatio >= darkRatio) lightInk else darkInk
+        return NoorPureBlack
     }
 
     fun ensureReadableAccent(
@@ -88,7 +82,7 @@ object ThemeContrastUtils {
         if (contrastRatio(rawAccent, surfaceBackground) >= minRatio) {
             return rawAccent
         }
-        val target = if (isDarkSurface) NoorTextOnDark else NoorTextOnLight
+        val target = NoorPureBlack
         for (step in 1..10) {
             val candidate = lerp(rawAccent, target, step * 0.1f)
             if (contrastRatio(candidate, surfaceBackground) >= minRatio) {
@@ -100,12 +94,10 @@ object ThemeContrastUtils {
 }
 
 private fun lightSchemeForTheme(theme: AppTheme): ColorScheme {
-    // Permanent Noor-e-Hidayat reference design system (#101B35, #123E50, #0F5D4E, #D6B66E, #E8E1D2, #263653, #C5CCDA)
     return NoorLuxuryColorScheme
 }
 
 private fun darkSchemeForTheme(theme: AppTheme): ColorScheme {
-    // Permanent Noor-e-Hidayat reference design system across all themes without any color deviation
     return NoorLuxuryColorScheme
 }
 
@@ -132,22 +124,16 @@ fun resolveColorScheme(
             isDarkSurface = isEffectiveDarkSurface,
             minRatio = minContrast
         )
-        val safeOnPrimary = ThemeContrastUtils.bestOnColor(safePrimary)
-        val containerMix = if (isEffectiveDarkSurface) 0.28f else 0.16f
-        val safeContainer = lerp(scheme.surface, safePrimary, containerMix)
-        val safeOnContainer = ThemeContrastUtils.bestOnColor(safeContainer)
+        val safeContainer = lerp(scheme.surface, safePrimary, 0.22f)
         scheme = scheme.copy(
             primary = safePrimary,
-            onPrimary = safeOnPrimary,
+            onPrimary = NoorPureBlack,
             primaryContainer = safeContainer,
-            onPrimaryContainer = safeOnContainer
+            onPrimaryContainer = NoorPureBlack
         )
     }
 
     if (settings.highContrastEnabled) {
-        val pureOnBg = if (isEffectiveDarkSurface) Color.White else Color.Black
-        val pureOnSurface = if (isEffectiveDarkSurface) Color.White else Color.Black
-        val crispSecondaryText = if (isEffectiveDarkSurface) Color(0xFFE8EDF5) else Color(0xFF1F2937)
         val boostedPrimary = ThemeContrastUtils.ensureReadableAccent(
             rawAccent = scheme.primary,
             surfaceBackground = scheme.surface,
@@ -156,11 +142,11 @@ fun resolveColorScheme(
         )
         scheme = scheme.copy(
             primary = boostedPrimary,
-            onPrimary = ThemeContrastUtils.bestOnColor(boostedPrimary),
-            onBackground = pureOnBg,
-            onSurface = pureOnSurface,
-            onSurfaceVariant = crispSecondaryText,
-            outline = if (isEffectiveDarkSurface) NoorChampagneGoldBright else Color(0xFF374151)
+            onPrimary = NoorPureBlack,
+            onBackground = NoorPureBlack,
+            onSurface = NoorPureBlack,
+            onSurfaceVariant = NoorPureBlack,
+            outline = NoorPureBlack
         )
     }
 
@@ -182,7 +168,10 @@ fun NooreHidayatTheme(
         language = effectiveSettings.language
     )
 
-    CompositionLocalProvider(LocalAppSettings provides effectiveSettings) {
+    CompositionLocalProvider(
+        LocalAppSettings provides effectiveSettings,
+        LocalContentColor provides NoorPureBlack
+    ) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = typography,

@@ -25,6 +25,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
@@ -188,7 +189,7 @@ fun ProphetDetailScreen(
                 .padding(innerPadding)
         ) {
         LazyColumn(
-            contentPadding = PaddingValues(16.dp),
+            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier
                 .fillMaxSize()
@@ -427,7 +428,7 @@ fun ProphetDetailScreen(
                                         Text(
                                             text = "Quran ${vRef.referenceLabel} — ${vRef.topic[language] ?: vRef.topic[AppLanguage.ENGLISH].orEmpty()}",
                                             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                            color = com.example.ui.theme.NoorIslamicGreen
+                                            color = Color.Black
                                         )
                                     }
                                     Icon(
@@ -510,7 +511,7 @@ fun ProphetDetailScreen(
                                         Text(
                                             text = h.citation,
                                             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                            color = com.example.ui.theme.NoorIslamicGreen
+                                            color = Color.Black
                                         )
                                         Icon(
                                             imageVector = Icons.Default.OpenInNew,
@@ -591,7 +592,7 @@ fun ProphetDetailScreen(
                                     Text(
                                         text = "${d.title[language] ?: d.title[AppLanguage.ENGLISH].orEmpty()} (${d.referenceLabel})",
                                         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                        color = com.example.ui.theme.NoorIslamicGreen
+                                        color = Color.Black
                                     )
                                     resolved.forEach { ay ->
                                         Spacer(modifier = Modifier.height(4.dp))
@@ -666,7 +667,7 @@ fun ProphetDetailScreen(
                                 AppLanguage.ENGLISH -> "Verified Reflection Quiz"
                             } + if (isQuizCompleted) " ✓" else "",
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = com.example.ui.theme.NoorIslamicGreen
+                            color = Color.Black
                         )
                     }
                     com.example.ui.components.NoorGoldOrnamentalDivider(
@@ -777,7 +778,7 @@ private fun SectionCard(
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-            color = com.example.ui.theme.NoorIslamicGreen
+            color = Color.Black
         )
         Spacer(modifier = Modifier.height(6.dp))
         com.example.ui.components.NoorGoldOrnamentalDivider()

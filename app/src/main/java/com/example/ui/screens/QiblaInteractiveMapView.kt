@@ -71,9 +71,9 @@ import com.example.ui.theme.NoorChampagneGold
 import com.example.ui.theme.NoorChampagneGoldBright
 import com.example.ui.theme.NoorIslamicGreen
 import com.example.ui.theme.NoorMidnightBlue
-import com.example.ui.theme.NoorRoyalTeal
-import com.example.ui.theme.NoorSlateBlue
-import com.example.ui.theme.NoorTextOnDark
+import com.example.ui.theme.NoorPureBlack
+import com.example.ui.theme.NoorWarmPearl
+import com.example.ui.theme.NoorWarmPearlElevated
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -624,8 +624,8 @@ fun QiblaInteractiveMapView(
             // Fixed True-North & Cardinal Orientation Markers on map edges
             Surface(
                 shape = CircleShape,
-                color = NoorMidnightBlue.copy(alpha = 0.88f),
-                border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.8f)),
+                color = NoorChampagneGold.copy(alpha = 0.96f),
+                border = BorderStroke(1.2.dp, NoorIslamicGreen),
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .padding(top = 8.dp)
@@ -636,7 +636,7 @@ fun QiblaInteractiveMapView(
                         fontWeight = FontWeight.ExtraBold,
                         fontSize = 13.sp
                     ),
-                    color = NorthBadgeCrimson,
+                    color = NoorPureBlack,
                     modifier = Modifier
                         .padding(horizontal = 8.dp, vertical = 3.dp)
                         .testTag("qibla_cardinal_n")
@@ -667,8 +667,8 @@ fun QiblaInteractiveMapView(
             // Top-Left Bearing Badge Pill overlay
             Surface(
                 shape = RoundedCornerShape(12.dp),
-                color = NoorMidnightBlue.copy(alpha = 0.88f),
-                border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.78f)),
+                color = NoorWarmPearl.copy(alpha = 0.95f),
+                border = BorderStroke(1.dp, NoorChampagneGold),
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(10.dp)
@@ -681,13 +681,13 @@ fun QiblaInteractiveMapView(
                         modifier = Modifier
                             .size(9.dp)
                             .clip(CircleShape)
-                            .background(NoorChampagneGoldBright)
+                            .background(NoorIslamicGreen)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = "${QiblaCalculator.formatBearingDegrees(bearingDegrees)} $cardinalSector",
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = NoorChampagneGoldBright
+                        color = NoorPureBlack
                     )
                 }
             }
@@ -702,12 +702,12 @@ fun QiblaInteractiveMapView(
                 FilledTonalIconButton(
                     onClick = { zoomLevel = (zoomLevel + 1.0).coerceAtMost(18.5) },
                     colors = IconButtonDefaults.filledTonalIconButtonColors(
-                        containerColor = NoorMidnightBlue.copy(alpha = 0.9f),
-                        contentColor = NoorChampagneGoldBright
+                        containerColor = NoorWarmPearl.copy(alpha = 0.95f),
+                        contentColor = NoorPureBlack
                     ),
                     modifier = Modifier
                         .size(48.dp)
-                        .border(1.dp, NoorChampagneGold.copy(alpha = 0.7f), CircleShape)
+                        .border(1.dp, NoorChampagneGold, CircleShape)
                         .testTag("qibla_map_zoom_in")
                 ) {
                     Icon(
@@ -719,12 +719,12 @@ fun QiblaInteractiveMapView(
                 FilledTonalIconButton(
                     onClick = { zoomLevel = (zoomLevel - 1.0).coerceAtLeast(2.0) },
                     colors = IconButtonDefaults.filledTonalIconButtonColors(
-                        containerColor = NoorMidnightBlue.copy(alpha = 0.9f),
-                        contentColor = NoorChampagneGoldBright
+                        containerColor = NoorWarmPearl.copy(alpha = 0.95f),
+                        contentColor = NoorPureBlack
                     ),
                     modifier = Modifier
                         .size(48.dp)
-                        .border(1.dp, NoorChampagneGold.copy(alpha = 0.7f), CircleShape)
+                        .border(1.dp, NoorChampagneGold, CircleShape)
                         .testTag("qibla_map_zoom_out")
                 ) {
                     Icon(
@@ -738,7 +738,8 @@ fun QiblaInteractiveMapView(
             // Bottom-Left Attribution / Offline Hint
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = NoorMidnightBlue.copy(alpha = 0.80f),
+                color = NoorWarmPearl.copy(alpha = 0.92f),
+                border = BorderStroke(0.8.dp, NoorChampagneGold),
                 modifier = Modifier
                     .align(Alignment.BottomStart)
                     .padding(8.dp)
@@ -752,7 +753,7 @@ fun QiblaInteractiveMapView(
                         "© OpenStreetMap"
                     },
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-                    color = NoorTextOnDark.copy(alpha = 0.85f),
+                    color = NoorPureBlack,
                     modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
                 )
             }
@@ -770,8 +771,8 @@ fun QiblaInteractiveMapView(
                     zoomLevel = 17.5
                 },
                 shape = RoundedCornerShape(12.dp),
-                color = NoorIslamicGreen,
-                border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.75f)),
+                color = NoorChampagneGold,
+                border = BorderStroke(1.dp, NoorIslamicGreen),
                 modifier = Modifier
                     .weight(1f)
                     .defaultMinSize(minHeight = 48.dp)
@@ -785,14 +786,14 @@ fun QiblaInteractiveMapView(
                     Icon(
                         imageVector = Icons.Default.MyLocation,
                         contentDescription = null,
-                        tint = NoorChampagneGoldBright,
+                        tint = NoorPureBlack,
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = QiblaStrings.mapFocusMyLocation(language),
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = NoorTextOnDark,
+                        color = NoorPureBlack,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -812,8 +813,8 @@ fun QiblaInteractiveMapView(
                     zoomLevel = fitZ
                 },
                 shape = RoundedCornerShape(12.dp),
-                color = NoorRoyalTeal,
-                border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.75f)),
+                color = NoorWarmPearlElevated,
+                border = BorderStroke(1.dp, NoorChampagneGold),
                 modifier = Modifier
                     .weight(1f)
                     .defaultMinSize(minHeight = 48.dp)
@@ -827,14 +828,14 @@ fun QiblaInteractiveMapView(
                     Icon(
                         imageVector = Icons.Default.Public,
                         contentDescription = null,
-                        tint = NoorChampagneGoldBright,
+                        tint = NoorIslamicGreen,
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = QiblaStrings.mapViewFullPathToKaaba(language),
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = NoorTextOnDark,
+                        color = NoorPureBlack,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -856,10 +857,10 @@ private fun QiblaMapModePill(
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(12.dp),
-        color = if (selected) NoorIslamicGreen else NoorSlateBlue,
+        color = if (selected) NoorChampagneGold else NoorWarmPearlElevated,
         border = BorderStroke(
-            width = if (selected) 1.3.dp else 1.dp,
-            color = if (selected) NoorChampagneGoldBright else NoorChampagneGold.copy(alpha = 0.4f)
+            width = if (selected) 1.4.dp else 1.dp,
+            color = if (selected) NoorIslamicGreen else NoorChampagneGold
         ),
         modifier = modifier
             .defaultMinSize(minHeight = 48.dp)
@@ -873,7 +874,7 @@ private fun QiblaMapModePill(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = if (selected) NoorChampagneGoldBright else NoorTextOnDark.copy(alpha = 0.75f),
+                tint = if (selected) NoorPureBlack else NoorIslamicGreen,
                 modifier = Modifier.size(18.dp)
             )
             Spacer(modifier = Modifier.width(6.dp))
@@ -882,7 +883,7 @@ private fun QiblaMapModePill(
                 style = MaterialTheme.typography.labelMedium.copy(
                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                 ),
-                color = if (selected) NoorTextOnDark else NoorTextOnDark.copy(alpha = 0.8f),
+                color = NoorPureBlack,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -898,14 +899,14 @@ private fun MapEdgeCardinalPill(
 ) {
     Surface(
         shape = CircleShape,
-        color = NoorMidnightBlue.copy(alpha = 0.78f),
-        border = BorderStroke(0.8.dp, NoorChampagneGold.copy(alpha = 0.45f)),
+        color = NoorWarmPearl.copy(alpha = 0.94f),
+        border = BorderStroke(1.dp, NoorChampagneGold),
         modifier = modifier
     ) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-            color = NoorTextOnDark.copy(alpha = 0.9f),
+            color = NoorPureBlack,
             modifier = Modifier
                 .padding(horizontal = 7.dp, vertical = 2.dp)
                 .testTag(tag)

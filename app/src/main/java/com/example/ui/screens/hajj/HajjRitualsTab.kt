@@ -13,6 +13,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -46,7 +47,7 @@ fun HajjRitualsTab(
     }
 
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -141,7 +142,7 @@ fun HajjRitualsTab(
                         Text(
                             text = "$completedCount / ${steps.size}",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.primary,
+                            color = Color.Black,
                             modifier = Modifier.testTag("hajj_progress_count")
                         )
                     }
@@ -236,7 +237,7 @@ fun HajjRitualsTab(
                             )
                         },
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary,
+                        color = Color.Black,
                         modifier = Modifier.testTag("hajj_rituals_inline_curriculum_header")
                     )
                     Spacer(modifier = Modifier.height(2.dp))
@@ -332,7 +333,7 @@ private fun GuideStepCard(
                             onClick = {},
                             colors = SuggestionChipDefaults.suggestionChipColors(
                                 containerColor = com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.14f),
-                                labelColor = com.example.ui.theme.NoorIslamicGreen
+                                labelColor = Color.Black
                             ),
                             label = {
                                 Text(
@@ -409,7 +410,7 @@ private fun GuideStepCard(
                     Spacer(modifier = Modifier.height(8.dp))
                     TextButton(
                         onClick = { showDiff = !showDiff },
-                        colors = ButtonDefaults.textButtonColors(contentColor = com.example.ui.theme.NoorIslamicGreen),
+                        colors = ButtonDefaults.textButtonColors(contentColor = Color.Black),
                         modifier = Modifier
                             .heightIn(min = 48.dp)
                             .testTag("hajj_step_diff_${step.id}")
@@ -486,7 +487,7 @@ fun MadhhabNoteCard(
         Text(
             text = note.topic.get(language),
             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-            color = com.example.ui.theme.NoorIslamicGreen
+            color = Color.Black
         )
         Spacer(modifier = Modifier.height(4.dp))
         com.example.ui.components.NoorGoldOrnamentalDivider()

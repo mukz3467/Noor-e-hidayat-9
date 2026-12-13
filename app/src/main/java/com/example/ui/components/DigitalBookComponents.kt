@@ -96,7 +96,7 @@ fun DigitalBookColumn(
             verticalArrangement = Arrangement.spacedBy(verticalSpacing),
             modifier = Modifier
                 .fillMaxWidth()
-                .widthIn(max = 680.dp),
+                .widthIn(max = 960.dp),
             content = content
         )
     }
@@ -116,11 +116,10 @@ fun BookChapterHeader(
     badgeColor: Color = NoorIslamicGreen,
     modifier: Modifier = Modifier
 ) {
-    val onPearl = LocalNoorWarmPearlReading.current
-    val resolvedAccent = if (onPearl) NoorIslamicGreen else MaterialTheme.colorScheme.primary
-    val resolvedTitleColor = if (onPearl) NoorTextOnLight else MaterialTheme.colorScheme.onSurface
-    val resolvedSubColor = if (onPearl) NoorTextSecondaryOnLight else MaterialTheme.colorScheme.onSurfaceVariant
-    val resolvedBadgeColor = if (onPearl && badgeColor == NoorChampagneGold) NoorIslamicGreen else badgeColor
+    val resolvedAccent = Color.Black
+    val resolvedTitleColor = Color.Black
+    val resolvedSubColor = Color.Black
+    val resolvedBadgeColor = Color.Black
 
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
@@ -141,8 +140,8 @@ fun BookChapterHeader(
             if (badgeText.isNotBlank()) {
                 Surface(
                     shape = RoundedCornerShape(6.dp),
-                    color = resolvedBadgeColor.copy(alpha = 0.14f),
-                    border = BorderStroke(0.8.dp, NoorChampagneGold.copy(alpha = 0.65f))
+                    color = NoorChampagneGold.copy(alpha = 0.34f),
+                    border = BorderStroke(0.8.dp, NoorChampagneGold.copy(alpha = 0.75f))
                 ) {
                     Text(
                         text = badgeText,
@@ -219,7 +218,7 @@ fun BookSectionHeading(
                 lineHeight = (24f * textScale).sp
             )
         },
-        color = if (onPearl) NoorIslamicGreen else MaterialTheme.colorScheme.primary,
+        color = Color.Black,
         modifier = modifier.fillMaxWidth()
     )
 }
@@ -276,7 +275,7 @@ fun BookProseBody(
             Text(
                 text = paragraph,
                 style = style,
-                color = color,
+                color = Color.Black,
                 modifier = Modifier.fillMaxWidth()
             )
         }
@@ -307,14 +306,14 @@ fun BookBulletList(
                 Text(
                     text = "•",
                     style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold),
-                    color = if (onPearl) NoorIslamicGreen else MaterialTheme.colorScheme.primary,
+                    color = Color.Black,
                     modifier = Modifier.padding(end = 10.dp, top = 1.dp)
                 )
                 BookProseBody(
                     text = item,
                     language = language,
                     textScale = textScale * 0.97f,
-                    color = if (onPearl) NoorTextOnLight else MaterialTheme.colorScheme.onSurface,
+                    color = Color.Black,
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -352,26 +351,26 @@ fun BookEditorialCallout(
             modifier = Modifier
                 .width(4.dp)
                 .fillMaxHeight()
-                .background(resolvedAccent)
+                .background(NoorChampagneGold)
         )
         Column(
             verticalArrangement = Arrangement.spacedBy(6.dp),
             modifier = Modifier
                 .weight(1f)
-                .padding(horizontal = 14.dp, vertical = 12.dp)
+                .padding(horizontal = 10.dp, vertical = 10.dp)
         ) {
             if (title.isNotBlank()) {
                 Text(
                     text = title,
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = resolvedAccent
+                    color = Color.Black
                 )
             }
             BookProseBody(
                 text = body,
                 language = language,
                 textScale = textScale * 0.96f,
-                color = NoorTextOnLight
+                color = Color.Black
             )
         }
     }
@@ -407,7 +406,7 @@ fun BookScriptureBlock(
             verticalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 14.dp)
+                .padding(horizontal = 10.dp, vertical = 12.dp)
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -417,19 +416,20 @@ fun BookScriptureBlock(
                 Text(
                     text = referenceLabel,
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = NoorIslamicGreen,
+                    color = Color.Black,
                     modifier = Modifier.weight(1f)
                 )
                 if (validUrl != null) {
                     TextButton(
                         onClick = { openSafeExternalUrl(context, uriHandler, validUrl) },
-                        colors = ButtonDefaults.textButtonColors(contentColor = NoorIslamicGreen),
+                        colors = ButtonDefaults.textButtonColors(contentColor = Color.Black),
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
                         modifier = Modifier.defaultMinSize(minHeight = 48.dp)
                     ) {
                         Text(
                             text = bookOpenSourceLabel(language),
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold)
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                            color = Color.Black
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Icon(
@@ -514,13 +514,13 @@ fun BookHadithBlock(
                 modifier = Modifier
                     .width(4.dp)
                     .fillMaxHeight()
-                    .background(NoorIslamicGreen)
+                    .background(NoorChampagneGold)
             )
             Column(
                 verticalArrangement = Arrangement.spacedBy(6.dp),
                 modifier = Modifier
                     .weight(1f)
-                    .padding(horizontal = 14.dp, vertical = 12.dp)
+                    .padding(horizontal = 10.dp, vertical = 10.dp)
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -531,26 +531,27 @@ fun BookHadithBlock(
                         Text(
                             text = citationHeader,
                             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                            color = NoorIslamicGreen
+                            color = Color.Black
                         )
                         if (grade.isNotBlank()) {
                             Text(
                                 text = grade,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = NoorTextSecondaryOnLight
+                                color = Color.Black
                             )
                         }
                     }
                     if (validUrl != null) {
                         TextButton(
                             onClick = { openSafeExternalUrl(context, uriHandler, validUrl) },
-                            colors = ButtonDefaults.textButtonColors(contentColor = NoorIslamicGreen),
+                            colors = ButtonDefaults.textButtonColors(contentColor = Color.Black),
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
                             modifier = Modifier.defaultMinSize(minHeight = 48.dp)
                         ) {
                             Text(
                                 text = bookOpenSourceLabel(language),
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold)
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                color = Color.Black
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Icon(
@@ -629,11 +630,10 @@ fun ExpandableReferencesSection(
     val heading = titleOverride ?: bookReferencesHeading(language)
     val openLabel = bookOpenSourceLabel(language)
 
-    val onPearl = LocalNoorWarmPearlReading.current
-    val refTitleColor = if (onPearl) NoorTextOnLight else MaterialTheme.colorScheme.onSurface
-    val refSubColor = if (onPearl) NoorTextSecondaryOnLight else MaterialTheme.colorScheme.onSurfaceVariant
-    val refAccentColor = if (onPearl) NoorIslamicGreen else MaterialTheme.colorScheme.primary
-    val refDividerColor = if (onPearl) NoorWarmPearlBorder else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+    val refTitleColor = Color.Black
+    val refSubColor = Color.Black
+    val refAccentColor = Color.Black
+    val refDividerColor = NoorWarmPearlBorder
 
     Column(
         modifier = modifier
@@ -771,9 +771,8 @@ fun DigitalBookPagerBar(
         AppLanguage.ENGLISH -> "Next"
     }
 
-    val onPearl = LocalNoorWarmPearlReading.current
-    val prevTint = if (onPearl) NoorIslamicGreen else NoorChampagneGold
-    val pageTint = if (onPearl) NoorTextSecondaryOnLight else NoorSilverGray
+    val prevTint = Color.Black
+    val pageTint = Color.Black
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -786,7 +785,7 @@ fun DigitalBookPagerBar(
             onClick = onPrevious,
             enabled = currentPage > 1,
             shape = RoundedCornerShape(10.dp),
-            border = BorderStroke(1.dp, prevTint.copy(alpha = if (currentPage > 1) 0.72f else 0.25f)),
+            border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = if (currentPage > 1) 0.85f else 0.30f)),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = prevTint),
             modifier = Modifier
                 .defaultMinSize(minHeight = 48.dp)
@@ -798,7 +797,7 @@ fun DigitalBookPagerBar(
                 modifier = Modifier.size(16.dp)
             )
             Spacer(modifier = Modifier.width(6.dp))
-            Text(prevLabel)
+            Text(prevLabel, color = Color.Black)
         }
 
         Text(

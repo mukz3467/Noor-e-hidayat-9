@@ -25,6 +25,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -214,7 +215,7 @@ fun ProphetBookReaderScreen(
             ) {
             LazyColumn(
                 state = listState,
-                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 14.dp),
+                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
                 modifier = Modifier
                     .fillMaxSize()
@@ -247,7 +248,7 @@ fun ProphetBookReaderScreen(
                                         Text(
                                             text = "P.${hit.pageNumber} — ${hit.pageTitle}",
                                             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                            color = MaterialTheme.colorScheme.primary
+                                            color = Color.Black
                                         )
                                         Text(
                                             text = hit.snippet,
@@ -273,7 +274,7 @@ fun ProphetBookReaderScreen(
                             Text(
                                 text = ProphetAcademyStrings.pageIndicator(language, safePageNum, totalPages),
                                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                color = MaterialTheme.colorScheme.primary,
+                                color = Color.Black,
                                 modifier = Modifier.testTag("prophets_book_page_indicator")
                             )
                             Text(
@@ -482,7 +483,7 @@ fun ProphetBookReaderScreen(
                                     ProphetAcademyStrings.t(language, "Saved offline ✓", "محفوظ ہو گیا ✓", "تم الحفظ ✓", "सहेजा गया ✓")
                                 } else "",
                                 style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.primary
+                                color = Color.Black
                             )
                             Button(
                                 onClick = {
@@ -513,7 +514,7 @@ fun ProphetBookReaderScreen(
                     Text(
                         text = ProphetAcademyStrings.tocTitle(language),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary
+                        color = Color.Black
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     LazyColumn(

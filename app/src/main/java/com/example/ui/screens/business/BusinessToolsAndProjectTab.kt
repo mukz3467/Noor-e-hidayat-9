@@ -13,6 +13,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -53,7 +54,7 @@ fun BusinessToolsAndProjectTab(
     val sellingPrice = unitTotal * (1.0 + marginPct / 100.0)
 
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
         modifier = Modifier.fillMaxSize().testTag("business_project_tools_list")
     ) {
@@ -194,7 +195,7 @@ fun BusinessToolsAndProjectTab(
                         Text(
                             text = "${AppLocalization.get("ba_zakat_due", language)}: ${String.format(Locale.US, "%.2f", businessZakatDue)}",
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.primary,
+                            color = Color.Black,
                             modifier = Modifier.testTag("zakat_due_output")
                         )
                     }
@@ -220,7 +221,7 @@ fun BusinessToolsAndProjectTab(
                 Text(
                     text = "${AppLocalization.get("ba_pricing_suggested", language)}: ${String.format(Locale.US, "%.2f", sellingPrice)}",
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
             }
         }
@@ -243,7 +244,7 @@ fun BusinessSavedAndCertTab(
     var learnerName by remember { mutableStateOf("") }
 
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
         modifier = Modifier.fillMaxSize().testTag("business_saved_cert_list")
     ) {
@@ -326,7 +327,7 @@ fun BusinessSavedAndCertTab(
                                 .clickable { onOpenSavedItem(note.itemId, note.itemType) }
                         ) {
                             Column(modifier = Modifier.padding(10.dp)) {
-                                Text(note.itemId, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                                Text(note.itemId, style = MaterialTheme.typography.labelSmall, color = Color.Black)
                                 Text(note.noteText, style = MaterialTheme.typography.bodySmall)
                             }
                         }

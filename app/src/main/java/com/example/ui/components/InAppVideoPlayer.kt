@@ -1165,7 +1165,7 @@ fun InAppYouTubePlayer(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(Color.Black.copy(alpha = if (isLoading) 0.6f else 0.35f))
+                        .background(MaterialTheme.colorScheme.surface.copy(alpha = if (isLoading) 0.92f else 0.78f))
                         .testTag("youtube_player_loading")
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -1178,7 +1178,7 @@ fun InAppYouTubePlayer(
                         Text(
                             text = AppLocalization.get("player_connecting", language),
                             style = MaterialTheme.typography.labelSmall,
-                            color = Color.White.copy(alpha = 0.9f)
+                            color = Color.Black
                         )
                     }
                 }
@@ -1189,7 +1189,7 @@ fun InAppYouTubePlayer(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(Color(0xFF0F172A))
+                        .background(MaterialTheme.colorScheme.surface)
                         .padding(16.dp)
                         .testTag("youtube_player_error")
                 ) {
@@ -1220,7 +1220,7 @@ fun InAppYouTubePlayer(
                                 language = language
                             ),
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color.White.copy(alpha = 0.9f),
+                            color = Color.Black,
                             textAlign = TextAlign.Center
                         )
                         Spacer(modifier = Modifier.height(14.dp))
@@ -1258,13 +1258,13 @@ fun InAppYouTubePlayer(
                                 Icon(
                                     Icons.Default.Refresh,
                                     contentDescription = AppLocalization.get("retry", language),
-                                    tint = Color.White,
+                                    tint = Color.Black,
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
                                     text = AppLocalization.get("retry", language),
-                                    color = Color.White,
+                                    color = Color.Black,
                                     maxLines = 1,
                                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                                 )
@@ -1292,13 +1292,13 @@ fun InAppYouTubePlayer(
                                     Icon(
                                         Icons.AutoMirrored.Filled.OpenInNew,
                                         contentDescription = AppLocalization.get("lectures_watch_on_youtube", language),
-                                        tint = Color.White,
+                                        tint = Color.Black,
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
                                         text = AppLocalization.get("lectures_watch_on_youtube", language),
-                                        color = Color.White,
+                                        color = Color.Black,
                                         maxLines = 1,
                                         overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                                     )

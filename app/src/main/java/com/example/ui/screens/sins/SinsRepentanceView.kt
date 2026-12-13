@@ -55,7 +55,7 @@ fun SinsRepentanceView(
         modifier = modifier
     ) {
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -80,7 +80,7 @@ fun SinsRepentanceView(
                             textDirection = TextDirection.Rtl,
                             textAlign = TextAlign.Right
                         ),
-                        color = com.example.ui.theme.NoorChampagneGoldBright,
+                        color = androidx.compose.ui.graphics.Color.Black,
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -120,7 +120,7 @@ private fun RepentanceTopicCard(
 
     Card(
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = com.example.ui.theme.NoorRoyalTeal),
+        colors = CardDefaults.cardColors(containerColor = com.example.ui.theme.NoorWarmPearl),
         border = BorderStroke(
             1.2.dp,
             com.example.ui.theme.NoorChampagneGold.copy(alpha = if (expanded) 0.92f else 0.78f)
@@ -160,13 +160,13 @@ private fun RepentanceTopicCard(
                         )
                         Surface(
                             shape = RoundedCornerShape(6.dp),
-                            color = com.example.ui.theme.NoorIslamicGreen,
+                            color = com.example.ui.theme.NoorChampagneGold,
                             modifier = Modifier.padding(2.dp)
                         ) {
                             Text(
                                 text = "${topic.order}",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = com.example.ui.theme.NoorTextOnDark,
+                                color = androidx.compose.ui.graphics.Color.Black,
                                 modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
                             )
                         }
@@ -176,7 +176,7 @@ private fun RepentanceTopicCard(
                         Text(
                             text = topic.title.get(language),
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = com.example.ui.theme.NoorIslamicGreen
+                            color = androidx.compose.ui.graphics.Color.Black
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
@@ -247,7 +247,7 @@ private fun RepentanceTopicCard(
                                             Text(
                                                 text = "${idx + 1}. ",
                                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                                color = com.example.ui.theme.NoorIslamicGreen
+                                                color = androidx.compose.ui.graphics.Color.Black
                                             )
                                             Text(
                                                 text = step,
@@ -287,8 +287,8 @@ private fun RepentanceTopicCard(
                                         onClick = { onOpenUrl(link.url) },
                                         colors = AssistChipDefaults.assistChipColors(
                                             containerColor = androidx.compose.ui.graphics.Color(0xFFDFD6C3),
-                                            labelColor = com.example.ui.theme.NoorIslamicGreen,
-                                            trailingIconContentColor = com.example.ui.theme.NoorIslamicGreen
+                                            labelColor = androidx.compose.ui.graphics.Color.Black,
+                                            trailingIconContentColor = androidx.compose.ui.graphics.Color.Black
                                         ),
                                         label = { Text(link.title, style = MaterialTheme.typography.labelMedium) },
                                         trailingIcon = {

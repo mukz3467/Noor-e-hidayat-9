@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -85,7 +86,7 @@ fun LazyListScope.stage7QaidaWorkspace(
                 Text(
                     text = QuranLearningBookStrings.hafsRiwayahTitle(language),
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
                 Text(
                     text = QuranLearningBookStrings.hafsRiwayahBody(language),
@@ -147,7 +148,7 @@ fun LazyListScope.stage7QaidaWorkspace(
                                     AppLanguage.ENGLISH -> curLesson.titleEn
                                 },
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                color = MaterialTheme.colorScheme.primary,
+                                color = Color.Black,
                                 modifier = Modifier.weight(1f)
                             )
                             val doneLabel = when (language) {
@@ -231,7 +232,7 @@ fun LazyListScope.stage7QaidaWorkspace(
                                         fontSize = 26.sp,
                                         fontWeight = FontWeight.Bold
                                     ),
-                                    color = MaterialTheme.colorScheme.primary
+                                    color = Color.Black
                                 )
                             }
                             Spacer(modifier = Modifier.width(12.dp))
@@ -291,7 +292,7 @@ fun LazyListScope.stage7QaidaWorkspace(
                                 AppLanguage.ENGLISH -> rule.titleEn
                             },
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.primary
+                            color = Color.Black
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         val exp = when (language) {
@@ -330,7 +331,7 @@ fun LazyListScope.stage7QaidaWorkspace(
                                                 fontFamily = QuranNaskhFontFamily,
                                                 fontWeight = FontWeight.Bold
                                             ),
-                                            color = MaterialTheme.colorScheme.primary
+                                            color = Color.Black
                                         )
                                         val noteText = eg.noteFor(language)
                                         Text(
@@ -417,7 +418,7 @@ fun LazyListScope.stage7QaidaWorkspace(
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 28.sp
                                 ),
-                                color = MaterialTheme.colorScheme.primary
+                                color = Color.Black
                             )
                             Spacer(modifier = Modifier.width(12.dp))
                             Column {
@@ -584,7 +585,7 @@ fun LazyListScope.stage8QuranUnderstandingWorkspace(
                             Text(
                                 text = exegesisTitle,
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                color = MaterialTheme.colorScheme.primary,
+                                color = Color.Black,
                                 modifier = Modifier.weight(1f)
                             )
                             val localizedRevPlace = if (exegesisSurahObj != null) {
@@ -594,12 +595,12 @@ fun LazyListScope.stage8QuranUnderstandingWorkspace(
                             }
                             Surface(
                                 shape = RoundedCornerShape(6.dp),
-                                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
+                                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
                             ) {
                                 Text(
                                     text = localizedRevPlace,
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = MaterialTheme.colorScheme.primary,
+                                    color = Color.Black,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                                 )
                             }
@@ -644,7 +645,7 @@ fun LazyListScope.stage8QuranUnderstandingWorkspace(
                         Text(
                             text = exegesis.sourceAttribution,
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.primary
+                            color = Color.Black
                         )
                     }
                 }
@@ -684,7 +685,7 @@ fun LazyListScope.stage9HifzWorkspace(
                                 AppLanguage.ENGLISH -> "Daily Hifz Revision Schedule"
                             },
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.primary
+                            color = Color.Black
                         )
                         Text(
                             text = when (language) {
@@ -729,7 +730,7 @@ fun LazyListScope.stage9HifzWorkspace(
                 Text(
                     text = QuranLearningBookStrings.hifzSelfReportTitle(language),
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
                 Text(
                     text = QuranLearningBookStrings.hifzSelfReportBody(language),
@@ -795,7 +796,7 @@ fun LazyListScope.stage9HifzWorkspace(
                     Text(
                         text = "${target.totalAyahs} $ayahsLabel • $revisionsLabel: $revCount • $memStatusText",
                         style = MaterialTheme.typography.labelSmall,
-                        color = if (isMem) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                        color = Color.Black
                     )
                 }
 

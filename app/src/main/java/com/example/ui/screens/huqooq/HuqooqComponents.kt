@@ -46,7 +46,7 @@ fun HuqooqEvidenceBadge(
     ) {
         Text(
             text = evidenceType.label(language),
-            color = fg,
+            color = Color.Black,
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
         )
@@ -82,7 +82,7 @@ fun HuqooqSectionCard(
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                color = resolvedAccent
+                color = Color.Black
             )
         }
         Spacer(modifier = Modifier.height(6.dp))
@@ -217,7 +217,7 @@ fun HuqooqBulletList(
                         fontWeight = FontWeight.Bold,
                         fontSize = (14f * textScale).sp
                     ),
-                    color = com.example.ui.theme.NoorIslamicGreen,
+                    color = Color.Black,
                     modifier = Modifier.padding(end = 8.dp)
                 )
                 val activeLang = com.example.ui.theme.LocalAppSettings.current.language
@@ -327,7 +327,7 @@ fun HuqooqMcqSection(
                 Text(
                     text = mcq.explanation.get(language),
                     style = MaterialTheme.typography.bodySmall.copy(fontSize = (13f * textScale).sp),
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
             }
             Spacer(modifier = Modifier.height(10.dp))

@@ -715,7 +715,7 @@ fun InAppYouTubeLivePlayer(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.65f))
+                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.92f))
                     .testTag("live_player_connecting_overlay")
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -728,7 +728,7 @@ fun InAppYouTubeLivePlayer(
                     Text(
                         text = AppLocalization.get("live_phase_connecting", language),
                         style = MaterialTheme.typography.labelMedium,
-                        color = Color.White.copy(alpha = 0.92f)
+                        color = Color.Black
                     )
                 }
             }
@@ -1218,7 +1218,7 @@ fun InAppHlsLivePlayer(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.65f))
+                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.92f))
                     .testTag("live_player_connecting_overlay")
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -1231,7 +1231,7 @@ fun InAppHlsLivePlayer(
                     Text(
                         text = AppLocalization.get("live_phase_connecting", language),
                         style = MaterialTheme.typography.labelMedium,
-                        color = Color.White.copy(alpha = 0.92f)
+                        color = Color.Black
                     )
                 }
             }

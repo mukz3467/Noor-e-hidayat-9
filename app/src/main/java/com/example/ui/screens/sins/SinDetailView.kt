@@ -89,7 +89,7 @@ fun SinDetailView(
         modifier = modifier
     ) {
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -135,7 +135,7 @@ fun SinDetailView(
                             Icon(
                                 imageVector = if (isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
                                 contentDescription = if (isBookmarked) "Remove bookmark" else "Save bookmark",
-                                tint = if (isBookmarked) com.example.ui.theme.NoorChampagneGoldBright else androidx.compose.ui.graphics.Color.White
+                                tint = androidx.compose.ui.graphics.Color.Black
                             )
                         }
                     }
@@ -305,7 +305,7 @@ fun SinDetailView(
                         Text(
                             text = AppLocalization.get("sins_judicial_notice", language),
                             style = MaterialTheme.typography.bodySmall,
-                            color = androidx.compose.ui.graphics.Color(0xFF7F1D1D)
+                            color = androidx.compose.ui.graphics.Color.Black
                         )
                     }
                 }
@@ -430,8 +430,8 @@ fun SinDetailView(
                                 onClick = { openUrlSafe(link.url) },
                                 colors = AssistChipDefaults.assistChipColors(
                                     containerColor = androidx.compose.ui.graphics.Color(0xFFDFD6C3),
-                                    labelColor = com.example.ui.theme.NoorIslamicGreen,
-                                    trailingIconContentColor = com.example.ui.theme.NoorIslamicGreen
+                                    labelColor = androidx.compose.ui.graphics.Color.Black,
+                                    trailingIconContentColor = androidx.compose.ui.graphics.Color.Black
                                 ),
                                 label = {
                                     Text(
@@ -465,7 +465,7 @@ fun SinDetailView(
                     Text(
                         text = AppLocalization.get("sins_sec_related", language),
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = com.example.ui.theme.NoorIslamicGreen
+                        color = androidx.compose.ui.graphics.Color.Black
                     )
                     com.example.ui.components.NoorGoldOrnamentalDivider(
                         modifier = Modifier.padding(vertical = 8.dp)
@@ -523,7 +523,7 @@ private fun BulletItemRow(
             Text(
                 text = "$index",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = com.example.ui.theme.NoorIslamicGreen,
+                color = androidx.compose.ui.graphics.Color.Black,
                 modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
             )
         }

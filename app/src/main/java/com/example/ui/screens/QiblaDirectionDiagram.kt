@@ -60,13 +60,13 @@ fun QiblaStaticDirectionDiagram(
         0.0
     }
 
-    val ringColor = Feature3DGoldBorder.copy(alpha = 0.55f)
-    val minorTickColor = Color.White.copy(alpha = 0.28f)
-    val majorTickColor = Feature3DGoldAccent.copy(alpha = 0.78f)
-    val crosshairColor = Color.White.copy(alpha = 0.12f)
-    val arrowPrimary = Feature3DGoldAccent
-    val dialSurfaceDark = Feature3DEmeraldBase
-    val dialSurfaceInner = com.example.ui.theme.NoorRoyalTeal
+    val ringColor = Feature3DGoldBorder.copy(alpha = 0.75f)
+    val minorTickColor = Color.Black.copy(alpha = 0.25f)
+    val majorTickColor = com.example.ui.theme.NoorIslamicGreen
+    val crosshairColor = Color.Black.copy(alpha = 0.14f)
+    val arrowPrimary = com.example.ui.theme.NoorIslamicGreen
+    val dialSurfaceDark = com.example.ui.theme.NoorWarmPearlElevated
+    val dialSurfaceInner = com.example.ui.theme.NoorWarmPearlCanvas
 
     BoxWithConstraints(
         contentAlignment = Alignment.Center,
@@ -257,14 +257,14 @@ fun QiblaStaticDirectionDiagram(
                 )
             }
 
-            // Fixed cardinal labels: N, E, S, W (always true-north referenced)
+            // Fixed cardinal labels: N, E, S, W (always true-north referenced, pure black text)
             Text(
                 text = "N",
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 18.sp
                 ),
-                color = TrueNorthCrimson,
+                color = Color.Black,
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .padding(top = 18.dp)
@@ -276,7 +276,7 @@ fun QiblaStaticDirectionDiagram(
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp
                 ),
-                color = Color.White.copy(alpha = 0.85f),
+                color = Color.Black,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .padding(bottom = 16.dp)
@@ -288,7 +288,7 @@ fun QiblaStaticDirectionDiagram(
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp
                 ),
-                color = Color.White.copy(alpha = 0.85f),
+                color = Color.Black,
                 modifier = Modifier
                     .align(Alignment.CenterEnd)
                     .padding(end = 18.dp)
@@ -300,7 +300,7 @@ fun QiblaStaticDirectionDiagram(
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp
                 ),
-                color = Color.White.copy(alpha = 0.85f),
+                color = Color.Black,
                 modifier = Modifier
                     .align(Alignment.CenterStart)
                     .padding(start = 18.dp)
@@ -311,7 +311,7 @@ fun QiblaStaticDirectionDiagram(
             Text(
                 text = cardinalSector,
                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                color = Feature3DGoldAccent,
+                color = Color.Black,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .padding(bottom = 42.dp)

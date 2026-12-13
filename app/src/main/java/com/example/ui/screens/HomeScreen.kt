@@ -47,10 +47,14 @@ import com.example.ui.theme.NoorIslamicGreen
 import com.example.ui.theme.NoorIslamicGreenDeep
 import com.example.ui.theme.NoorMidnightBlue
 import com.example.ui.theme.NoorMidnightBlueDeep
+import com.example.ui.theme.NoorPureBlack
 import com.example.ui.theme.NoorRoyalTeal
 import com.example.ui.theme.NoorRoyalTealDeep
 import com.example.ui.theme.NoorSilverGray
 import com.example.ui.theme.NoorTextOnDark
+import com.example.ui.theme.NoorWarmPearl
+import com.example.ui.theme.NoorWarmPearlCanvas
+import com.example.ui.theme.NoorWarmPearlElevated
 import com.example.ui.theme.QuranNaskhFontFamily
 import java.util.Calendar
 import java.util.TimeZone
@@ -178,18 +182,18 @@ fun HomeScreen(
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            .background(NoorMidnightBlue)
+            .background(NoorWarmPearlCanvas)
     ) {
-        val videoHeight = (maxHeight * 0.36f).coerceIn(252.dp, 340.dp)
-        val prayerReserve = if (appSettings.showHomePrayerCard) 88.dp else 0.dp
-        val rowHeight = ((maxHeight - videoHeight - prayerReserve - 42.dp) / 4f).coerceIn(92.dp, 134.dp)
+        val videoHeight = (maxHeight * 0.37f).coerceIn(256.dp, 355.dp)
+        val prayerReserve = if (appSettings.showHomePrayerCard) 84.dp else 0.dp
+        val rowHeight = ((maxHeight - videoHeight - prayerReserve - 30.dp) / 4f).coerceIn(96.dp, 148.dp)
 
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .background(NoorMidnightBlue)
+                .background(NoorWarmPearlCanvas)
                 .testTag("home_screen_list"),
-            contentPadding = PaddingValues(bottom = 8.dp)
+            contentPadding = PaddingValues(bottom = 4.dp)
         ) {
             // 1. Large Edge-to-Edge Makkah & Madinah Looping Video Header (Offline MP4 + 99 Names of Allah Medallion)
             item {
@@ -202,7 +206,7 @@ fun HomeScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(videoHeight)
-                            .background(NoorMidnightBlueDeep)
+                            .background(NoorWarmPearl)
                     ) {
                         Image(
                             painter = painterResource(id = R.drawable.img_kaaba_header),
@@ -218,18 +222,18 @@ fun HomeScreen(
                             videoRawResId = R.raw.harameyn_header_loop,
                             modifier = Modifier.fillMaxSize()
                         )
-                        // Subtle lower-edge vignette so Kaaba & Madinah stay bright and vivid while title/date stay crisp
+                        // Warm Pearl lower-edge veil so Kaaba & Madinah stay vivid while pure black text stays razor-sharp
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .fillMaxHeight(0.44f)
+                                .fillMaxHeight(0.46f)
                                 .align(Alignment.BottomCenter)
                                 .background(
                                     Brush.verticalGradient(
                                         colors = listOf(
                                             Color.Transparent,
-                                            NoorMidnightBlue.copy(alpha = 0.68f),
-                                            NoorMidnightBlue.copy(alpha = 0.94f)
+                                            NoorWarmPearl.copy(alpha = 0.84f),
+                                            NoorWarmPearlCanvas.copy(alpha = 0.97f)
                                         )
                                     )
                                 )
@@ -248,19 +252,14 @@ fun HomeScreen(
                                 style = if (language == AppLanguage.URDU) {
                                     MaterialTheme.typography.headlineMedium.copy(
                                         fontWeight = FontWeight.Bold,
-                                        color = NoorChampagneGold
+                                        color = NoorPureBlack
                                     )
                                 } else {
                                     MaterialTheme.typography.headlineMedium.copy(
                                         fontFamily = FontFamily.Serif,
                                         fontWeight = FontWeight.Bold,
-                                        color = NoorChampagneGold,
-                                        fontSize = 26.sp,
-                                        shadow = Shadow(
-                                            color = NoorMidnightBlueDeep.copy(alpha = 0.9f),
-                                            offset = Offset(0f, 1.5f),
-                                            blurRadius = 6f
-                                        )
+                                        color = NoorPureBlack,
+                                        fontSize = 26.sp
                                     )
                                 }
                             )
@@ -268,8 +267,8 @@ fun HomeScreen(
                             Text(
                                 text = "${hijriDate.formatted(language)} • $cityDisplay",
                                 style = MaterialTheme.typography.bodySmall.copy(
-                                    color = NoorTextOnDark,
-                                    fontWeight = FontWeight.Medium
+                                    color = NoorPureBlack,
+                                    fontWeight = FontWeight.SemiBold
                                 ),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
@@ -301,14 +300,14 @@ fun HomeScreen(
                         onClick = onNavigateToPrayerTimes,
                         shape = RoundedCornerShape(16.dp),
                         colors = CardDefaults.cardColors(
-                            containerColor = NoorRoyalTeal,
-                            contentColor = NoorTextOnDark
+                            containerColor = NoorWarmPearl,
+                            contentColor = NoorPureBlack
                         ),
                         border = BorderStroke(1.3.dp, NoorChampagneGold),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 12.dp, vertical = 9.dp)
+                            .padding(horizontal = 6.dp, vertical = 6.dp)
                             .testTag("home_prayer_card")
                     ) {
                         Row(
@@ -318,10 +317,10 @@ fun HomeScreen(
                                 .fillMaxWidth()
                                 .background(
                                     Brush.horizontalGradient(
-                                        colors = listOf(NoorRoyalTeal, NoorRoyalTealDeep, NoorMidnightBlue)
+                                        colors = listOf(NoorWarmPearlCanvas, NoorWarmPearl, NoorWarmPearlElevated)
                                     )
                                 )
-                                .padding(horizontal = 14.dp, vertical = 12.dp)
+                                .padding(horizontal = 10.dp, vertical = 10.dp)
                         ) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
@@ -342,7 +341,7 @@ fun HomeScreen(
                                     Icon(
                                         imageVector = Icons.Default.AccessTime,
                                         contentDescription = AppLocalization.get("prayer_times", language),
-                                        tint = NoorChampagneGold,
+                                        tint = NoorChampagneGoldBright,
                                         modifier = Modifier.size(22.dp)
                                     )
                                 }
@@ -354,7 +353,7 @@ fun HomeScreen(
                                             fontFamily = FontFamily.Serif,
                                             fontWeight = FontWeight.Bold
                                         ),
-                                        color = NoorTextOnDark
+                                        color = NoorPureBlack
                                     )
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
@@ -362,7 +361,7 @@ fun HomeScreen(
                                         style = MaterialTheme.typography.bodySmall.copy(
                                             fontWeight = FontWeight.Medium
                                         ),
-                                        color = NoorSilverGray,
+                                        color = NoorPureBlack,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
@@ -372,7 +371,7 @@ fun HomeScreen(
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                                 contentDescription = AppLocalization.get("prayer_times", language),
-                                tint = NoorChampagneGold,
+                                tint = NoorIslamicGreen,
                                 modifier = Modifier.size(24.dp)
                             )
                         }
@@ -383,15 +382,15 @@ fun HomeScreen(
             // 3. Two-Column × Four-Row Strictly Unique Home Feature Buttons (Dynamically Filling Full Viewport)
             item {
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(9.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 2.dp)
+                        .padding(horizontal = 6.dp, vertical = 2.dp)
                         .testTag("home_feature_grid")
                 ) {
                     featureRows.forEach { (leftBox, rightBox) ->
                         Row(
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(rowHeight)
@@ -442,30 +441,25 @@ private fun HomeAsmaCircleButton(
         AppLanguage.ARABIC -> "أسماء\nالله"
         AppLanguage.HINDI -> "अल्लाह\nके नाम"
     }
-    val labelShadow = Shadow(
-        color = NoorMidnightBlueDeep.copy(alpha = 0.92f),
-        offset = Offset(0f, 1.5f),
-        blurRadius = 4f
-    )
     val countStyle = when (language) {
         AppLanguage.ARABIC -> MaterialTheme.typography.labelSmall.copy(
             fontFamily = QuranNaskhFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 11.sp,
             lineHeight = 12.sp,
-            shadow = labelShadow
+            color = NoorPureBlack
         )
         else -> MaterialTheme.typography.labelSmall.copy(
             fontFamily = FontFamily.SansSerif,
             fontWeight = FontWeight.ExtraBold,
             fontSize = 10.5.sp,
             lineHeight = 11.5.sp,
-            shadow = labelShadow
+            color = NoorPureBlack
         )
     }
     val labelStyle = when (language) {
         AppLanguage.URDU -> com.example.ui.theme.urduTextStyle(
-            base = MaterialTheme.typography.labelSmall.copy(shadow = labelShadow),
+            base = MaterialTheme.typography.labelSmall.copy(color = NoorPureBlack),
             fontSizeSp = 10.5f,
             lineHeightMultiplier = 1.55f,
             forceRtl = true
@@ -475,21 +469,21 @@ private fun HomeAsmaCircleButton(
             fontWeight = FontWeight.Bold,
             fontSize = 11.5.sp,
             lineHeight = 14.sp,
-            shadow = labelShadow
+            color = NoorPureBlack
         )
         AppLanguage.HINDI -> MaterialTheme.typography.labelSmall.copy(
             fontFamily = FontFamily.SansSerif,
             fontWeight = FontWeight.Bold,
             fontSize = 9.5.sp,
             lineHeight = 12.sp,
-            shadow = labelShadow
+            color = NoorPureBlack
         )
         AppLanguage.ENGLISH -> MaterialTheme.typography.labelSmall.copy(
             fontFamily = FontFamily.SansSerif,
             fontWeight = FontWeight.Bold,
             fontSize = 9.5.sp,
             lineHeight = 11.sp,
-            shadow = labelShadow
+            color = NoorPureBlack
         )
     }
 
@@ -500,7 +494,7 @@ private fun HomeAsmaCircleButton(
             .clip(CircleShape)
             .background(
                 Brush.linearGradient(
-                    colors = listOf(NoorChampagneGoldBright, NoorChampagneGold, NoorIslamicGreenDeep),
+                    colors = listOf(NoorChampagneGoldBright, NoorChampagneGold, NoorIslamicGreen),
                     start = Offset(0f, 0f),
                     end = Offset(180f, 180f)
                 )
@@ -510,9 +504,9 @@ private fun HomeAsmaCircleButton(
         Surface(
             onClick = onClick,
             shape = CircleShape,
-            color = NoorIslamicGreen,
-            contentColor = NoorTextOnDark,
-            shadowElevation = 10.dp,
+            color = NoorWarmPearl,
+            contentColor = NoorPureBlack,
+            shadowElevation = 8.dp,
             modifier = Modifier
                 .fillMaxSize()
                 .testTag("home_asma_ul_husna_button")
@@ -524,33 +518,17 @@ private fun HomeAsmaCircleButton(
                     .clip(CircleShape)
                     .background(
                         Brush.verticalGradient(
-                            colors = listOf(NoorIslamicGreen, NoorRoyalTeal, NoorMidnightBlue)
+                            colors = listOf(NoorWarmPearlCanvas, NoorWarmPearl, NoorChampagneGoldBright)
                         )
                     )
             ) {
                 Box(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .fillMaxHeight(0.45f)
-                        .align(Alignment.TopCenter)
-                        .background(
-                            Brush.verticalGradient(
-                                colors = listOf(
-                                    NoorChampagneGoldBright.copy(alpha = 0.28f),
-                                    NoorChampagneGold.copy(alpha = 0.06f),
-                                    Color.Transparent
-                                )
-                            )
-                        )
-                )
-
-                Box(
-                    modifier = Modifier
                         .fillMaxSize()
                         .padding(1.5.dp)
                         .border(
-                            width = 0.9.dp,
-                            color = NoorChampagneGold.copy(alpha = 0.72f),
+                            width = 1.dp,
+                            color = NoorChampagneGold,
                             shape = CircleShape
                         )
                 )
@@ -565,7 +543,7 @@ private fun HomeAsmaCircleButton(
                     Text(
                         text = countBadge,
                         style = countStyle,
-                        color = NoorChampagneGoldBright,
+                        color = NoorPureBlack,
                         maxLines = 1,
                         softWrap = false
                     )
@@ -573,7 +551,7 @@ private fun HomeAsmaCircleButton(
                     Text(
                         text = buttonLabel,
                         style = labelStyle,
-                        color = NoorTextOnDark,
+                        color = NoorPureBlack,
                         textAlign = TextAlign.Center,
                         maxLines = 2,
                         overflow = TextOverflow.Clip

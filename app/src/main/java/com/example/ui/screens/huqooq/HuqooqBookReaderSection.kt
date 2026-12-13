@@ -82,7 +82,7 @@ private fun HuqooqModeSegmentPill(
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(10.dp),
-        color = if (selected) HuqooqEmerald else Color.Transparent,
+        color = if (selected) HuqooqGold else Color.Transparent,
         modifier = modifier.defaultMinSize(minHeight = 48.dp)
     ) {
         Box(
@@ -94,7 +94,7 @@ private fun HuqooqModeSegmentPill(
                 style = MaterialTheme.typography.labelMedium.copy(
                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                 ),
-                color = if (selected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                color = Color.Black,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -134,7 +134,7 @@ fun HuqooqStagedBookNoticeCard(
                 Text(
                     text = HuqooqBookStrings.stagedExpansionBadge(language),
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
                 Text(
                     text = HuqooqBookStrings.stagedExpansionNotice(language),
@@ -224,7 +224,7 @@ fun HuqooqBookReaderContent(
         modifier = modifier
     ) {
     LazyColumn(
-        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 14.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -241,7 +241,7 @@ fun HuqooqBookReaderContent(
                     Text(
                         text = HuqooqBookStrings.pageOf(language, activePage.pageNumber, totalPages),
                         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary,
+                        color = Color.Black,
                         modifier = Modifier.testTag("hq_book_page_indicator")
                     )
                     Text(
@@ -367,7 +367,7 @@ fun HuqooqBookReaderContent(
                                         Text(
                                             text = "${HuqooqBookStrings.pageOf(language, hit.pageNumber, totalPages)} — ${hit.pageTitle}",
                                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                            color = MaterialTheme.colorScheme.primary
+                                            color = Color.Black
                                         )
                                         Text(
                                             text = hit.snippet,
@@ -575,7 +575,7 @@ fun HuqooqBookReaderContent(
                         Text(
                             text = HuqooqBookStrings.savedOffline(language),
                             style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.primary
+                            color = Color.Black
                         )
                     } else {
                         Spacer(modifier = Modifier.width(4.dp))
@@ -657,7 +657,7 @@ fun HuqooqBookReaderContent(
                                 Text(
                                     text = "${pg.pageNumber}.",
                                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                    color = MaterialTheme.colorScheme.primary
+                                    color = Color.Black
                                 )
                                 Text(
                                     text = pg.title.get(language),

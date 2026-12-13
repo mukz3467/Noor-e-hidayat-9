@@ -19,6 +19,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -84,7 +85,7 @@ fun SeerahReaderToolbarCard(
                 Text(
                     text = pagesLabel,
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary,
+                    color = Color.Black,
                     modifier = Modifier.weight(1f)
                 )
                 Icon(
@@ -213,7 +214,7 @@ fun SeerahTocBottomSheet(
                     "अध्याय की विषय-सूची"
                 ),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.primary
+                color = Color.Black
             )
             Spacer(modifier = Modifier.height(10.dp))
             LazyColumn(
@@ -238,13 +239,13 @@ fun SeerahTocBottomSheet(
                         ) {
                             Surface(
                                 shape = RoundedCornerShape(6.dp),
-                                color = Feature3DEmeraldBase,
-                                border = BorderStroke(0.7.dp, Feature3DGoldBorder.copy(alpha = 0.7f))
+                                color = com.example.ui.theme.NoorChampagneGoldBright,
+                                border = BorderStroke(0.7.dp, Feature3DGoldBorder)
                             ) {
                                 Text(
                                     text = "${section.number}",
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = Feature3DGoldAccent,
+                                    color = Color.Black,
                                     modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
                                 )
                             }
@@ -299,13 +300,13 @@ fun SeerahDeepSectionCard(
         ) {
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = com.example.ui.theme.NoorIslamicGreen,
-                border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.85f))
+                color = com.example.ui.theme.NoorChampagneGoldBright,
+                border = BorderStroke(0.8.dp, Feature3DGoldBorder)
             ) {
                 Text(
                     text = "${section.number}",
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = Feature3DGoldAccent,
+                    color = Color.Black,
                     modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
                 )
             }
@@ -316,7 +317,7 @@ fun SeerahDeepSectionCard(
                     fontSize = (16.5f * textScale.coerceAtMost(1.25f)).sp,
                     lineHeight = (if (isRtlScript) 28f else 23f).sp * textScale.coerceAtMost(1.25f)
                 ),
-                color = com.example.ui.theme.NoorIslamicGreen,
+                color = Color.Black,
                 modifier = Modifier.weight(1f)
             )
         }
@@ -390,7 +391,7 @@ fun SeerahDeepSectionCard(
                     "इस खंड के प्रामाणिक संदर्भ"
                 ),
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = com.example.ui.theme.NoorIslamicGreen
+                color = Color.Black
             )
             Spacer(modifier = Modifier.height(6.dp))
             section.inlineReferences.forEach { ref ->
@@ -479,13 +480,7 @@ fun SeerahLinkTypeBadge(
         SeerahLinkType.PUBLISHER_PURCHASE_PAGE -> Feature3DGoldBorder.copy(alpha = 0.22f)
         SeerahLinkType.BIBLIOGRAPHIC_PRINT_ONLY -> MaterialTheme.colorScheme.outline.copy(alpha = 0.16f)
     }
-    val contentColor = when (linkType) {
-        SeerahLinkType.FULL_TEXT_ONLINE -> MaterialTheme.colorScheme.primary
-        SeerahLinkType.DIGITAL_LIBRARY_RECORD -> MaterialTheme.colorScheme.tertiary
-        SeerahLinkType.CATALOGUE_INFO -> MaterialTheme.colorScheme.secondary
-        SeerahLinkType.PUBLISHER_PURCHASE_PAGE -> MaterialTheme.colorScheme.onSurface
-        SeerahLinkType.BIBLIOGRAPHIC_PRINT_ONLY -> MaterialTheme.colorScheme.onSurfaceVariant
-    }
+    val contentColor = Color.Black
 
     Surface(
         shape = RoundedCornerShape(6.dp),

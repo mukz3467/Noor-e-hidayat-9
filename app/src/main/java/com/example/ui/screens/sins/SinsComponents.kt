@@ -80,7 +80,7 @@ fun SinExpandableSectionCard(
     icon: ImageVector,
     initiallyExpanded: Boolean = false,
     accentColor: Color = com.example.ui.theme.NoorIslamicGreen,
-    containerColor: Color = com.example.ui.theme.NoorRoyalTeal,
+    containerColor: Color = com.example.ui.theme.NoorWarmPearl,
     testTag: String,
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit
@@ -134,7 +134,7 @@ fun SinExpandableSectionCard(
                     Text(
                         text = title,
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = resolvedAccent,
+                        color = Color.Black,
                         modifier = Modifier.weight(1f)
                     )
                     Icon(
@@ -201,13 +201,13 @@ fun SinQuranCitationCard(
                     Text(
                         text = citation.referenceBadge(language),
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = com.example.ui.theme.NoorIslamicGreen,
+                        color = Color.Black,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
                 }
                 TextButton(
                     onClick = { onOpenUrl(citation.sourceUrl) },
-                    colors = ButtonDefaults.textButtonColors(contentColor = com.example.ui.theme.NoorIslamicGreen),
+                    colors = ButtonDefaults.textButtonColors(contentColor = Color.Black),
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                     modifier = Modifier
                         .defaultMinSize(minHeight = 48.dp)
@@ -288,11 +288,7 @@ fun SinHadithCitationCard(
     } else {
         com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.14f)
     }
-    val gradeFg = if (citation.isDisputedOrWeak) {
-        Color(0xFF8E1B1B)
-    } else {
-        com.example.ui.theme.NoorIslamicGreen
-    }
+    val gradeFg = Color.Black
 
     Surface(
         shape = RoundedCornerShape(14.dp),
@@ -312,7 +308,7 @@ fun SinHadithCitationCard(
                     Text(
                         text = "${citation.collection} #${citation.hadithNumber}",
                         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                        color = com.example.ui.theme.NoorIslamicGreen
+                        color = Color.Black
                     )
                     if (citation.bookName.isNotBlank()) {
                         Text(
@@ -379,7 +375,7 @@ fun SinHadithCitationCard(
                 ) {
                     TextButton(
                         onClick = { onOpenUrl(citation.sourceUrl) },
-                        colors = ButtonDefaults.textButtonColors(contentColor = com.example.ui.theme.NoorIslamicGreen),
+                        colors = ButtonDefaults.textButtonColors(contentColor = Color.Black),
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                         modifier = Modifier
                             .defaultMinSize(minHeight = 48.dp)
@@ -519,7 +515,7 @@ fun SinSummaryCard(
                         Text(
                             text = summary.quranRefTags.first(),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                            color = MaterialTheme.colorScheme.primary,
+                            color = Color.Black,
                             maxLines = 1,
                             modifier = Modifier.padding(horizontal = 7.dp, vertical = 4.dp)
                         )

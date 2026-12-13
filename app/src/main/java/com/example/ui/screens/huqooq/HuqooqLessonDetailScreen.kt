@@ -140,7 +140,7 @@ fun HuqooqLessonDetailScreen(
                     modifier = Modifier.weight(1f).fillMaxWidth()
                 ) {
                 LazyColumn(
-                    contentPadding = PaddingValues(16.dp),
+                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.fillMaxSize()
                 ) {
@@ -187,7 +187,7 @@ fun HuqooqLessonDetailScreen(
                                 Text(
                                     text = AppLocalization.get("hq_open_calculator_sub", language),
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
+                                    color = Color.Black
                                 )
                             }
                             Icon(

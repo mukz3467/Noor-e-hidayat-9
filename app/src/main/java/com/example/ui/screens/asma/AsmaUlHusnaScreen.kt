@@ -93,10 +93,10 @@ fun AsmaUlHusnaScreen(
                 .background(MaterialTheme.colorScheme.background)
         ) {
             LazyColumn(
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
+                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(0.dp),
                 modifier = Modifier
-                    .widthIn(max = 680.dp)
+                    .widthIn(max = 960.dp)
                     .fillMaxSize()
                     .testTag("asma_names_list")
             ) {
@@ -324,12 +324,12 @@ private fun DailyAsmaCard(
                 Text(
                     text = AppLocalization.get("asma_daily_title", language),
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = Feature3DGoldAccent
+                    color = Color.Black
                 )
                 Text(
                     text = "${AppLocalization.get("asma_explored_label", language)}: $exploredCount / 99",
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = Color.White,
+                    color = Color.Black,
                     modifier = Modifier.testTag("asma_explored_count")
                 )
             }
@@ -337,7 +337,7 @@ private fun DailyAsmaCard(
             LinearProgressIndicator(
                 progress = { (exploredCount / 99f).coerceIn(0f, 1f) },
                 color = Feature3DGoldBorder,
-                trackColor = Color.White.copy(alpha = 0.24f),
+                trackColor = com.example.ui.theme.NoorWarmPearlElevated,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(6.dp)
@@ -358,7 +358,7 @@ private fun DailyAsmaCard(
                             fontSize = 17.sp,
                             lineHeight = 22.sp
                         ),
-                        color = Color.White
+                        color = Color.Black
                     )
                     val dailyMeaning = dailyName.localizedMeaning(language)
                     Text(
@@ -381,7 +381,7 @@ private fun DailyAsmaCard(
                                 lineHeight = 20.sp
                             )
                         },
-                        color = Color.White.copy(alpha = 0.90f),
+                        color = Color.Black,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -398,7 +398,7 @@ private fun DailyAsmaCard(
                         } else {
                             MaterialTheme.typography.labelSmall
                         },
-                        color = Feature3DGoldAccent.copy(alpha = 0.9f)
+                        color = Color.Black
                     )
                 }
                 Spacer(modifier = Modifier.width(10.dp))
@@ -409,7 +409,7 @@ private fun DailyAsmaCard(
                         fontSize = 30.sp,
                         lineHeight = 46.sp
                     ),
-                    color = Feature3DGoldAccent
+                    color = Color.Black
                 )
             }
         }
@@ -475,8 +475,7 @@ private fun AsmaBookEntryRow(
                             fontSize = 12.sp,
                             lineHeight = 14.sp
                         ),
-                        color = if (isExplored) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.onSurfaceVariant
+                        color = Color.Black
                     )
                 }
 
@@ -513,7 +512,7 @@ private fun AsmaBookEntryRow(
                                 fontFamily = FontFamily.SansSerif
                             )
                         },
-                        color = MaterialTheme.colorScheme.primary,
+                        color = Color.Black,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )

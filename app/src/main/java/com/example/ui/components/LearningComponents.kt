@@ -101,7 +101,7 @@ fun ArabicWritingPad(
                     Text(
                         text = titleText,
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary
+                        color = Color.Black
                     )
                     Text(
                         text = guidanceHint,
@@ -168,7 +168,7 @@ fun ArabicWritingPad(
                             fontSize = 120.sp,
                             fontWeight = FontWeight.Bold
                         ),
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
+                        color = Color.Black.copy(alpha = 0.14f),
                         textAlign = TextAlign.Center
                     )
 
@@ -330,7 +330,7 @@ fun QuranicWordFlashcard(
                     Text(
                         text = "${word.category} • ${word.frequencyInQuran}x",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary,
+                        color = Color.Black,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                     )
                 }
@@ -366,7 +366,7 @@ fun QuranicWordFlashcard(
                     fontWeight = FontWeight.Bold,
                     fontSize = 38.sp
                 ),
-                color = if (isFlipped) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary,
+                color = Color.Black,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -404,7 +404,7 @@ fun QuranicWordFlashcard(
                 Text(
                     text = flipPrompt,
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
             }
 
@@ -416,12 +416,12 @@ fun QuranicWordFlashcard(
                             fontFamily = QuranNaskhFontFamily,
                             fontWeight = FontWeight.SemiBold
                         ),
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                        color = Color.Black
                     )
                     Text(
                         text = word.exampleSurahRef,
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
+                        color = Color.Black
                     )
                 }
             }
@@ -470,7 +470,7 @@ fun WordByWordAyahCard(
                     Text(
                         text = ayahBadge,
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary,
+                        color = Color.Black,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                     )
                 }
@@ -498,7 +498,7 @@ fun WordByWordAyahCard(
             Text(
                 text = analysisLabel,
                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.primary
+                color = Color.Black
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -527,7 +527,7 @@ fun WordByWordAyahCard(
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 20.sp
                                 ),
-                                color = MaterialTheme.colorScheme.primary,
+                                color = Color.Black,
                                 textAlign = TextAlign.Center
                             )
                             Text(
@@ -815,7 +815,7 @@ fun InteractiveQuizCard(
                 Text(
                     text = quiz.category,
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary,
+                    color = Color.Black,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                 )
             }
@@ -830,7 +830,7 @@ fun InteractiveQuizCard(
                         fontWeight = FontWeight.Bold,
                         fontSize = 32.sp
                     ),
-                    color = MaterialTheme.colorScheme.primary,
+                    color = Color.Black,
                     textAlign = TextAlign.Center,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -889,7 +889,7 @@ fun InteractiveQuizCard(
                         Text(
                             text = "${('A' + idx)}. ",
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
+                            color = Color.Black
                         )
                         Text(
                             text = opt,
@@ -952,7 +952,7 @@ fun InteractiveQuizCard(
                         Text(
                             text = if (isUserRight) correctLabel else "$wrongPrefix${('A' + quiz.correctIndex)}",
                             fontWeight = FontWeight.Bold,
-                            color = if (isUserRight) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.error
+                            color = Color.Black
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
@@ -1000,7 +1000,7 @@ fun PrayerStepRecitationCard(
                     Text(
                         text = "$index. ${step.labelFor(language)}",
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary,
+                        color = Color.Black,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
                 }
@@ -1027,7 +1027,7 @@ fun PrayerStepRecitationCard(
                     lineHeight = 40.sp,
                     fontWeight = FontWeight.Bold
                 ),
-                color = MaterialTheme.colorScheme.primary,
+                color = Color.Black,
                 textAlign = TextAlign.Right,
                 modifier = Modifier.fillMaxWidth()
             )

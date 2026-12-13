@@ -13,6 +13,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
@@ -46,7 +47,7 @@ fun HajjDuasTab(
     }
 
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -105,7 +106,7 @@ fun HajjDuasTab(
                         Text(
                             text = dua.transliteration,
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                            color = com.example.ui.theme.NoorIslamicGreen
+                            color = Color.Black
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
@@ -149,7 +150,7 @@ fun HajjDuasTab(
                             OutlinedButton(
                                 onClick = { runCatching { uriHandler.openUri(dua.sourceUrl) } },
                                 border = androidx.compose.foundation.BorderStroke(1.dp, com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.72f)),
-                                colors = ButtonDefaults.outlinedButtonColors(contentColor = com.example.ui.theme.NoorIslamicGreen),
+                                colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.Black),
                                 modifier = Modifier
                                     .heightIn(min = 48.dp)
                                     .testTag("hajj_dua_source_${dua.id}")
@@ -268,7 +269,7 @@ fun HajjPracticalTab(
     var editingNote by remember { mutableStateOf<HajjPersonalNote?>(null) }
 
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -451,7 +452,7 @@ fun HajjPracticalTab(
                             Text(
                                 text = note.title,
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                color = MaterialTheme.colorScheme.primary,
+                                color = Color.Black,
                                 modifier = Modifier.weight(1f)
                             )
                             IconButton(
@@ -520,7 +521,7 @@ fun HajjPracticalTab(
                         Text(
                             text = url,
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.primary
+                            color = Color.Black
                         )
                     }
                     Icon(Icons.Default.OpenInNew, contentDescription = null, tint = MaterialTheme.colorScheme.primary)

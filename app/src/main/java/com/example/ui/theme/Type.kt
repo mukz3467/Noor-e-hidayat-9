@@ -142,6 +142,7 @@ fun urduTextStyle(
         base.lineHeight
     }
     return base.copy(
+        color = NoorPureBlack,
         fontFamily = NotoNastaliqUrduFontFamily,
         fontWeight = FontWeight.Bold,
         fontSize = resolvedFontSize,
@@ -180,6 +181,7 @@ fun adaptiveUrduTextStyle(
     val resolvedSize = fontSizeSp?.sp ?: base.fontSize
     val resolvedLineHeight = nonUrduLineHeightSp?.sp ?: base.lineHeight
     return base.copy(
+        color = NoorPureBlack,
         fontSize = resolvedSize,
         lineHeight = resolvedLineHeight
     )
@@ -234,6 +236,7 @@ fun buildAppTypography(
             val fs = baseFontSize * urduSizeFactor * s
             val urduBoldWeight = if (weight >= FontWeight.SemiBold) FontWeight.ExtraBold else FontWeight.Bold
             TextStyle(
+                color = NoorPureBlack,
                 fontFamily = NotoNastaliqUrduFontFamily,
                 fontWeight = urduBoldWeight,
                 fontSize = fs.sp,
@@ -246,6 +249,7 @@ fun buildAppTypography(
         } else {
             val lhMult = if (isArabicUi) 1.22f else 1.0f
             TextStyle(
+                color = NoorPureBlack,
                 fontFamily = family,
                 fontWeight = weight,
                 fontSize = (baseFontSize * s).sp,

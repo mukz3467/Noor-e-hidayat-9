@@ -154,7 +154,7 @@ fun ClickableSourceLinkCard(
                 Text(
                     text = badgeText,
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
                 Spacer(modifier = Modifier.height(2.dp))
             }
@@ -180,7 +180,7 @@ fun ClickableSourceLinkCard(
                 Text(
                     text = openLabel,
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.OpenInNew,
@@ -251,7 +251,7 @@ fun ResearchChapterSection(
                 Text(
                     text = "$headerBadge • $readMeta",
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = NoorIslamicGreen
+                    color = Color.Black
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
@@ -357,7 +357,7 @@ fun ResearchChapterSection(
                                 Text(
                                     text = showAnswerLabel,
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                                    color = NoorIslamicGreen
+                                    color = Color.Black
                                 )
                                 AnimatedVisibility(visible = revealed) {
                                     Box(modifier = Modifier.padding(top = 8.dp)) {

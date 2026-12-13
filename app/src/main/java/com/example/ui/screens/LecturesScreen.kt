@@ -446,7 +446,7 @@ fun LecturesScreen(
                 // 1. Horizontal OTT Pill Tab Bar (All | Urdu/Hindi | English | Arabic | Saved | Recent)
                 item(key = "ott_language_tabs") {
                     LazyRow(
-                        contentPadding = PaddingValues(horizontal = 16.dp),
+                        contentPadding = PaddingValues(horizontal = 6.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -613,7 +613,7 @@ fun LecturesScreen(
                                     countBadge = "${activeVideos.size} long videos"
                                 )
                                 LazyRow(
-                                    contentPadding = PaddingValues(horizontal = 16.dp),
+                                    contentPadding = PaddingValues(horizontal = 6.dp),
                                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                                 ) {
                                     items(activeVideos.take(16), key = { "rail_${it.id}" }) { video ->
@@ -707,7 +707,7 @@ fun LecturesScreen(
                             seeAllTag = "lectures_stories_see_all"
                         )
                         LazyRow(
-                            contentPadding = PaddingValues(horizontal = 16.dp),
+                            contentPadding = PaddingValues(horizontal = 6.dp),
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -750,7 +750,7 @@ fun LecturesScreen(
                             seeAllTag = "lectures_podcasts_see_all"
                         )
                         LazyRow(
-                            contentPadding = PaddingValues(horizontal = 16.dp),
+                            contentPadding = PaddingValues(horizontal = 6.dp),
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -835,7 +835,7 @@ fun LecturesScreen(
                             seeAllTag = "lectures_ulma_see_all"
                         )
                         LazyRow(
-                            contentPadding = PaddingValues(horizontal = 16.dp),
+                            contentPadding = PaddingValues(horizontal = 6.dp),
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -871,7 +871,7 @@ fun LecturesScreen(
                                 }
                             )
                             LazyRow(
-                                contentPadding = PaddingValues(horizontal = 16.dp),
+                                contentPadding = PaddingValues(horizontal = 6.dp),
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 items(storySuggestions, key = { "hist_${it.id}" }) { ch ->
@@ -905,7 +905,7 @@ fun LecturesScreen(
                                 }
                             )
                             LazyRow(
-                                contentPadding = PaddingValues(horizontal = 16.dp),
+                                contentPadding = PaddingValues(horizontal = 6.dp),
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 items(urduItems, key = { "ur_ch_${it.id}" }) { ch ->
@@ -938,7 +938,7 @@ fun LecturesScreen(
                                 }
                             )
                             LazyRow(
-                                contentPadding = PaddingValues(horizontal = 16.dp),
+                                contentPadding = PaddingValues(horizontal = 6.dp),
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 items(enItems, key = { "en_ch_${it.id}" }) { ch ->
@@ -971,7 +971,7 @@ fun LecturesScreen(
                                 }
                             )
                             LazyRow(
-                                contentPadding = PaddingValues(horizontal = 16.dp),
+                                contentPadding = PaddingValues(horizontal = 6.dp),
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 items(arItems, key = { "ar_ch_${it.id}" }) { ch ->
@@ -1002,7 +1002,7 @@ fun LecturesScreen(
                                 }
                             )
                             LazyRow(
-                                contentPadding = PaddingValues(horizontal = 16.dp),
+                                contentPadding = PaddingValues(horizontal = 6.dp),
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 items(podcastUrduProfiles.take(24), key = { "pod_ur_${it.id}" }) { prof ->
@@ -1028,7 +1028,7 @@ fun LecturesScreen(
                                 }
                             )
                             LazyRow(
-                                contentPadding = PaddingValues(horizontal = 16.dp),
+                                contentPadding = PaddingValues(horizontal = 6.dp),
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 items(podcastEnglishProfiles.take(24), key = { "pod_en_${it.id}" }) { prof ->
@@ -1054,7 +1054,7 @@ fun LecturesScreen(
                                 }
                             )
                             LazyRow(
-                                contentPadding = PaddingValues(horizontal = 16.dp),
+                                contentPadding = PaddingValues(horizontal = 6.dp),
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 items(podcastArabicProfiles.take(24), key = { "pod_ar_${it.id}" }) { prof ->

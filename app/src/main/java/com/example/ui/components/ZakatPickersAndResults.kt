@@ -20,6 +20,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -459,12 +460,12 @@ fun ZakatResultSection(
                 Text(
                     text = AppLocalization.get("zakat_res_payable", language),
                     style = MaterialTheme.typography.bodySmall,
-                    color = bannerFg.copy(alpha = 0.85f)
+                    color = Color.Black
                 )
                 Text(
                     text = ZakatCurrencyFormatter.formatAmount(result.zakatPayable, result.currencyCode),
                     style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
-                    color = bannerFg,
+                    color = Color.Black,
                     modifier = Modifier.testTag("zakat_payable_amount_text")
                 )
 
@@ -473,7 +474,7 @@ fun ZakatResultSection(
                     Text(
                         text = "${AppLocalization.get("zakat_hawl_anniversary_label", language)}: ${result.hawlEvaluation.anniversaryGregorianIso} (${result.hawlEvaluation.anniversaryHijriFormatted})",
                         style = MaterialTheme.typography.bodySmall,
-                        color = bannerFg.copy(alpha = 0.9f)
+                        color = Color.Black
                     )
                 }
             }
@@ -492,7 +493,7 @@ fun ZakatResultSection(
                 Text(
                     text = AppLocalization.get("zakat_res_title", language),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 

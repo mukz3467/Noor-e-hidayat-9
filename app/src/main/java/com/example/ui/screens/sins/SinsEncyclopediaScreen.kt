@@ -14,6 +14,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -140,7 +141,7 @@ fun SinsEncyclopediaScreen(
                             selectedTabIndex = selectedTab,
                             edgePadding = 12.dp,
                             containerColor = MaterialTheme.colorScheme.surface,
-                            contentColor = MaterialTheme.colorScheme.primary,
+                            contentColor = Color.Black,
                             modifier = Modifier.testTag("sins_tab_row")
                         ) {
                             tabs.forEachIndexed { index, label ->
@@ -220,7 +221,7 @@ private fun CategoriesOverviewTab(
     val disputedCount = remember(allSummaries) { allSummaries.count { it.classification == SinClassification.DISPUTED } }
 
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -250,12 +251,12 @@ private fun CategoriesOverviewTab(
                         )
                         Surface(
                             shape = RoundedCornerShape(10.dp),
-                            color = MaterialTheme.colorScheme.primary
+                            color = com.example.ui.theme.NoorChampagneGold
                         ) {
                             Text(
                                 text = "${allSummaries.size} ${AppLocalization.get("sins_verified_entries_label", language)}",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = MaterialTheme.colorScheme.onPrimary,
+                                color = Color.Black,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                             )
                         }
@@ -265,7 +266,7 @@ private fun CategoriesOverviewTab(
                     Text(
                         text = AppLocalization.get("sins_encyclopedia_subtitle", language),
                         style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary
+                        color = Color.Black
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
@@ -338,7 +339,7 @@ private fun CategoriesOverviewTab(
                         Text(
                             text = AppLocalization.get("sins_repentance_banner_sub", language),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f),
+                            color = Color.Black,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -359,7 +360,7 @@ private fun CategoriesOverviewTab(
                     Text(
                         text = AppLocalization.get("sins_recently_viewed", language),
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary,
+                        color = Color.Black,
                         modifier = Modifier.padding(bottom = 8.dp)
                     )
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -440,7 +441,7 @@ private fun CategoriesOverviewTab(
                         Text(
                             text = "$count",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.primary,
+                            color = Color.Black,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                         )
                     }
@@ -476,7 +477,7 @@ private fun CategoryDetailListView(
     }
 
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -498,7 +499,7 @@ private fun CategoryDetailListView(
                     Text(
                         text = "${itemsList.size} ${AppLocalization.get("sins_entries_count_suffix", language)}",
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary
+                        color = Color.Black
                     )
                 }
             }
@@ -623,7 +624,7 @@ private fun SearchAndBrowseTab(
             Text(
                 text = "${results.size} ${AppLocalization.get("sins_entries_count_suffix", language)}",
                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.primary
+                color = Color.Black
             )
         }
 
@@ -640,7 +641,7 @@ private fun SearchAndBrowseTab(
             }
         } else {
             LazyColumn(
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier
                     .fillMaxSize()
@@ -673,7 +674,7 @@ private fun SavedAndRecentTab(
     onOpenSin: (String) -> Unit
 ) {
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -683,7 +684,7 @@ private fun SavedAndRecentTab(
             Text(
                 text = AppLocalization.get("sins_bookmarks_title", language),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.primary
+                color = Color.Black
             )
         }
 
@@ -719,7 +720,7 @@ private fun SavedAndRecentTab(
             Text(
                 text = AppLocalization.get("sins_recently_viewed", language),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.primary
+                color = Color.Black
             )
         }
 

@@ -198,7 +198,7 @@ fun PrayerTimesScreen(
                 .padding(innerPadding)
                 .background(MaterialTheme.colorScheme.background)
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp)
+                .padding(horizontal = 6.dp, vertical = 10.dp)
         ) {
             val isGpsActive = AppLocationManager.isGpsEnabled(context)
             val hasPerm = AppLocationManager.hasLocationPermission(context)
@@ -236,13 +236,13 @@ fun PrayerTimesScreen(
                             Text(
                                 text = AppLocalization.get("azan_perm_notif_desc", language),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.85f)
+                                color = Color.Black
                             )
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
                             onClick = { notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) },
-                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                         ) {
                             Text(AppLocalization.get("azan_grant_perm", language), style = MaterialTheme.typography.labelSmall)
                         }
@@ -281,7 +281,7 @@ fun PrayerTimesScreen(
                             Text(
                                 text = AppLocalization.get("azan_exact_alarm_desc", language),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f)
+                                color = Color.Black
                             )
                         }
                         Spacer(modifier = Modifier.width(8.dp))
@@ -324,7 +324,7 @@ fun PrayerTimesScreen(
                             Text(
                                 text = AppLocalization.get("prayer_perm_auto_desc", language),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.85f)
+                                color = Color.Black
                             )
                         }
                         Spacer(modifier = Modifier.width(8.dp))
@@ -373,13 +373,13 @@ fun PrayerTimesScreen(
                             Text(
                                 text = AppLocalization.get("prayer_gps_off_desc", language),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.85f)
+                                color = Color.Black
                             )
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
                             onClick = { AppLocationManager.openLocationSettings(context) },
-                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                         ) {
                             Text(AppLocalization.get("prayer_turn_on", language), style = MaterialTheme.typography.labelSmall)
                         }
@@ -419,7 +419,7 @@ fun PrayerTimesScreen(
                                 Text(
                                     text = if (userLocation.isGpsFix) AppLocalization.get("prayer_gps_live", language) else AppLocalization.get("prayer_manual_preset", language),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = if (userLocation.isGpsFix) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                                    color = Color.Black
                                 )
                             }
                         }
@@ -463,7 +463,7 @@ fun PrayerTimesScreen(
                             text = "🌙 ${schedule.hijriDate}",
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
+                            color = Color.Black
                         )
                     }
                 }
@@ -497,20 +497,20 @@ fun PrayerTimesScreen(
                         text = AppLocalization.get("prayer_next_label", language),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Medium,
-                        color = Color.White.copy(alpha = 0.85f)
+                        color = Color.Black
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = "${nextPrayerInfo.prayerNameEnglish} (${nextPrayerInfo.prayerNameUrdu})",
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color.White
+                        color = Color.Black
                     )
                     Text(
                         text = nextPrayerInfo.prayerTimeFormatted,
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.SemiBold,
-                        color = Feature3DGoldAccent
+                        color = Color.Black
                     )
 
                     Spacer(modifier = Modifier.height(12.dp))
@@ -518,8 +518,8 @@ fun PrayerTimesScreen(
                     // Countdown Badge
                     Surface(
                         shape = RoundedCornerShape(14.dp),
-                        color = com.example.ui.theme.NoorMidnightBlue.copy(alpha = 0.84f),
-                        border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = 0.65f)),
+                        color = com.example.ui.theme.NoorWarmPearl.copy(alpha = 0.94f),
+                        border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = 0.85f)),
                         modifier = Modifier.padding(horizontal = 8.dp)
                     ) {
                         Row(
@@ -529,7 +529,7 @@ fun PrayerTimesScreen(
                             Icon(
                                 imageVector = Icons.Default.HourglassBottom,
                                 contentDescription = null,
-                                tint = Feature3DGoldAccent,
+                                tint = Color.Black,
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
@@ -543,7 +543,7 @@ fun PrayerTimesScreen(
                                 ),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = Color.White
+                                color = Color.Black
                             )
                         }
                     }
@@ -554,7 +554,7 @@ fun PrayerTimesScreen(
                     LinearProgressIndicator(
                         progress = { nextPrayerInfo.progressPercent },
                         color = Feature3DGoldBorder,
-                        trackColor = Color.White.copy(alpha = 0.24f),
+                        trackColor = com.example.ui.theme.NoorWarmPearlElevated,
                         modifier = Modifier
                             .fillMaxWidth(0.85f)
                             .height(6.dp)
@@ -570,7 +570,7 @@ fun PrayerTimesScreen(
                 text = AppLocalization.get("prayer_today_schedule", language),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
+                color = Color.Black
             )
             Spacer(modifier = Modifier.height(8.dp))
 
@@ -628,7 +628,7 @@ fun PrayerTimesScreen(
                                     Text(
                                         text = "${AppLocalization.get("prayer_adjusted_prefix", language)} ${if (item.adjustmentMinutes > 0) "+${item.adjustmentMinutes}" else "${item.adjustmentMinutes}"}m",
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = com.example.ui.theme.NoorChampagneGoldBright
+                                        color = Color.Black
                                     )
                                 }
                             }
@@ -639,7 +639,7 @@ fun PrayerTimesScreen(
                                 text = item.time,
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
-                                color = if (isNext) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                                color = Color.Black
                             )
 
                             if (!item.isSunrise) {
@@ -682,7 +682,7 @@ fun PrayerTimesScreen(
                         text = AppLocalization.get("prayer_calc_settings_title", language),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
+                        color = Color.Black
                     )
                     Text(
                         text = "• ${AppLocalization.get("prayer_method_label", language)} ${selectedMethod.displayName}",
@@ -788,7 +788,7 @@ fun PrayerTimesScreen(
                                     Text(
                                         text = "${city.nameEn} (${city.country})",
                                         fontWeight = if (isSel) FontWeight.Bold else FontWeight.Normal,
-                                        color = if (isSel) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                                        color = Color.Black
                                     )
                                     Text(
                                         text = "${city.nameUr} • TZ: ${city.timeZoneId}",
@@ -920,7 +920,7 @@ fun PrayerTimesScreen(
                     text = AppLocalization.get("prayer_calc_settings_title", language),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary
+                    color = Color.Black
                 )
                 Spacer(modifier = Modifier.height(14.dp))
 
@@ -1149,7 +1149,7 @@ fun PrayerTimesScreen(
                     Text(
                         text = "$selectedMonthIndex/$currentYear • ${userLocation.cityName}",
                         style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
+                        color = Color.Black,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(8.dp))

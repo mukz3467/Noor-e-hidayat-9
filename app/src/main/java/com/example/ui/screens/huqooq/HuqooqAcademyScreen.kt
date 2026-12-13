@@ -193,7 +193,7 @@ fun HuqooqAcademyScreen(
                     is HuqooqAcademyUiState.Error -> {
                         Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize().padding(24.dp)) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text(state.message, color = MaterialTheme.colorScheme.error)
+                                Text(state.message, color = Color.Black)
                                 Spacer(modifier = Modifier.height(12.dp))
                                 Button(onClick = { vm.loadContent() }) {
                                     Text(AppLocalization.get("hq_retry", language))
@@ -237,7 +237,7 @@ fun HuqooqAcademyScreen(
                         if (searchQuery.isNotBlank()) {
                             val hits = remember(searchQuery, language) { vm.search(searchQuery, language) }
                             LazyColumn(
-                                contentPadding = PaddingValues(16.dp),
+                                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
                                 verticalArrangement = Arrangement.spacedBy(10.dp),
                                 modifier = Modifier.fillMaxSize().testTag("hq_search_results")
                             ) {
@@ -266,7 +266,7 @@ fun HuqooqAcademyScreen(
                             }
                         } else {
                             LazyColumn(
-                                contentPadding = PaddingValues(16.dp),
+                                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
                                 verticalArrangement = Arrangement.spacedBy(12.dp),
                                 modifier = Modifier.fillMaxSize().testTag("hq_home_list")
                             ) {
@@ -332,18 +332,18 @@ fun HuqooqAcademyScreen(
                                 // Quick Inheritance Calculator Card
                                 item {
                                     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-                                    val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
-                                    val deepEmerald = com.example.ui.theme.NoorMidnightBlue
+                                    val goldAccent = com.example.ui.theme.NoorChampagneGold
+                                    val pearlBase = com.example.ui.theme.NoorWarmPearl
                                     val calcScrim = if (isRtl) {
-                                        listOf(deepEmerald.copy(alpha = 0.22f), deepEmerald.copy(alpha = 0.76f), deepEmerald.copy(alpha = 0.94f))
+                                        listOf(pearlBase.copy(alpha = 0.72f), pearlBase.copy(alpha = 0.88f), pearlBase.copy(alpha = 0.96f))
                                     } else {
-                                        listOf(deepEmerald.copy(alpha = 0.94f), deepEmerald.copy(alpha = 0.76f), deepEmerald.copy(alpha = 0.22f))
+                                        listOf(pearlBase.copy(alpha = 0.96f), pearlBase.copy(alpha = 0.88f), pearlBase.copy(alpha = 0.72f))
                                     }
                                     Card(
                                         onClick = { vm.openCalculator() },
                                         shape = RoundedCornerShape(16.dp),
-                                        colors = CardDefaults.cardColors(containerColor = deepEmerald),
-                                        border = BorderStroke(1.dp, goldAccent.copy(alpha = 0.55f)),
+                                        colors = CardDefaults.cardColors(containerColor = pearlBase),
+                                        border = BorderStroke(1.2.dp, goldAccent.copy(alpha = 0.80f)),
                                         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
                                         modifier = Modifier.fillMaxWidth().testTag("hq_open_calculator_btn")
                                     ) {
@@ -367,15 +367,15 @@ fun HuqooqAcademyScreen(
                                             ) {
                                                 Surface(
                                                     shape = RoundedCornerShape(12.dp),
-                                                    color = goldAccent.copy(alpha = 0.22f),
-                                                    border = BorderStroke(0.8.dp, goldAccent.copy(alpha = 0.65f)),
+                                                    color = goldAccent.copy(alpha = 0.35f),
+                                                    border = BorderStroke(0.8.dp, goldAccent),
                                                     modifier = Modifier.size(46.dp)
                                                 ) {
                                                     Box(contentAlignment = Alignment.Center) {
                                                         Icon(
                                                             imageVector = Icons.Default.Calculate,
                                                             contentDescription = AppLocalization.get("hq_open_calculator_title", language),
-                                                            tint = goldAccent
+                                                            tint = Color.Black
                                                         )
                                                     }
                                                 }
@@ -384,19 +384,19 @@ fun HuqooqAcademyScreen(
                                                     Text(
                                                         text = AppLocalization.get("hq_open_calculator_title", language),
                                                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                                        color = Color.White
+                                                        color = Color.Black
                                                     )
                                                     Spacer(modifier = Modifier.height(2.dp))
                                                     Text(
                                                         text = AppLocalization.get("hq_open_calculator_sub", language),
                                                         style = MaterialTheme.typography.bodySmall,
-                                                        color = Color.White.copy(alpha = 0.86f)
+                                                        color = Color.Black
                                                     )
                                                 }
                                                 Icon(
                                                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                                                     contentDescription = null,
-                                                    tint = goldAccent
+                                                    tint = Color.Black
                                                 )
                                             }
                                         }
@@ -407,7 +407,7 @@ fun HuqooqAcademyScreen(
                                     Text(
                                         text = AppLocalization.get("hq_departments_heading", language),
                                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                        color = MaterialTheme.colorScheme.primary,
+                                        color = Color.Black,
                                         modifier = Modifier.padding(top = 4.dp)
                                     )
                                 }
@@ -441,12 +441,12 @@ private fun HuqooqHeroCard(
     totalCount: Int,
     verifiedBooksCount: Int = 0
 ) {
-    val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
-    val deepEmerald = com.example.ui.theme.NoorMidnightBlue
+    val goldAccent = com.example.ui.theme.NoorChampagneGold
+    val pearlBase = com.example.ui.theme.NoorWarmPearl
     Card(
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = deepEmerald),
-        border = BorderStroke(1.dp, goldAccent.copy(alpha = 0.50f)),
+        colors = CardDefaults.cardColors(containerColor = pearlBase),
+        border = BorderStroke(1.2.dp, goldAccent.copy(alpha = 0.80f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -463,8 +463,8 @@ private fun HuqooqHeroCard(
                     .background(
                         Brush.verticalGradient(
                             colors = listOf(
-                                deepEmerald.copy(alpha = 0.62f),
-                                deepEmerald.copy(alpha = 0.86f)
+                                pearlBase.copy(alpha = 0.84f),
+                                pearlBase.copy(alpha = 0.94f)
                             )
                         )
                     )
@@ -480,39 +480,39 @@ private fun HuqooqHeroCard(
                 ) {
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = goldAccent.copy(alpha = 0.22f),
-                        border = BorderStroke(0.6.dp, goldAccent.copy(alpha = 0.65f))
+                        color = goldAccent,
+                        border = BorderStroke(0.6.dp, goldAccent)
                     ) {
                         Text(
                             text = AppLocalization.get("hq_offline_badge", language),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = goldAccent,
+                            color = Color.Black,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                         )
                     }
                     Text(
                         text = "$completedCount / $totalCount ${AppLocalization.get("hq_completed_lessons", language)}",
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = Color.White
+                        color = Color.Black
                     )
                 }
                 Text(
                     text = AppLocalization.get("hq_hero_subtitle", language),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = Color.White
+                    color = Color.Black
                 )
                 if (totalCount > 0) {
                     Text(
                         text = HuqooqBookStrings.libraryProgressSummary(language, verifiedBooksCount, totalCount),
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                        color = goldAccent,
+                        color = Color.Black,
                         modifier = Modifier.testTag("hq_library_books_summary")
                     )
                 }
                 LinearProgressIndicator(
                     progress = { if (totalCount == 0) 0f else completedCount.toFloat() / totalCount },
                     color = goldAccent,
-                    trackColor = Color.White.copy(alpha = 0.26f),
+                    trackColor = com.example.ui.theme.NoorWarmPearlElevated,
                     modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp))
                 )
             }
@@ -530,20 +530,20 @@ private fun HuqooqDepartmentCard(
     onClick: () -> Unit
 ) {
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
-    val deepEmerald = com.example.ui.theme.NoorMidnightBlue
+    val goldAccent = com.example.ui.theme.NoorChampagneGold
+    val pearlBase = com.example.ui.theme.NoorWarmPearl
     val deptArtRes = remember(department) { HuqooqVisualThemeResolver.forDepartment(department) }
     val scrim = if (isRtl) {
-        listOf(deepEmerald.copy(alpha = 0.18f), deepEmerald.copy(alpha = 0.72f), deepEmerald.copy(alpha = 0.92f))
+        listOf(pearlBase.copy(alpha = 0.72f), pearlBase.copy(alpha = 0.88f), pearlBase.copy(alpha = 0.96f))
     } else {
-        listOf(deepEmerald.copy(alpha = 0.92f), deepEmerald.copy(alpha = 0.72f), deepEmerald.copy(alpha = 0.18f))
+        listOf(pearlBase.copy(alpha = 0.96f), pearlBase.copy(alpha = 0.88f), pearlBase.copy(alpha = 0.72f))
     }
 
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = deepEmerald),
-        border = BorderStroke(1.dp, goldAccent.copy(alpha = 0.44f)),
+        colors = CardDefaults.cardColors(containerColor = pearlBase),
+        border = BorderStroke(1.2.dp, goldAccent.copy(alpha = 0.78f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         modifier = Modifier.fillMaxWidth().testTag("huqooq_${department.id}")
     ) {
@@ -565,15 +565,15 @@ private fun HuqooqDepartmentCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Surface(
                         shape = RoundedCornerShape(12.dp),
-                        color = goldAccent.copy(alpha = 0.20f),
-                        border = BorderStroke(0.8.dp, goldAccent.copy(alpha = 0.62f)),
+                        color = goldAccent.copy(alpha = 0.35f),
+                        border = BorderStroke(0.8.dp, goldAccent),
                         modifier = Modifier.size(46.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 imageVector = icon,
                                 contentDescription = department.title(language),
-                                tint = goldAccent,
+                                tint = Color.Black,
                                 modifier = Modifier.size(24.dp)
                             )
                         }
@@ -583,13 +583,13 @@ private fun HuqooqDepartmentCard(
                         Text(
                             text = department.title(language),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = Color.White
+                            color = Color.Black
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
                             text = department.subtitle(language),
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color.White.copy(alpha = 0.84f),
+                            color = Color.Black,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -597,7 +597,7 @@ private fun HuqooqDepartmentCard(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                         contentDescription = null,
-                        tint = goldAccent
+                        tint = Color.Black
                     )
                 }
                 Spacer(modifier = Modifier.height(10.dp))
@@ -608,13 +608,13 @@ private fun HuqooqDepartmentCard(
                     LinearProgressIndicator(
                         progress = { if (totalCount == 0) 0f else completedCount.toFloat() / totalCount },
                         color = goldAccent,
-                        trackColor = Color.White.copy(alpha = 0.22f),
+                        trackColor = com.example.ui.theme.NoorWarmPearlElevated,
                         modifier = Modifier.weight(1f).height(5.dp).clip(RoundedCornerShape(3.dp))
                     )
                     Text(
                         text = "$completedCount/$totalCount ${AppLocalization.get("hq_lessons_count", language)}",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = goldAccent
+                        color = Color.Black
                     )
                 }
             }
@@ -688,25 +688,25 @@ private fun HuqooqDepartmentScreen(
             }
 
             LazyColumn(
-                contentPadding = PaddingValues(16.dp),
+                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier.fillMaxSize().testTag("hq_department_lessons_list")
             ) {
                 if (department == HuqooqDepartment.ILM_UL_FARAID) {
                     item {
                         val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-                        val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
-                        val deepEmerald = com.example.ui.theme.NoorMidnightBlue
+                        val goldAccent = com.example.ui.theme.NoorChampagneGold
+                        val pearlBase = com.example.ui.theme.NoorWarmPearl
                         val calcScrim = if (isRtl) {
-                            listOf(deepEmerald.copy(alpha = 0.25f), deepEmerald.copy(alpha = 0.78f), deepEmerald.copy(alpha = 0.94f))
+                            listOf(pearlBase.copy(alpha = 0.72f), pearlBase.copy(alpha = 0.88f), pearlBase.copy(alpha = 0.96f))
                         } else {
-                            listOf(deepEmerald.copy(alpha = 0.94f), deepEmerald.copy(alpha = 0.78f), deepEmerald.copy(alpha = 0.25f))
+                            listOf(pearlBase.copy(alpha = 0.96f), pearlBase.copy(alpha = 0.88f), pearlBase.copy(alpha = 0.72f))
                         }
                         Card(
                             onClick = onOpenCalculator,
                             shape = RoundedCornerShape(14.dp),
-                            colors = CardDefaults.cardColors(containerColor = deepEmerald),
-                            border = BorderStroke(1.dp, goldAccent.copy(alpha = 0.55f)),
+                            colors = CardDefaults.cardColors(containerColor = pearlBase),
+                            border = BorderStroke(1.2.dp, goldAccent.copy(alpha = 0.80f)),
                             modifier = Modifier.fillMaxWidth().testTag("hq_dept_open_calculator")
                         ) {
                             Box(modifier = Modifier.fillMaxWidth()) {
@@ -730,19 +730,19 @@ private fun HuqooqDepartmentScreen(
                                     Icon(
                                         imageVector = Icons.Default.Calculate,
                                         contentDescription = AppLocalization.get("hq_open_calculator_title", language),
-                                        tint = goldAccent
+                                        tint = Color.Black
                                     )
                                     Spacer(modifier = Modifier.width(12.dp))
                                     Text(
                                         text = AppLocalization.get("hq_open_calculator_title", language),
                                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                        color = Color.White,
+                                        color = Color.Black,
                                         modifier = Modifier.weight(1f)
                                     )
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                                         contentDescription = null,
-                                        tint = goldAccent
+                                        tint = Color.Black
                                     )
                                 }
                             }
@@ -805,7 +805,7 @@ private fun HuqooqBookmarksScreen(
             }
         } else {
             LazyColumn(
-                contentPadding = PaddingValues(16.dp),
+                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier
                     .fillMaxSize()
@@ -847,29 +847,29 @@ private fun HuqooqLessonListCard(
     verifiedBookBadge: String? = null
 ) {
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
-    val deepEmerald = com.example.ui.theme.NoorMidnightBlue
+    val goldAccent = com.example.ui.theme.NoorChampagneGold
+    val pearlBase = com.example.ui.theme.NoorWarmPearl
     val scrimColors = if (isRtl) {
         listOf(
-            deepEmerald.copy(alpha = 0.08f),
-            deepEmerald.copy(alpha = 0.56f),
-            deepEmerald.copy(alpha = 0.84f)
+            pearlBase.copy(alpha = 0.72f),
+            pearlBase.copy(alpha = 0.88f),
+            pearlBase.copy(alpha = 0.96f)
         )
     } else {
         listOf(
-            deepEmerald.copy(alpha = 0.84f),
-            deepEmerald.copy(alpha = 0.56f),
-            deepEmerald.copy(alpha = 0.08f)
+            pearlBase.copy(alpha = 0.96f),
+            pearlBase.copy(alpha = 0.88f),
+            pearlBase.copy(alpha = 0.72f)
         )
     }
 
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = deepEmerald),
+        colors = CardDefaults.cardColors(containerColor = pearlBase),
         border = BorderStroke(
-            width = if (isCompleted) 1.4.dp else 1.dp,
-            color = if (isCompleted) Color(0xFF4ADE80).copy(alpha = 0.78f) else goldAccent.copy(alpha = 0.36f)
+            width = if (isCompleted) 1.5.dp else 1.2.dp,
+            color = goldAccent.copy(alpha = 0.80f)
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         modifier = Modifier
@@ -904,13 +904,13 @@ private fun HuqooqLessonListCard(
                     ) {
                         Surface(
                             shape = RoundedCornerShape(6.dp),
-                            color = goldAccent.copy(alpha = 0.22f),
-                            border = BorderStroke(0.6.dp, goldAccent.copy(alpha = 0.55f))
+                            color = goldAccent,
+                            border = BorderStroke(0.6.dp, goldAccent)
                         ) {
                             Text(
                                 text = badgeText,
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = goldAccent,
+                                color = Color.Black,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
@@ -920,7 +920,7 @@ private fun HuqooqLessonListCard(
                             Icon(
                                 imageVector = Icons.Default.CheckCircle,
                                 contentDescription = "Completed",
-                                tint = Color(0xFF4ADE80),
+                                tint = com.example.ui.theme.NoorIslamicGreen,
                                 modifier = Modifier.size(16.dp)
                             )
                         }
@@ -928,7 +928,7 @@ private fun HuqooqLessonListCard(
                             Icon(
                                 imageVector = Icons.Default.Bookmark,
                                 contentDescription = "Bookmarked",
-                                tint = goldAccent,
+                                tint = Color.Black,
                                 modifier = Modifier.size(16.dp)
                             )
                         }
@@ -937,13 +937,13 @@ private fun HuqooqLessonListCard(
                         Spacer(modifier = Modifier.height(5.dp))
                         Surface(
                             shape = RoundedCornerShape(6.dp),
-                            color = Color(0xFF4ADE80).copy(alpha = 0.20f),
-                            border = BorderStroke(0.6.dp, Color(0xFF4ADE80).copy(alpha = 0.65f))
+                            color = com.example.ui.theme.NoorWarmPearlElevated,
+                            border = BorderStroke(0.6.dp, goldAccent)
                         ) {
                             Text(
                                 text = verifiedBookBadge,
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = Color(0xFFBBF7D0),
+                                color = Color.Black,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
@@ -954,7 +954,7 @@ private fun HuqooqLessonListCard(
                     Text(
                         text = title,
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = Color.White,
+                        color = Color.Black,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -962,7 +962,7 @@ private fun HuqooqLessonListCard(
                     Text(
                         text = subtitle,
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color.White.copy(alpha = 0.84f),
+                        color = Color.Black,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -970,13 +970,13 @@ private fun HuqooqLessonListCard(
                 Spacer(modifier = Modifier.width(8.dp))
                 Surface(
                     shape = RoundedCornerShape(10.dp),
-                    color = deepEmerald.copy(alpha = 0.62f),
-                    border = BorderStroke(0.6.dp, goldAccent.copy(alpha = 0.45f))
+                    color = goldAccent.copy(alpha = 0.35f),
+                    border = BorderStroke(0.6.dp, goldAccent)
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                         contentDescription = title,
-                        tint = goldAccent,
+                        tint = Color.Black,
                         modifier = Modifier.padding(6.dp).size(18.dp)
                     )
                 }
