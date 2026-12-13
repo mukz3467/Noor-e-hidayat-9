@@ -1134,7 +1134,7 @@ private fun OttScholarProfileHeader(
                     modifier = Modifier
                         .size(62.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFF142720))
+                        .background(OttPalette.CardSurfaceElevated)
                         .border(2.dp, OttPalette.AccentGold, CircleShape)
                 ) {
                     if (!cachedThumb.isNullOrBlank()) {
@@ -1295,7 +1295,7 @@ private fun OttVerifiedPodcastVideoCard(
                     .width(124.dp)
                     .aspectRatio(16f / 10f)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF0A110D))
+                    .background(OttPalette.CanvasBg)
             ) {
                 Image(
                     painter = painterResource(id = OttPosterArt.forPodcastLanguage(video.language)),
@@ -1314,7 +1314,7 @@ private fun OttVerifiedPodcastVideoCard(
                 val dur = video.formattedDuration()
                 Surface(
                     shape = RoundedCornerShape(6.dp),
-                    color = Color(0xCC060B09),
+                    color = OttPalette.SheetBg.copy(alpha = 0.88f),
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .padding(5.dp)

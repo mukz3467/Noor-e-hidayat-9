@@ -1202,7 +1202,7 @@ private fun OttLectureGridPosterCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(16f / 10f)
-                    .background(Color(0xFF0B120E))
+                    .background(OttPalette.CanvasBg)
             ) {
                 Image(
                     painter = painterResource(id = OttPosterArt.forKey(video.channelKey)),
@@ -1223,15 +1223,15 @@ private fun OttLectureGridPosterCard(
                         .fillMaxSize()
                         .background(
                             Brush.verticalGradient(
-                                0.0f to Color(0x28000000),
-                                1.0f to Color(0xBB050807)
+                                0.0f to OttPalette.CanvasBg.copy(alpha = 0.25f),
+                                1.0f to OttPalette.ScrimDark.copy(alpha = 0.80f)
                             )
                         )
                 )
                 val dur = video.formattedDuration()
                 Surface(
                     shape = RoundedCornerShape(6.dp),
-                    color = Color(0xCC070D0A),
+                    color = OttPalette.SheetBg.copy(alpha = 0.86f),
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .padding(6.dp)
@@ -1251,13 +1251,13 @@ private fun OttLectureGridPosterCard(
                         .padding(6.dp)
                         .size(28.dp)
                         .clip(CircleShape)
-                        .background(Color(0x99060B09))
+                        .background(OttPalette.SheetBg.copy(alpha = 0.72f))
                         .clickable(onClick = onToggleFavorite)
                 ) {
                     Icon(
                         imageVector = if (isFavorite) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
                         contentDescription = "Save",
-                        tint = if (isFavorite) OttPalette.AccentGold else Color.White,
+                        tint = if (isFavorite) OttPalette.AccentGold else OttPalette.TextPrimary,
                         modifier = Modifier.size(15.dp)
                     )
                 }

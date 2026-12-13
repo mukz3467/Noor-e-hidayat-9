@@ -299,7 +299,7 @@ fun CalendarView(
                 ) {
                     Surface(
                         shape = RoundedCornerShape(12.dp),
-                        color = Color(0xFF061E16).copy(alpha = 0.75f),
+                        color = com.example.ui.theme.NoorMidnightBlue.copy(alpha = 0.82f),
                         border = BorderStroke(0.7.dp, Feature3DGoldBorder.copy(alpha = 0.55f)),
                         modifier = Modifier.padding(bottom = 8.dp)
                     ) {
@@ -643,7 +643,7 @@ fun CalendarView(
                                             Text(
                                                 text = "${cellHijri.day}",
                                                 fontSize = 9.sp,
-                                                color = Color(0xFFC88A00),
+                                                color = com.example.ui.theme.NoorChampagneGoldBright,
                                                 fontWeight = FontWeight.Bold
                                             )
                                         }
@@ -726,7 +726,8 @@ fun IslamicEventsView(language: AppLanguage) {
 
                             Surface(
                                 shape = RoundedCornerShape(6.dp),
-                                color = if (event.isMoonSightingDependent) Color(0xFFFFF3CD) else MaterialTheme.colorScheme.surfaceVariant
+                                color = if (event.isMoonSightingDependent) com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.18f) else MaterialTheme.colorScheme.surfaceVariant,
+                                border = if (event.isMoonSightingDependent) BorderStroke(0.7.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.55f)) else null
                             ) {
                                 Text(
                                     text = if (event.isMoonSightingDependent) {
@@ -745,7 +746,7 @@ fun IslamicEventsView(language: AppLanguage) {
                                         }
                                     },
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = if (event.isMoonSightingDependent) Color(0xFF856404) else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    color = if (event.isMoonSightingDependent) com.example.ui.theme.NoorChampagneGoldBright else MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                 )
                             }
@@ -858,7 +859,7 @@ fun RamadanScheduleView(
                     Text(dayLabel, modifier = Modifier.weight(0.7f), fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     Text("${day.dayOfWeek}, ${day.gregorianDateStr}", modifier = Modifier.weight(1.3f), fontSize = 12.sp)
                     Text(day.sehriTime, modifier = Modifier.weight(1.3f), fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
-                    Text(day.iftarTime, modifier = Modifier.weight(1.3f), fontWeight = FontWeight.Bold, fontSize = 12.sp, color = Color(0xFFC88A00))
+                    Text(day.iftarTime, modifier = Modifier.weight(1.3f), fontWeight = FontWeight.Bold, fontSize = 12.sp, color = com.example.ui.theme.NoorChampagneGoldBright)
                 }
             }
         }

@@ -613,7 +613,7 @@ fun DailyFeaturedDuaCard(
                 trailingContent = {
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = Color(0xFF061E16).copy(alpha = 0.80f),
+                        color = com.example.ui.theme.NoorMidnightBlue.copy(alpha = 0.84f),
                         border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.65f))
                     ) {
                         Text(
@@ -1165,12 +1165,13 @@ fun DuaDetailBottomSheet(
 
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = Color(0xFFE6A100).copy(alpha = 0.15f)
+                        color = com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.18f),
+                        border = BorderStroke(0.7.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.50f))
                     ) {
                         Text(
                             text = dua.hadithOrAyahNumber.ifBlank { dua.reference },
                             style = MaterialTheme.typography.labelSmall,
-                            color = Color(0xFFB57E00),
+                            color = com.example.ui.theme.NoorChampagneGoldBright,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
@@ -1219,7 +1220,8 @@ fun DuaDetailBottomSheet(
 
             Surface(
                 shape = RoundedCornerShape(14.dp),
-                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.2f),
+                color = com.example.ui.theme.NoorWarmPearl,
+                border = BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.72f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 val sheetArabicSize = (arabicFontSize + 2f)
@@ -1233,8 +1235,8 @@ fun DuaDetailBottomSheet(
                         textDirection = TextDirection.Rtl
                     ),
                     textAlign = TextAlign.End,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                    color = com.example.ui.theme.NoorTextOnLight,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)
                 )
             }
 
@@ -1327,21 +1329,19 @@ fun DuaDetailBottomSheet(
                 Spacer(modifier = Modifier.height(8.dp))
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = Color(0xFFE6A100).copy(alpha = 0.1f),
-                    border = CardDefaults.outlinedCardBorder().copy(
-                        brush = Brush.horizontalGradient(listOf(Color(0xFFE6A100), Color(0xFFFFA000)))
-                    ),
+                    color = com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.14f),
+                    border = BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.65f)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.Verified, contentDescription = null, tint = Color(0xFFC88A00), modifier = Modifier.size(18.dp))
+                            Icon(Icons.Default.Verified, contentDescription = null, tint = com.example.ui.theme.NoorChampagneGoldBright, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = AppLocalization.get("virtues_benefits", language),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFF8D6200)
+                                color = com.example.ui.theme.NoorChampagneGoldBright
                             )
                         }
                         Spacer(modifier = Modifier.height(4.dp))

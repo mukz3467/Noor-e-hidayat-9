@@ -5,12 +5,13 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -18,7 +19,6 @@ import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -28,8 +28,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -40,6 +42,23 @@ import com.example.data.repository.IslamicCalendarRepository
 import com.example.data.repository.PrayerCalculator
 import com.example.localization.AppLocalization
 import com.example.ui.components.MutedLoopingHeaderVideo
+import com.example.ui.components.NoorBrandHeaderBanner
+import com.example.ui.components.NoorGoldOrnamentalDivider
+import com.example.ui.components.NoorLuxuryHorizontalButtonCard
+import com.example.ui.components.NoorLuxuryPillButton
+import com.example.ui.theme.NoorChampagneGold
+import com.example.ui.theme.NoorChampagneGoldBright
+import com.example.ui.theme.NoorIslamicGreen
+import com.example.ui.theme.NoorIslamicGreenDeep
+import com.example.ui.theme.NoorMidnightBlue
+import com.example.ui.theme.NoorMidnightBlueDeep
+import com.example.ui.theme.NoorRoyalTeal
+import com.example.ui.theme.NoorRoyalTealDeep
+import com.example.ui.theme.NoorSilverGray
+import com.example.ui.theme.NoorTextOnDark
+import com.example.ui.theme.NoorTextOnLight
+import com.example.ui.theme.NoorWarmPearl
+import com.example.ui.theme.QuranNaskhFontFamily
 import java.util.Calendar
 import java.util.TimeZone
 
@@ -99,7 +118,7 @@ fun HomeScreen(
         IslamicCalendarRepository.getHijriDate(localCal, manualOffset, convention)
     }
 
-    // Exact 8 feature boxes arranged in 4 rows x 2 columns
+    // Exact 8 feature boxes arranged in 4 rows x 2 columns (sleek gold-bordered horizontal Royal Teal cards)
     val featureRows = listOf(
         // Row 1: Al-Quran | Live Makkah & Madinah
         HomeFeatureBoxItem(
@@ -163,267 +182,220 @@ fun HomeScreen(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .navigationBarsPadding()
+            .background(NoorMidnightBlue)
+            .statusBarsPadding()
             .testTag("home_screen_list"),
-        contentPadding = PaddingValues(bottom = 28.dp)
+        contentPadding = PaddingValues(top = 10.dp, bottom = 22.dp)
     ) {
-        // 1. Existing Header (Settings shortcut removed — now Box 8 in the grid)
+        // 1. Exact Reference Top Brand Header Bar (Royal Teal + Champagne Gold Border + Mosque Dome Emblem)
         item {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(240.dp)
-                    .clipToBounds()
-                    .testTag("home_header")
-            ) {
-                Image(
-                    painter = painterResource(id = R.drawable.img_kaaba_header),
-                    contentDescription = "Holy Kaaba, Makkah",
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .testTag("home_header_image")
-                )
-                MutedLoopingHeaderVideo(
-                    contentDescriptionText = "Makkah and Madinah ambient header video",
-                    posterDrawableRes = R.drawable.img_kaaba_header,
-                    videoRawResId = R.raw.harameyn_header_loop,
-                    modifier = Modifier.fillMaxSize()
-                )
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(
-                            Brush.verticalGradient(
-                                colors = listOf(
-                                    Color.Black.copy(alpha = 0.18f),
-                                    Color.Black.copy(alpha = 0.62f)
-                                )
-                            )
-                        )
-                )
-
-                val cityDisplay = remember(userLocation, language) {
-                    AppLocationManager.localizedCityDisplay(userLocation, language)
-                }
-                Column(
-                    modifier = Modifier
-                        .align(Alignment.BottomStart)
-                        .padding(20.dp)
-                ) {
-                    Text(
-                        text = AppLocalization.get("app_name", language),
-                        style = if (language == AppLanguage.URDU) {
-                            MaterialTheme.typography.headlineMedium.copy(
-                                fontWeight = FontWeight.Bold,
-                                color = Color.White
-                            )
-                        } else {
-                            MaterialTheme.typography.headlineMedium.copy(
-                                fontWeight = FontWeight.Bold,
-                                color = Color.White,
-                                fontSize = 28.sp
-                            )
-                        }
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "${hijriDate.formatted(language)} • $cityDisplay",
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = Color(0xFFFEF3C7)
-                        )
-                    )
-                }
-
-                // Sculpted 3D circular "Names of Allah" button anchored at top-right of Homepage
-                HomeAsmaCircleButton(
-                    language = language,
-                    onClick = onNavigateToAsmaUlHusna,
-                    modifier = Modifier
-                        .align(AbsoluteAlignment.TopRight)
-                        .statusBarsPadding()
-                        .padding(12.dp)
-                )
-            }
+            NoorBrandHeaderBanner(
+                language = language,
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp)
+            )
+            Spacer(modifier = Modifier.height(8.dp))
         }
 
-        // 2. Prayer Times 3D Card — unified dark-emerald & gold 3D style matching the Home grid
-        if (appSettings.showHomePrayerCard) {
-            item {
-                val goldAccent = Color(0xFFD4AF37)
-                Card(
-                    onClick = onNavigateToPrayerTimes,
-                    shape = RoundedCornerShape(18.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = Color(0xFF06231A),
-                        contentColor = Color.White
-                    ),
-                    border = BorderStroke(1.2.dp, goldAccent.copy(alpha = 0.65f)),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 14.dp)
-                        .testTag("home_prayer_card")
-                ) {
+        // 2. Framed Champagne Gold Kaaba & Madinah Video Banner (Offline Looping Video + 99 Names of Allah Medallion)
+        item {
+            Card(
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.cardColors(containerColor = NoorMidnightBlueDeep),
+                border = BorderStroke(1.4.dp, NoorChampagneGold),
+                elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp)
+                    .height(192.dp)
+                    .testTag("home_header")
+            ) {
+                Box(modifier = Modifier.fillMaxSize()) {
+                    Image(
+                        painter = painterResource(id = R.drawable.img_kaaba_header),
+                        contentDescription = "Holy Kaaba, Makkah",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .testTag("home_header_image")
+                    )
+                    MutedLoopingHeaderVideo(
+                        contentDescriptionText = "Makkah and Madinah ambient header video",
+                        posterDrawableRes = R.drawable.img_kaaba_header,
+                        videoRawResId = R.raw.harameyn_header_loop,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                    // Subtle lower edge scrim ONLY so Kaaba & Madinah stay bright and crystal clear
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(IntrinsicSize.Min)
-                            .clipToBounds()
+                            .fillMaxHeight(0.42f)
+                            .align(Alignment.BottomCenter)
+                            .background(
+                                Brush.verticalGradient(
+                                    colors = listOf(
+                                        Color.Transparent,
+                                        NoorMidnightBlue.copy(alpha = 0.78f),
+                                        NoorMidnightBlueDeep.copy(alpha = 0.92f)
+                                    )
+                                )
+                            )
+                    )
+
+                    val cityDisplay = remember(userLocation, language) {
+                        AppLocationManager.localizedCityDisplay(userLocation, language)
+                    }
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = NoorMidnightBlue.copy(alpha = 0.80f),
+                        border = BorderStroke(0.9.dp, NoorChampagneGold.copy(alpha = 0.72f)),
+                        modifier = Modifier
+                            .align(Alignment.BottomStart)
+                            .padding(10.dp)
                     ) {
-                        // Full-bleed 3D Islamic dome clock & emerald prayer mat artwork
-                        Image(
-                            painter = painterResource(id = R.drawable.img_btn_prayer_times_3d),
-                            contentDescription = AppLocalization.get("prayer_times", language),
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.matchParentSize()
+                        Text(
+                            text = "${hijriDate.formatted(language)} • $cityDisplay",
+                            style = MaterialTheme.typography.labelMedium.copy(
+                                color = NoorChampagneGoldBright,
+                                fontWeight = FontWeight.SemiBold
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                         )
+                    }
 
-                        // Layered emerald-obsidian scrim keeping text razor-sharp while showcasing the 3D clock & prayer rug
-                        Box(
-                            modifier = Modifier
-                                .matchParentSize()
-                                .background(
-                                    Brush.horizontalGradient(
-                                        0.0f to Color(0xFF031710).copy(alpha = 0.88f),
-                                        0.55f to Color(0xFF041D15).copy(alpha = 0.72f),
-                                        1.0f to Color(0xFF031710).copy(alpha = 0.42f)
-                                    )
-                                )
-                        )
-                        Box(
-                            modifier = Modifier
-                                .matchParentSize()
-                                .background(
-                                    Brush.verticalGradient(
-                                        0.0f to Color.Black.copy(alpha = 0.14f),
-                                        1.0f to Color(0xFF02110C).copy(alpha = 0.56f)
-                                    )
-                                )
-                        )
+                    // Sculpted 3D circular "Names of Allah" medallion anchored at top-right of Header
+                    HomeAsmaCircleButton(
+                        language = language,
+                        onClick = onNavigateToAsmaUlHusna,
+                        modifier = Modifier
+                            .align(AbsoluteAlignment.TopRight)
+                            .padding(10.dp)
+                    )
+                }
+            }
+        }
 
+        // 3. Prayer Times Luxury Bar — Exact Royal Teal surface + Champagne Gold border + Islamic Green icon badge
+        if (appSettings.showHomePrayerCard) {
+            item {
+                Card(
+                    onClick = onNavigateToPrayerTimes,
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = NoorRoyalTeal,
+                        contentColor = NoorTextOnDark
+                    ),
+                    border = BorderStroke(1.3.dp, NoorChampagneGold),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 10.dp)
+                        .testTag("home_prayer_card")
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(
+                                Brush.horizontalGradient(
+                                    colors = listOf(NoorRoyalTeal, NoorRoyalTealDeep, NoorMidnightBlue)
+                                )
+                            )
+                            .padding(horizontal = 14.dp, vertical = 12.dp)
+                    ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 14.dp)
+                            modifier = Modifier.weight(1f)
                         ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Box(
-                                    contentAlignment = Alignment.Center,
-                                    modifier = Modifier
-                                        .size(44.dp)
-                                        .clip(RoundedCornerShape(12.dp))
-                                        .background(Color(0xFF052218).copy(alpha = 0.76f))
-                                        .border(
-                                            width = 1.dp,
-                                            color = goldAccent.copy(alpha = 0.72f),
-                                            shape = RoundedCornerShape(12.dp)
-                                        )
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.AccessTime,
-                                        contentDescription = AppLocalization.get("prayer_times", language),
-                                        tint = Color(0xFFFDE68A),
-                                        modifier = Modifier.size(22.dp)
-                                    )
-                                }
-                                Spacer(modifier = Modifier.width(12.dp))
-                                Column {
-                                    Text(
-                                        text = "${AppLocalization.get("dhuhr", language)}: ${schedule.dhuhr}",
-                                        style = MaterialTheme.typography.titleMedium.copy(
-                                            fontWeight = FontWeight.Bold,
-                                            shadow = Shadow(
-                                                color = Color.Black.copy(alpha = 0.80f),
-                                                offset = Offset(0f, 1.5f),
-                                                blurRadius = 4f
-                                            )
-                                        ),
-                                        color = Color.White
-                                    )
-                                    Spacer(modifier = Modifier.height(2.dp))
-                                    Text(
-                                        text = "${AppLocalization.get("fajr", language)} ${schedule.fajr} • ${AppLocalization.get("asr", language)} ${schedule.asr} • ${AppLocalization.get("maghrib", language)} ${schedule.maghrib}",
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            fontWeight = FontWeight.Medium,
-                                            shadow = Shadow(
-                                                color = Color.Black.copy(alpha = 0.75f),
-                                                offset = Offset(0f, 1f),
-                                                blurRadius = 3f
-                                            )
-                                        ),
-                                        color = Color(0xFFFEF3C7)
-                                    )
-                                }
-                            }
-                            Spacer(modifier = Modifier.width(8.dp))
                             Box(
                                 contentAlignment = Alignment.Center,
                                 modifier = Modifier
-                                    .size(34.dp)
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(Color(0xFF052218).copy(alpha = 0.74f))
+                                    .size(44.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(NoorIslamicGreen)
                                     .border(
-                                        width = 0.9.dp,
-                                        color = goldAccent.copy(alpha = 0.60f),
-                                        shape = RoundedCornerShape(10.dp)
+                                        width = 1.dp,
+                                        color = NoorChampagneGold,
+                                        shape = RoundedCornerShape(12.dp)
                                     )
                             ) {
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                                    imageVector = Icons.Default.AccessTime,
                                     contentDescription = AppLocalization.get("prayer_times", language),
-                                    tint = Color(0xFFFDE68A),
-                                    modifier = Modifier.size(18.dp)
+                                    tint = NoorChampagneGold,
+                                    modifier = Modifier.size(22.dp)
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Column {
+                                Text(
+                                    text = "${AppLocalization.get("dhuhr", language)}: ${schedule.dhuhr}",
+                                    style = MaterialTheme.typography.titleMedium.copy(
+                                        fontFamily = FontFamily.Serif,
+                                        fontWeight = FontWeight.Bold
+                                    ),
+                                    color = NoorTextOnDark
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = "${AppLocalization.get("fajr", language)} ${schedule.fajr} • ${AppLocalization.get("asr", language)} ${schedule.asr} • ${AppLocalization.get("maghrib", language)} ${schedule.maghrib}",
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        fontWeight = FontWeight.Medium
+                                    ),
+                                    color = NoorSilverGray,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
                                 )
                             }
                         }
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            contentDescription = AppLocalization.get("prayer_times", language),
+                            tint = NoorChampagneGold,
+                            modifier = Modifier.size(24.dp)
+                        )
                     }
                 }
             }
         }
 
-        // Section Tagline above the 8-box grid
-        item {
-            Text(
-                text = AppLocalization.get("app_tagline", language),
-                style = MaterialTheme.typography.titleMedium.copy(
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary
-                ),
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp)
-            )
-        }
-
-        // 3. Two-Column Grid with Four Evenly Spaced Rows (8 Boxes)
+        // 4. Two-Column × Four-Row Exact Reference Horizontal Gold-Bordered Luxury Buttons (8 Boxes)
         item {
             Column(
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 6.dp)
+                    .padding(horizontal = 14.dp, vertical = 4.dp)
                     .testTag("home_feature_grid")
             ) {
                 featureRows.forEach { (leftBox, rightBox) ->
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(IntrinsicSize.Max)
                     ) {
-                        HomeGridBox(
-                            item = leftBox,
+                        NoorLuxuryHorizontalButtonCard(
+                            title = leftBox.title,
+                            icon = leftBox.icon,
+                            imageRes = leftBox.imageRes,
+                            onClick = leftBox.onClick,
+                            isHighlighted = leftBox.isPrimaryAccent,
+                            testTag = leftBox.testTag,
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxHeight()
                         )
-                        HomeGridBox(
-                            item = rightBox,
+                        NoorLuxuryHorizontalButtonCard(
+                            title = rightBox.title,
+                            icon = rightBox.icon,
+                            imageRes = rightBox.imageRes,
+                            onClick = rightBox.onClick,
+                            isHighlighted = rightBox.isPrimaryAccent,
+                            testTag = rightBox.testTag,
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxHeight()
@@ -431,108 +403,176 @@ fun HomeScreen(
                     }
                 }
             }
+        }
+
+        // 5. Signature Warm Pearl "Quran Kareem" Card (1-to-1 Reference Match: Bismillah + Gold Divider + Translation & Tafseer Pill Buttons)
+        item {
+            Spacer(modifier = Modifier.height(12.dp))
+            HomeQuranKareemReferenceCard(
+                language = language,
+                onOpenQuran = onNavigateToQuran,
+                modifier = Modifier.padding(horizontal = 14.dp)
+            )
         }
     }
 }
 
 @Composable
-private fun HomeGridBox(
-    item: HomeFeatureBoxItem,
+private fun HomeQuranKareemReferenceCard(
+    language: AppLanguage,
+    onOpenQuran: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val goldAccent = Color(0xFFD4AF37)
-    val deepEmeraldSurface = Color(0xFF06231A)
+    val headerTitle = when (language) {
+        AppLanguage.URDU -> "قرآن کریم"
+        AppLanguage.ARABIC -> "القرآن الكريم"
+        AppLanguage.HINDI -> "क़ुरआन करीम"
+        AppLanguage.ENGLISH -> "Quran Kareem"
+    }
+    val bismillahTranslation = when (language) {
+        AppLanguage.URDU -> "شروع اللہ کے نام سے جو بڑا مہربان نہایت رحم والا ہے۔"
+        AppLanguage.ARABIC -> "سورة الفاتحة — آية ١"
+        AppLanguage.HINDI -> "अल्लाह के नाम से जो अत्यन्त कृपाशील, परम दयावान है।"
+        AppLanguage.ENGLISH -> "“In the name of Allah,\nthe Most Gracious, the Most Merciful.”"
+    }
 
     Card(
-        onClick = item.onClick,
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = deepEmeraldSurface,
-            contentColor = Color.White
-        ),
-        border = BorderStroke(
-            width = if (item.isPrimaryAccent) 1.5.dp else 1.dp,
-            color = if (item.isPrimaryAccent) {
-                goldAccent.copy(alpha = 0.85f)
-            } else {
-                goldAccent.copy(alpha = 0.38f)
-            }
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = NoorRoyalTeal),
+        border = BorderStroke(1.4.dp, NoorChampagneGold),
+        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
         modifier = modifier
-            .height(136.dp)
-            .testTag(item.testTag)
+            .fillMaxWidth()
+            .testTag("home_quran_kareem_card")
     ) {
-        Box(modifier = Modifier.fillMaxSize()) {
-            // Full-bleed 3D topic artwork
-            Image(
-                painter = painterResource(id = item.imageRes),
-                contentDescription = item.title,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
-
-            // Smooth bottom emerald-obsidian gradient scrim for razor-sharp label legibility
-            Box(
+        Column(modifier = Modifier.fillMaxWidth()) {
+            // Top Royal Teal Header Bar with 3D Quran Icon + Champagne Gold Title + Chevron
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
-                    .fillMaxSize()
+                    .fillMaxWidth()
                     .background(
-                        Brush.verticalGradient(
-                            0.0f to Color.Black.copy(alpha = 0.08f),
-                            0.44f to Color(0xFF041A13).copy(alpha = 0.24f),
-                            0.74f to Color(0xFF041A13).copy(alpha = 0.80f),
-                            1.0f to Color(0xFF02110C).copy(alpha = 0.95f)
+                        Brush.horizontalGradient(
+                            colors = listOf(NoorMidnightBlue, NoorRoyalTeal, NoorMidnightBlue)
                         )
                     )
-            )
-
-            // Subtle frosted mini category emblem in top-end corner
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(8.dp)
-                    .size(28.dp)
-                    .clip(RoundedCornerShape(9.dp))
-                    .background(Color(0xFF052017).copy(alpha = 0.68f))
-                    .border(
-                        width = 0.8.dp,
-                        color = goldAccent.copy(alpha = 0.55f),
-                        shape = RoundedCornerShape(9.dp)
-                    )
+                    .clickable(onClick = onOpenQuran)
+                    .padding(horizontal = 14.dp, vertical = 11.dp)
             ) {
+                Box(
+                    modifier = Modifier
+                        .size(38.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(NoorMidnightBlueDeep)
+                        .border(1.dp, NoorChampagneGold, RoundedCornerShape(10.dp))
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.img_btn_quran_3d),
+                        contentDescription = headerTitle,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+                Text(
+                    text = headerTitle,
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        fontFamily = if (language == AppLanguage.ENGLISH) FontFamily.Serif else MaterialTheme.typography.titleMedium.fontFamily,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 18.sp
+                    ),
+                    color = NoorChampagneGold,
+                    modifier = Modifier.weight(1f)
+                )
                 Icon(
-                    imageVector = item.icon,
-                    contentDescription = null,
-                    tint = Color(0xFFFDE68A),
-                    modifier = Modifier.size(16.dp)
+                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    contentDescription = headerTitle,
+                    tint = NoorChampagneGold,
+                    modifier = Modifier.size(22.dp)
                 )
             }
 
-            // Crisp localized button title anchored at bottom
-            val isUrduTile = com.example.ui.theme.LocalAppSettings.current.language == AppLanguage.URDU ||
-                com.example.ui.theme.containsUrduScript(item.title)
-            Text(
-                text = item.title,
-                style = MaterialTheme.typography.titleSmall.copy(
-                    fontWeight = FontWeight.Bold,
-                    fontSize = if (isUrduTile) 13.sp else 14.sp,
-                    lineHeight = if (isUrduTile) 24.sp else 18.sp,
-                    shadow = Shadow(
-                        color = Color.Black.copy(alpha = 0.80f),
-                        offset = Offset(0f, 1.5f),
-                        blurRadius = 4f
-                    )
-                ),
-                color = Color.White,
-                textAlign = TextAlign.Center,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+            // Inner Warm Pearl (#E8E1D2) Reading Surface framed in Champagne Gold
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = NoorWarmPearl,
+                border = BorderStroke(1.2.dp, NoorChampagneGold),
                 modifier = Modifier
-                    .align(Alignment.BottomCenter)
                     .fillMaxWidth()
-                    .padding(horizontal = 10.dp, vertical = 10.dp)
-            )
+                    .padding(horizontal = 8.dp, vertical = 8.dp)
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 16.dp)
+                ) {
+                    Text(
+                        text = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+                        style = MaterialTheme.typography.headlineSmall.copy(
+                            fontFamily = QuranNaskhFontFamily,
+                            fontSize = 26.sp,
+                            lineHeight = 44.sp,
+                            fontWeight = FontWeight.Normal,
+                            textDirection = TextDirection.Rtl
+                        ),
+                        color = NoorTextOnLight,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
+                    NoorGoldOrnamentalDivider(
+                        modifier = Modifier.padding(vertical = 10.dp)
+                    )
+
+                    val isUrduTrans = language == AppLanguage.URDU
+                    Text(
+                        text = bismillahTranslation,
+                        style = if (isUrduTrans) {
+                            com.example.ui.theme.urduTextStyle(
+                                base = MaterialTheme.typography.bodyLarge,
+                                fontSizeSp = 15f,
+                                lineHeightMultiplier = 2.0f,
+                                forceRtl = true
+                            )
+                        } else {
+                            MaterialTheme.typography.bodyLarge.copy(
+                                fontFamily = FontFamily.Serif,
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 15.sp,
+                                lineHeight = 23.sp
+                            )
+                        },
+                        color = NoorTextOnLight,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 6.dp)
+                    )
+
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        NoorLuxuryPillButton(
+                            label = AppLocalization.get("translation_btn", language),
+                            icon = Icons.Default.Translate,
+                            onClick = onOpenQuran,
+                            testTag = "home_quran_translation_btn",
+                            modifier = Modifier.weight(1f)
+                        )
+                        NoorLuxuryPillButton(
+                            label = AppLocalization.get("tafseer_btn", language),
+                            icon = Icons.Default.AutoStories,
+                            onClick = onOpenQuran,
+                            testTag = "home_quran_tafseer_btn",
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
+            }
         }
     }
 }
@@ -543,11 +583,6 @@ private fun HomeAsmaCircleButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val goldHighlight = Color(0xFFFFF3B0)
-    val goldBright = Color(0xFFE5C158)
-    val goldMid = Color(0xFFC9972C)
-    val goldDeep = Color(0xFF6B4C0E)
-
     val countBadge = when (language) {
         AppLanguage.ARABIC -> "٩٩"
         else -> "99"
@@ -559,76 +594,76 @@ private fun HomeAsmaCircleButton(
         AppLanguage.HINDI -> "अल्लाह\nके नाम"
     }
     val labelShadow = Shadow(
-        color = Color.Black.copy(alpha = 0.88f),
+        color = NoorMidnightBlueDeep.copy(alpha = 0.92f),
         offset = Offset(0f, 1.5f),
         blurRadius = 4f
     )
     val countStyle = when (language) {
         AppLanguage.ARABIC -> MaterialTheme.typography.labelSmall.copy(
-            fontFamily = com.example.ui.theme.QuranNaskhFontFamily,
+            fontFamily = QuranNaskhFontFamily,
             fontWeight = FontWeight.Bold,
-            fontSize = 11.5.sp,
-            lineHeight = 13.sp,
+            fontSize = 11.sp,
+            lineHeight = 12.sp,
             shadow = labelShadow
         )
         else -> MaterialTheme.typography.labelSmall.copy(
-            fontFamily = androidx.compose.ui.text.font.FontFamily.SansSerif,
+            fontFamily = FontFamily.SansSerif,
             fontWeight = FontWeight.ExtraBold,
-            fontSize = 11.sp,
-            lineHeight = 12.sp,
+            fontSize = 10.5.sp,
+            lineHeight = 11.5.sp,
             shadow = labelShadow
         )
     }
     val labelStyle = when (language) {
         AppLanguage.URDU -> com.example.ui.theme.urduTextStyle(
             base = MaterialTheme.typography.labelSmall.copy(shadow = labelShadow),
-            fontSizeSp = 11.5f,
-            lineHeightMultiplier = 1.62f,
+            fontSizeSp = 10.5f,
+            lineHeightMultiplier = 1.55f,
             forceRtl = true
         )
         AppLanguage.ARABIC -> MaterialTheme.typography.labelSmall.copy(
-            fontFamily = com.example.ui.theme.QuranNaskhFontFamily,
+            fontFamily = QuranNaskhFontFamily,
             fontWeight = FontWeight.Bold,
-            fontSize = 12.sp,
-            lineHeight = 15.sp,
+            fontSize = 11.5.sp,
+            lineHeight = 14.sp,
             shadow = labelShadow
         )
         AppLanguage.HINDI -> MaterialTheme.typography.labelSmall.copy(
-            fontFamily = androidx.compose.ui.text.font.FontFamily.SansSerif,
+            fontFamily = FontFamily.SansSerif,
             fontWeight = FontWeight.Bold,
-            fontSize = 10.sp,
-            lineHeight = 12.5.sp,
+            fontSize = 9.5.sp,
+            lineHeight = 12.sp,
             shadow = labelShadow
         )
         AppLanguage.ENGLISH -> MaterialTheme.typography.labelSmall.copy(
-            fontFamily = androidx.compose.ui.text.font.FontFamily.SansSerif,
+            fontFamily = FontFamily.SansSerif,
             fontWeight = FontWeight.Bold,
-            fontSize = 10.sp,
-            lineHeight = 11.5.sp,
+            fontSize = 9.5.sp,
+            lineHeight = 11.sp,
             shadow = labelShadow
         )
     }
 
-    // Sculpted 3D metallic gold rim + depth shadow wrapping the circular 3D artwork button
+    // Sculpted 3D Champagne Gold & Islamic Green medallion anchored at top-right of Header
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
-            .size(78.dp)
+            .size(72.dp)
             .clip(CircleShape)
             .background(
                 Brush.linearGradient(
-                    colors = listOf(goldHighlight, goldBright, goldMid, goldDeep),
+                    colors = listOf(NoorChampagneGoldBright, NoorChampagneGold, NoorIslamicGreenDeep),
                     start = Offset(0f, 0f),
                     end = Offset(180f, 180f)
                 )
             )
-            .padding(2.5.dp)
+            .padding(2.dp)
     ) {
         Surface(
             onClick = onClick,
             shape = CircleShape,
-            color = Color(0xFF06231A),
-            contentColor = Color.White,
+            color = NoorIslamicGreen,
+            contentColor = NoorTextOnDark,
             shadowElevation = 10.dp,
             modifier = Modifier
                 .fillMaxSize()
@@ -639,58 +674,35 @@ private fun HomeAsmaCircleButton(
                 modifier = Modifier
                     .fillMaxSize()
                     .clip(CircleShape)
-            ) {
-                // Full-bleed 3D Islamic medallion artwork
-                Image(
-                    painter = painterResource(id = R.drawable.img_btn_asma_3d),
-                    contentDescription = buttonLabel.replace("\n", " "),
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize()
-                )
-
-                // Emerald-obsidian 3D depth scrim for sharp contrast
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(
-                            Brush.verticalGradient(
-                                0.0f to Color(0xFF041D14).copy(alpha = 0.30f),
-                                0.45f to Color(0xFF041A13).copy(alpha = 0.58f),
-                                1.0f to Color(0xFF020F0A).copy(alpha = 0.88f)
-                            )
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(NoorIslamicGreen, NoorRoyalTeal, NoorMidnightBlue)
                         )
-                )
-
-                // Top glass specular sheen for authentic 3D button curvature
+                    )
+            ) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .fillMaxHeight(0.46f)
+                        .fillMaxHeight(0.45f)
                         .align(Alignment.TopCenter)
                         .background(
                             Brush.verticalGradient(
                                 colors = listOf(
-                                    Color.White.copy(alpha = 0.28f),
-                                    Color.White.copy(alpha = 0.06f),
+                                    NoorChampagneGoldBright.copy(alpha = 0.28f),
+                                    NoorChampagneGold.copy(alpha = 0.06f),
                                     Color.Transparent
                                 )
                             )
                         )
                 )
 
-                // Inner fine bevel ring
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(1.5.dp)
                         .border(
-                            width = 0.8.dp,
-                            brush = Brush.verticalGradient(
-                                colors = listOf(
-                                    goldHighlight.copy(alpha = 0.65f),
-                                    goldMid.copy(alpha = 0.25f)
-                                )
-                            ),
+                            width = 0.9.dp,
+                            color = NoorChampagneGold.copy(alpha = 0.72f),
                             shape = CircleShape
                         )
                 )
@@ -700,12 +712,12 @@ private fun HomeAsmaCircleButton(
                     verticalArrangement = Arrangement.Center,
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(horizontal = 6.dp, vertical = 5.dp)
+                        .padding(horizontal = 5.dp, vertical = 4.dp)
                 ) {
                     Text(
                         text = countBadge,
                         style = countStyle,
-                        color = goldHighlight,
+                        color = NoorChampagneGoldBright,
                         maxLines = 1,
                         softWrap = false
                     )
@@ -713,7 +725,7 @@ private fun HomeAsmaCircleButton(
                     Text(
                         text = buttonLabel,
                         style = labelStyle,
-                        color = Color.White,
+                        color = NoorTextOnDark,
                         textAlign = TextAlign.Center,
                         maxLines = 2,
                         overflow = TextOverflow.Clip

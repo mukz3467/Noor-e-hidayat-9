@@ -42,6 +42,12 @@ import com.example.ui.components.Feature3DGoldAccent
 import com.example.ui.components.Feature3DGoldBorder
 import com.example.ui.components.Feature3DScrimCard
 import com.example.ui.theme.AppAccentPresets
+import com.example.ui.theme.NoorIslamicGreen
+import com.example.ui.theme.NoorTextOnDark
+import com.example.ui.theme.NoorTextOnLight
+import com.example.ui.theme.NoorTextSecondaryOnLight
+import com.example.ui.theme.NoorWarmPearl
+import com.example.ui.theme.NoorWarmPearlBorder
 import com.example.ui.theme.ThemeContrastUtils
 import com.example.ui.theme.resolveArabicFontFamily
 import kotlin.math.roundToInt
@@ -173,8 +179,8 @@ internal fun LanguageRegionSectionContent(
                             )
                         },
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedTextColor = Color.White,
-                            unfocusedTextColor = Color.White,
+                            focusedTextColor = NoorTextOnDark,
+                            unfocusedTextColor = NoorTextOnDark,
                             focusedContainerColor = Settings3DSurfaceTile,
                             unfocusedContainerColor = Settings3DSurfaceDeep,
                             focusedBorderColor = Feature3DGoldBorder,
@@ -241,7 +247,7 @@ internal fun AppearanceSectionContent(
                     .fillMaxWidth()
                     .minimumInteractiveComponentSize()
                     .clip(RoundedCornerShape(12.dp))
-                    .background(if (isSelected) Color(0xFF15533E) else Settings3DSurfaceTile.copy(alpha = 0.72f))
+                    .background(if (isSelected) NoorIslamicGreen else Settings3DSurfaceTile.copy(alpha = 0.72f))
                     .border(
                         width = if (isSelected) 1.4.dp else 0.8.dp,
                         color = if (isSelected) Feature3DGoldBorder else Feature3DGoldBorder.copy(alpha = 0.2f),
@@ -454,16 +460,12 @@ internal fun QuranReadingSectionContent(
     prefsRepo: UserPreferencesRepository,
     onNavigateToBookmarks: () -> Unit
 ) {
-    // Live Arabic Preview framed in 3D Quran artwork
-    Feature3DScrimCard(
-        artworkRes = R.drawable.img_btn_quran_3d,
-        contentDescription = loc(language, "Quran Script Preview", "قرآنی خط کا نمونہ", "معاينة خط القرآن", "क़ुरआन लिपि पूर्वावलोकन"),
+    // Live Arabic Preview on Warm Pearl reading surface (zero busy imagery behind Quran text)
+    Surface(
         shape = RoundedCornerShape(15.dp),
-        borderAlpha = 0.55f,
-        elevation = 3.dp,
-        scrimStartAlpha = 0.86f,
-        scrimMidAlpha = 0.78f,
-        scrimEndAlpha = 0.58f,
+        color = NoorWarmPearl,
+        border = BorderStroke(1.25.dp, Feature3DGoldBorder),
+        shadowElevation = 3.dp,
         modifier = Modifier
             .fillMaxWidth()
             .padding(bottom = 8.dp)
@@ -480,12 +482,13 @@ internal fun QuranReadingSectionContent(
                 fontSize = settings.arabicFontSize.sp,
                 lineHeight = (settings.arabicFontSize * 1.95f).sp,
                 textAlign = TextAlign.Center,
-                color = Feature3DGoldAccent,
+                color = NoorTextOnLight,
                 style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Rtl),
                 modifier = Modifier.fillMaxWidth()
             )
             if (settings.showInlineTranslation) {
                 Spacer(modifier = Modifier.height(6.dp))
+                HorizontalDivider(color = NoorWarmPearlBorder, modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp))
                 val previewTransText = when (language) {
                     AppLanguage.URDU -> "شروع اللہ کے نام سے جو بڑا مہربان نہایت رحم والا ہے"
                     AppLanguage.ARABIC -> "سورة الفاتحة — الآية ١"
@@ -507,7 +510,7 @@ internal fun QuranReadingSectionContent(
                             lineHeight = (settings.translationFontSize * 1.45f).sp
                         )
                     },
-                    color = Color.White.copy(alpha = 0.92f),
+                    color = NoorTextSecondaryOnLight,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )

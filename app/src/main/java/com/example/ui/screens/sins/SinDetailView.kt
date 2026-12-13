@@ -135,7 +135,7 @@ fun SinDetailView(
                             Icon(
                                 imageVector = if (isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
                                 contentDescription = if (isBookmarked) "Remove bookmark" else "Save bookmark",
-                                tint = if (isBookmarked) androidx.compose.ui.graphics.Color(0xFFE5C158) else androidx.compose.ui.graphics.Color.White
+                                tint = if (isBookmarked) com.example.ui.theme.NoorChampagneGoldBright else androidx.compose.ui.graphics.Color.White
                             )
                         }
                     }

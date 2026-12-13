@@ -81,43 +81,44 @@ import com.example.R
 import com.example.data.lectures.LectureLanguageGroup
 import com.example.data.podcast.PodcastLanguage
 import com.example.data.repository.LectureCategory
+import com.example.ui.theme.NoorChampagneGold
+import com.example.ui.theme.NoorChampagneGoldBright
+import com.example.ui.theme.NoorIslamicGreen
+import com.example.ui.theme.NoorMidnightBlue
+import com.example.ui.theme.NoorMidnightBlueDeep
+import com.example.ui.theme.NoorRoyalTeal
+import com.example.ui.theme.NoorSilverGray
+import com.example.ui.theme.NoorSlateBlue
+import com.example.ui.theme.NoorTextOnDark
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.absoluteValue
 
 /**
  * Shared OTT Dark Cinema Streaming Design System for Noor-e-Hidayat's
  * Islamic Lectures and Islamic Podcasts sections.
- *
- * Delivers an ARY-Plus-inspired dark streaming aesthetic with:
- * - Obsidian-emerald cinema canvas + subtle warm hero glow
- * - Top-left Keywords button (hiding keyword/topic/duration filters until tapped)
- * - Horizontal crisp white active pill tabs
- * - Centered Hero Poster HorizontalPager with peeking side cards + "Watch Now" & "+" buttons
- * - Uppercase section rails with ">" See-All chevrons
- * - Tall 3:4 cinema poster cards for Videos, Islamic Stories Series, Ulma Portraits, and Verified RSS Channels
  */
 internal object OttPalette {
-    val CanvasBg = Color(0xFF070B09)
-    val AmbientGlowTop = Color(0xFF1A2C23)
-    val AmbientWarmGlow = Color(0xFF2B2012)
-    val SheetBg = Color(0xFF0E1512)
-    val CardSurface = Color(0xFF121A16)
-    val CardSurfaceElevated = Color(0xFF18241E)
-    val CardBorder = Color(0x28FFFFFF)
-    val CardBorderAccent = Color(0x55E9C46A)
-    val PillActiveBg = Color(0xFFFFFFFF)
-    val PillActiveFg = Color(0xFF080D0B)
-    val PillInactiveBg = Color(0x18FFFFFF)
-    val PillInactiveFg = Color(0xFFD6E0DA)
-    val AccentEmerald = Color(0xFF1ED082)
-    val AccentEmeraldDark = Color(0xFF0F6B43)
-    val AccentGold = Color(0xFFE9C46A)
-    val AccentAmber = Color(0xFFF4A261)
-    val TextPrimary = Color(0xFFF7FAF8)
-    val TextSecondary = Color(0xFFAAB8B1)
-    val TextMuted = Color(0xFF7B8D84)
-    val ScrimDark = Color(0xF0050807)
-    val ScrimMid = Color(0x88070B09)
+    val CanvasBg = NoorMidnightBlue
+    val AmbientGlowTop = NoorRoyalTeal
+    val AmbientWarmGlow = NoorSlateBlue
+    val SheetBg = NoorMidnightBlueDeep
+    val CardSurface = NoorRoyalTeal
+    val CardSurfaceElevated = NoorSlateBlue
+    val CardBorder = NoorChampagneGold.copy(alpha = 0.28f)
+    val CardBorderAccent = NoorChampagneGold.copy(alpha = 0.72f)
+    val PillActiveBg = NoorIslamicGreen
+    val PillActiveFg = NoorTextOnDark
+    val PillInactiveBg = NoorSlateBlue.copy(alpha = 0.85f)
+    val PillInactiveFg = NoorSilverGray
+    val AccentEmerald = NoorChampagneGoldBright
+    val AccentEmeraldDark = NoorIslamicGreen
+    val AccentGold = NoorChampagneGold
+    val AccentAmber = NoorChampagneGoldBright
+    val TextPrimary = NoorTextOnDark
+    val TextSecondary = NoorSilverGray
+    val TextMuted = NoorSilverGray.copy(alpha = 0.72f)
+    val ScrimDark = NoorMidnightBlueDeep.copy(alpha = 0.94f)
+    val ScrimMid = NoorMidnightBlue.copy(alpha = 0.58f)
 }
 
 /**
@@ -598,10 +599,10 @@ internal fun OttHeroPosterCarousel(
                         .fillMaxSize()
                         .background(
                             Brush.verticalGradient(
-                                0.0f to Color(0x66060A08),
+                                0.0f to NoorMidnightBlue.copy(alpha = 0.42f),
                                 0.35f to Color.Transparent,
-                                0.62f to Color(0xAA060A08),
-                                1.0f to Color(0xF5050807)
+                                0.62f to NoorMidnightBlue.copy(alpha = 0.72f),
+                                1.0f to NoorMidnightBlueDeep.copy(alpha = 0.96f)
                             )
                         )
                 )
@@ -617,7 +618,7 @@ internal fun OttHeroPosterCarousel(
                 ) {
                     Surface(
                         shape = RoundedCornerShape(50),
-                        color = Color(0xB8080F0C),
+                        color = NoorMidnightBlueDeep.copy(alpha = 0.80f),
                         border = BorderStroke(0.8.dp, OttPalette.CardBorderAccent)
                     ) {
                         Row(
@@ -645,7 +646,7 @@ internal fun OttHeroPosterCarousel(
                     if (item.badgeTopRight.isNotBlank()) {
                         Surface(
                             shape = RoundedCornerShape(6.dp),
-                            color = Color(0xCC0A130F)
+                            color = NoorIslamicGreen.copy(alpha = 0.88f)
                         ) {
                             Text(
                                 text = item.badgeTopRight,
@@ -914,10 +915,10 @@ internal fun OttVideoPosterCard(
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        0.0f to Color(0x55060A08),
+                        0.0f to NoorMidnightBlue.copy(alpha = 0.36f),
                         0.40f to Color.Transparent,
-                        0.68f to Color(0xCC060A08),
-                        1.0f to Color(0xFA050807)
+                        0.68f to NoorMidnightBlue.copy(alpha = 0.82f),
+                        1.0f to NoorMidnightBlueDeep.copy(alpha = 0.98f)
                     )
                 )
         )
@@ -926,7 +927,7 @@ internal fun OttVideoPosterCard(
         if (durationBadge.isNotBlank()) {
             Surface(
                 shape = RoundedCornerShape(6.dp),
-                color = Color(0xCC080E0B),
+                color = NoorMidnightBlueDeep.copy(alpha = 0.86f),
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(8.dp)
@@ -949,7 +950,7 @@ internal fun OttVideoPosterCard(
                 .padding(6.dp)
                 .size(30.dp)
                 .clip(CircleShape)
-                .background(Color(0x99060B09))
+                .background(NoorMidnightBlueDeep.copy(alpha = 0.72f))
                 .clickable(onClick = onToggleFavorite)
         ) {
             Icon(
@@ -967,13 +968,13 @@ internal fun OttVideoPosterCard(
                 .align(Alignment.Center)
                 .size(38.dp)
                 .clip(CircleShape)
-                .background(Color(0x88060A08))
-                .border(1.dp, Color(0x66FFFFFF), CircleShape)
+                .background(NoorIslamicGreen.copy(alpha = 0.82f))
+                .border(1.dp, OttPalette.AccentGold, CircleShape)
         ) {
             Icon(
                 imageVector = Icons.Default.PlayArrow,
                 contentDescription = null,
-                tint = Color.White,
+                tint = NoorTextOnDark,
                 modifier = Modifier.size(22.dp)
             )
         }
@@ -1057,10 +1058,10 @@ internal fun OttSeriesPosterCard(
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        0.0f to Color(0x45050807),
-                        0.45f to Color(0x28050807),
-                        0.72f to Color(0xCC050807),
-                        1.0f to Color(0xFA040706)
+                        0.0f to NoorMidnightBlue.copy(alpha = 0.30f),
+                        0.45f to NoorMidnightBlue.copy(alpha = 0.20f),
+                        0.72f to NoorMidnightBlue.copy(alpha = 0.82f),
+                        1.0f to NoorMidnightBlueDeep.copy(alpha = 0.98f)
                     )
                 )
         )
@@ -1070,7 +1071,7 @@ internal fun OttSeriesPosterCard(
             com.example.ui.theme.containsUrduScript(badgeLabel)
         Surface(
             shape = RoundedCornerShape(6.dp),
-            color = if (isSelected) OttPalette.AccentGold else Color(0xBB0A1410),
+            color = if (isSelected) OttPalette.AccentGold else NoorMidnightBlueDeep.copy(alpha = 0.82f),
             modifier = Modifier
                 .align(Alignment.TopStart)
                 .padding(8.dp)
@@ -1186,10 +1187,10 @@ internal fun OttScholarPosterCard(
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        0.0f to Color(0x88060B09),
-                        0.45f to Color(0x55060B09),
-                        0.75f to Color(0xD8050907),
-                        1.0f to Color(0xFA040706)
+                        0.0f to NoorMidnightBlue.copy(alpha = 0.56f),
+                        0.45f to NoorMidnightBlue.copy(alpha = 0.36f),
+                        0.75f to NoorMidnightBlue.copy(alpha = 0.86f),
+                        1.0f to NoorMidnightBlueDeep.copy(alpha = 0.98f)
                     )
                 )
         )
@@ -1197,7 +1198,7 @@ internal fun OttScholarPosterCard(
         // Language tag top-left
         Surface(
             shape = RoundedCornerShape(6.dp),
-            color = Color(0xBB09120E),
+            color = NoorMidnightBlueDeep.copy(alpha = 0.82f),
             modifier = Modifier
                 .align(Alignment.TopStart)
                 .padding(8.dp)
@@ -1234,7 +1235,7 @@ internal fun OttScholarPosterCard(
                 .clip(CircleShape)
                 .background(
                     Brush.linearGradient(
-                        listOf(Color(0xFF142720), Color(0xFF0A1410))
+                        listOf(NoorRoyalTeal, NoorMidnightBlueDeep)
                     )
                 )
                 .border(2.dp, accent.copy(alpha = 0.85f), CircleShape)
@@ -1490,7 +1491,7 @@ internal fun OttKeywordsBottomSheet(
                                                 fontSizeSp = 10f,
                                                 urduLineHeightMultiplier = 1.9f
                                             ),
-                                            color = if (kw.isSelected) Color(0xFF284035) else OttPalette.TextSecondary,
+                                            color = if (kw.isSelected) OttPalette.AccentGold else OttPalette.TextSecondary,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis
                                         )

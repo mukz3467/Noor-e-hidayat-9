@@ -26,7 +26,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import com.example.data.model.AppLanguage
+import com.example.ui.theme.NoorChampagneGold
+import com.example.ui.theme.NoorIslamicGreen
+import com.example.ui.theme.NoorRoyalTeal
+import com.example.ui.theme.NoorSilverGray
+import com.example.ui.theme.NoorSlateBlue
+import com.example.ui.theme.NoorTextOnDark
+import com.example.ui.theme.NoorTextOnLight
+import com.example.ui.theme.NoorTextSecondaryOnLight
+import com.example.ui.theme.NoorWarmPearl
+import com.example.ui.theme.NoorWarmPearlBorder
 import com.example.ui.theme.QuranNaskhFontFamily
 import com.example.ui.theme.containsUrduScript
 import com.example.ui.theme.urduTextStyle
@@ -318,8 +330,9 @@ fun BookEditorialCallout(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
-            .background(accentColor.copy(alpha = 0.06f))
+            .clip(RoundedCornerShape(12.dp))
+            .background(NoorRoyalTeal)
+            .border(0.8.dp, NoorChampagneGold.copy(alpha = 0.35f), RoundedCornerShape(12.dp))
             .height(IntrinsicSize.Min)
     ) {
         Box(
@@ -344,7 +357,8 @@ fun BookEditorialCallout(
             BookProseBody(
                 text = body,
                 language = language,
-                textScale = textScale * 0.96f
+                textScale = textScale * 0.96f,
+                color = NoorTextOnDark
             )
         }
     }
@@ -368,17 +382,18 @@ fun BookScriptureBlock(
     val uriHandler = LocalUriHandler.current
     val validUrl = sourceUrl.trim().takeIf { it.startsWith("https://") || it.startsWith("http://") }
 
-    Column(
+    Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = NoorWarmPearl,
+        border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.72f)),
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
     ) {
-        HorizontalDivider(color = MaterialTheme.colorScheme.primary.copy(alpha = 0.25f))
         Column(
             verticalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.14f))
                 .padding(horizontal = 14.dp, vertical = 14.dp)
         ) {
             Row(
@@ -389,12 +404,13 @@ fun BookScriptureBlock(
                 Text(
                     text = referenceLabel,
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary,
+                    color = NoorIslamicGreen,
                     modifier = Modifier.weight(1f)
                 )
                 if (validUrl != null) {
                     TextButton(
                         onClick = { openSafeExternalUrl(context, uriHandler, validUrl) },
+                        colors = ButtonDefaults.textButtonColors(contentColor = NoorIslamicGreen),
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
                         modifier = Modifier.defaultMinSize(minHeight = 48.dp)
                     ) {
@@ -420,17 +436,19 @@ fun BookScriptureBlock(
                         fontSize = (22f * textScale).sp,
                         lineHeight = (38f * textScale).sp
                     ),
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = NoorTextOnLight,
                     textAlign = TextAlign.End,
                     modifier = Modifier.fillMaxWidth()
                 )
+                HorizontalDivider(color = NoorWarmPearlBorder)
             }
 
             if (translationText.isNotBlank()) {
                 BookProseBody(
                     text = translationText,
                     language = language,
-                    textScale = textScale * 0.96f
+                    textScale = textScale * 0.96f,
+                    color = NoorTextOnLight
                 )
             }
 
@@ -442,16 +460,15 @@ fun BookScriptureBlock(
                         fontSize = (13f * textScale).sp,
                         lineHeight = (20f * textScale).sp
                     ),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = NoorTextSecondaryOnLight
                 )
             }
         }
-        HorizontalDivider(color = MaterialTheme.colorScheme.primary.copy(alpha = 0.25f))
     }
 }
 
 /**
- * Clean inline Hadith quotation block — readable collection/number/grade, no raw URL text.
+ * Clean inline Hadith quotation block — Warm Pearl surface with Islamic Green accent for restful reading.
  */
 @Composable
 fun BookHadithBlock(
@@ -468,97 +485,103 @@ fun BookHadithBlock(
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
     val validUrl = sourceUrl.trim().takeIf { it.startsWith("https://") || it.startsWith("http://") }
-    val accent = MaterialTheme.colorScheme.tertiary
 
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.28f))
-            .height(IntrinsicSize.Min)
+    Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = NoorWarmPearl,
+        border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.65f)),
+        modifier = modifier.fillMaxWidth()
     ) {
-        Box(
+        Row(
             modifier = Modifier
-                .width(3.dp)
-                .fillMaxHeight()
-                .background(accent)
-        )
-        Column(
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-            modifier = Modifier
-                .weight(1f)
-                .padding(horizontal = 14.dp, vertical = 12.dp)
+                .fillMaxWidth()
+                .height(IntrinsicSize.Min)
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-                modifier = Modifier.fillMaxWidth()
+            Box(
+                modifier = Modifier
+                    .width(4.dp)
+                    .fillMaxHeight()
+                    .background(NoorIslamicGreen)
+            )
+            Column(
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 14.dp, vertical = 12.dp)
             ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = citationHeader,
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                        color = accent
-                    )
-                    if (grade.isNotBlank()) {
-                        Text(
-                            text = grade,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-                if (validUrl != null) {
-                    TextButton(
-                        onClick = { openSafeExternalUrl(context, uriHandler, validUrl) },
-                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
-                        modifier = Modifier.defaultMinSize(minHeight = 48.dp)
-                    ) {
-                        Text(
-                            text = bookOpenSourceLabel(language),
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-                            contentDescription = bookOpenSourceLabel(language),
-                            modifier = Modifier.size(14.dp)
-                        )
-                    }
-                }
-            }
-
-            if (arabicText.isNotBlank()) {
-                Text(
-                    text = arabicText,
-                    style = MaterialTheme.typography.titleMedium.copy(
-                        fontFamily = QuranNaskhFontFamily,
-                        fontSize = (19f * textScale).sp,
-                        lineHeight = (33f * textScale).sp
-                    ),
-                    color = MaterialTheme.colorScheme.onSurface,
-                    textAlign = TextAlign.End,
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
                     modifier = Modifier.fillMaxWidth()
-                )
-            }
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = citationHeader,
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                            color = NoorIslamicGreen
+                        )
+                        if (grade.isNotBlank()) {
+                            Text(
+                                text = grade,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = NoorTextSecondaryOnLight
+                            )
+                        }
+                    }
+                    if (validUrl != null) {
+                        TextButton(
+                            onClick = { openSafeExternalUrl(context, uriHandler, validUrl) },
+                            colors = ButtonDefaults.textButtonColors(contentColor = NoorIslamicGreen),
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+                            modifier = Modifier.defaultMinSize(minHeight = 48.dp)
+                        ) {
+                            Text(
+                                text = bookOpenSourceLabel(language),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                                contentDescription = bookOpenSourceLabel(language),
+                                modifier = Modifier.size(14.dp)
+                            )
+                        }
+                    }
+                }
 
-            if (bodyText.isNotBlank()) {
-                BookProseBody(
-                    text = bodyText,
-                    language = language,
-                    textScale = textScale * 0.96f
-                )
-            }
+                if (arabicText.isNotBlank()) {
+                    Text(
+                        text = arabicText,
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            fontFamily = QuranNaskhFontFamily,
+                            fontSize = (19f * textScale).sp,
+                            lineHeight = (33f * textScale).sp
+                        ),
+                        color = NoorTextOnLight,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
 
-            if (relevanceNote.isNotBlank()) {
-                Text(
-                    text = relevanceNote,
-                    style = MaterialTheme.typography.bodySmall.copy(
-                        fontSize = (13f * textScale).sp,
-                        lineHeight = (20f * textScale).sp
-                    ),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                if (bodyText.isNotBlank()) {
+                    BookProseBody(
+                        text = bodyText,
+                        language = language,
+                        textScale = textScale * 0.96f,
+                        color = NoorTextOnLight
+                    )
+                }
+
+                if (relevanceNote.isNotBlank()) {
+                    Text(
+                        text = relevanceNote,
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            fontSize = (13f * textScale).sp,
+                            lineHeight = (20f * textScale).sp
+                        ),
+                        color = NoorTextSecondaryOnLight
+                    )
+                }
             }
         }
     }
@@ -738,6 +761,8 @@ fun DigitalBookPagerBar(
             onClick = onPrevious,
             enabled = currentPage > 1,
             shape = RoundedCornerShape(10.dp),
+            border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = if (currentPage > 1) 0.65f else 0.25f)),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = NoorChampagneGold),
             modifier = Modifier
                 .defaultMinSize(minHeight = 48.dp)
                 .testTag(prevTestTag)
@@ -754,13 +779,15 @@ fun DigitalBookPagerBar(
         Text(
             text = "$currentPage / $totalPages",
             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = NoorSilverGray
         )
 
         Button(
             onClick = onNext,
             enabled = currentPage < totalPages,
             shape = RoundedCornerShape(10.dp),
+            colors = noorIslamicGreenButtonColors(),
+            border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = if (currentPage < totalPages) 0.65f else 0.25f)),
             modifier = Modifier
                 .defaultMinSize(minHeight = 48.dp)
                 .testTag(nextTestTag)

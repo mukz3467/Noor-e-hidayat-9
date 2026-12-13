@@ -66,7 +66,7 @@ fun QiblaStaticDirectionDiagram(
     val crosshairColor = Color.White.copy(alpha = 0.12f)
     val arrowPrimary = Feature3DGoldAccent
     val dialSurfaceDark = Feature3DEmeraldBase
-    val dialSurfaceInner = Color(0xFF0C3527)
+    val dialSurfaceInner = com.example.ui.theme.NoorRoyalTeal
 
     BoxWithConstraints(
         contentAlignment = Alignment.Center,

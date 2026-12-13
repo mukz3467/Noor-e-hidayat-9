@@ -27,8 +27,8 @@ import androidx.compose.ui.unit.sp
 import com.example.data.business.*
 import com.example.data.model.AppLanguage
 
-private val AcademyGold = Color(0xFFD4AF37)
-private val AcademyEmerald = Color(0xFF0A4D38)
+private val AcademyGold = com.example.ui.theme.NoorChampagneGold
+private val AcademyEmerald = com.example.ui.theme.NoorIslamicGreen
 
 /**
  * Mode selector shown inside every Business Academy detail screen when a verified 20-page book exists.

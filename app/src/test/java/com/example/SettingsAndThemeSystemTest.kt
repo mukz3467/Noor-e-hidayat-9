@@ -127,16 +127,43 @@ class SettingsAndThemeSystemTest {
         val ratio = ThemeContrastUtils.contrastRatio(safeScheme.primary, safeScheme.surface)
         assertTrue("Contrast safeguard should enforce >= 4.5f ratio, got $ratio", ratio >= 4.5f)
 
-        // Reset Theme restores Emerald & Gold + System mode + null custom accent + 1.0 text scale
+        // Reset Theme restores permanent Noor Luxury palette + Dark mode + null custom accent + 1.0 text scale
         repo.setCustomAccentHex(0xFF8B6570L)
         repo.setUiTextScale(1.3f)
-        repo.setAppearanceMode(AppearanceMode.DARK)
+        repo.setAppearanceMode(AppearanceMode.LIGHT)
         repo.resetThemeToDefault()
         val afterReset = UserPreferencesRepository(appContext).appSettings.value
         assertEquals(AppTheme.EMERALD_GOLD, afterReset.theme)
-        assertEquals(AppearanceMode.SYSTEM, afterReset.appearanceMode)
+        assertEquals(AppearanceMode.DARK, afterReset.appearanceMode)
         assertNull(afterReset.customAccentHex)
         assertEquals(1.0f, afterReset.uiTextScale, 0.001f)
+    }
+
+    @Test
+    fun permanentNoorLuxuryPalette_matchesExactHexDesignSystem() {
+        val (scheme, isDark) = resolveColorScheme(AppSettingsState(), systemDark = false)
+        assertTrue("Default permanent Noor-e-Hidayat theme must be dark luxury mode", isDark)
+        assertEquals(Color(0xFF101B35), scheme.background)
+        assertEquals(Color(0xFF123E50), scheme.surface)
+        assertEquals(Color(0xFF0F5D4E), scheme.primaryContainer)
+        assertEquals(Color(0xFFD6B66E), scheme.primary)
+        assertEquals(Color(0xFF263653), scheme.surfaceVariant)
+        assertEquals(Color(0xFFC5CCDA), scheme.onSurfaceVariant)
+        assertEquals(Color(0xFFF7F2E8), scheme.onBackground)
+        assertEquals(Color(0xFFF7F2E8), scheme.onSurface)
+        assertEquals(Color(0xFFE8E1D2), com.example.ui.theme.NoorWarmPearl)
+        assertEquals(Color(0xFF202923), com.example.ui.theme.NoorTextOnLight)
+        assertTrue(
+            "Main text on Midnight Blue must meet WCAG AA contrast",
+            ThemeContrastUtils.contrastRatio(scheme.onBackground, scheme.background) >= 7.0f
+        )
+        assertTrue(
+            "Quran text on Warm Pearl must meet WCAG AAA contrast",
+            ThemeContrastUtils.contrastRatio(
+                com.example.ui.theme.NoorTextOnLight,
+                com.example.ui.theme.NoorWarmPearl
+            ) >= 7.0f
+        )
     }
 
     @Test

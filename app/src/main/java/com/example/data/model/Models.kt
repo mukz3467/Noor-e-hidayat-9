@@ -26,15 +26,15 @@ enum class AppTheme(
 ) {
     EMERALD_GOLD(
         id = "emerald_gold",
-        titleEn = "Emerald & Gold",
-        titleUr = "زمردی و سنہری",
-        titleAr = "الزمرد والذهب",
-        titleHi = "पन्ना और स्वर्ण",
-        isDarkDefault = false,
-        swatchPrimaryHex = 0xFF064E3B,
-        swatchSecondaryHex = 0xFF0F766E,
-        swatchAccentHex = 0xFFD4AF37,
-        swatchBackgroundHex = 0xFFF8F5EA
+        titleEn = "Noor Midnight & Gold",
+        titleUr = "نور شبِ نیلگوں و سنہری",
+        titleAr = "نور الأزرق الليلي والذهب",
+        titleHi = "नूर मिडनाइट और स्वर्ण",
+        isDarkDefault = true,
+        swatchPrimaryHex = 0xFF0F5D4E,
+        swatchSecondaryHex = 0xFF123E50,
+        swatchAccentHex = 0xFFD6B66E,
+        swatchBackgroundHex = 0xFF101B35
     ),
     WARM_CREAM(
         id = "warm_cream",
@@ -244,7 +244,7 @@ data class AppSettingsState(
 
     // B. Appearance & Personalization
     val theme: AppTheme = AppTheme.EMERALD_GOLD,
-    val appearanceMode: AppearanceMode = AppearanceMode.SYSTEM,
+    val appearanceMode: AppearanceMode = AppearanceMode.DARK,
     val customAccentHex: Long? = null,
     val uiTextScale: Float = 1.0f,
     val uiFontStyle: UiFontStyleOption = UiFontStyleOption.DEFAULT,

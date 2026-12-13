@@ -26,8 +26,8 @@ import androidx.compose.ui.unit.sp
 import com.example.data.huqooq.*
 import com.example.data.model.AppLanguage
 
-private val HuqooqGold = Color(0xFFD4AF37)
-private val HuqooqEmerald = Color(0xFF0A4D38)
+private val HuqooqGold = com.example.ui.theme.NoorChampagneGold
+private val HuqooqEmerald = com.example.ui.theme.NoorIslamicGreen
 
 /**
  * Mode selector shown inside HuqooqLessonDetailScreen whenever a verified 20-page book exists.

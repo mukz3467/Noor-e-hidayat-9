@@ -2,6 +2,7 @@ package com.example
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -44,6 +45,8 @@ import com.example.data.repository.UserPreferencesRepository
 import com.example.ui.components.AppDirectionProvider
 import com.example.ui.components.FullscreenVideoController
 import com.example.ui.components.LocalFullscreenVideoController
+import com.example.ui.components.NoorBottomTab
+import com.example.ui.components.NoorLuxuryBottomNavBar
 import com.example.ui.screens.*
 import com.example.ui.screens.asma.AsmaUlHusnaScreen
 import com.example.ui.screens.hajj.HajjUmrahScreen
@@ -121,7 +124,10 @@ class MainActivity : ComponentActivity() {
         QuranTafseerRepository.init(applicationContext)
         MissedSalahRepository.init(applicationContext)
         ProphetRepository.init(applicationContext)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+        )
 
         setContent {
             val appSettings by preferencesRepo.appSettings.collectAsStateWithLifecycle()
@@ -176,6 +182,8 @@ class MainActivity : ComponentActivity() {
                                         onUnlocked = { isPinUnlocked = true }
                                     )
                                 } else {
+                                Column(modifier = Modifier.fillMaxSize()) {
+                                    Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                                 when (val screen = currentScreen) {
                             is Screen.Home -> {
                                 HomeScreen(
@@ -418,6 +426,43 @@ class MainActivity : ComponentActivity() {
                                 )
                             }
                         }
+                                    }
+
+                                    // Exact Reference 5-Tab Champagne Gold Bottom Navigation Bar
+                                    // Shown cleanly across screens (hidden during QuranReader audio bar and fullscreen video)
+                                    val showBottomNav = !fullscreenController.isFullscreen &&
+                                        currentScreen !is Screen.QuranReader
+                                    if (showBottomNav) {
+                                        val activeBottomTab = when (currentScreen) {
+                                            is Screen.Home,
+                                            is Screen.AsmaUlHusna,
+                                            is Screen.LiveStream,
+                                            is Screen.Lectures,
+                                            is Screen.Learning,
+                                            is Screen.HuqooqAcademy,
+                                            is Screen.BusinessAcademy -> NoorBottomTab.HOME
+                                            is Screen.QuranList,
+                                            is Screen.QuranReader -> NoorBottomTab.QURAN
+                                            is Screen.Duas -> NoorBottomTab.DUAS
+                                            is Screen.Settings,
+                                            is Screen.Bookmarks -> NoorBottomTab.SETTINGS
+                                            else -> NoorBottomTab.ISLAMIC
+                                        }
+                                        NoorLuxuryBottomNavBar(
+                                            activeTab = activeBottomTab,
+                                            language = language,
+                                            onSelectTab = { selectedTab ->
+                                                currentScreen = when (selectedTab) {
+                                                    NoorBottomTab.HOME -> Screen.Home
+                                                    NoorBottomTab.QURAN -> Screen.QuranList
+                                                    NoorBottomTab.ISLAMIC -> Screen.MoreHub
+                                                    NoorBottomTab.DUAS -> Screen.Duas()
+                                                    NoorBottomTab.SETTINGS -> Screen.Settings
+                                                }
+                                            }
+                                        )
+                                    }
+                                }
                                 }
                     }
 
@@ -467,6 +512,7 @@ private fun PinUnlockOverlay(
         Card(
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            border = androidx.compose.foundation.BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.45f)),
             elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
             modifier = Modifier.widthIn(max = 380.dp).fillMaxWidth()
         ) {
@@ -482,7 +528,7 @@ private fun PinUnlockOverlay(
                         AppLanguage.HINDI -> "ऐप लॉक"
                         AppLanguage.ENGLISH -> "App Lock"
                     },
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = com.example.ui.theme.NoorChampagneGold,
                     modifier = Modifier.size(44.dp)
                 )
                 Spacer(modifier = Modifier.height(12.dp))
@@ -493,7 +539,8 @@ private fun PinUnlockOverlay(
                         AppLanguage.HINDI -> "ऐप लॉक — पिन कोड दर्ज करें"
                         AppLanguage.ENGLISH -> "App Locked — Enter PIN"
                     },
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Spacer(modifier = Modifier.height(14.dp))
                 OutlinedTextField(
@@ -543,6 +590,11 @@ private fun PinUnlockOverlay(
                             pinInput = ""
                         }
                     },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = com.example.ui.theme.NoorIslamicGreen,
+                        contentColor = com.example.ui.theme.NoorTextOnDark
+                    ),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.65f)),
                     modifier = Modifier.fillMaxWidth().height(48.dp).testTag("app_pin_unlock_btn")
                 ) {
                     Text(
@@ -551,7 +603,8 @@ private fun PinUnlockOverlay(
                             AppLanguage.ARABIC -> "فتح التطبيق"
                             AppLanguage.HINDI -> "अनलॉक करें"
                             AppLanguage.ENGLISH -> "Unlock"
-                        }
+                        },
+                        fontWeight = FontWeight.Bold
                     )
                 }
             }

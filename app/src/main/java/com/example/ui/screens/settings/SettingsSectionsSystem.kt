@@ -49,6 +49,8 @@ import com.example.ui.components.Feature3DGoldAccent
 import com.example.ui.components.Feature3DGoldBorder
 import com.example.ui.components.Feature3DScrimCard
 import com.example.ui.components.Feature3DThumbnail
+import com.example.ui.theme.NoorIslamicGreen
+import com.example.ui.theme.NoorTextOnDark
 
 @Composable
 internal fun PrayerLocationSectionContent(
@@ -208,7 +210,7 @@ internal fun PrayerLocationSectionContent(
                 Text(
                     text = AppLocalization.get("prayer_times", language),
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = Color.White,
+                    color = NoorTextOnDark,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -245,7 +247,7 @@ internal fun PrayerLocationSectionContent(
                 Text(
                     text = AppLocalization.get("qibla_finder", language),
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = Color.White,
+                    color = NoorTextOnDark,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -577,7 +579,7 @@ internal fun LearningRoutineSectionContent(
                 Text(
                     text = loc(language, "Lessons", "اسباق", "الدروس", "पाठ"),
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color.White
+                    color = NoorTextOnDark
                 )
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -590,7 +592,7 @@ internal fun LearningRoutineSectionContent(
                 Text(
                     text = loc(language, "Quizzes", "امتحانات", "اختبارات", "क्विज़"),
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color.White
+                    color = NoorTextOnDark
                 )
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -603,7 +605,7 @@ internal fun LearningRoutineSectionContent(
                 Text(
                     text = loc(language, "Streak", "تسلسل", "التتابع", "स्ट्रिक"),
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color.White
+                    color = NoorTextOnDark
                 )
             }
         }
@@ -799,7 +801,7 @@ internal fun PrivacySecuritySectionContent(
                 )
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = if (granted) Color(0xFF14532D) else Color(0xFF4C1D1B),
+                    color = if (granted) NoorIslamicGreen else Color(0xFF4C1D1B),
                     border = BorderStroke(
                         width = 0.7.dp,
                         color = if (granted) Color(0xFF4ADE80).copy(alpha = 0.55f) else Settings3DDangerTint.copy(alpha = 0.55f)
@@ -955,7 +957,7 @@ internal fun AboutProvenanceSectionContent(
                 Text(
                     text = AppLocalization.get("app_name", language),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = Color.White
+                    color = NoorTextOnDark
                 )
                 Text(
                     text = "v${BuildConfig.VERSION_NAME} (Build ${BuildConfig.VERSION_CODE})",
@@ -1057,9 +1059,10 @@ internal fun AboutProvenanceSectionContent(
                 )
             },
             colors = ButtonDefaults.buttonColors(
-                containerColor = Feature3DGoldBorder,
-                contentColor = Feature3DEmeraldBase
+                containerColor = NoorIslamicGreen,
+                contentColor = NoorTextOnDark
             ),
+            border = BorderStroke(1.dp, Feature3DGoldBorder),
             shape = RoundedCornerShape(13.dp),
             modifier = Modifier.weight(1f).height(48.dp).testTag("share_diagnostics_btn")
         ) {

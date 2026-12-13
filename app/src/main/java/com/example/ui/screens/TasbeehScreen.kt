@@ -62,6 +62,17 @@ import com.example.ui.components.Feature3DGoldBorder
 import com.example.ui.components.Feature3DScrimCard
 import com.example.ui.components.Feature3DThumbnail
 import com.example.ui.components.NoorTopBar
+import com.example.ui.theme.NoorChampagneGold
+import com.example.ui.theme.NoorChampagneGoldBright
+import com.example.ui.theme.NoorIslamicGreen
+import com.example.ui.theme.NoorIslamicGreenDeep
+import com.example.ui.theme.NoorMidnightBlue
+import com.example.ui.theme.NoorMidnightBlueDeep
+import com.example.ui.theme.NoorRoyalTeal
+import com.example.ui.theme.NoorRoyalTealDeep
+import com.example.ui.theme.NoorSilverGray
+import com.example.ui.theme.NoorSlateBlue
+import com.example.ui.theme.NoorTextOnDark
 import com.example.ui.theme.QuranNaskhFontFamily
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -71,8 +82,8 @@ import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
-private val TasbeehStageDeep = Color(0xFF03140E)
-private val TasbeehGlassSurface = Color(0xCC07241A)
+private val TasbeehStageDeep = NoorMidnightBlue
+private val TasbeehGlassSurface = NoorRoyalTeal.copy(alpha = 0.90f)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -282,9 +293,9 @@ fun TasbeehScreen(
                     .background(
                         Brush.verticalGradient(
                             colors = listOf(
-                                Color(0xD903140E),
-                                Color(0xB8051E15),
-                                Color(0xEE03120D)
+                                NoorMidnightBlue.copy(alpha = 0.88f),
+                                NoorRoyalTealDeep.copy(alpha = 0.78f),
+                                NoorMidnightBlueDeep.copy(alpha = 0.94f)
                             )
                         )
                     )
@@ -490,8 +501,8 @@ fun TasbeehScreen(
                         drawCircle(
                             brush = Brush.radialGradient(
                                 colors = listOf(
-                                    Color(0x44E5C158),
-                                    Color(0x18135A40),
+                                    NoorChampagneGold.copy(alpha = 0.28f),
+                                    NoorRoyalTeal.copy(alpha = 0.20f),
                                     Color.Transparent
                                 ),
                                 center = center,
@@ -507,11 +518,11 @@ fun TasbeehScreen(
                             brush = Brush.sweepGradient(
                                 colors = listOf(
                                     Color(0xFF7B5A12),
-                                    Color(0xFFFFEEAC),
-                                    Color(0xFFCFA030),
+                                    NoorChampagneGoldBright,
+                                    NoorChampagneGold,
                                     Color(0xFF5D420C),
-                                    Color(0xFFE5C158),
-                                    Color(0xFFFFEEAC),
+                                    NoorChampagneGold,
+                                    NoorChampagneGoldBright,
                                     Color(0xFF7B5A12)
                                 ),
                                 center = center
@@ -521,10 +532,10 @@ fun TasbeehScreen(
                             style = Stroke(width = 4.dp.toPx())
                         )
 
-                        // Recessed dark-emerald bead channel
+                        // Recessed Midnight Blue bead channel
                         val beadOrbitRadius = maxRadius - 19.dp.toPx()
                         drawCircle(
-                            color = Color(0xFF041711),
+                            color = NoorMidnightBlueDeep,
                             radius = beadOrbitRadius,
                             center = center,
                             style = Stroke(width = 24.dp.toPx())
@@ -591,7 +602,7 @@ fun TasbeehScreen(
                                 Brush.radialGradient(
                                     colors = listOf(
                                         Color(0xFFFFF8D6),
-                                        Color(0xFFE5C158),
+                                        NoorChampagneGold,
                                         Color(0xFF8A6212)
                                     ),
                                     center = lightCenter,
@@ -600,9 +611,9 @@ fun TasbeehScreen(
                             } else {
                                 Brush.radialGradient(
                                     colors = listOf(
-                                        Color(0xFF34A07A),
-                                        Color(0xFF0E513B),
-                                        Color(0xFF031D15)
+                                        NoorIslamicGreen,
+                                        NoorRoyalTeal,
+                                        NoorMidnightBlueDeep
                                     ),
                                     center = lightCenter,
                                     radius = r * 1.45f
@@ -652,16 +663,16 @@ fun TasbeehScreen(
                             alpha = 0.28f,
                             modifier = Modifier.fillMaxSize()
                         )
-                        // Domed 3D emerald radial lighting
+                        // Domed 3D Royal Teal & Islamic Green radial lighting
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
                                 .background(
                                     Brush.radialGradient(
                                         colors = listOf(
-                                            Color(0xB8146348),
-                                            Color(0xD8083324),
-                                            Color(0xF5031710)
+                                            NoorIslamicGreen.copy(alpha = 0.78f),
+                                            NoorRoyalTeal.copy(alpha = 0.88f),
+                                            NoorMidnightBlueDeep.copy(alpha = 0.96f)
                                         ),
                                         center = Offset(180f, 140f),
                                         radius = 420f
@@ -735,8 +746,8 @@ fun TasbeehScreen(
                             // TAP TO COUNT 3D Gold-Rimmed Pill
                             Surface(
                                 shape = RoundedCornerShape(14.dp),
-                                color = Color(0x9906241A),
-                                border = BorderStroke(0.9.dp, Feature3DGoldBorder.copy(alpha = 0.72f))
+                                color = NoorIslamicGreen.copy(alpha = 0.88f),
+                                border = BorderStroke(0.9.dp, Feature3DGoldBorder.copy(alpha = 0.75f))
                             ) {
                                 Text(
                                     text = AppLocalization.get("tap_to_count", language),
@@ -769,7 +780,7 @@ fun TasbeehScreen(
                             .clip(CircleShape)
                             .background(
                                 Brush.verticalGradient(
-                                    colors = listOf(Color(0xFF14523C), Color(0xFF061E16))
+                                    colors = listOf(NoorIslamicGreen, NoorRoyalTealDeep)
                                 )
                             )
                             .border(1.2.dp, Feature3DGoldBorder.copy(alpha = 0.65f), CircleShape)
@@ -838,7 +849,7 @@ fun TasbeehScreen(
                             .clip(CircleShape)
                             .background(
                                 Brush.verticalGradient(
-                                    colors = listOf(Color(0xFF14523C), Color(0xFF061E16))
+                                    colors = listOf(NoorIslamicGreen, NoorRoyalTealDeep)
                                 )
                             )
                             .border(1.2.dp, Feature3DGoldBorder.copy(alpha = 0.65f), CircleShape)
@@ -923,7 +934,7 @@ fun TasbeehScreen(
                 Surface(
                     onClick = { repository.toggleKeepScreenOn() },
                     shape = RoundedCornerShape(14.dp),
-                    color = if (keepScreenOn) Color(0xCC114A35) else TasbeehGlassSurface,
+                    color = if (keepScreenOn) NoorIslamicGreen else TasbeehGlassSurface,
                     border = BorderStroke(
                         1.dp,
                         if (keepScreenOn) Feature3DGoldBorder else Feature3DGoldBorder.copy(alpha = 0.4f)
@@ -1069,9 +1080,10 @@ fun TasbeehScreen(
                             },
                             shape = RoundedCornerShape(12.dp),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = Feature3DGoldBorder,
-                                contentColor = Feature3DEmeraldBase
-                            )
+                                containerColor = NoorIslamicGreen,
+                                contentColor = NoorTextOnDark
+                            ),
+                            border = BorderStroke(1.dp, Feature3DGoldBorder)
                         ) {
                             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(4.dp))

@@ -340,8 +340,8 @@ private fun AcademyRoadmapContent(
     ) {
         item {
             val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-            val goldAccent = Color(0xFFE5C158)
-            val deepEmerald = Color(0xFF061E16)
+            val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
+            val deepEmerald = com.example.ui.theme.NoorMidnightBlue
             val dashboardScrim = if (isRtl) {
                 listOf(deepEmerald.copy(alpha = 0.42f), deepEmerald.copy(alpha = 0.80f), deepEmerald.copy(alpha = 0.94f))
             } else {
@@ -438,7 +438,8 @@ private fun AcademyRoadmapContent(
                         Surface(
                             onClick = onContinueLearning,
                             shape = RoundedCornerShape(12.dp),
-                            color = Color.White.copy(alpha = 0.94f),
+                            color = com.example.ui.theme.NoorIslamicGreen,
+                            border = BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .heightIn(min = 48.dp)
@@ -456,14 +457,14 @@ private fun AcademyRoadmapContent(
                                     Icon(
                                         imageVector = Icons.Default.PlayCircleFilled,
                                         contentDescription = null,
-                                        tint = Color(0xFF0B5D3B),
+                                        tint = com.example.ui.theme.NoorChampagneGoldBright,
                                         modifier = Modifier.size(22.dp)
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
                                         text = "$continuePrefix$continueTitle",
                                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                        color = Color(0xFF0A241A),
+                                        color = com.example.ui.theme.NoorTextOnDark,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
@@ -471,7 +472,7 @@ private fun AcademyRoadmapContent(
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                     contentDescription = null,
-                                    tint = Color(0xFF0B5D3B),
+                                    tint = com.example.ui.theme.NoorChampagneGoldBright,
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -529,8 +530,8 @@ private fun AcademyRoadmapContent(
             } else {
                 items(searchResults, key = { it.id }) { lesson ->
                     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-                    val goldAccent = Color(0xFFE5C158)
-                    val deepEmerald = Color(0xFF061E16)
+                    val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
+                    val deepEmerald = com.example.ui.theme.NoorMidnightBlue
                     val artRes = remember(lesson.id) { LearningVisualThemeResolver.forLesson(lesson) }
                     val scrim = if (isRtl) {
                         listOf(deepEmerald.copy(alpha = 0.22f), deepEmerald.copy(alpha = 0.72f), deepEmerald.copy(alpha = 0.92f))
@@ -594,8 +595,8 @@ private fun AcademyRoadmapContent(
                 val totalCount = stage.lessons.size
                 val isStageComplete = totalCount > 0 && doneCount == totalCount
                 val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-                val goldAccent = Color(0xFFE5C158)
-                val deepEmerald = Color(0xFF061E16)
+                val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
+                val deepEmerald = com.example.ui.theme.NoorMidnightBlue
                 val stageArtRes = remember(stage.stageNumber) { LearningVisualThemeResolver.forStage(stage) }
                 val scrim = if (isRtl) {
                     listOf(deepEmerald.copy(alpha = 0.18f), deepEmerald.copy(alpha = 0.72f), deepEmerald.copy(alpha = 0.92f))
@@ -761,8 +762,8 @@ private fun StageDetailContent(
     ) {
         item {
             val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-            val goldAccent = Color(0xFFE5C158)
-            val deepEmerald = Color(0xFF061E16)
+            val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
+            val deepEmerald = com.example.ui.theme.NoorMidnightBlue
             val stageArtRes = remember(stage.stageNumber) { LearningVisualThemeResolver.forStage(stage) }
             val scrim = if (isRtl) {
                 listOf(deepEmerald.copy(alpha = 0.25f), deepEmerald.copy(alpha = 0.76f), deepEmerald.copy(alpha = 0.94f))
@@ -818,8 +819,8 @@ private fun StageDetailContent(
         items(stage.lessons, key = { it.id }) { lesson ->
             val isDone = progress.completedLessonIds.contains(lesson.id)
             val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-            val goldAccent = Color(0xFFE5C158)
-            val deepEmerald = Color(0xFF061E16)
+            val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
+            val deepEmerald = com.example.ui.theme.NoorMidnightBlue
             val lessonArtRes = remember(lesson.id) { LearningVisualThemeResolver.forLesson(lesson) }
             val scrim = if (isRtl) {
                 listOf(deepEmerald.copy(alpha = 0.08f), deepEmerald.copy(alpha = 0.56f), deepEmerald.copy(alpha = 0.84f))
@@ -915,7 +916,7 @@ private fun StageDetailContent(
                                 if (lessonManifest?.isCompleteVerified == true) {
                                     Surface(
                                         shape = RoundedCornerShape(6.dp),
-                                        color = Color(0xFF0A4D38).copy(alpha = 0.88f),
+                                        color = com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.92f),
                                         border = BorderStroke(0.6.dp, goldAccent.copy(alpha = 0.78f)),
                                         modifier = Modifier.testTag("lesson_verified_book_badge_${lesson.id}")
                                     ) {

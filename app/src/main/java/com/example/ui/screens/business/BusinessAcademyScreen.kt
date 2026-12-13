@@ -620,8 +620,8 @@ private fun AcademyItemCard(
     onClick: () -> Unit
 ) {
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val goldAccent = Color(0xFFE5C158)
-    val deepEmerald = Color(0xFF061E16)
+    val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
+    val deepEmerald = com.example.ui.theme.NoorMidnightBlue
     val scrimColors = if (isRtl) {
         listOf(
             deepEmerald.copy(alpha = 0.08f),
@@ -690,7 +690,7 @@ private fun AcademyItemCard(
                         if (verifiedBookBadge != null) {
                             Surface(
                                 shape = RoundedCornerShape(6.dp),
-                                color = Color(0xFF14532D).copy(alpha = 0.88f),
+                                color = com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.92f),
                                 border = BorderStroke(0.6.dp, Color(0xFF4ADE80).copy(alpha = 0.65f))
                             ) {
                                 Text(

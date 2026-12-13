@@ -82,10 +82,16 @@ import com.example.ui.components.InAppHlsLivePlayer
 import com.example.ui.components.InAppYouTubeLivePlayer
 import com.example.ui.components.InAppYouTubePlayer
 import com.example.ui.components.NoorTopBar
+import com.example.ui.theme.NoorIslamicGreen
+import com.example.ui.theme.NoorMidnightBlue
+import com.example.ui.theme.NoorMidnightBlueDeep
+import com.example.ui.theme.NoorRoyalTeal
+import com.example.ui.theme.NoorSilverGray
+import com.example.ui.theme.NoorTextOnDark
 import com.example.ui.viewmodel.LiveStreamViewModel
 
-private val LiveDeepEmeraldBg = Color(0xFF041510)
-private val LiveGlassEmerald = Color(0xCC0A2A1F)
+private val LiveDeepEmeraldBg = NoorMidnightBlue
+private val LiveGlassEmerald = NoorRoyalTeal.copy(alpha = 0.90f)
 
 @Composable
 fun LiveStreamScreen(
@@ -139,9 +145,9 @@ fun LiveStreamScreen(
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
-                            LiveDeepEmeraldBg,
-                            Feature3DEmeraldBase,
-                            Color(0xFF03100C)
+                            NoorMidnightBlue,
+                            NoorMidnightBlue,
+                            NoorMidnightBlueDeep
                         )
                     )
                 )
@@ -371,8 +377,8 @@ fun LiveStreamScreen(
                                             onClick = { viewModel.retryAllSources() },
                                             shape = RoundedCornerShape(10.dp),
                                             colors = ButtonDefaults.outlinedButtonColors(
-                                                containerColor = Color(0x88062218),
-                                                contentColor = Feature3DGoldAccent
+                                                containerColor = NoorIslamicGreen.copy(alpha = 0.85f),
+                                                contentColor = NoorTextOnDark
                                             ),
                                             border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = 0.7f)),
                                             modifier = Modifier
@@ -419,8 +425,8 @@ fun LiveStreamScreen(
                                                 onClick = { openExternalUrl(context, HarameynLiveSources.QURAN_HAYAT_PAGE_URL) },
                                                 shape = RoundedCornerShape(10.dp),
                                                 colors = ButtonDefaults.outlinedButtonColors(
-                                                    containerColor = Color(0x88062218),
-                                                    contentColor = Color.White
+                                                    containerColor = NoorIslamicGreen.copy(alpha = 0.85f),
+                                                    contentColor = NoorTextOnDark
                                                 ),
                                                 border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = 0.6f)),
                                                 modifier = Modifier
@@ -440,8 +446,8 @@ fun LiveStreamScreen(
                                                 onClick = { openExternalUrl(context, HarameynLiveSources.HARAMAIN_VOICE_PAGE_URL) },
                                                 shape = RoundedCornerShape(10.dp),
                                                 colors = ButtonDefaults.outlinedButtonColors(
-                                                    containerColor = Color(0x88062218),
-                                                    contentColor = Color.White
+                                                    containerColor = NoorIslamicGreen.copy(alpha = 0.85f),
+                                                    contentColor = NoorTextOnDark
                                                 ),
                                                 border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = 0.6f)),
                                                 modifier = Modifier
@@ -625,15 +631,15 @@ private fun Harameyn3DChannelCard(
                         Brush.verticalGradient(
                             colors = if (selected) {
                                 listOf(
-                                    Color(0x33041912),
-                                    Color(0x7A041912),
-                                    Color(0xE6041912)
+                                    NoorMidnightBlue.copy(alpha = 0.22f),
+                                    NoorMidnightBlue.copy(alpha = 0.55f),
+                                    NoorMidnightBlueDeep.copy(alpha = 0.92f)
                                 )
                             } else {
                                 listOf(
-                                    Color(0x99041912),
-                                    Color(0xB8041912),
-                                    Color(0xEE041912)
+                                    NoorMidnightBlue.copy(alpha = 0.58f),
+                                    NoorMidnightBlue.copy(alpha = 0.72f),
+                                    NoorMidnightBlueDeep.copy(alpha = 0.94f)
                                 )
                             }
                         )

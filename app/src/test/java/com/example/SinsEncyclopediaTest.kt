@@ -2,10 +2,11 @@ package com.example
 
 import android.app.Application
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.model.AppLanguage
 import com.example.data.model.AppTheme
@@ -177,8 +178,9 @@ class SinsEncyclopediaTest {
             }
         }
 
+        composeRule.onNodeWithTag("more_hub_grid")
+            .performScrollToNode(hasTestTag("hub_item_sins_encyclopedia"))
         composeRule.onNodeWithTag("hub_item_sins_encyclopedia")
-            .performScrollTo()
             .assertIsDisplayed()
             .performClick()
 

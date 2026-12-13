@@ -24,21 +24,20 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.model.AppLanguage
+import com.example.ui.theme.NoorChampagneGold
+import com.example.ui.theme.NoorChampagneGoldBright
+import com.example.ui.theme.NoorIslamicGreen
+import com.example.ui.theme.NoorMidnightBlue
+import com.example.ui.theme.NoorMidnightBlueDeep
+import com.example.ui.theme.NoorRoyalTeal
+import com.example.ui.theme.NoorSilverGray
+import com.example.ui.theme.NoorSlateBlue
+import com.example.ui.theme.NoorTextOnDark
 import com.example.ui.theme.QuranNaskhFontFamily
 
-private val HeroEmeraldDeep = Color(0xFF051C14)
-private val HeroEmeraldMid = Color(0xFF0A2E22)
-private val HeroGoldAccent = Color(0xFFE5C158)
-private val HeroGoldBorder = Color(0xFFD4AF37)
-
 /**
- * Responsive digital-library 3D hero header used at the top of every lesson & chapter reading screen.
- *
- * - Compact screens (< 600.dp): Displays the 3D illustration bright, crisp, and unobstructed in the
- *   upper frame (no heavy scrim hiding the picture), followed immediately by a clean emerald-and-gold
- *   editorial title band below.
- * - Larger screens (>= 600.dp): Balanced side-by-side editorial layout with the unobstructed 3D
- *   illustration on one side and the title + introduction on the other.
+ * Luxury Royal Teal & Champagne Gold 3D artwork hero card used at the top of every
+ * lesson, module, and chapter reading screen.
  */
 @Composable
 fun LessonArtworkHero(
@@ -66,9 +65,12 @@ fun LessonArtworkHero(
 
         Card(
             shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(containerColor = HeroEmeraldDeep),
-            border = BorderStroke(1.dp, HeroGoldBorder.copy(alpha = 0.58f)),
-            elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = NoorRoyalTeal,
+                contentColor = NoorTextOnDark
+            ),
+            border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.55f)),
+            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
             if (isExpanded) {
@@ -76,11 +78,14 @@ fun LessonArtworkHero(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 216.dp)
+                        .padding(10.dp)
                 ) {
                     Box(
                         modifier = Modifier
                             .weight(1.12f)
-                            .height(228.dp)
+                            .height(216.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(NoorMidnightBlueDeep)
                     ) {
                         Image(
                             painter = painterResource(id = artworkRes),
@@ -94,19 +99,15 @@ fun LessonArtworkHero(
                             isUrdu = isUrdu,
                             modifier = Modifier
                                 .align(Alignment.TopStart)
-                                .padding(12.dp)
+                                .padding(10.dp)
                         )
                     }
                     Column(
                         verticalArrangement = Arrangement.Center,
                         modifier = Modifier
                             .weight(1f)
-                            .background(
-                                Brush.verticalGradient(
-                                    colors = listOf(HeroEmeraldMid, HeroEmeraldDeep)
-                                )
-                            )
-                            .padding(horizontal = 20.dp, vertical = 18.dp)
+                            .background(NoorRoyalTeal)
+                            .padding(horizontal = 18.dp, vertical = 12.dp)
                     ) {
                         HeroHeaderTextContent(
                             badgeText = null,
@@ -126,32 +127,20 @@ fun LessonArtworkHero(
                 }
             } else {
                 Column(modifier = Modifier.fillMaxWidth()) {
-                    // Upper frame: Crisp, bright, unobstructed 3D illustration
+                    // Upper 3D gallery frame: crisp, unobstructed artwork in Midnight Blue bezel
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(152.dp)
+                            .height(162.dp)
+                            .padding(start = 8.dp, end = 8.dp, top = 8.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(NoorMidnightBlueDeep)
                     ) {
                         Image(
                             painter = painterResource(id = artworkRes),
                             contentDescription = title,
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize()
-                        )
-                        // Subtle bottom seam fade (only bottom 20% so artwork stays 100% clear)
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(28.dp)
-                                .align(Alignment.BottomCenter)
-                                .background(
-                                    Brush.verticalGradient(
-                                        colors = listOf(
-                                            Color.Transparent,
-                                            HeroEmeraldMid.copy(alpha = 0.68f)
-                                        )
-                                    )
-                                )
                         )
                         HeroFloatingBadges(
                             badgeText = badgeText,
@@ -163,16 +152,12 @@ fun LessonArtworkHero(
                         )
                     }
 
-                    // Lower band: Clean editorial title + subtitle + footer strip
+                    // Lower Royal Teal editorial strip with Warm Ivory & Champagne Gold typography
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(
-                                Brush.verticalGradient(
-                                    colors = listOf(HeroEmeraldMid, HeroEmeraldDeep)
-                                )
-                            )
-                            .padding(horizontal = 14.dp, vertical = 10.dp)
+                            .background(NoorRoyalTeal)
+                            .padding(horizontal = 14.dp, vertical = 12.dp)
                     ) {
                         HeroHeaderTextContent(
                             badgeText = null,
@@ -211,8 +196,8 @@ private fun HeroFloatingBadges(
         if (!badgeText.isNullOrBlank()) {
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = HeroEmeraldDeep.copy(alpha = 0.82f),
-                border = BorderStroke(0.8.dp, HeroGoldBorder.copy(alpha = 0.82f))
+                color = NoorIslamicGreen.copy(alpha = 0.94f),
+                border = BorderStroke(0.9.dp, NoorChampagneGold.copy(alpha = 0.78f))
             ) {
                 Text(
                     text = badgeText,
@@ -220,7 +205,7 @@ private fun HeroFloatingBadges(
                         fontWeight = FontWeight.Bold,
                         letterSpacing = if (isUrdu) 0.sp else 0.35.sp
                     ),
-                    color = HeroGoldAccent,
+                    color = NoorTextOnDark,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
@@ -230,13 +215,13 @@ private fun HeroFloatingBadges(
         if (!secondaryBadgeText.isNullOrBlank()) {
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = HeroEmeraldDeep.copy(alpha = 0.72f),
-                border = BorderStroke(0.6.dp, Color.White.copy(alpha = 0.35f))
+                color = NoorSlateBlue.copy(alpha = 0.94f),
+                border = BorderStroke(0.8.dp, NoorChampagneGold.copy(alpha = 0.55f))
             ) {
                 Text(
                     text = secondaryBadgeText,
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = Color.White.copy(alpha = 0.95f),
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = NoorChampagneGoldBright,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -267,12 +252,12 @@ private fun HeroHeaderTextContent(
             text = arabicTitle,
             style = MaterialTheme.typography.titleMedium.copy(
                 fontFamily = QuranNaskhFontFamily,
-                fontWeight = FontWeight.Normal,
+                fontWeight = FontWeight.Bold,
                 fontSize = (18f * textScale).sp,
                 lineHeight = (28f * textScale).sp,
                 textDirection = TextDirection.Rtl
             ),
-            color = HeroGoldAccent,
+            color = NoorChampagneGoldBright,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )
@@ -286,7 +271,7 @@ private fun HeroHeaderTextContent(
             fontSize = (if (isUrdu) 20f else 19f * textScale).sp,
             lineHeight = (if (isUrdu) 34f else 26f * textScale).sp
         ),
-        color = Color.White,
+        color = NoorTextOnDark,
         maxLines = 3,
         overflow = TextOverflow.Ellipsis
     )
@@ -299,7 +284,7 @@ private fun HeroHeaderTextContent(
                 fontSize = (13f * textScale.coerceAtMost(1.15f)).sp,
                 lineHeight = (if (isUrdu) 24f else 19f).sp
             ),
-            color = Color.White.copy(alpha = 0.88f),
+            color = NoorSilverGray,
             maxLines = maxSubtitleLines,
             overflow = TextOverflow.Ellipsis
         )
@@ -307,9 +292,7 @@ private fun HeroHeaderTextContent(
 }
 
 /**
- * Full-screen subtle 3D visual atmosphere behind inner lesson and book reading screens.
- * Keeps the lesson's 3D illustration gently visible while scrolling through chapters
- * without reducing body text legibility.
+ * Serene Midnight Blue atmospheric reading backdrop for inner lesson and book screens.
  */
 @Composable
 fun LessonReaderBackdrop(
@@ -329,7 +312,7 @@ fun LessonReaderBackdrop(
             painter = painterResource(id = artworkRes),
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            alpha = if (isDark) 0.16f else 0.12f,
+            alpha = if (isDark) 0.12f else 0.05f,
             modifier = Modifier.fillMaxSize()
         )
         Box(
@@ -338,9 +321,9 @@ fun LessonReaderBackdrop(
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
-                            bgColor.copy(alpha = if (isDark) 0.68f else 0.72f),
-                            bgColor.copy(alpha = if (isDark) 0.82f else 0.86f),
-                            bgColor.copy(alpha = if (isDark) 0.74f else 0.78f)
+                            bgColor.copy(alpha = if (isDark) 0.78f else 0.90f),
+                            bgColor.copy(alpha = if (isDark) 0.90f else 0.95f),
+                            bgColor.copy(alpha = if (isDark) 0.86f else 0.92f)
                         )
                     )
                 )
@@ -350,7 +333,7 @@ fun LessonReaderBackdrop(
 }
 
 /**
- * Unobstructed inline 3D chapter illustration banner for inner chapters & expandable topics.
+ * Framed Royal Teal & Champagne Gold inline 3D chapter illustration banner.
  */
 @Composable
 fun LessonInlineChapterIllustration(
@@ -358,19 +341,25 @@ fun LessonInlineChapterIllustration(
     contentDescription: String,
     modifier: Modifier = Modifier,
     badgeText: String? = null,
-    height: Dp = 148.dp,
-    cornerRadius: Dp = 14.dp
+    height: Dp = 154.dp,
+    cornerRadius: Dp = 16.dp
 ) {
     Surface(
         shape = RoundedCornerShape(cornerRadius),
-        color = HeroEmeraldDeep,
-        border = BorderStroke(1.dp, HeroGoldBorder.copy(alpha = 0.52f)),
-        shadowElevation = 2.dp,
+        color = NoorRoyalTeal,
+        border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.52f)),
+        shadowElevation = 3.dp,
         modifier = modifier
             .fillMaxWidth()
             .height(height)
     ) {
-        Box(modifier = Modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(6.dp)
+                .clip(RoundedCornerShape((cornerRadius - 4.dp).coerceAtLeast(8.dp)))
+                .background(NoorMidnightBlueDeep)
+        ) {
             Image(
                 painter = painterResource(id = artworkRes),
                 contentDescription = contentDescription,
@@ -380,16 +369,16 @@ fun LessonInlineChapterIllustration(
             if (!badgeText.isNullOrBlank()) {
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = HeroEmeraldDeep.copy(alpha = 0.80f),
-                    border = BorderStroke(0.7.dp, HeroGoldBorder.copy(alpha = 0.78f)),
+                    color = NoorIslamicGreen.copy(alpha = 0.94f),
+                    border = BorderStroke(0.8.dp, NoorChampagneGold.copy(alpha = 0.75f)),
                     modifier = Modifier
                         .align(Alignment.TopStart)
-                        .padding(10.dp)
+                        .padding(8.dp)
                 ) {
                     Text(
                         text = badgeText,
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = HeroGoldAccent,
+                        color = NoorTextOnDark,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
@@ -401,7 +390,7 @@ fun LessonInlineChapterIllustration(
 }
 
 /**
- * Clean compact 3D thumbnail for lesson and topic list rows (lightweight, scannable, non-bulky).
+ * Clean framed 3D thumbnail with Royal Teal mat and Champagne Gold border for topic list rows.
  */
 @Composable
 fun LessonArtworkThumbnail(
@@ -414,8 +403,8 @@ fun LessonArtworkThumbnail(
 ) {
     Surface(
         shape = RoundedCornerShape(cornerRadius),
-        color = HeroEmeraldDeep,
-        border = BorderStroke(0.9.dp, HeroGoldBorder.copy(alpha = 0.55f)),
+        color = NoorRoyalTeal,
+        border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.58f)),
         shadowElevation = 2.dp,
         modifier = modifier.size(width = width, height = height)
     ) {
@@ -425,7 +414,8 @@ fun LessonArtworkThumbnail(
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .fillMaxSize()
-                .clip(RoundedCornerShape(cornerRadius))
+                .padding(2.dp)
+                .clip(RoundedCornerShape((cornerRadius - 2.dp).coerceAtLeast(6.dp)))
         )
     }
 }

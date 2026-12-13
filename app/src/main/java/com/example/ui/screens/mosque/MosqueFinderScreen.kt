@@ -96,11 +96,17 @@ import com.example.ui.components.Feature3DGoldAccent
 import com.example.ui.components.Feature3DGoldBorder
 import com.example.ui.components.Feature3DThumbnail
 import com.example.ui.screens.QiblaScreen
+import com.example.ui.theme.NoorIslamicGreen
+import com.example.ui.theme.NoorMidnightBlue
+import com.example.ui.theme.NoorMidnightBlueDeep
+import com.example.ui.theme.NoorRoyalTeal
+import com.example.ui.theme.NoorSlateBlue
+import com.example.ui.theme.NoorTextOnDark
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.util.Locale
 
-private val SearchDarkGlass = Color(0xEA07241A)
+private val SearchDarkGlass = NoorSlateBlue.copy(alpha = 0.94f)
 
 /**
  * Mosque & Qibla Finder screen.
@@ -463,9 +469,9 @@ private fun MosqueHeaderWithSearchBar(
                     .background(
                         Brush.verticalGradient(
                             colors = listOf(
-                                Color(0xE8041711),
-                                Color(0xDC062118),
-                                Color(0xF2041510)
+                                NoorMidnightBlue.copy(alpha = 0.92f),
+                                NoorRoyalTeal.copy(alpha = 0.86f),
+                                NoorMidnightBlueDeep.copy(alpha = 0.96f)
                             )
                         )
                     )
@@ -563,10 +569,10 @@ private fun MosqueHeaderWithSearchBar(
                     }
                 }
 
-                // Row 2: Emerald & Gold 2-Tab Switcher (Mosque Finder | Qibla Finder)
+                // Row 2: Midnight Blue & Champagne Gold 2-Tab Switcher (Mosque Finder | Qibla Finder)
                 Surface(
                     shape = RoundedCornerShape(22.dp),
-                    color = Color(0xB803150F),
+                    color = NoorMidnightBlueDeep.copy(alpha = 0.86f),
                     border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = 0.65f)),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -791,7 +797,7 @@ private fun QuickMapActionChip(
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(18.dp),
-        color = if (highlighted) Feature3DGoldBorder else Color(0xCC0A2E21),
+        color = if (highlighted) Feature3DGoldBorder else NoorRoyalTeal.copy(alpha = 0.92f),
         border = BorderStroke(
             width = 1.dp,
             color = if (highlighted) Feature3DGoldAccent else Feature3DGoldBorder.copy(alpha = 0.45f)

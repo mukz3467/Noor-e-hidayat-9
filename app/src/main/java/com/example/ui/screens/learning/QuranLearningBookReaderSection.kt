@@ -30,8 +30,8 @@ import com.example.data.learning.*
 import com.example.data.model.AppLanguage
 import com.example.ui.theme.QuranNaskhFontFamily
 
-private val AcademyGold = Color(0xFFD4AF37)
-private val AcademyEmerald = Color(0xFF0A4D38)
+private val AcademyGold = com.example.ui.theme.NoorChampagneGold
+private val AcademyEmerald = com.example.ui.theme.NoorIslamicGreen
 
 /**
  * Honest completion status card displayed on the Academy Roadmap hub showing how many of the

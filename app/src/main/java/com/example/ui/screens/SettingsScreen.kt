@@ -47,6 +47,10 @@ import com.example.ui.components.Feature3DThumbnail
 import com.example.ui.components.NoorTopBar
 import com.example.ui.screens.settings.*
 import com.example.ui.theme.LocalAppSettings
+import com.example.ui.theme.NoorIslamicGreen
+import com.example.ui.theme.NoorMidnightBlue
+import com.example.ui.theme.NoorMidnightBlueDeep
+import com.example.ui.theme.NoorTextOnDark
 
 private data class SettingsSectionMeta(
     val id: String,
@@ -218,9 +222,9 @@ fun SettingsScreen(
                 .background(
                     Brush.verticalGradient(
                         listOf(
-                            Settings3DSurfaceDeep,
-                            Feature3DEmeraldBase,
-                            Color(0xFF03100B)
+                            NoorMidnightBlue,
+                            NoorMidnightBlue,
+                            NoorMidnightBlueDeep
                         )
                     )
                 )
@@ -266,7 +270,7 @@ fun SettingsScreen(
                             Text(
                                 text = AppLocalization.get("settings", currentLanguage),
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                color = Color.White
+                                color = NoorTextOnDark
                             )
                             Text(
                                 text = "${currentLanguage.nativeName} • ${prayerCalcConfig.method.defaultCountry} • v${com.example.BuildConfig.VERSION_NAME}",
@@ -308,8 +312,8 @@ fun SettingsScreen(
                         )
                     },
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = Color.White,
-                        unfocusedTextColor = Color.White,
+                        focusedTextColor = NoorTextOnDark,
+                        unfocusedTextColor = NoorTextOnDark,
                         focusedContainerColor = Settings3DSurfaceTile,
                         unfocusedContainerColor = Settings3DSurfaceBody,
                         focusedBorderColor = Feature3DGoldBorder,
@@ -529,8 +533,8 @@ fun SettingsScreen(
                             )
                         },
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedTextColor = Color.White,
-                            unfocusedTextColor = Color.White,
+                            focusedTextColor = NoorTextOnDark,
+                            unfocusedTextColor = NoorTextOnDark,
                             focusedContainerColor = Settings3DSurfaceTile,
                             unfocusedContainerColor = Settings3DSurfaceDeep,
                             focusedBorderColor = Feature3DGoldBorder,
@@ -566,9 +570,10 @@ fun SettingsScreen(
             confirmButton = {
                 Button(
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Feature3DGoldBorder,
-                        contentColor = Feature3DEmeraldBase
+                        containerColor = NoorIslamicGreen,
+                        contentColor = NoorTextOnDark
                     ),
+                    border = BorderStroke(1.dp, Feature3DGoldBorder),
                     onClick = {
                         if (pinInput.length == 4) {
                             prefsRepo.setAppPin(pinInput)
@@ -625,9 +630,10 @@ fun SettingsScreen(
             confirmButton = {
                 Button(
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Feature3DGoldBorder,
-                        contentColor = Feature3DEmeraldBase
+                        containerColor = NoorIslamicGreen,
+                        contentColor = NoorTextOnDark
                     ),
+                    border = BorderStroke(1.dp, Feature3DGoldBorder),
                     onClick = {
                         prefsRepo.clearReadingHistory()
                         showClearHistoryDialog = false
@@ -681,7 +687,7 @@ fun SettingsScreen(
                 Button(
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color(0xFFB91C1C),
-                        contentColor = Color.White
+                        contentColor = NoorTextOnDark
                     ),
                     onClick = {
                         prefsRepo.resetPreferencesOnly()
@@ -803,7 +809,7 @@ private fun Bookmarks3DSettingsCard(
                 Text(
                     text = titleText,
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = Color.White,
+                    color = NoorTextOnDark,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )

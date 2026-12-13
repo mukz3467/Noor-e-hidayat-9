@@ -91,7 +91,7 @@ internal object CentralSettingsHub {
                 numberFormat = NumberFormatOption.fromId(prefs.getString("number_format", NumberFormatOption.WESTERN.id)),
                 showTimezoneLabel = prefs.getBoolean("show_timezone_label", true),
                 theme = resolvedTheme,
-                appearanceMode = AppearanceMode.fromId(prefs.getString("appearance_mode", AppearanceMode.SYSTEM.id)),
+                appearanceMode = AppearanceMode.fromId(prefs.getString("appearance_mode", AppearanceMode.DARK.id)),
                 customAccentHex = customAccent,
                 uiTextScale = prefs.getFloat("ui_text_scale", 1.0f).coerceIn(0.85f, 1.35f),
                 uiFontStyle = UiFontStyleOption.fromId(prefs.getString("ui_font_style", UiFontStyleOption.DEFAULT.id)),
@@ -231,7 +231,7 @@ class UserPreferencesRepository(context: Context) {
     fun resetThemeToDefault() {
         prefs.edit()
             .putString("app_theme", AppTheme.EMERALD_GOLD.id)
-            .putString("appearance_mode", AppearanceMode.SYSTEM.id)
+            .putString("appearance_mode", AppearanceMode.DARK.id)
             .remove("custom_accent_hex")
             .putFloat("ui_text_scale", 1.0f)
             .putString("ui_font_style", UiFontStyleOption.DEFAULT.id)

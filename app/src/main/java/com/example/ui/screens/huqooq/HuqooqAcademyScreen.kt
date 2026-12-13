@@ -332,8 +332,8 @@ fun HuqooqAcademyScreen(
                                 // Quick Inheritance Calculator Card
                                 item {
                                     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-                                    val goldAccent = Color(0xFFE5C158)
-                                    val deepEmerald = Color(0xFF061E16)
+                                    val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
+                                    val deepEmerald = com.example.ui.theme.NoorMidnightBlue
                                     val calcScrim = if (isRtl) {
                                         listOf(deepEmerald.copy(alpha = 0.22f), deepEmerald.copy(alpha = 0.76f), deepEmerald.copy(alpha = 0.94f))
                                     } else {
@@ -441,8 +441,8 @@ private fun HuqooqHeroCard(
     totalCount: Int,
     verifiedBooksCount: Int = 0
 ) {
-    val goldAccent = Color(0xFFE5C158)
-    val deepEmerald = Color(0xFF061E16)
+    val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
+    val deepEmerald = com.example.ui.theme.NoorMidnightBlue
     Card(
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = deepEmerald),
@@ -530,8 +530,8 @@ private fun HuqooqDepartmentCard(
     onClick: () -> Unit
 ) {
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val goldAccent = Color(0xFFE5C158)
-    val deepEmerald = Color(0xFF061E16)
+    val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
+    val deepEmerald = com.example.ui.theme.NoorMidnightBlue
     val deptArtRes = remember(department) { HuqooqVisualThemeResolver.forDepartment(department) }
     val scrim = if (isRtl) {
         listOf(deepEmerald.copy(alpha = 0.18f), deepEmerald.copy(alpha = 0.72f), deepEmerald.copy(alpha = 0.92f))
@@ -695,8 +695,8 @@ private fun HuqooqDepartmentScreen(
                 if (department == HuqooqDepartment.ILM_UL_FARAID) {
                     item {
                         val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-                        val goldAccent = Color(0xFFE5C158)
-                        val deepEmerald = Color(0xFF061E16)
+                        val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
+                        val deepEmerald = com.example.ui.theme.NoorMidnightBlue
                         val calcScrim = if (isRtl) {
                             listOf(deepEmerald.copy(alpha = 0.25f), deepEmerald.copy(alpha = 0.78f), deepEmerald.copy(alpha = 0.94f))
                         } else {
@@ -847,8 +847,8 @@ private fun HuqooqLessonListCard(
     verifiedBookBadge: String? = null
 ) {
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val goldAccent = Color(0xFFE5C158)
-    val deepEmerald = Color(0xFF061E16)
+    val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
+    val deepEmerald = com.example.ui.theme.NoorMidnightBlue
     val scrimColors = if (isRtl) {
         listOf(
             deepEmerald.copy(alpha = 0.08f),

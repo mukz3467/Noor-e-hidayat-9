@@ -518,7 +518,7 @@ fun PrayerTimesScreen(
                     // Countdown Badge
                     Surface(
                         shape = RoundedCornerShape(14.dp),
-                        color = Color(0xFF061E16).copy(alpha = 0.82f),
+                        color = com.example.ui.theme.NoorMidnightBlue.copy(alpha = 0.84f),
                         border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = 0.65f)),
                         modifier = Modifier.padding(horizontal = 8.dp)
                     ) {
@@ -628,7 +628,7 @@ fun PrayerTimesScreen(
                                     Text(
                                         text = "${AppLocalization.get("prayer_adjusted_prefix", language)} ${if (item.adjustmentMinutes > 0) "+${item.adjustmentMinutes}" else "${item.adjustmentMinutes}"}m",
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = Color(0xFFC88A00)
+                                        color = com.example.ui.theme.NoorChampagneGoldBright
                                     )
                                 }
                             }

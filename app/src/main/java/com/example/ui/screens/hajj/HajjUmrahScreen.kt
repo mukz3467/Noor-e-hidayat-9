@@ -96,9 +96,9 @@ fun HajjUmrahScreen(
                     .widthIn(max = 680.dp)
                     .fillMaxSize()
             ) {
-                val goldAccent = Color(0xFFE5C158)
-                val deepEmerald = Color(0xFF062C20)
-                val richTeal = Color(0xFF0D4A35)
+                val goldAccent = com.example.ui.theme.NoorChampagneGoldBright
+                val deepEmerald = com.example.ui.theme.NoorRoyalTeal
+                val richTeal = com.example.ui.theme.NoorIslamicGreen
                 Card(
                     onClick = { academyOverlayRoute = HajjAcademyRoute.Hub },
                     shape = RoundedCornerShape(14.dp),

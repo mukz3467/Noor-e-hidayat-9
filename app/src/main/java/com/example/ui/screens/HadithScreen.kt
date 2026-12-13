@@ -768,7 +768,7 @@ private fun HadithBookRowCard(
                 )
                 Surface(
                     shape = RoundedCornerShape(6.dp),
-                    color = Color(0xFF061E16).copy(alpha = 0.88f),
+                    color = com.example.ui.theme.NoorMidnightBlue.copy(alpha = 0.90f),
                     border = BorderStroke(0.6.dp, Feature3DGoldBorder.copy(alpha = 0.7f))
                 ) {
                     Text(
@@ -1203,7 +1203,7 @@ fun HadithCard(
                 trailingContent = {
                     Surface(
                         shape = RoundedCornerShape(6.dp),
-                        color = Color(0xFF061E16).copy(alpha = 0.78f),
+                        color = com.example.ui.theme.NoorMidnightBlue.copy(alpha = 0.84f),
                         border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.65f))
                     ) {
                         Text(

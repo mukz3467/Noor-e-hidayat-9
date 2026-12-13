@@ -38,14 +38,22 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.example.ui.theme.NoorChampagneGold
+import com.example.ui.theme.NoorChampagneGoldBright
+import com.example.ui.theme.NoorIslamicGreen
+import com.example.ui.theme.NoorMidnightBlue
+import com.example.ui.theme.NoorRoyalTeal
+import com.example.ui.theme.NoorSilverGray
+import com.example.ui.theme.NoorTextOnDark
 
-val Feature3DEmeraldBase = Color(0xFF061E16)
-val Feature3DGoldBorder = Color(0xFFE5C158)
-val Feature3DGoldAccent = Color(0xFFFFE599)
+val Feature3DEmeraldBase = NoorMidnightBlue
+val Feature3DCardSurface = NoorRoyalTeal
+val Feature3DGoldBorder = NoorChampagneGold
+val Feature3DGoldAccent = NoorChampagneGoldBright
 
 /**
- * Full-bleed luxury emerald-and-gold 3D artwork card with RTL-aware directional scrim.
- * Keeps text 100% crisp and legible while showcasing rich context-matched 3D artwork on the trailing side.
+ * Full-bleed luxury Midnight Blue & Royal Teal 3D artwork card with Champagne Gold border
+ * and RTL-aware directional scrim for crisp legibility across all feature screens.
  */
 @Composable
 fun Feature3DScrimCard(
@@ -53,7 +61,7 @@ fun Feature3DScrimCard(
     contentDescription: String?,
     modifier: Modifier = Modifier,
     shape: Shape = RoundedCornerShape(16.dp),
-    borderAlpha: Float = 0.42f,
+    borderAlpha: Float = 0.50f,
     elevation: Dp = 3.dp,
     scrimStartAlpha: Float = 0.90f,
     scrimMidAlpha: Float = 0.72f,
@@ -65,13 +73,13 @@ fun Feature3DScrimCard(
     val scrimColors = if (isRtl) {
         listOf(
             Feature3DEmeraldBase.copy(alpha = scrimEndAlpha),
-            Feature3DEmeraldBase.copy(alpha = scrimMidAlpha),
+            Feature3DCardSurface.copy(alpha = scrimMidAlpha),
             Feature3DEmeraldBase.copy(alpha = scrimStartAlpha)
         )
     } else {
         listOf(
             Feature3DEmeraldBase.copy(alpha = scrimStartAlpha),
-            Feature3DEmeraldBase.copy(alpha = scrimMidAlpha),
+            Feature3DCardSurface.copy(alpha = scrimMidAlpha),
             Feature3DEmeraldBase.copy(alpha = scrimEndAlpha)
         )
     }
@@ -84,7 +92,10 @@ fun Feature3DScrimCard(
 
     Card(
         shape = shape,
-        colors = CardDefaults.cardColors(containerColor = Feature3DEmeraldBase),
+        colors = CardDefaults.cardColors(
+            containerColor = Feature3DCardSurface,
+            contentColor = NoorTextOnDark
+        ),
         border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = borderAlpha)),
         elevation = CardDefaults.cardElevation(defaultElevation = elevation),
         modifier = cardModifier
@@ -109,8 +120,7 @@ fun Feature3DScrimCard(
 }
 
 /**
- * Compact 3D visual header banner strip (matching Al-Quran AyahCard & Academy lesson banners).
- * Ideal at the top of reading/detail cards where the body stays on standard M3 surface for readability.
+ * Compact 3D visual header banner strip in Midnight Blue, Royal Teal & Champagne Gold.
  */
 @Composable
 fun Feature3DBannerStrip(
@@ -127,13 +137,13 @@ fun Feature3DBannerStrip(
     val scrimColors = if (isRtl) {
         listOf(
             Feature3DEmeraldBase.copy(alpha = 0.24f),
-            Feature3DEmeraldBase.copy(alpha = 0.72f),
+            Feature3DCardSurface.copy(alpha = 0.76f),
             Feature3DEmeraldBase.copy(alpha = 0.92f)
         )
     } else {
         listOf(
             Feature3DEmeraldBase.copy(alpha = 0.92f),
-            Feature3DEmeraldBase.copy(alpha = 0.72f),
+            Feature3DCardSurface.copy(alpha = 0.76f),
             Feature3DEmeraldBase.copy(alpha = 0.24f)
         )
     }
@@ -142,7 +152,7 @@ fun Feature3DBannerStrip(
         modifier = modifier
             .fillMaxWidth()
             .height(height)
-            .background(Feature3DEmeraldBase)
+            .background(Feature3DCardSurface)
     ) {
         Image(
             painter = painterResource(id = artworkRes),
@@ -171,8 +181,8 @@ fun Feature3DBannerStrip(
                 if (!badgeText.isNullOrBlank()) {
                     Surface(
                         shape = RoundedCornerShape(6.dp),
-                        color = Feature3DGoldBorder.copy(alpha = 0.22f),
-                        border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.65f))
+                        color = NoorIslamicGreen.copy(alpha = 0.90f),
+                        border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.72f))
                     ) {
                         Text(
                             text = badgeText,
@@ -187,7 +197,7 @@ fun Feature3DBannerStrip(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = Color.White,
+                    color = NoorTextOnDark,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -195,7 +205,7 @@ fun Feature3DBannerStrip(
                     Text(
                         text = subtitle,
                         style = MaterialTheme.typography.labelSmall,
-                        color = Color.White.copy(alpha = 0.84f),
+                        color = NoorSilverGray,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -209,7 +219,7 @@ fun Feature3DBannerStrip(
 }
 
 /**
- * Compact rounded-square 3D thumbnail with gold hairline border for rows and compact counters.
+ * Compact rounded-square 3D thumbnail with Champagne Gold hairline border.
  */
 @Composable
 fun Feature3DThumbnail(
@@ -225,7 +235,7 @@ fun Feature3DThumbnail(
             .size(size)
             .clip(shape)
             .background(Feature3DEmeraldBase)
-            .border(1.dp, Feature3DGoldBorder.copy(alpha = 0.55f), shape)
+            .border(1.dp, Feature3DGoldBorder.copy(alpha = 0.60f), shape)
     ) {
         Image(
             painter = painterResource(id = artworkRes),

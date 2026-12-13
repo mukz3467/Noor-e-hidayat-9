@@ -80,7 +80,7 @@ fun SinsRepentanceView(
                             textDirection = TextDirection.Rtl,
                             textAlign = TextAlign.Right
                         ),
-                        color = androidx.compose.ui.graphics.Color(0xFFE5C158),
+                        color = com.example.ui.theme.NoorChampagneGoldBright,
                         modifier = Modifier.fillMaxWidth()
                     )
                 }

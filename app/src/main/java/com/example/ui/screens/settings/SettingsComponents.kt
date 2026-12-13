@@ -43,13 +43,22 @@ import com.example.ui.components.Feature3DGoldBorder
 import com.example.ui.components.Feature3DScrimCard
 import com.example.ui.components.Feature3DThumbnail
 import com.example.ui.theme.LocalAppSettings
+import com.example.ui.theme.NoorChampagneGold
+import com.example.ui.theme.NoorChampagneGoldBright
+import com.example.ui.theme.NoorIslamicGreen
+import com.example.ui.theme.NoorIslamicGreenDeep
+import com.example.ui.theme.NoorMidnightBlue
+import com.example.ui.theme.NoorRoyalTeal
+import com.example.ui.theme.NoorSilverGray
+import com.example.ui.theme.NoorSlateBlue
+import com.example.ui.theme.NoorTextOnDark
 import java.util.Locale
 
-internal val Settings3DSurfaceDeep = Color(0xFF04150F)
-internal val Settings3DSurfaceBody = Color(0xFF07231A)
-internal val Settings3DSurfaceTile = Color(0xFF0C2E23)
-internal val Settings3DTextPrimary = Color(0xFFF7FBF9)
-internal val Settings3DTextSecondary = Color(0xFFC5DDD3)
+internal val Settings3DSurfaceDeep = NoorMidnightBlue
+internal val Settings3DSurfaceBody = NoorRoyalTeal
+internal val Settings3DSurfaceTile = NoorSlateBlue
+internal val Settings3DTextPrimary = NoorTextOnDark
+internal val Settings3DTextSecondary = NoorSilverGray
 internal val Settings3DDangerTint = Color(0xFFFF8A80)
 
 internal fun loc(
@@ -208,7 +217,7 @@ internal fun SettingsSectionCard(
                         Text(
                             text = title,
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = Color.White,
+                            color = NoorTextOnDark,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -376,7 +385,7 @@ internal fun SettingsActionRow(
                     Text(
                         text = title,
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = if (isDanger) Settings3DDangerTint else Color.White
+                        color = if (isDanger) Settings3DDangerTint else NoorTextOnDark
                     )
                     Text(
                         text = subtitle,
@@ -473,8 +482,8 @@ internal fun Settings3DOptionRow(
                 if (selected) {
                     Brush.horizontalGradient(
                         listOf(
-                            Color(0xFF15533E),
-                            Color(0xFF0E3B2C)
+                            NoorIslamicGreen,
+                            NoorIslamicGreenDeep
                         )
                     )
                 } else {
@@ -515,7 +524,7 @@ internal fun Settings3DOptionRow(
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
-                    color = if (selected) Color.White.copy(alpha = 0.88f) else Settings3DTextSecondary
+                    color = if (selected) NoorTextOnDark.copy(alpha = 0.90f) else Settings3DTextSecondary
                 )
             }
         }
