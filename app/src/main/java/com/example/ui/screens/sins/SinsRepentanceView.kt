@@ -119,176 +119,190 @@ private fun RepentanceTopicCard(
     val context = LocalContext.current
 
     Card(
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = com.example.ui.theme.NoorRoyalTeal),
         border = BorderStroke(
-            1.dp,
-            if (expanded) MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
-            else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)
+            1.2.dp,
+            com.example.ui.theme.NoorChampagneGold.copy(alpha = if (expanded) 0.92f else 0.78f)
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = if (expanded) 2.dp else 1.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (expanded) 3.dp else 1.dp),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("repentance_topic_card_${topic.id}")
     ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .defaultMinSize(minHeight = 56.dp)
-                    .clickable(onClick = onToggle)
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
-            ) {
-                val topicArtRes = remember(topic.id, topic.order) {
-                    com.example.ui.components.LessonArtworkRegistry.forRepentanceTopic(topic.id, topic.order)
-                }
-                Box(contentAlignment = Alignment.BottomEnd) {
-                    com.example.ui.components.LessonArtworkThumbnail(
-                        artworkRes = topicArtRes,
-                        contentDescription = topic.title.get(language),
-                        width = 58.dp,
-                        height = 46.dp
-                    )
-                    Surface(
-                        shape = RoundedCornerShape(6.dp),
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.padding(2.dp)
-                    ) {
-                        Text(
-                            text = "${topic.order}",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.onPrimary,
-                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.width(12.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = topic.title.get(language),
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = topic.summary.get(language),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = if (expanded) 4 else 2
-                    )
-                }
-                Spacer(modifier = Modifier.width(8.dp))
-                Icon(
-                    imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                    contentDescription = if (expanded) "Collapse" else "Expand",
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            AnimatedVisibility(
-                visible = expanded,
-                enter = expandVertically(),
-                exit = shrinkVertically()
-            ) {
-                // Lazy evidence resolution only when expanded (4GB RAM friendly)
-                val quranCitations = remember(topic.id) {
-                    SinsEncyclopediaRepository.getQuranCitations(context, topic.quranRefSpecs)
-                }
-                val hadithCitations = remember(topic.id) {
-                    SinsEncyclopediaRepository.getHadithCitations(context, topic.hadithIds)
-                }
-                val steps = topic.actionSteps.get(language)
-                val expandedArtRes = remember(topic.id, topic.order) {
-                    com.example.ui.components.LessonArtworkRegistry.forRepentanceTopic(topic.id, topic.order)
-                }
-
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+        Surface(
+            shape = RoundedCornerShape(14.dp),
+            color = com.example.ui.theme.NoorWarmPearl,
+            contentColor = com.example.ui.theme.NoorTextOnLight,
+            border = BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.78f)),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(5.dp)
+        ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
+                        .defaultMinSize(minHeight = 56.dp)
+                        .clickable(onClick = onToggle)
+                        .padding(horizontal = 14.dp, vertical = 12.dp)
                 ) {
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-
-                    com.example.ui.components.LessonInlineChapterIllustration(
-                        artworkRes = expandedArtRes,
-                        contentDescription = topic.title.get(language),
-                        badgeText = "#${topic.order}",
-                        height = 144.dp
-                    )
-
-                    Text(
-                        text = topic.detailedGuidance.get(language),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-
-                    if (steps.isNotEmpty()) {
+                    val topicArtRes = remember(topic.id, topic.order) {
+                        com.example.ui.components.LessonArtworkRegistry.forRepentanceTopic(topic.id, topic.order)
+                    }
+                    Box(contentAlignment = Alignment.BottomEnd) {
+                        com.example.ui.components.LessonArtworkThumbnail(
+                            artworkRes = topicArtRes,
+                            contentDescription = topic.title.get(language),
+                            width = 58.dp,
+                            height = 46.dp
+                        )
                         Surface(
-                            shape = RoundedCornerShape(12.dp),
-                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
-                            modifier = Modifier.fillMaxWidth()
+                            shape = RoundedCornerShape(6.dp),
+                            color = com.example.ui.theme.NoorIslamicGreen,
+                            modifier = Modifier.padding(2.dp)
                         ) {
-                            Column(
-                                verticalArrangement = Arrangement.spacedBy(6.dp),
-                                modifier = Modifier.padding(12.dp)
+                            Text(
+                                text = "${topic.order}",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = com.example.ui.theme.NoorTextOnDark,
+                                modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = topic.title.get(language),
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = com.example.ui.theme.NoorIslamicGreen
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = topic.summary.get(language),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = com.example.ui.theme.NoorTextSecondaryOnLight,
+                            maxLines = if (expanded) 4 else 2
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Icon(
+                        imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                        contentDescription = if (expanded) "Collapse" else "Expand",
+                        tint = com.example.ui.theme.NoorTextSecondaryOnLight
+                    )
+                }
+
+                AnimatedVisibility(
+                    visible = expanded,
+                    enter = expandVertically(),
+                    exit = shrinkVertically()
+                ) {
+                    // Lazy evidence resolution only when expanded (4GB RAM friendly)
+                    val quranCitations = remember(topic.id) {
+                        SinsEncyclopediaRepository.getQuranCitations(context, topic.quranRefSpecs)
+                    }
+                    val hadithCitations = remember(topic.id) {
+                        SinsEncyclopediaRepository.getHadithCitations(context, topic.hadithIds)
+                    }
+                    val steps = topic.actionSteps.get(language)
+                    val expandedArtRes = remember(topic.id, topic.order) {
+                        com.example.ui.components.LessonArtworkRegistry.forRepentanceTopic(topic.id, topic.order)
+                    }
+
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 14.dp, end = 14.dp, bottom = 14.dp)
+                    ) {
+                        com.example.ui.components.NoorGoldOrnamentalDivider()
+
+                        com.example.ui.components.LessonInlineChapterIllustration(
+                            artworkRes = expandedArtRes,
+                            contentDescription = topic.title.get(language),
+                            badgeText = "#${topic.order}",
+                            height = 144.dp
+                        )
+
+                        Text(
+                            text = topic.detailedGuidance.get(language),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = com.example.ui.theme.NoorTextOnLight
+                        )
+
+                        if (steps.isNotEmpty()) {
+                            Surface(
+                                shape = RoundedCornerShape(12.dp),
+                                color = androidx.compose.ui.graphics.Color(0xFFDFD6C3),
+                                modifier = Modifier.fillMaxWidth()
                             ) {
-                                steps.forEachIndexed { idx, step ->
-                                    Row(verticalAlignment = Alignment.Top) {
-                                        Text(
-                                            text = "${idx + 1}. ",
-                                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                            color = MaterialTheme.colorScheme.primary
-                                        )
-                                        Text(
-                                            text = step,
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            modifier = Modifier.weight(1f)
-                                        )
+                                Column(
+                                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                                    modifier = Modifier.padding(12.dp)
+                                ) {
+                                    steps.forEachIndexed { idx, step ->
+                                        Row(verticalAlignment = Alignment.Top) {
+                                            Text(
+                                                text = "${idx + 1}. ",
+                                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                                                color = com.example.ui.theme.NoorIslamicGreen
+                                            )
+                                            Text(
+                                                text = step,
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                color = com.example.ui.theme.NoorTextOnLight,
+                                                modifier = Modifier.weight(1f)
+                                            )
+                                        }
                                     }
                                 }
                             }
                         }
-                    }
 
-                    quranCitations.forEach { citation ->
-                        SinQuranCitationCard(
-                            citation = citation,
-                            language = language,
-                            onOpenUrl = onOpenUrl
-                        )
-                    }
+                        quranCitations.forEach { citation ->
+                            SinQuranCitationCard(
+                                citation = citation,
+                                language = language,
+                                onOpenUrl = onOpenUrl
+                            )
+                        }
 
-                    hadithCitations.forEach { hadith ->
-                        SinHadithCitationCard(
-                            citation = hadith,
-                            language = language,
-                            onOpenUrl = onOpenUrl
-                        )
-                    }
+                        hadithCitations.forEach { hadith ->
+                            SinHadithCitationCard(
+                                citation = hadith,
+                                language = language,
+                                onOpenUrl = onOpenUrl
+                            )
+                        }
 
-                    if (topic.sourceLinks.isNotEmpty()) {
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            topic.sourceLinks.forEachIndexed { idx, link ->
-                                AssistChip(
-                                    onClick = { onOpenUrl(link.url) },
-                                    label = { Text(link.title, style = MaterialTheme.typography.labelMedium) },
-                                    trailingIcon = {
-                                        Icon(
-                                            imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-                                            contentDescription = link.title,
-                                            modifier = Modifier.size(15.dp)
-                                        )
-                                    },
-                                    modifier = Modifier
-                                        .defaultMinSize(minHeight = 48.dp)
-                                        .testTag("repentance_source_${topic.id}_$idx")
-                                )
+                        if (topic.sourceLinks.isNotEmpty()) {
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                topic.sourceLinks.forEachIndexed { idx, link ->
+                                    AssistChip(
+                                        onClick = { onOpenUrl(link.url) },
+                                        colors = AssistChipDefaults.assistChipColors(
+                                            containerColor = androidx.compose.ui.graphics.Color(0xFFDFD6C3),
+                                            labelColor = com.example.ui.theme.NoorIslamicGreen,
+                                            trailingIconContentColor = com.example.ui.theme.NoorIslamicGreen
+                                        ),
+                                        label = { Text(link.title, style = MaterialTheme.typography.labelMedium) },
+                                        trailingIcon = {
+                                            Icon(
+                                                imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                                                contentDescription = link.title,
+                                                modifier = Modifier.size(15.dp)
+                                            )
+                                        },
+                                        modifier = Modifier
+                                            .defaultMinSize(minHeight = 48.dp)
+                                            .testTag("repentance_source_${topic.id}_$idx")
+                                    )
+                                }
                             }
                         }
                     }

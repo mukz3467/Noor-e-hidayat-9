@@ -79,70 +79,90 @@ fun SinExpandableSectionCard(
     title: String,
     icon: ImageVector,
     initiallyExpanded: Boolean = false,
-    accentColor: Color = MaterialTheme.colorScheme.primary,
-    containerColor: Color = MaterialTheme.colorScheme.surface,
+    accentColor: Color = com.example.ui.theme.NoorIslamicGreen,
+    containerColor: Color = com.example.ui.theme.NoorRoyalTeal,
     testTag: String,
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit
 ) {
     var expanded by remember { mutableStateOf(initiallyExpanded) }
+    val resolvedAccent = if (accentColor == MaterialTheme.colorScheme.error) {
+        Color(0xFFB71C1C)
+    } else if (accentColor == MaterialTheme.colorScheme.primary) {
+        com.example.ui.theme.NoorIslamicGreen
+    } else {
+        accentColor
+    }
 
     Card(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(
             containerColor = containerColor,
-            contentColor = MaterialTheme.colorScheme.onSurface
+            contentColor = com.example.ui.theme.NoorTextOnLight
         ),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        border = BorderStroke(1.2.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.85f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         modifier = modifier
             .fillMaxWidth()
             .testTag(testTag)
     ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .defaultMinSize(minHeight = 52.dp)
-                    .clickable { expanded = !expanded }
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = title,
-                    tint = accentColor,
-                    modifier = Modifier.size(20.dp)
-                )
-                Spacer(modifier = Modifier.width(10.dp))
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = accentColor,
-                    modifier = Modifier.weight(1f)
-                )
-                Icon(
-                    imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                    contentDescription = if (expanded) "Collapse" else "Expand",
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(22.dp)
-                )
-            }
-            AnimatedVisibility(
-                visible = expanded,
-                enter = expandVertically(),
-                exit = shrinkVertically()
-            ) {
-                Column(
+        Surface(
+            shape = RoundedCornerShape(14.dp),
+            color = com.example.ui.theme.NoorWarmPearl,
+            contentColor = com.example.ui.theme.NoorTextOnLight,
+            border = BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.78f)),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(5.dp)
+        ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
+                        .defaultMinSize(minHeight = 52.dp)
+                        .clickable { expanded = !expanded }
+                        .padding(horizontal = 14.dp, vertical = 12.dp)
                 ) {
-                    HorizontalDivider(
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
-                        modifier = Modifier.padding(bottom = 12.dp)
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = title,
+                        tint = resolvedAccent,
+                        modifier = Modifier.size(20.dp)
                     )
-                    content()
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        color = resolvedAccent,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Icon(
+                        imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                        contentDescription = if (expanded) "Collapse" else "Expand",
+                        tint = com.example.ui.theme.NoorTextSecondaryOnLight,
+                        modifier = Modifier.size(22.dp)
+                    )
+                }
+                AnimatedVisibility(
+                    visible = expanded,
+                    enter = expandVertically(),
+                    exit = shrinkVertically()
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 14.dp, end = 14.dp, bottom = 14.dp)
+                    ) {
+                        com.example.ui.components.NoorGoldOrnamentalDivider(
+                            modifier = Modifier.padding(bottom = 10.dp)
+                        )
+                        CompositionLocalProvider(
+                            LocalContentColor provides com.example.ui.theme.NoorTextOnLight
+                        ) {
+                            content()
+                        }
+                    }
                 }
             }
         }
@@ -162,8 +182,8 @@ fun SinQuranCitationCard(
 
     Surface(
         shape = RoundedCornerShape(14.dp),
-        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.30f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)),
+        color = Color(0xFFDFD6C3),
+        border = BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.65f)),
         modifier = modifier
             .fillMaxWidth()
             .testTag("sin_quran_citation_${citation.surahNumber}_${citation.startAyah}")
@@ -176,17 +196,18 @@ fun SinQuranCitationCard(
             ) {
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
+                    color = com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.14f)
                 ) {
                     Text(
                         text = citation.referenceBadge(language),
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary,
+                        color = com.example.ui.theme.NoorIslamicGreen,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
                 }
                 TextButton(
                     onClick = { onOpenUrl(citation.sourceUrl) },
+                    colors = ButtonDefaults.textButtonColors(contentColor = com.example.ui.theme.NoorIslamicGreen),
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                     modifier = Modifier
                         .defaultMinSize(minHeight = 48.dp)
@@ -205,7 +226,7 @@ fun SinQuranCitationCard(
                 }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
             if (citation.arabicText.isNotBlank()) {
                 Text(
@@ -218,18 +239,20 @@ fun SinQuranCitationCard(
                         textDirection = TextDirection.Rtl,
                         textAlign = TextAlign.Right
                     ),
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = com.example.ui.theme.NoorTextOnLight,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
 
             val translation = citation.translationFor(language)
             if (translation.isNotBlank()) {
-                Spacer(modifier = Modifier.height(10.dp))
+                com.example.ui.components.NoorGoldOrnamentalDivider(
+                    modifier = Modifier.padding(vertical = 8.dp)
+                )
                 Text(
                     text = translation,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = com.example.ui.theme.NoorTextOnLight
                 )
             }
 
@@ -237,12 +260,12 @@ fun SinQuranCitationCard(
                 Spacer(modifier = Modifier.height(8.dp))
                 Surface(
                     shape = RoundedCornerShape(10.dp),
-                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.7f)
+                    color = com.example.ui.theme.NoorWarmPearl
                 ) {
                     Text(
                         text = citation.contextNote.get(language),
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = com.example.ui.theme.NoorTextSecondaryOnLight,
                         modifier = Modifier.padding(10.dp)
                     )
                 }
@@ -261,20 +284,20 @@ fun SinHadithCitationCard(
     val settings = LocalAppSettings.current
     val arabicFamily = resolveArabicFontFamily(settings.arabicFontOption)
     val gradeBg = if (citation.isDisputedOrWeak) {
-        MaterialTheme.colorScheme.errorContainer
+        Color(0xFFB71C1C).copy(alpha = 0.14f)
     } else {
-        MaterialTheme.colorScheme.secondaryContainer
+        com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.14f)
     }
     val gradeFg = if (citation.isDisputedOrWeak) {
-        MaterialTheme.colorScheme.onErrorContainer
+        Color(0xFF8E1B1B)
     } else {
-        MaterialTheme.colorScheme.onSecondaryContainer
+        com.example.ui.theme.NoorIslamicGreen
     }
 
     Surface(
         shape = RoundedCornerShape(14.dp),
-        color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.25f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.28f)),
+        color = Color(0xFFDFD6C3),
+        border = BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.65f)),
         modifier = modifier
             .fillMaxWidth()
             .testTag("sin_hadith_citation_${citation.id}")
@@ -289,13 +312,13 @@ fun SinHadithCitationCard(
                     Text(
                         text = "${citation.collection} #${citation.hadithNumber}",
                         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary
+                        color = com.example.ui.theme.NoorIslamicGreen
                     )
                     if (citation.bookName.isNotBlank()) {
                         Text(
                             text = citation.bookName,
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = com.example.ui.theme.NoorTextSecondaryOnLight
                         )
                     }
                 }
@@ -315,7 +338,7 @@ fun SinHadithCitationCard(
                 Text(
                     text = citation.narrator,
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = com.example.ui.theme.NoorTextSecondaryOnLight
                 )
             }
 
@@ -331,18 +354,20 @@ fun SinHadithCitationCard(
                         textDirection = TextDirection.Rtl,
                         textAlign = TextAlign.Right
                     ),
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = com.example.ui.theme.NoorTextOnLight,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
 
             val translation = citation.translationFor(language)
             if (translation.isNotBlank()) {
-                Spacer(modifier = Modifier.height(10.dp))
+                com.example.ui.components.NoorGoldOrnamentalDivider(
+                    modifier = Modifier.padding(vertical = 8.dp)
+                )
                 Text(
                     text = translation,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = com.example.ui.theme.NoorTextOnLight
                 )
             }
 
@@ -354,6 +379,7 @@ fun SinHadithCitationCard(
                 ) {
                     TextButton(
                         onClick = { onOpenUrl(citation.sourceUrl) },
+                        colors = ButtonDefaults.textButtonColors(contentColor = com.example.ui.theme.NoorIslamicGreen),
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                         modifier = Modifier
                             .defaultMinSize(minHeight = 48.dp)

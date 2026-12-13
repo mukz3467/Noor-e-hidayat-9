@@ -461,9 +461,10 @@ private fun RamadanDuaCard(
     }
 
     Card(
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = com.example.ui.theme.NoorRoyalTeal),
+        border = androidx.compose.foundation.BorderStroke(1.2.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.85f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         modifier = Modifier.fillMaxWidth().testTag("ram_dua_card_${dua.id}")
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
@@ -482,63 +483,76 @@ private fun RamadanDuaCard(
                     }
                 }
             )
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text(
-                text = dua.arabic,
-                style = MaterialTheme.typography.titleLarge.copy(
-                    fontFamily = QuranNaskhFontFamily,
-                    lineHeight = 36.sp,
-                    textDirection = TextDirection.Rtl
-                ),
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.fillMaxWidth()
-            )
-            if (language != AppLanguage.ARABIC) {
-                Spacer(modifier = Modifier.height(6.dp))
-                Text(
-                    text = dua.transliteration,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = resolvedTranslation.text ?: resolvedTranslation.unavailableNotice.orEmpty(),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Spacer(modifier = Modifier.height(8.dp))
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-                modifier = Modifier.fillMaxWidth()
+            Surface(
+                shape = RoundedCornerShape(14.dp),
+                color = com.example.ui.theme.NoorWarmPearl,
+                contentColor = com.example.ui.theme.NoorTextOnLight,
+                border = androidx.compose.foundation.BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.78f)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(5.dp)
             ) {
-                Text(
-                    text = "${dua.reference} • ${dua.grade}",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.weight(1f)
-                )
-                if (hasGenuineAudio) {
-                    TextButton(
-                        onClick = onPlayToggle,
-                        modifier = Modifier.heightIn(min = 48.dp).testTag("ram_dua_play_${dua.id}")
-                    ) {
-                        Icon(
-                            imageVector = if (isPlaying) Icons.Default.Stop else Icons.Default.VolumeUp,
-                            contentDescription = if (isPlaying) AppLocalization.get("pause", language) else AppLocalization.get("play", language)
+                Column(modifier = Modifier.padding(14.dp)) {
+                    Text(
+                        text = dua.arabic,
+                        style = MaterialTheme.typography.titleLarge.copy(
+                            fontFamily = QuranNaskhFontFamily,
+                            lineHeight = 36.sp,
+                            textDirection = TextDirection.Rtl
+                        ),
+                        color = com.example.ui.theme.NoorTextOnLight,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    if (language != AppLanguage.ARABIC) {
+                        com.example.ui.components.NoorGoldOrnamentalDivider(
+                            modifier = Modifier.padding(vertical = 8.dp)
                         )
-                        Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            if (isPlaying) {
-                                AppLocalization.get("ram_stop", language)
-                            } else {
-                                AppLocalization.get("play", language)
-                            }
+                            text = dua.transliteration,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = com.example.ui.theme.NoorIslamicGreen
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = resolvedTranslation.text ?: resolvedTranslation.unavailableNotice.orEmpty(),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = com.example.ui.theme.NoorTextOnLight
                         )
                     }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            text = "${dua.reference} • ${dua.grade}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = com.example.ui.theme.NoorTextSecondaryOnLight,
+                            modifier = Modifier.weight(1f)
+                        )
+                        if (hasGenuineAudio) {
+                            TextButton(
+                                onClick = onPlayToggle,
+                                colors = ButtonDefaults.textButtonColors(contentColor = com.example.ui.theme.NoorIslamicGreen),
+                                modifier = Modifier.heightIn(min = 48.dp).testTag("ram_dua_play_${dua.id}")
+                            ) {
+                                Icon(
+                                    imageVector = if (isPlaying) Icons.Default.Stop else Icons.Default.VolumeUp,
+                                    contentDescription = if (isPlaying) AppLocalization.get("pause", language) else AppLocalization.get("play", language)
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text(
+                                    if (isPlaying) {
+                                        AppLocalization.get("ram_stop", language)
+                                    } else {
+                                        AppLocalization.get("play", language)
+                                    }
+                                )
+                            }
+                        }
+                    }
                 }
-            }
             }
         }
     }

@@ -204,25 +204,25 @@ fun BusinessLessonDetailScreen(
                             ) {
                                 Surface(
                                     shape = RoundedCornerShape(10.dp),
-                                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
+                                    color = com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.14f),
                                     modifier = Modifier.weight(1f)
                                 ) {
                                     Text(
                                         text = "✓ ${row.halalPractice.get(language)}",
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        color = com.example.ui.theme.NoorIslamicGreen,
                                         modifier = Modifier.padding(10.dp)
                                     )
                                 }
                                 Surface(
                                     shape = RoundedCornerShape(10.dp),
-                                    color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.65f),
+                                    color = androidx.compose.ui.graphics.Color(0xFFB71C1C).copy(alpha = 0.12f),
                                     modifier = Modifier.weight(1f)
                                 ) {
                                     Text(
                                         text = "✕ ${row.prohibitedPractice.get(language)}",
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onErrorContainer,
+                                        color = androidx.compose.ui.graphics.Color(0xFF8E1B1B),
                                         modifier = Modifier.padding(10.dp)
                                     )
                                 }

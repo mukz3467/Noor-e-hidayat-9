@@ -83,10 +83,17 @@ import com.example.data.location.QiblaLocationPrecision
 import com.example.data.location.QiblaLocationProvider
 import com.example.data.location.QiblaLocationState
 import com.example.data.model.AppLanguage
-import com.example.ui.components.Feature3DEmeraldBase
-import com.example.ui.components.Feature3DGoldAccent
-import com.example.ui.components.Feature3DGoldBorder
 import com.example.ui.components.NoorTopBar
+import com.example.ui.theme.NoorChampagneGold
+import com.example.ui.theme.NoorChampagneGoldBright
+import com.example.ui.theme.NoorIslamicGreen
+import com.example.ui.theme.NoorMidnightBlue
+import com.example.ui.theme.NoorRoyalTeal
+import com.example.ui.theme.NoorSilverGray
+import com.example.ui.theme.NoorSlateBlue
+import com.example.ui.theme.NoorTextOnDark
+import com.example.ui.theme.NoorTextOnLight
+import com.example.ui.theme.NoorWarmPearl
 import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -223,18 +230,18 @@ fun QiblaScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .background(MaterialTheme.colorScheme.background)
+                .background(NoorMidnightBlue)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 14.dp)
+                .padding(horizontal = 14.dp, vertical = 12.dp)
                 .testTag("qibla_screen_container")
         ) {
             Column(
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .widthIn(max = 600.dp)
             ) {
-                // Header card (especially prominent when embedded inside Mosque & Qibla Finder)
+                // Header card (compact so live GPS map fits prominently)
                 QiblaHeaderBanner(
                     language = language,
                     isLoading = locationState is QiblaLocationState.Loading,
@@ -247,7 +254,7 @@ fun QiblaScreen(
                     }
                 )
 
-                // Offline notice (GPS calculation still works 100% locally; Google Maps needs internet)
+                // Offline notice (GPS calculation + offline Qibla grid still work 100% locally)
                 if (!isOnline) {
                     QiblaOfflineBanner(language = language)
                 }
@@ -288,7 +295,9 @@ fun QiblaScreen(
                         )
 
                         QiblaDirectionMainCard(
+                            fix = state.fix,
                             calculation = state.calculation,
+                            isOnline = isOnline,
                             language = language
                         )
                     }
@@ -316,8 +325,8 @@ private fun QiblaHeaderBanner(
 ) {
     Surface(
         shape = RoundedCornerShape(16.dp),
-        color = Feature3DEmeraldBase,
-        border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = 0.65f)),
+        color = NoorRoyalTeal,
+        border = BorderStroke(1.2.dp, NoorChampagneGold.copy(alpha = 0.78f)),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("qibla_header_card")
@@ -327,7 +336,7 @@ private fun QiblaHeaderBanner(
             horizontalArrangement = Arrangement.SpaceBetween,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 12.dp)
+                .padding(horizontal = 14.dp, vertical = 11.dp)
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -336,15 +345,15 @@ private fun QiblaHeaderBanner(
                 Icon(
                     imageVector = Icons.Default.Explore,
                     contentDescription = null,
-                    tint = Feature3DGoldAccent,
-                    modifier = Modifier.size(28.dp)
+                    tint = NoorChampagneGoldBright,
+                    modifier = Modifier.size(26.dp)
                 )
                 Spacer(modifier = Modifier.width(10.dp))
                 Column {
                     Text(
                         text = QiblaStrings.headerTitle(language),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = Color.White,
+                        color = NoorTextOnDark,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.testTag("qibla_header_title")
@@ -352,7 +361,7 @@ private fun QiblaHeaderBanner(
                     Text(
                         text = QiblaStrings.staticDisplayBadge(language),
                         style = MaterialTheme.typography.labelSmall,
-                        color = Feature3DGoldAccent.copy(alpha = 0.92f),
+                        color = NoorChampagneGoldBright.copy(alpha = 0.95f),
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -367,9 +376,10 @@ private fun QiblaHeaderBanner(
                 shape = RoundedCornerShape(12.dp),
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                 colors = ButtonDefaults.filledTonalButtonColors(
-                    containerColor = Feature3DGoldAccent,
-                    contentColor = Feature3DEmeraldBase
+                    containerColor = NoorIslamicGreen,
+                    contentColor = NoorTextOnDark
                 ),
+                border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.85f)),
                 modifier = Modifier
                     .defaultMinSize(minHeight = 48.dp)
                     .testTag("qibla_refresh_location_btn")
@@ -377,13 +387,14 @@ private fun QiblaHeaderBanner(
                 if (isLoading) {
                     CircularProgressIndicator(
                         strokeWidth = 2.dp,
-                        color = Feature3DEmeraldBase,
+                        color = NoorChampagneGoldBright,
                         modifier = Modifier.size(18.dp)
                     )
                 } else {
                     Icon(
                         imageVector = Icons.Default.Refresh,
                         contentDescription = null,
+                        tint = NoorChampagneGoldBright,
                         modifier = Modifier.size(18.dp)
                     )
                 }
@@ -391,6 +402,7 @@ private fun QiblaHeaderBanner(
                 Text(
                     text = QiblaStrings.refreshLocation(language),
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = NoorTextOnDark,
                     maxLines = 1
                 )
             }
@@ -402,7 +414,8 @@ private fun QiblaHeaderBanner(
 private fun QiblaOfflineBanner(language: AppLanguage) {
     Card(
         shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+        colors = CardDefaults.cardColors(containerColor = NoorSlateBlue),
+        border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.65f)),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("qibla_offline_banner")
@@ -414,14 +427,14 @@ private fun QiblaOfflineBanner(language: AppLanguage) {
             Icon(
                 imageVector = Icons.Default.WifiOff,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                tint = NoorChampagneGoldBright,
                 modifier = Modifier.size(22.dp)
             )
             Spacer(modifier = Modifier.width(10.dp))
             Text(
                 text = QiblaStrings.offlineNotice(language),
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSecondaryContainer
+                color = NoorTextOnDark
             )
         }
     }
@@ -431,7 +444,8 @@ private fun QiblaOfflineBanner(language: AppLanguage) {
 private fun QiblaLoadingCard(language: AppLanguage) {
     Card(
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        colors = CardDefaults.cardColors(containerColor = NoorRoyalTeal),
+        border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.6f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         modifier = Modifier
             .fillMaxWidth()
@@ -443,13 +457,13 @@ private fun QiblaLoadingCard(language: AppLanguage) {
                 .fillMaxWidth()
                 .padding(vertical = 28.dp, horizontal = 16.dp)
         ) {
-            CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+            CircularProgressIndicator(color = NoorChampagneGoldBright)
             Spacer(modifier = Modifier.height(14.dp))
             Text(
                 text = QiblaStrings.locatingStatus(language),
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
                 textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onSurface
+                color = NoorTextOnDark
             )
         }
     }
@@ -463,7 +477,8 @@ private fun QiblaPermissionCard(
 ) {
     Card(
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
+        colors = CardDefaults.cardColors(containerColor = NoorRoyalTeal),
+        border = BorderStroke(1.2.dp, NoorChampagneGold.copy(alpha = 0.72f)),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("qibla_permission_card")
@@ -476,32 +491,46 @@ private fun QiblaPermissionCard(
                 Icon(
                     imageVector = Icons.Default.LocationOff,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onTertiaryContainer,
+                    tint = NoorChampagneGoldBright,
                     modifier = Modifier.size(26.dp)
                 )
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
                     text = QiblaStrings.permissionTitle(language),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.onTertiaryContainer
+                    color = NoorTextOnDark
                 )
             }
             Text(
                 text = QiblaStrings.permissionBody(language, wasDenied),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.9f)
+                color = NoorSilverGray
             )
             Button(
                 onClick = onAllowClick,
                 shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = NoorIslamicGreen,
+                    contentColor = NoorTextOnDark
+                ),
+                border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.85f)),
                 modifier = Modifier
                     .fillMaxWidth()
                     .defaultMinSize(minHeight = 48.dp)
                     .testTag("qibla_allow_permission_btn")
             ) {
-                Icon(imageVector = Icons.Default.LocationOn, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(
+                    imageVector = Icons.Default.LocationOn,
+                    contentDescription = null,
+                    tint = NoorChampagneGoldBright,
+                    modifier = Modifier.size(18.dp)
+                )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(text = QiblaStrings.allowLocationButton(language), fontWeight = FontWeight.Bold)
+                Text(
+                    text = QiblaStrings.allowLocationButton(language),
+                    fontWeight = FontWeight.Bold,
+                    color = NoorTextOnDark
+                )
             }
         }
     }
@@ -515,7 +544,8 @@ private fun QiblaGpsDisabledCard(
 ) {
     Card(
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+        colors = CardDefaults.cardColors(containerColor = NoorSlateBlue),
+        border = BorderStroke(1.2.dp, NoorChampagneGold.copy(alpha = 0.72f)),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("qibla_gps_off_card")
@@ -528,20 +558,20 @@ private fun QiblaGpsDisabledCard(
                 Icon(
                     imageVector = Icons.Default.LocationDisabled,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onErrorContainer,
+                    tint = NoorChampagneGoldBright,
                     modifier = Modifier.size(26.dp)
                 )
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
                     text = QiblaStrings.gpsOffTitle(language),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.onErrorContainer
+                    color = NoorTextOnDark
                 )
             }
             Text(
                 text = QiblaStrings.gpsOffBody(language),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.9f)
+                color = NoorSilverGray
             )
             Row(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -549,23 +579,33 @@ private fun QiblaGpsDisabledCard(
             ) {
                 Button(
                     onClick = onOpenSettings,
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = NoorIslamicGreen,
+                        contentColor = NoorTextOnDark
+                    ),
+                    border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.85f)),
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier
                         .weight(1f)
                         .defaultMinSize(minHeight = 48.dp)
                         .testTag("qibla_enable_gps_btn")
                 ) {
-                    Text(text = QiblaStrings.turnOnGpsButton(language), fontWeight = FontWeight.Bold)
+                    Text(
+                        text = QiblaStrings.turnOnGpsButton(language),
+                        fontWeight = FontWeight.Bold,
+                        color = NoorTextOnDark
+                    )
                 }
                 OutlinedButton(
                     onClick = onRetry,
                     shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.7f)),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = NoorTextOnDark),
                     modifier = Modifier
                         .defaultMinSize(minHeight = 48.dp)
                         .testTag("qibla_gps_retry_btn")
                 ) {
-                    Text(text = QiblaStrings.tryAgainButton(language))
+                    Text(text = QiblaStrings.tryAgainButton(language), color = NoorTextOnDark)
                 }
             }
         }
@@ -581,7 +621,8 @@ private fun QiblaErrorCard(
     val isTimeout = reason == QiblaLocationErrorReason.TIMEOUT
     Card(
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+        colors = CardDefaults.cardColors(containerColor = NoorSlateBlue),
+        border = BorderStroke(1.2.dp, NoorChampagneGold.copy(alpha = 0.72f)),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("qibla_error_card")
@@ -594,7 +635,7 @@ private fun QiblaErrorCard(
                 Icon(
                     imageVector = Icons.Default.Warning,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onErrorContainer,
+                    tint = NoorChampagneGoldBright,
                     modifier = Modifier.size(26.dp)
                 )
                 Spacer(modifier = Modifier.width(10.dp))
@@ -605,7 +646,7 @@ private fun QiblaErrorCard(
                         QiblaStrings.errorUnavailableTitle(language)
                     },
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.onErrorContainer
+                    color = NoorTextOnDark
                 )
             }
             Text(
@@ -615,19 +656,33 @@ private fun QiblaErrorCard(
                     QiblaStrings.errorUnavailableBody(language)
                 },
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.9f)
+                color = NoorSilverGray
             )
             Button(
                 onClick = onRetry,
                 shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = NoorIslamicGreen,
+                    contentColor = NoorTextOnDark
+                ),
+                border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.85f)),
                 modifier = Modifier
                     .fillMaxWidth()
                     .defaultMinSize(minHeight = 48.dp)
                     .testTag("qibla_retry_btn")
             ) {
-                Icon(imageVector = Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(
+                    imageVector = Icons.Default.Refresh,
+                    contentDescription = null,
+                    tint = NoorChampagneGoldBright,
+                    modifier = Modifier.size(18.dp)
+                )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(text = QiblaStrings.tryAgainButton(language), fontWeight = FontWeight.Bold)
+                Text(
+                    text = QiblaStrings.tryAgainButton(language),
+                    fontWeight = FontWeight.Bold,
+                    color = NoorTextOnDark
+                )
             }
         }
     }
@@ -641,16 +696,16 @@ private fun QiblaLocationStatusCard(
     val isPrecise = fix.precision == QiblaLocationPrecision.PRECISE
     Card(
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        colors = CardDefaults.cardColors(containerColor = NoorRoyalTeal),
+        border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.55f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("qibla_location_status_card")
     ) {
         Column(
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.padding(14.dp)
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 11.dp)
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -660,15 +715,12 @@ private fun QiblaLocationStatusCard(
                 Text(
                     text = QiblaStrings.locationUsedLabel(language),
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary
+                    color = NoorChampagneGoldBright
                 )
                 Surface(
                     shape = RoundedCornerShape(20.dp),
-                    color = if (isPrecise) {
-                        MaterialTheme.colorScheme.primaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.secondaryContainer
-                    },
+                    color = if (isPrecise) NoorIslamicGreen else NoorSlateBlue,
+                    border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.6f)),
                     modifier = Modifier.testTag("qibla_location_precision_badge")
                 ) {
                     Row(
@@ -678,11 +730,7 @@ private fun QiblaLocationStatusCard(
                         Icon(
                             imageVector = if (isPrecise) Icons.Default.GpsFixed else Icons.Default.GpsNotFixed,
                             contentDescription = null,
-                            tint = if (isPrecise) {
-                                MaterialTheme.colorScheme.onPrimaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.onSecondaryContainer
-                            },
+                            tint = NoorChampagneGoldBright,
                             modifier = Modifier.size(14.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
@@ -693,11 +741,7 @@ private fun QiblaLocationStatusCard(
                                 QiblaStrings.approximateLocationBadge(language)
                             },
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = if (isPrecise) {
-                                MaterialTheme.colorScheme.onPrimaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.onSecondaryContainer
-                            }
+                            color = NoorTextOnDark
                         )
                     }
                 }
@@ -707,7 +751,7 @@ private fun QiblaLocationStatusCard(
                 Text(
                     text = fix.placeLabel,
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = NoorTextOnDark,
                     modifier = Modifier.testTag("qibla_place_label")
                 )
             }
@@ -726,7 +770,7 @@ private fun QiblaLocationStatusCard(
                 Text(
                     text = coordsFormatted,
                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = NoorSilverGray,
                     modifier = Modifier.testTag("qibla_coordinates_text")
                 )
                 fix.accuracyMeters?.let { acc ->
@@ -734,9 +778,9 @@ private fun QiblaLocationStatusCard(
                         text = QiblaStrings.accuracyFormat(language, acc.roundToInt()),
                         style = MaterialTheme.typography.labelMedium,
                         color = if (fix.isPoorAccuracy) {
-                            MaterialTheme.colorScheme.error
+                            Color(0xFFFFB4AB)
                         } else {
-                            MaterialTheme.colorScheme.primary
+                            NoorChampagneGoldBright
                         },
                         modifier = Modifier.testTag("qibla_accuracy_text")
                     )
@@ -746,7 +790,8 @@ private fun QiblaLocationStatusCard(
             if (fix.isPoorAccuracy && fix.accuracyMeters != null) {
                 Surface(
                     shape = RoundedCornerShape(10.dp),
-                    color = MaterialTheme.colorScheme.errorContainer,
+                    color = Color(0xFF4A1C22),
+                    border = BorderStroke(1.dp, Color(0xFFFFB4AB).copy(alpha = 0.5f)),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("qibla_poor_accuracy_warning")
@@ -758,21 +803,22 @@ private fun QiblaLocationStatusCard(
                         Icon(
                             imageVector = Icons.Default.Warning,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onErrorContainer,
+                            tint = Color(0xFFFFB4AB),
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = QiblaStrings.poorAccuracyWarning(language, fix.accuracyMeters.roundToInt()),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onErrorContainer
+                            color = NoorTextOnDark
                         )
                     }
                 }
             } else if (!isPrecise) {
                 Surface(
                     shape = RoundedCornerShape(10.dp),
-                    color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.7f),
+                    color = NoorSlateBlue,
+                    border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.4f)),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("qibla_approximate_notice")
@@ -784,14 +830,14 @@ private fun QiblaLocationStatusCard(
                         Icon(
                             imageVector = Icons.Default.Info,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                            tint = NoorChampagneGoldBright,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = QiblaStrings.approximatePermissionNotice(language),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer
+                            color = NoorTextOnDark
                         )
                     }
                 }
@@ -802,7 +848,9 @@ private fun QiblaLocationStatusCard(
 
 @Composable
 private fun QiblaDirectionMainCard(
+    fix: QiblaLocationFix,
     calculation: QiblaCalculator.QiblaCalculation,
+    isOnline: Boolean,
     language: AppLanguage
 ) {
     val bearingText = calculation.formattedBearing()
@@ -812,9 +860,9 @@ private fun QiblaDirectionMainCard(
 
     Card(
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = 0.55f)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+        colors = CardDefaults.cardColors(containerColor = NoorRoyalTeal),
+        border = BorderStroke(1.2.dp, NoorChampagneGold.copy(alpha = 0.78f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("qibla_result_card")
@@ -824,12 +872,12 @@ private fun QiblaDirectionMainCard(
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(18.dp)
+                .padding(16.dp)
         ) {
             Text(
                 text = QiblaStrings.qiblaDirectionLabel(language),
                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.primary
+                color = NoorChampagneGoldBright
             )
 
             // Large, unambiguous true-north Qibla degree readout
@@ -841,22 +889,22 @@ private fun QiblaDirectionMainCard(
                     text = bearingText,
                     style = MaterialTheme.typography.displaySmall.copy(
                         fontWeight = FontWeight.ExtraBold,
-                        fontSize = 38.sp
+                        fontSize = 36.sp
                     ),
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = NoorTextOnDark,
                     modifier = Modifier.testTag("qibla_bearing_value")
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Surface(
                     shape = RoundedCornerShape(10.dp),
-                    color = Feature3DEmeraldBase,
-                    border = BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = 0.7f)),
-                    modifier = Modifier.padding(bottom = 6.dp)
+                    color = NoorIslamicGreen,
+                    border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.85f)),
+                    modifier = Modifier.padding(bottom = 5.dp)
                 ) {
                     Text(
                         text = calculation.cardinalSector,
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = Feature3DGoldAccent,
+                        color = NoorChampagneGoldBright,
                         modifier = Modifier
                             .padding(horizontal = 10.dp, vertical = 4.dp)
                             .testTag("qibla_cardinal_sector")
@@ -871,34 +919,40 @@ private fun QiblaDirectionMainCard(
                     QiblaStrings.distanceToKaaba(language, distanceFormatted)
                 },
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = NoorSilverGray,
                 modifier = Modifier.testTag("qibla_distance_value")
             )
 
-            // Static True-North Direction Diagram (N / E / S / W + Bearing Arrow)
-            QiblaStaticDirectionDiagram(
+            // Interactive Live Satellite & Street Map with Geodesic Champagne Gold Qibla Line
+            QiblaInteractiveMapView(
+                userLat = fix.latitude,
+                userLon = fix.longitude,
+                accuracyMeters = fix.accuracyMeters,
                 bearingDegrees = calculation.bearingDegrees,
                 cardinalSector = calculation.cardinalSector,
+                isOnline = isOnline,
+                language = language,
                 accessibilityDescription = QiblaStrings.diagramContentDescription(
                     lang = language,
                     bearingFormatted = bearingText,
                     sector = calculation.cardinalSector
                 ),
-                modifier = Modifier.padding(vertical = 4.dp)
+                modifier = Modifier.padding(vertical = 2.dp)
             )
 
             Text(
                 text = QiblaStrings.calculationExplanation(language),
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
                 textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = NoorTextOnDark,
                 modifier = Modifier.testTag("qibla_explanation_text")
             )
 
-            // Clear instruction explaining static true-north display (not live electronic compass)
+            // Warm Pearl guidance strip explaining how to align using Satellite / Street Map landmarks
             Surface(
-                shape = RoundedCornerShape(12.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f),
+                shape = RoundedCornerShape(14.dp),
+                color = NoorWarmPearl,
+                border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.85f)),
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("qibla_static_north_guidance")
@@ -910,14 +964,14 @@ private fun QiblaDirectionMainCard(
                     Icon(
                         imageVector = Icons.Default.Info,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = NoorIslamicGreen,
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = QiblaStrings.staticNorthGuidance(language),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
+                        color = NoorTextOnLight
                     )
                 }
             }
@@ -934,8 +988,8 @@ private fun QiblaGoogleMapsCard(
 ) {
     Card(
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        colors = CardDefaults.cardColors(containerColor = NoorRoyalTeal),
+        border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.55f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         modifier = Modifier
             .fillMaxWidth()
@@ -949,9 +1003,10 @@ private fun QiblaGoogleMapsCard(
                 onClick = onViewKaabaOnMaps,
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Feature3DEmeraldBase,
-                    contentColor = Color.White
+                    containerColor = NoorIslamicGreen,
+                    contentColor = NoorTextOnDark
                 ),
+                border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.85f)),
                 modifier = Modifier
                     .fillMaxWidth()
                     .defaultMinSize(minHeight = 52.dp)
@@ -960,29 +1015,32 @@ private fun QiblaGoogleMapsCard(
                 Icon(
                     imageVector = Icons.Default.Map,
                     contentDescription = null,
-                    tint = Feature3DGoldAccent,
+                    tint = NoorChampagneGoldBright,
                     modifier = Modifier.size(20.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = QiblaStrings.viewKaabaOnGoogleMaps(language),
-                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                    color = NoorTextOnDark
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Icon(
                     imageVector = Icons.Default.OpenInNew,
                     contentDescription = null,
-                    tint = Feature3DGoldAccent,
+                    tint = NoorChampagneGoldBright,
                     modifier = Modifier.size(16.dp)
                 )
             }
 
             if (readyFix != null) {
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+                HorizontalDivider(color = NoorChampagneGold.copy(alpha = 0.28f))
 
                 OutlinedButton(
                     onClick = { onOpenRoadRoute(readyFix) },
                     shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.7f)),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = NoorTextOnDark),
                     modifier = Modifier
                         .fillMaxWidth()
                         .defaultMinSize(minHeight = 48.dp)
@@ -991,12 +1049,14 @@ private fun QiblaGoogleMapsCard(
                     Icon(
                         imageVector = Icons.Default.Directions,
                         contentDescription = null,
+                        tint = NoorChampagneGoldBright,
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = QiblaStrings.openRoadRouteButton(language),
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                        color = NoorTextOnDark,
                         maxLines = 2
                     )
                 }
@@ -1004,7 +1064,7 @@ private fun QiblaGoogleMapsCard(
                 Text(
                     text = QiblaStrings.roadRouteDisclaimer(language),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = NoorSilverGray,
                     modifier = Modifier.testTag("qibla_road_route_disclaimer")
                 )
             }

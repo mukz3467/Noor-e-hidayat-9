@@ -154,13 +154,13 @@ fun SinDetailView(
                 Text(
                     text = entry.definition.get(language),
                     style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = com.example.ui.theme.NoorTextOnLight
                 )
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
                     text = entry.explanation.get(language),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = com.example.ui.theme.NoorTextSecondaryOnLight
                 )
             }
         }
@@ -193,7 +193,7 @@ fun SinDetailView(
                 Text(
                     text = entry.whyProhibited.get(language),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = com.example.ui.theme.NoorTextOnLight
                 )
             }
         }
@@ -211,7 +211,7 @@ fun SinDetailView(
                 Text(
                     text = entry.classificationEvidence.get(language),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = com.example.ui.theme.NoorTextOnLight
                 )
             }
         }
@@ -228,7 +228,7 @@ fun SinDetailView(
                     Text(
                         text = AppLocalization.get("sins_no_direct_reference", language),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = com.example.ui.theme.NoorTextSecondaryOnLight
                     )
                 } else {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -256,7 +256,7 @@ fun SinDetailView(
                     Text(
                         text = AppLocalization.get("sins_no_direct_reference", language),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = com.example.ui.theme.NoorTextSecondaryOnLight
                     )
                 } else {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -283,13 +283,13 @@ fun SinDetailView(
                 Text(
                     text = entry.worldlyConsequences.get(language),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = com.example.ui.theme.NoorTextOnLight
                 )
                 Spacer(modifier = Modifier.height(10.dp))
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.30f))
+                    color = androidx.compose.ui.graphics.Color(0xFFB71C1C).copy(alpha = 0.12f),
+                    border = BorderStroke(1.dp, androidx.compose.ui.graphics.Color(0xFFB71C1C).copy(alpha = 0.35f))
                 ) {
                     Row(
                         verticalAlignment = Alignment.Top,
@@ -298,14 +298,14 @@ fun SinDetailView(
                         Icon(
                             imageVector = Icons.Default.VerifiedUser,
                             contentDescription = "Judicial authority notice",
-                            tint = MaterialTheme.colorScheme.error,
+                            tint = androidx.compose.ui.graphics.Color(0xFFB71C1C),
                             modifier = Modifier.size(18.dp).padding(top = 2.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = AppLocalization.get("sins_judicial_notice", language),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onErrorContainer
+                            color = androidx.compose.ui.graphics.Color(0xFF7F1D1D)
                         )
                     }
                 }
@@ -324,7 +324,7 @@ fun SinDetailView(
                 Text(
                     text = entry.afterlifeWarnings.get(language),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = com.example.ui.theme.NoorTextOnLight
                 )
             }
         }
@@ -340,7 +340,7 @@ fun SinDetailView(
                 Text(
                     text = entry.impactOnIndividualFamilySociety.get(language),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = com.example.ui.theme.NoorTextOnLight
                 )
             }
         }
@@ -370,7 +370,7 @@ fun SinDetailView(
                     title = AppLocalization.get("sins_sec_repentance", language),
                     icon = Icons.Default.SelfImprovement,
                     initiallyExpanded = true,
-                    accentColor = MaterialTheme.colorScheme.primary,
+                    accentColor = com.example.ui.theme.NoorIslamicGreen,
                     testTag = "sin_sec_repentance"
                 ) {
                     steps.forEachIndexed { idx, step ->
@@ -391,7 +391,7 @@ fun SinDetailView(
                 Text(
                     text = entry.restitutionGuidance.get(language),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = com.example.ui.theme.NoorTextOnLight
                 )
             }
         }
@@ -407,7 +407,7 @@ fun SinDetailView(
                 Text(
                     text = entry.scholarlyNotes.get(language),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = com.example.ui.theme.NoorTextOnLight
                 )
             }
         }
@@ -428,6 +428,11 @@ fun SinDetailView(
                         entry.sourceLinks.forEachIndexed { idx, link ->
                             AssistChip(
                                 onClick = { openUrlSafe(link.url) },
+                                colors = AssistChipDefaults.assistChipColors(
+                                    containerColor = androidx.compose.ui.graphics.Color(0xFFDFD6C3),
+                                    labelColor = com.example.ui.theme.NoorIslamicGreen,
+                                    trailingIconContentColor = com.example.ui.theme.NoorIslamicGreen
+                                ),
                                 label = {
                                     Text(
                                         text = link.title,
@@ -454,37 +459,38 @@ fun SinDetailView(
         // 16. Related Entries
         if (relatedSummaries.isNotEmpty()) {
             item(key = "related") {
-                Card(
-                    shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)),
+                com.example.ui.components.NoorWarmPearlReadingFrame(
                     modifier = Modifier.fillMaxWidth().testTag("sin_sec_related")
                 ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(
-                            text = AppLocalization.get("sins_sec_related", language),
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        Spacer(modifier = Modifier.height(10.dp))
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            relatedSummaries.forEach { rel ->
-                                SuggestionChip(
-                                    onClick = { onSelectRelatedSin(rel.id) },
-                                    label = {
-                                        Text(
-                                            text = rel.primaryName(language),
-                                            style = MaterialTheme.typography.labelMedium
-                                        )
-                                    },
-                                    modifier = Modifier
-                                        .defaultMinSize(minHeight = 48.dp)
-                                        .testTag("sin_related_chip_${rel.id}")
-                                )
-                            }
+                    Text(
+                        text = AppLocalization.get("sins_sec_related", language),
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        color = com.example.ui.theme.NoorIslamicGreen
+                    )
+                    com.example.ui.components.NoorGoldOrnamentalDivider(
+                        modifier = Modifier.padding(vertical = 8.dp)
+                    )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        relatedSummaries.forEach { rel ->
+                            SuggestionChip(
+                                onClick = { onSelectRelatedSin(rel.id) },
+                                colors = SuggestionChipDefaults.suggestionChipColors(
+                                    containerColor = androidx.compose.ui.graphics.Color(0xFFDFD6C3),
+                                    labelColor = com.example.ui.theme.NoorTextOnLight
+                                ),
+                                label = {
+                                    Text(
+                                        text = rel.primaryName(language),
+                                        style = MaterialTheme.typography.labelMedium
+                                    )
+                                },
+                                modifier = Modifier
+                                    .defaultMinSize(minHeight = 48.dp)
+                                    .testTag("sin_related_chip_${rel.id}")
+                            )
                         }
                     }
                 }
@@ -511,13 +517,13 @@ private fun BulletItemRow(
     ) {
         Surface(
             shape = RoundedCornerShape(6.dp),
-            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
+            color = com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.14f),
             modifier = Modifier.padding(top = 2.dp)
         ) {
             Text(
                 text = "$index",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.primary,
+                color = com.example.ui.theme.NoorIslamicGreen,
                 modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
             )
         }
@@ -525,7 +531,7 @@ private fun BulletItemRow(
         Text(
             text = text,
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = com.example.ui.theme.NoorTextOnLight,
             modifier = Modifier.weight(1f)
         )
     }

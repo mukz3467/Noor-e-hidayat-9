@@ -289,133 +289,115 @@ fun SeerahDeepSectionCard(
 
     val highlightSection = section.id == "lessons_from_event" || section.id == "modern_application"
 
-    Card(
-        shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = if (highlightSection) {
-                MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.48f)
-            } else {
-                MaterialTheme.colorScheme.surface
-            }
-        ),
-        border = if (section.id == "quranic_evidence" || section.id == "hadith_evidence") {
-            BorderStroke(1.dp, Feature3DGoldBorder.copy(alpha = 0.50f))
-        } else {
-            null
-        },
-        elevation = CardDefaults.cardElevation(defaultElevation = if (highlightSection) 0.dp else 1.5.dp),
-        modifier = modifier
-            .fillMaxWidth()
-            .testTag("seerah_deep_section_${section.id}")
+    com.example.ui.components.NoorWarmPearlReadingFrame(
+        modifier = modifier.testTag("seerah_deep_section_${section.id}")
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Surface(
+                shape = RoundedCornerShape(8.dp),
+                color = com.example.ui.theme.NoorIslamicGreen,
+                border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.85f))
+            ) {
+                Text(
+                    text = "${section.number}",
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = Feature3DGoldAccent,
+                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                )
+            }
+            Text(
+                text = section.headingFor(language),
+                style = MaterialTheme.typography.titleMedium.copy(
+                    fontWeight = FontWeight.Bold,
+                    fontSize = (16.5f * textScale.coerceAtMost(1.25f)).sp,
+                    lineHeight = (if (isRtlScript) 28f else 23f).sp * textScale.coerceAtMost(1.25f)
+                ),
+                color = com.example.ui.theme.NoorIslamicGreen,
+                modifier = Modifier.weight(1f)
+            )
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+        com.example.ui.components.NoorGoldOrnamentalDivider()
+        Spacer(modifier = Modifier.height(8.dp))
+
+        val paragraphs = section.paragraphsFor(language)
+        paragraphs.forEachIndexed { idx, para ->
+            Text(
+                text = para,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    fontSize = scaledBodySp,
+                    lineHeight = scaledLineHeightSp
+                ),
+                color = com.example.ui.theme.NoorTextOnLight
+            )
+            if (idx < paragraphs.lastIndex) {
+                Spacer(modifier = Modifier.height(10.dp))
+            }
+        }
+
+        if (!section.arabicQuote.isNullOrBlank()) {
+            Spacer(modifier = Modifier.height(12.dp))
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = androidx.compose.ui.graphics.Color(0xFFDFD6C3),
+                border = BorderStroke(0.9.dp, Feature3DGoldBorder.copy(alpha = 0.72f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Surface(
-                    shape = RoundedCornerShape(8.dp),
-                    color = Feature3DEmeraldBase,
-                    border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.75f))
-                ) {
+                Column(modifier = Modifier.padding(12.dp)) {
                     Text(
-                        text = "${section.number}",
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = Feature3DGoldAccent,
-                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                        text = section.arabicQuote,
+                        fontFamily = QuranNaskhFontFamily,
+                        fontSize = (20.5f * textScale).sp,
+                        lineHeight = (35f * textScale).sp,
+                        textAlign = TextAlign.End,
+                        color = com.example.ui.theme.NoorTextOnLight,
+                        modifier = Modifier.fillMaxWidth()
                     )
-                }
-                Text(
-                    text = section.headingFor(language),
-                    style = MaterialTheme.typography.titleMedium.copy(
-                        fontWeight = FontWeight.Bold,
-                        fontSize = (16.5f * textScale.coerceAtMost(1.25f)).sp,
-                        lineHeight = (if (isRtlScript) 28f else 23f).sp * textScale.coerceAtMost(1.25f)
-                    ),
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.weight(1f)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            val paragraphs = section.paragraphsFor(language)
-            paragraphs.forEachIndexed { idx, para ->
-                Text(
-                    text = para,
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        fontSize = scaledBodySp,
-                        lineHeight = scaledLineHeightSp
-                    ),
-                    color = if (highlightSection) {
-                        MaterialTheme.colorScheme.onSecondaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.onSurface
-                    }
-                )
-                if (idx < paragraphs.lastIndex) {
-                    Spacer(modifier = Modifier.height(10.dp))
-                }
-            }
-
-            if (!section.arabicQuote.isNullOrBlank()) {
-                Spacer(modifier = Modifier.height(12.dp))
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
-                    border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.55f)),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(modifier = Modifier.padding(12.dp)) {
-                        Text(
-                            text = section.arabicQuote,
-                            fontFamily = QuranNaskhFontFamily,
-                            fontSize = (20.5f * textScale).sp,
-                            lineHeight = (35f * textScale).sp,
-                            textAlign = TextAlign.End,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.fillMaxWidth()
+                    val quoteTrans = section.quoteTranslationFor(language)
+                    if (quoteTrans.isNotBlank()) {
+                        com.example.ui.components.NoorGoldOrnamentalDivider(
+                            modifier = Modifier.padding(vertical = 6.dp)
                         )
-                        val quoteTrans = section.quoteTranslationFor(language)
-                        if (quoteTrans.isNotBlank()) {
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Text(
-                                text = quoteTrans,
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    fontSize = (14.5f * textScale).sp,
-                                    lineHeight = (if (isRtlScript) 26f else 22f).sp * textScale,
-                                    fontWeight = FontWeight.Medium
-                                ),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
+                        Text(
+                            text = quoteTrans,
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                fontSize = (14.5f * textScale).sp,
+                                lineHeight = (if (isRtlScript) 26f else 22f).sp * textScale,
+                                fontWeight = FontWeight.Medium
+                            ),
+                            color = com.example.ui.theme.NoorTextSecondaryOnLight
+                        )
                     }
                 }
             }
+        }
 
-            if (section.inlineReferences.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(12.dp))
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = seerahBooksLoc(
-                        language,
-                        "Verified References for This Section",
-                        "اس حصے کے مستند حوالہ جات",
-                        "المراجع الموثقة لهذا المحور",
-                        "इस खंड के प्रामाणिक संदर्भ"
-                    ),
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary
+        if (section.inlineReferences.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(12.dp))
+            HorizontalDivider(color = com.example.ui.theme.NoorWarmPearlBorder)
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = seerahBooksLoc(
+                    language,
+                    "Verified References for This Section",
+                    "اس حصے کے مستند حوالہ جات",
+                    "المراجع الموثقة لهذا المحور",
+                    "इस खंड के प्रामाणिक संदर्भ"
+                ),
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = com.example.ui.theme.NoorIslamicGreen
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            section.inlineReferences.forEach { ref ->
+                SeerahInlineReferenceRow(
+                    reference = ref,
+                    language = language
                 )
-                Spacer(modifier = Modifier.height(6.dp))
-                section.inlineReferences.forEach { ref ->
-                    SeerahInlineReferenceRow(
-                        reference = ref,
-                        language = language
-                    )
-                }
             }
         }
     }
@@ -431,7 +413,8 @@ fun SeerahInlineReferenceRow(
     val hasUrl = !reference.url.isNullOrBlank()
     Surface(
         shape = RoundedCornerShape(10.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+        color = androidx.compose.ui.graphics.Color(0xFFDFD6C3),
+        border = BorderStroke(0.7.dp, com.example.ui.theme.NoorWarmPearlBorder),
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 3.dp)
@@ -455,7 +438,7 @@ fun SeerahInlineReferenceRow(
             Icon(
                 imageVector = if (hasUrl) Icons.Default.OpenInNew else Icons.Default.MenuBook,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
+                tint = com.example.ui.theme.NoorIslamicGreen,
                 modifier = Modifier.size(16.dp)
             )
             Spacer(modifier = Modifier.width(8.dp))
@@ -463,7 +446,7 @@ fun SeerahInlineReferenceRow(
                 Text(
                     text = "${reference.bookTitle} — ${reference.author}",
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = com.example.ui.theme.NoorTextOnLight,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -471,7 +454,7 @@ fun SeerahInlineReferenceRow(
                     Text(
                         text = reference.referenceDetail,
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = com.example.ui.theme.NoorTextSecondaryOnLight,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )

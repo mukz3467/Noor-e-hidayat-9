@@ -89,10 +89,10 @@ internal object QiblaStrings {
 
     fun offlineNotice(lang: AppLanguage) = loc(
         lang,
-        en = "No internet connection. Qibla direction is still calculated locally using GPS, but opening Google Maps requires internet.",
-        ur = "انٹرنیٹ دستیاب نہیں ہے۔ قبلہ کی سمت GPS کے ذریعے آف لائن معلوم کی جا رہی ہے، لیکن گوگل میپس کھولنے کے لیے انٹرنیٹ درکار ہے۔",
-        ar = "لا يوجد اتصال بالإنترنت. يتم حساب اتجاه القبلة محلياً عبر GPS، ولكن فتح خرائط جوجل يتطلب اتصالاً بالإنترنت.",
-        hi = "इंटरनेट उपलब्ध नहीं है। क़िबला की दिशा GPS द्वारा ऑफ़लाइन निकाली जा रही है, लेकिन Google Maps खोलने के लिए इंटरनेट आवश्यक है।"
+        en = "No internet connection. Live map imagery needs internet, while your Qibla line and offline grid are still calculated locally via GPS.",
+        ur = "انٹرنیٹ دستیاب نہیں ہے۔ سیٹلائٹ/اسٹریٹ میپ تصاویر کے لیے انٹرنیٹ درکار ہے، البتہ قبلہ کی لکیر اور آف لائن گرڈ GPS سے کام کر رہے ہیں۔",
+        ar = "لا يوجد اتصال بالإنترنت. تحتاج صور الخريطة إلى إنترنت، بينما يعمل خط القبلة والشبكة المحلية عبر GPS.",
+        hi = "इंटरनेट उपलब्ध नहीं है। लाइव मैप छवियों के लिए इंटरनेट आवश्यक है, जबकि क़िबला रेखा और ऑफ़लाइन ग्रिड GPS से काम कर रहे हैं।"
     )
 
     fun qiblaDirectionLabel(lang: AppLanguage) = loc(
@@ -121,26 +121,66 @@ internal object QiblaStrings {
 
     fun calculationExplanation(lang: AppLanguage) = loc(
         lang,
-        en = "This direction is calculated from your current location toward the Kaaba.",
-        ur = "یہ سمت آپ کے موجودہ مقام سے خانہ کعبہ کی طرف حساب کر کے نکالی گئی ہے۔",
-        ar = "تم حساب هذا الاتجاه من موقعك الحالي نحو الكعبة المشرفة.",
-        hi = "यह दिशा आपकी वर्तमान लोकेशन से काबा की ओर गणना करके निकाली गई है।"
+        en = "The golden line shows the exact great-circle Qibla direction from your GPS location directly to the Holy Kaaba.",
+        ur = "سنہری لکیر آپ کے موجودہ GPS مقام سے سیدھا خانہ کعبہ کی درست سمت دکھاتی ہے۔",
+        ar = "يُظهر الخط الذهبي اتجاه القبلة الدقيق من موقعك الحالي مباشرةً نحو الكعبة المشرفة.",
+        hi = "सुनहरी रेखा आपकी वर्तमान GPS लोकेशन से सीधे पवित्र काबा की सटीक दिशा दिखाती है।"
     )
 
     fun staticDisplayBadge(lang: AppLanguage) = loc(
         lang,
-        en = "Static True-North Display • Not a Live Compass",
-        ur = "جامد حقیقی شمال نقشہ • لائیو کمپاس نہیں",
-        ar = "عرض ثابت للشمال الحقيقي • ليس بوصلة حية",
-        hi = "स्थिर ट्रू-नॉर्थ आरेख • लाइव कंपास नहीं"
+        en = "Live Map Qibla Line • No Magnetic Sensor Needed",
+        ur = "لائیو میپ قبلہ لکیر • میگنیٹ سینسر کی ضرورت نہیں",
+        ar = "خط القبلة على الخريطة • لا يحتاج حساس مغناطيسي",
+        hi = "लाइव मैप क़िबला लाइन • मैग्नेट सेंसर की ज़रूरत नहीं"
     )
 
     fun staticNorthGuidance(lang: AppLanguage) = loc(
         lang,
-        en = "This arrow is referenced to true north (N) and does not automatically account for your phone's physical rotation. Face true north first, then turn clockwise to the shown degree angle.",
-        ur = "یہ تیر حقیقی شمال (N) کے مطابق ہے اور فون گھمانے سے خودکار حرکت نہیں کرتا۔ پہلے حقیقی شمال کی پہچان کریں، پھر دکھائے گئے زاویے کے مطابق قبلہ رخ ہوں۔",
-        ar = "يشير هذا السهم بالنسبة للشمال الحقيقي (N) ولا يدور تلقائياً مع حركة الهاتف. حدّد الشمال الحقيقي أولاً ثم اتجه نحو الدرجة الموضحة.",
-        hi = "यह तीर वास्तविक उत्तर (N) के संदर्भ में है और फ़ोन घुमाने पर अपने आप नहीं घूमता। पहले वास्तविक उत्तर पहचानें, फिर दिखाए गए कोण की ओर मुड़ें।"
+        en = "Works without any magnetic sensor. Match your building, roof, or nearby street on the Satellite or Street map above, then face directly along the glowing gold Qibla line.",
+        ur = "یہ بغیر میگنیٹ سینسر کے ہر موبائل پر کام کرتا ہے۔ اوپر سیٹلائٹ یا اسٹریٹ میپ پر اپنا گھر، چھت یا گلی پہچانیں اور چمکتی ہوئی سنہری لکیر کی سیدھ میں قبلہ رخ ہو جائیں۔",
+        ar = "يعمل بدون أي حساس مغناطيسي. طابق منزلك أو الشارع المجاور على خريطة القمر الصناعي أو الشوارع أعلاه، ثم اتجه مباشرةً على امتداد الخط الذهبي نحو الكعبة.",
+        hi = "यह बिना किसी मैग्नेट सेंसर के हर फ़ोन पर काम करता है। ऊपर सैटेलाइट या सड़क मैप पर अपना घर, छत या गली पहचानें और चमकती सुनहरी रेखा की सीध में क़िबला की ओर मुँह करें।"
+    )
+
+    fun mapLayerSatellite(lang: AppLanguage) = loc(
+        lang,
+        en = "Satellite",
+        ur = "سیٹلائٹ",
+        ar = "قمر صناعي",
+        hi = "सैटेलाइट"
+    )
+
+    fun mapLayerStreet(lang: AppLanguage) = loc(
+        lang,
+        en = "Street Map",
+        ur = "اسٹریٹ میپ",
+        ar = "خريطة الشوارع",
+        hi = "सड़क मैप"
+    )
+
+    fun mapOfflineGridBadge(lang: AppLanguage) = loc(
+        lang,
+        en = "Offline Qibla Grid",
+        ur = "آف لائن قبلہ گرڈ",
+        ar = "شبكة القبلة المحلية",
+        hi = "ऑफ़लाइन क़िबला ग्रिड"
+    )
+
+    fun mapFocusMyLocation(lang: AppLanguage) = loc(
+        lang,
+        en = "My Location",
+        ur = "میرا مقام",
+        ar = "موقعي",
+        hi = "मेरी लोकेशन"
+    )
+
+    fun mapViewFullPathToKaaba(lang: AppLanguage) = loc(
+        lang,
+        en = "Path to Kaaba",
+        ur = "کعبہ تک لکیر",
+        ar = "الخط إلى الكعبة",
+        hi = "काबा तक रेखा"
     )
 
     fun viewKaabaOnGoogleMaps(lang: AppLanguage) = loc(

@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -52,6 +53,8 @@ import com.example.ui.theme.NoorRoyalTealDeep
 import com.example.ui.theme.NoorSilverGray
 import com.example.ui.theme.NoorSlateBlue
 import com.example.ui.theme.NoorTextOnDark
+import com.example.ui.theme.NoorTextOnLight
+import com.example.ui.theme.NoorWarmPearl
 
 enum class NoorBottomTab(
     val id: String,
@@ -283,7 +286,7 @@ fun NoorLuxuryHorizontalButtonCard(
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         modifier = modifier
-            .height(78.dp)
+            .heightIn(min = 82.dp)
             .testTag(testTag)
     ) {
         Box(
@@ -326,7 +329,7 @@ fun NoorLuxuryHorizontalButtonCard(
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
-                        .size(50.dp)
+                        .size(54.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .background(NoorMidnightBlueDeep)
                         .border(1.dp, NoorChampagneGold.copy(alpha = 0.82f), RoundedCornerShape(12.dp))
@@ -558,7 +561,7 @@ fun NoorLuxuryBottomNavBar(
                 horizontalArrangement = Arrangement.SpaceEvenly,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 6.dp)
+                    .padding(horizontal = 8.dp, vertical = 4.dp)
             ) {
                 NoorBottomTab.entries.forEach { tab ->
                     val isSelected = tab == activeTab
@@ -772,3 +775,56 @@ fun noorSelectableChipColors(): SelectableChipColors = FilterChipDefaults.filter
     selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimary,
     selectedTrailingIconColor = MaterialTheme.colorScheme.onPrimary
 )
+
+/**
+ * Signals descendant reading components (e.g. DigitalBookComponents) that they are hosted
+ * inside a light Warm Pearl (#E8E1D2) parchment surface so typography uses crisp dark ink.
+ */
+val LocalNoorWarmPearlReading = compositionLocalOf { false }
+
+/**
+ * Signature Noor-e-Hidayat Warm Pearl (#E8E1D2) parchment reading frame:
+ * Outer Royal Teal (#123E50) bezel rimmed with Champagne Gold (#D6B66E),
+ * framing an inner rounded Warm Pearl (#E8E1D2) reading sheet with crisp dark ink (#202923).
+ * Used across all theoretical, study, Hadith, Dua, Academy, Seerah, Prophets, Hajj, Shifa,
+ * Sins, Ramadan, and Fiqh reading views.
+ */
+@Composable
+fun NoorWarmPearlReadingFrame(
+    modifier: Modifier = Modifier,
+    innerPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
+    verticalArrangement: Arrangement.Vertical = Arrangement.Top,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    Surface(
+        shape = RoundedCornerShape(18.dp),
+        color = NoorRoyalTeal,
+        border = BorderStroke(1.2.dp, NoorChampagneGold.copy(alpha = 0.85f)),
+        shadowElevation = 4.dp,
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Surface(
+            shape = RoundedCornerShape(14.dp),
+            color = NoorWarmPearl,
+            contentColor = NoorTextOnLight,
+            border = BorderStroke(1.dp, NoorChampagneGold.copy(alpha = 0.78f)),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(5.dp)
+        ) {
+            CompositionLocalProvider(
+                LocalContentColor provides NoorTextOnLight,
+                LocalNoorWarmPearlReading provides true
+            ) {
+                Column(
+                    verticalArrangement = verticalArrangement,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(innerPadding),
+                    content = content
+                )
+            }
+        }
+    }
+}
+

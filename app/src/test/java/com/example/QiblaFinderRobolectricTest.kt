@@ -390,4 +390,39 @@ class QiblaFinderRobolectricTest {
         composeRule.onNodeWithTag("qibla_bearing_value").assertTextContains("267.64°")
         composeRule.onNodeWithTag("qibla_open_google_maps_btn").performScrollTo().assertIsDisplayed()
     }
+
+    @Test
+    fun interactiveMapQiblaLine_displaysMapControlsAndSwitchesLayersCleanly() {
+        val shadowApp = Shadows.shadowOf(appContext)
+        shadowApp.grantPermissions(Manifest.permission.ACCESS_FINE_LOCATION)
+
+        val fix = QiblaLocationFix(
+            latitude = 31.5204,
+            longitude = 74.3587,
+            accuracyMeters = 12f,
+            precision = QiblaLocationPrecision.PRECISE,
+            placeLabel = "Lahore, Pakistan"
+        )
+        val calc = QiblaCalculator.calculate(fix.latitude, fix.longitude)!!
+        QiblaLocationProvider.testFetcherOverride = { QiblaLocationState.Ready(fix, calc) }
+
+        composeRule.setContent {
+            NooreHidayatTheme {
+                QiblaScreen(language = AppLanguage.ENGLISH, onBack = {})
+            }
+        }
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("qibla_map_layer_satellite").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("qibla_map_layer_street").performScrollTo().assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("qibla_map_layer_satellite").performClick()
+
+        composeRule.onNodeWithTag("qibla_live_map_view").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("qibla_map_zoom_in").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("qibla_map_zoom_out").assertIsDisplayed().performClick()
+
+        composeRule.onNodeWithTag("qibla_map_full_path_btn").performScrollTo().assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("qibla_map_recenter_btn").performScrollTo().assertIsDisplayed().performClick()
+        composeRule.waitForIdle()
+    }
 }

@@ -402,7 +402,7 @@ fun ProphetDetailScreen(
                         }
                         Surface(
                             shape = RoundedCornerShape(12.dp),
-                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                            color = androidx.compose.ui.graphics.Color(0xFFDFD6C3),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(vertical = 4.dp)
@@ -420,20 +420,20 @@ fun ProphetDetailScreen(
                                         Icon(
                                             imageVector = Icons.Default.MenuBook,
                                             contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.primary,
+                                            tint = com.example.ui.theme.NoorIslamicGreen,
                                             modifier = Modifier.size(16.dp)
                                         )
                                         Spacer(modifier = Modifier.width(6.dp))
                                         Text(
                                             text = "Quran ${vRef.referenceLabel} — ${vRef.topic[language] ?: vRef.topic[AppLanguage.ENGLISH].orEmpty()}",
                                             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                            color = MaterialTheme.colorScheme.primary
+                                            color = com.example.ui.theme.NoorIslamicGreen
                                         )
                                     }
                                     Icon(
                                         imageVector = Icons.Default.OpenInNew,
                                         contentDescription = "Open Quran Reference",
-                                        tint = MaterialTheme.colorScheme.primary,
+                                        tint = com.example.ui.theme.NoorIslamicGreen,
                                         modifier = Modifier.size(15.dp)
                                     )
                                 }
@@ -449,7 +449,7 @@ fun ProphetDetailScreen(
                                                 textDirection = TextDirection.Rtl
                                             ),
                                             textAlign = TextAlign.End,
-                                            color = MaterialTheme.colorScheme.onSurface,
+                                            color = com.example.ui.theme.NoorTextOnLight,
                                             modifier = Modifier.fillMaxWidth()
                                         )
                                         if (ay.translationText.isNotBlank()) {
@@ -457,7 +457,7 @@ fun ProphetDetailScreen(
                                             Text(
                                                 text = "[${ay.surah}:${ay.ayah}] ${ay.translationText}",
                                                 style = MaterialTheme.typography.bodySmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                color = com.example.ui.theme.NoorTextSecondaryOnLight
                                             )
                                         }
                                         Spacer(modifier = Modifier.height(6.dp))
@@ -489,13 +489,13 @@ fun ProphetDetailScreen(
                                 AppLanguage.ENGLISH -> "This prophet's account rests directly upon the Quranic citations above; no separate distinct Hadith narration is additionally needed or cited."
                             },
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = com.example.ui.theme.NoorTextSecondaryOnLight
                         )
                     } else {
                         story.hadithRefs.forEach { h ->
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
-                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                                color = androidx.compose.ui.graphics.Color(0xFFDFD6C3),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(vertical = 4.dp)
@@ -510,19 +510,20 @@ fun ProphetDetailScreen(
                                         Text(
                                             text = h.citation,
                                             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                            color = MaterialTheme.colorScheme.primary
+                                            color = com.example.ui.theme.NoorIslamicGreen
                                         )
                                         Icon(
                                             imageVector = Icons.Default.OpenInNew,
                                             contentDescription = "Open Hadith Citation",
-                                            tint = MaterialTheme.colorScheme.primary,
+                                            tint = com.example.ui.theme.NoorIslamicGreen,
                                             modifier = Modifier.size(15.dp)
                                         )
                                     }
                                     Spacer(modifier = Modifier.height(4.dp))
                                     Text(
                                         text = h.summary[language] ?: h.summary[AppLanguage.ENGLISH].orEmpty(),
-                                        style = MaterialTheme.typography.bodySmall
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = com.example.ui.theme.NoorTextOnLight
                                     )
                                 }
                             }
@@ -547,6 +548,7 @@ fun ProphetDetailScreen(
                         Text(
                             text = "• $lesson",
                             style = MaterialTheme.typography.bodyMedium,
+                            color = com.example.ui.theme.NoorTextOnLight,
                             modifier = Modifier.padding(vertical = 3.dp)
                         )
                     }
@@ -573,7 +575,7 @@ fun ProphetDetailScreen(
                                 AppLanguage.ENGLISH -> "No separate verbatim supplication text is recorded in the Quran for this prophet."
                             },
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = com.example.ui.theme.NoorTextSecondaryOnLight
                         )
                     } else {
                         story.quranicDuas.forEach { d ->
@@ -582,14 +584,14 @@ fun ProphetDetailScreen(
                             }
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
-                                color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.5f),
+                                color = androidx.compose.ui.graphics.Color(0xFFDFD6C3),
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
                             ) {
                                 Column(modifier = Modifier.padding(10.dp)) {
                                     Text(
                                         text = "${d.title[language] ?: d.title[AppLanguage.ENGLISH].orEmpty()} (${d.referenceLabel})",
                                         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                        color = MaterialTheme.colorScheme.primary
+                                        color = com.example.ui.theme.NoorIslamicGreen
                                     )
                                     resolved.forEach { ay ->
                                         Spacer(modifier = Modifier.height(4.dp))
@@ -602,10 +604,15 @@ fun ProphetDetailScreen(
                                                 textDirection = TextDirection.Rtl
                                             ),
                                             textAlign = TextAlign.End,
+                                            color = com.example.ui.theme.NoorTextOnLight,
                                             modifier = Modifier.fillMaxWidth()
                                         )
                                         if (ay.translationText.isNotBlank()) {
-                                            Text(text = ay.translationText, style = MaterialTheme.typography.bodySmall)
+                                            Text(
+                                                text = ay.translationText,
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = com.example.ui.theme.NoorTextSecondaryOnLight
+                                            )
                                         }
                                     }
                                 }
@@ -630,14 +637,14 @@ fun ProphetDetailScreen(
                         Icon(
                             imageVector = Icons.Default.VerifiedUser,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
+                            tint = com.example.ui.theme.NoorIslamicGreen,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = story.reliabilityNotes[language] ?: story.reliabilityNotes[AppLanguage.ENGLISH].orEmpty(),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = com.example.ui.theme.NoorTextSecondaryOnLight
                         )
                     }
                 }
@@ -645,74 +652,84 @@ fun ProphetDetailScreen(
 
             // Verified Quranic Reflection Quiz Card
             item {
-                Card(
-                    shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                com.example.ui.components.NoorWarmPearlReadingFrame(
                     modifier = Modifier.fillMaxWidth().testTag("prophets_quiz_card")
                 ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.Quiz, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = when (language) {
-                                    AppLanguage.URDU -> "مصدقہ قرآنی کوئز"
-                                    AppLanguage.ARABIC -> "اختبار الفهم القرآني الموثق"
-                                    AppLanguage.HINDI -> "प्रामाणिक क़ुरआनी प्रश्नोत्तरी"
-                                    AppLanguage.ENGLISH -> "Verified Reflection Quiz"
-                                } + if (isQuizCompleted) " ✓" else "",
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(8.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.Quiz, contentDescription = null, tint = com.example.ui.theme.NoorIslamicGreen)
+                        Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = story.quizQuestion.question[language] ?: story.quizQuestion.question[AppLanguage.ENGLISH].orEmpty(),
-                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
+                            text = when (language) {
+                                AppLanguage.URDU -> "مصدقہ قرآنی کوئز"
+                                AppLanguage.ARABIC -> "اختبار الفهم القرآني الموثق"
+                                AppLanguage.HINDI -> "प्रामाणिक क़ुरआनी प्रश्नोत्तरी"
+                                AppLanguage.ENGLISH -> "Verified Reflection Quiz"
+                            } + if (isQuizCompleted) " ✓" else "",
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            color = com.example.ui.theme.NoorIslamicGreen
                         )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        val opts = story.quizQuestion.options[language] ?: story.quizQuestion.options[AppLanguage.ENGLISH].orEmpty()
-                        opts.forEachIndexed { idx, opt ->
-                            val isSelected = selectedQuizOption == idx
-                            val isCorrect = idx == story.quizQuestion.correctIndex
-                            OutlinedButton(
-                                onClick = {
-                                    selectedQuizOption = idx
-                                    if (isCorrect) {
-                                        onQuizAnsweredCorrectly()
-                                    }
+                    }
+                    com.example.ui.components.NoorGoldOrnamentalDivider(
+                        modifier = Modifier.padding(vertical = 8.dp)
+                    )
+                    Text(
+                        text = story.quizQuestion.question[language] ?: story.quizQuestion.question[AppLanguage.ENGLISH].orEmpty(),
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                        color = com.example.ui.theme.NoorTextOnLight
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    val opts = story.quizQuestion.options[language] ?: story.quizQuestion.options[AppLanguage.ENGLISH].orEmpty()
+                    opts.forEachIndexed { idx, opt ->
+                        val isSelected = selectedQuizOption == idx
+                        val isCorrect = idx == story.quizQuestion.correctIndex
+                        OutlinedButton(
+                            onClick = {
+                                selectedQuizOption = idx
+                                if (isCorrect) {
+                                    onQuizAnsweredCorrectly()
+                                }
+                            },
+                            border = androidx.compose.foundation.BorderStroke(
+                                1.dp,
+                                when {
+                                    isSelected && isCorrect -> com.example.ui.theme.NoorIslamicGreen
+                                    isSelected && !isCorrect -> androidx.compose.ui.graphics.Color(0xFFB71C1C)
+                                    else -> com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.7f)
+                                }
+                            ),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                containerColor = when {
+                                    isSelected && isCorrect -> com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.18f)
+                                    isSelected && !isCorrect -> androidx.compose.ui.graphics.Color(0xFFB71C1C).copy(alpha = 0.14f)
+                                    else -> androidx.compose.ui.graphics.Color(0xFFDFD6C3)
                                 },
-                                colors = ButtonDefaults.outlinedButtonColors(
-                                    containerColor = when {
-                                        isSelected && isCorrect -> MaterialTheme.colorScheme.primaryContainer
-                                        isSelected && !isCorrect -> MaterialTheme.colorScheme.errorContainer
-                                        else -> MaterialTheme.colorScheme.surface
-                                    }
-                                ),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 3.dp)
-                                    .defaultMinSize(minHeight = 48.dp)
-                                    .testTag("prophets_quiz_opt_$idx")
-                            ) {
-                                Text(text = opt, modifier = Modifier.fillMaxWidth())
-                            }
+                                contentColor = com.example.ui.theme.NoorTextOnLight
+                            ),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 3.dp)
+                                .defaultMinSize(minHeight = 48.dp)
+                                .testTag("prophets_quiz_opt_$idx")
+                        ) {
+                            Text(text = opt, modifier = Modifier.fillMaxWidth())
                         }
+                    }
 
-                        if (selectedQuizOption != null) {
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Surface(
-                                shape = RoundedCornerShape(10.dp),
-                                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Text(
-                                    text = story.quizQuestion.explanation[language]
-                                        ?: story.quizQuestion.explanation[AppLanguage.ENGLISH].orEmpty(),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    modifier = Modifier.padding(10.dp)
-                                )
-                            }
+                    if (selectedQuizOption != null) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = androidx.compose.ui.graphics.Color(0xFFDFD6C3),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.35f)),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(
+                                text = story.quizQuestion.explanation[language]
+                                    ?: story.quizQuestion.explanation[AppLanguage.ENGLISH].orEmpty(),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = com.example.ui.theme.NoorTextOnLight,
+                                modifier = Modifier.padding(10.dp)
+                            )
                         }
                     }
                 }
@@ -756,20 +773,15 @@ private fun SectionCard(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Card(
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.5.dp),
-        modifier = modifier.fillMaxWidth()
-    ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.primary
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            content()
-        }
+    com.example.ui.components.NoorWarmPearlReadingFrame(modifier = modifier) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+            color = com.example.ui.theme.NoorIslamicGreen
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        com.example.ui.components.NoorGoldOrnamentalDivider()
+        Spacer(modifier = Modifier.height(8.dp))
+        content()
     }
 }

@@ -1214,24 +1214,18 @@ private fun LessonDetailContent(
         }
 
         item(key = "ql_lesson_body_${lesson.id}") {
-            Card(
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
-                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-                modifier = Modifier.fillMaxWidth()
+            com.example.ui.components.NoorWarmPearlReadingFrame(
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Text(
-                        text = lesson.bodyFor(language),
-                        style = if (language == AppLanguage.URDU) {
-                            MaterialTheme.typography.bodyLarge
-                        } else {
-                            MaterialTheme.typography.bodyLarge.copy(lineHeight = 25.sp)
-                        },
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                }
+                Text(
+                    text = lesson.bodyFor(language),
+                    style = if (language == AppLanguage.URDU) {
+                        MaterialTheme.typography.bodyLarge
+                    } else {
+                        MaterialTheme.typography.bodyLarge.copy(lineHeight = 25.sp)
+                    },
+                    color = com.example.ui.theme.NoorTextOnLight
+                )
             }
         }
 
@@ -1252,27 +1246,22 @@ private fun LessonDetailContent(
         val examples = lesson.examplesFor(language)
         if (examples.isNotEmpty()) {
             item {
-                Card(
-                    shape = RoundedCornerShape(14.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)),
-                    modifier = Modifier.fillMaxWidth()
+                com.example.ui.components.NoorWarmPearlReadingFrame(
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
+                    Text(
+                        text = examplesHeading,
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        color = com.example.ui.theme.NoorIslamicGreen
+                    )
+                    com.example.ui.components.NoorGoldOrnamentalDivider()
+                    examples.forEach { eg ->
                         Text(
-                            text = examplesHeading,
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.primary
+                            text = "• $eg",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = com.example.ui.theme.NoorTextOnLight,
+                            modifier = Modifier.padding(vertical = 2.dp)
                         )
-                        Spacer(modifier = Modifier.height(6.dp))
-                        examples.forEach { eg ->
-                            Text(
-                                text = "• $eg",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.padding(vertical = 2.dp)
-                            )
-                        }
                     }
                 }
             }
@@ -1281,24 +1270,19 @@ private fun LessonDetailContent(
         val fiqhNote = lesson.fiqhDifferencesFor(language)
         if (fiqhNote.isNotBlank()) {
             item {
-                Card(
-                    shape = RoundedCornerShape(14.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
-                    modifier = Modifier.fillMaxWidth()
+                com.example.ui.components.NoorWarmPearlReadingFrame(
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
-                        Text(
-                            text = fiqhHeading,
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.onSecondaryContainer
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = fiqhNote,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer
-                        )
-                    }
+                    Text(
+                        text = fiqhHeading,
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        color = com.example.ui.theme.NoorIslamicGreen
+                    )
+                    Text(
+                        text = fiqhNote,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = com.example.ui.theme.NoorTextOnLight
+                    )
                 }
             }
         }
@@ -1306,24 +1290,19 @@ private fun LessonDetailContent(
         val taskNote = lesson.practicalTaskFor(language)
         if (taskNote.isNotBlank()) {
             item {
-                Card(
-                    shape = RoundedCornerShape(14.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
-                    modifier = Modifier.fillMaxWidth()
+                com.example.ui.components.NoorWarmPearlReadingFrame(
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
-                        Text(
-                            text = taskHeading,
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.onTertiaryContainer
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = taskNote,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onTertiaryContainer
-                        )
-                    }
+                    Text(
+                        text = taskHeading,
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        color = com.example.ui.theme.NoorIslamicGreen
+                    )
+                    Text(
+                        text = taskNote,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = com.example.ui.theme.NoorTextOnLight
+                    )
                 }
             }
         }

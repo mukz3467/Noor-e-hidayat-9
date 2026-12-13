@@ -202,7 +202,7 @@ fun QuranListScreen(
             // List Content
             if (selectedTab == 0) {
                 LazyColumn(
-                    contentPadding = PaddingValues(16.dp),
+                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 6.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     modifier = Modifier.fillMaxSize()
                 ) {
@@ -216,7 +216,7 @@ fun QuranListScreen(
                 }
             } else {
                 LazyColumn(
-                    contentPadding = PaddingValues(16.dp),
+                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 6.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     modifier = Modifier.fillMaxSize()
                 ) {
@@ -2183,29 +2183,16 @@ fun AyahCard(
                     Spacer(modifier = Modifier.height(6.dp))
                 }
 
-                // 3. Exact Glossy Islamic Green (#0F5D4E) + Champagne Gold (#D6B66E) Pill Buttons (Translation & Tafseer)
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                // 3. Full-Width Glossy Islamic Green (#0F5D4E) + Champagne Gold (#D6B66E) Tafseer Pill Button
+                com.example.ui.components.NoorLuxuryPillButton(
+                    label = AppLocalization.get("tafseer_btn", language),
+                    icon = Icons.Default.AutoStories,
+                    testTag = "ayah_${ayah.ayahNumber}_tafseer_btn",
+                    onClick = onOpenTafseer,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 2.dp)
-                ) {
-                    com.example.ui.components.NoorLuxuryPillButton(
-                        label = AppLocalization.get("translation_btn", language),
-                        icon = Icons.Default.Translate,
-                        testTag = "ayah_${ayah.ayahNumber}_translation_btn",
-                        onClick = onOpenTranslation,
-                        modifier = Modifier.weight(1f)
-                    )
-
-                    com.example.ui.components.NoorLuxuryPillButton(
-                        label = AppLocalization.get("tafseer_btn", language),
-                        icon = Icons.Default.AutoStories,
-                        testTag = "ayah_${ayah.ayahNumber}_tafseer_btn",
-                        onClick = onOpenTafseer,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
+                )
             }
         }
     }

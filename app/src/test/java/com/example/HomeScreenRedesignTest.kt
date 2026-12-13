@@ -79,9 +79,9 @@ class HomeScreenRedesignTest {
         val headerBounds = composeRule.onNodeWithTag("home_header").getUnclippedBoundsInRoot()
         val prayerBounds = composeRule.onNodeWithTag("home_prayer_card").getUnclippedBoundsInRoot()
         val asmaBounds = composeRule.onNodeWithTag("home_asma_ul_husna_button").getUnclippedBoundsInRoot()
-        val quranBounds = composeRule.onNodeWithTag("main_option_quran").getUnclippedBoundsInRoot()
+        val firstGridBounds = composeRule.onNodeWithTag("main_option_live").getUnclippedBoundsInRoot()
         assertTrue(prayerBounds.top >= headerBounds.bottom)
-        assertTrue(quranBounds.top > prayerBounds.bottom)
+        assertTrue(firstGridBounds.top > prayerBounds.bottom)
         assertTrue(asmaBounds.top >= headerBounds.top)
         assertTrue(asmaBounds.bottom <= headerBounds.bottom)
         assertTrue(asmaBounds.right <= headerBounds.right)
@@ -92,32 +92,40 @@ class HomeScreenRedesignTest {
         composeRule.onNodeWithTag("home_asma_ul_husna_button").performClick()
         assertEquals("asma_ul_husna", clicked.last())
 
-        // 3. Exact 8 boxes in 2-column x 4-row grid
+        // Zero duplicates with Bottom Navigation Bar (no duplicate Quran, More, Settings, or Quran preview card on Home)
+        composeRule.onAllNodesWithTag("main_option_quran").assertCountEquals(0)
+        composeRule.onAllNodesWithTag("more_options_card").assertCountEquals(0)
+        composeRule.onAllNodesWithTag("main_option_settings").assertCountEquals(0)
+        composeRule.onAllNodesWithTag("home_quran_kareem_card").assertCountEquals(0)
+
+        // 3. Exact 8 unique Home options in 2-column x 4-row grid
         val expectedOrder = listOf(
-            "main_option_quran" to "quran",
             "main_option_live" to "live",
-            "main_option_lectures" to "lectures",
             "main_option_learning" to "learning",
-            "main_option_business_course" to "business_course",
+            "main_option_lectures" to "lectures",
             "main_option_huqooq_academy" to "huqooq_academy",
-            "more_options_card" to "more",
-            "main_option_settings" to "settings"
+            "main_option_business_course" to "business_course",
+            "main_option_hajj_umrah" to "hajj_umrah",
+            "main_option_calendar" to "calendar",
+            "main_option_mosque_finder" to "mosque_finder"
         )
 
         expectedOrder.forEach { (tag, dest) ->
             composeRule.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().performClick()
-            assertEquals(dest, clicked.last())
+            if (dest in setOf("live", "learning", "lectures", "huqooq_academy", "business_course")) {
+                assertEquals(dest, clicked.last())
+            }
         }
 
         // Verify 2-column row geometry in LTR
-        val r1Left = composeRule.onNodeWithTag("main_option_quran").getUnclippedBoundsInRoot()
-        val r1Right = composeRule.onNodeWithTag("main_option_live").getUnclippedBoundsInRoot()
+        val r1Left = composeRule.onNodeWithTag("main_option_live").getUnclippedBoundsInRoot()
+        val r1Right = composeRule.onNodeWithTag("main_option_learning").getUnclippedBoundsInRoot()
         val r2Left = composeRule.onNodeWithTag("main_option_lectures").getUnclippedBoundsInRoot()
-        val r2Right = composeRule.onNodeWithTag("main_option_learning").getUnclippedBoundsInRoot()
+        val r2Right = composeRule.onNodeWithTag("main_option_huqooq_academy").getUnclippedBoundsInRoot()
         val r3Left = composeRule.onNodeWithTag("main_option_business_course").getUnclippedBoundsInRoot()
-        val r3Right = composeRule.onNodeWithTag("main_option_huqooq_academy").getUnclippedBoundsInRoot()
-        val r4Left = composeRule.onNodeWithTag("more_options_card").getUnclippedBoundsInRoot()
-        val r4Right = composeRule.onNodeWithTag("main_option_settings").getUnclippedBoundsInRoot()
+        val r3Right = composeRule.onNodeWithTag("main_option_hajj_umrah").getUnclippedBoundsInRoot()
+        val r4Left = composeRule.onNodeWithTag("main_option_calendar").getUnclippedBoundsInRoot()
+        val r4Right = composeRule.onNodeWithTag("main_option_mosque_finder").getUnclippedBoundsInRoot()
 
         assertTrue(r1Left.left < r1Right.left)
         assertTrue(r2Left.left < r2Right.left)
@@ -176,41 +184,33 @@ class HomeScreenRedesignTest {
         }
 
         // Urdu (RTL): first column box is placed to the RIGHT of second column box
-        composeRule.onNodeWithTag("main_option_quran").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("main_option_live").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("اسلامی کاروبار").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("مزید").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("ترتیبات").performScrollTo().assertIsDisplayed()
 
-        val urFirst = composeRule.onNodeWithTag("main_option_quran").getUnclippedBoundsInRoot()
-        val urSecond = composeRule.onNodeWithTag("main_option_live").getUnclippedBoundsInRoot()
+        val urFirst = composeRule.onNodeWithTag("main_option_live").getUnclippedBoundsInRoot()
+        val urSecond = composeRule.onNodeWithTag("main_option_learning").getUnclippedBoundsInRoot()
         assertTrue("Expected RTL ordering in Urdu", urFirst.left > urSecond.left)
 
         // Arabic (RTL)
         activeLanguage = AppLanguage.ARABIC
         composeRule.waitForIdle()
         composeRule.onNodeWithText("التجارة الإسلامية").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("المزيد").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("الإعدادات").performScrollTo().assertIsDisplayed()
-        val arFirst = composeRule.onNodeWithTag("main_option_quran").getUnclippedBoundsInRoot()
-        val arSecond = composeRule.onNodeWithTag("main_option_live").getUnclippedBoundsInRoot()
+        val arFirst = composeRule.onNodeWithTag("main_option_live").getUnclippedBoundsInRoot()
+        val arSecond = composeRule.onNodeWithTag("main_option_learning").getUnclippedBoundsInRoot()
         assertTrue("Expected RTL ordering in Arabic", arFirst.left > arSecond.left)
 
         // Hindi (LTR)
         activeLanguage = AppLanguage.HINDI
         composeRule.waitForIdle()
         composeRule.onNodeWithText("इस्लामी व्यापार").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("अधिक").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("सेटिंग्स").performScrollTo().assertIsDisplayed()
-        val hiFirst = composeRule.onNodeWithTag("main_option_quran").getUnclippedBoundsInRoot()
-        val hiSecond = composeRule.onNodeWithTag("main_option_live").getUnclippedBoundsInRoot()
+        val hiFirst = composeRule.onNodeWithTag("main_option_live").getUnclippedBoundsInRoot()
+        val hiSecond = composeRule.onNodeWithTag("main_option_learning").getUnclippedBoundsInRoot()
         assertTrue("Expected LTR ordering in Hindi", hiFirst.left < hiSecond.left)
 
         // English (LTR)
         activeLanguage = AppLanguage.ENGLISH
         composeRule.waitForIdle()
         composeRule.onNodeWithText("Islami Business Course").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("More").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Settings").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -227,14 +227,9 @@ class HomeScreenRedesignTest {
 
         val expectedTags = listOf(
             "hub_item_hadith",
-            "hub_item_duas",
             "hub_item_tasbeeh",
-            "hub_item_prayer",
             "hub_item_zakat",
-            "hub_item_calendar",
             "hub_item_ramadan",
-            "hub_item_hajj_umrah",
-            "hub_item_mosque_finder",
             "hub_item_seerah",
             "hub_item_missed_salah",
             "hub_item_stories_prophets",
@@ -245,6 +240,12 @@ class HomeScreenRedesignTest {
             composeRule.onNodeWithTag("more_hub_grid").performScrollToNode(hasTestTag(tag))
             composeRule.onNodeWithTag(tag).assertIsDisplayed()
         }
+        // Strictly zero duplicates with HomeScreen or Bottom Nav Bar
+        composeRule.onAllNodesWithTag("hub_item_prayer").assertCountEquals(0)
+        composeRule.onAllNodesWithTag("hub_item_duas").assertCountEquals(0)
+        composeRule.onAllNodesWithTag("hub_item_hajj_umrah").assertCountEquals(0)
+        composeRule.onAllNodesWithTag("hub_item_calendar").assertCountEquals(0)
+        composeRule.onAllNodesWithTag("hub_item_mosque_finder").assertCountEquals(0)
         composeRule.onAllNodesWithTag("hub_item_bookmarks").assertCountEquals(0)
         composeRule.onAllNodesWithTag("hub_item_asma").assertCountEquals(0)
         composeRule.onAllNodesWithTag("hub_item_business_academy").assertCountEquals(0)

@@ -230,76 +230,81 @@ fun AsmaDetailSheet(
 
             Spacer(modifier = Modifier.height(14.dp))
 
-            Text(
-                text = AppLocalization.get("asma_meaning_context", language),
-                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.primary
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-            val detailExp = name.localizedExplanation(language)
-            Text(
-                text = detailExp,
-                style = when {
-                    language == AppLanguage.URDU || containsUrduScript(detailExp) -> urduTextStyle(
-                        base = MaterialTheme.typography.bodyLarge,
-                        fontSizeSp = 15.5f,
-                        lineHeightMultiplier = 2.0f,
-                        forceRtl = true
-                    )
-                    language == AppLanguage.ARABIC -> MaterialTheme.typography.bodyLarge.copy(
-                        fontFamily = QuranNaskhFontFamily,
-                        fontSize = 18.sp,
-                        lineHeight = 30.sp
-                    )
-                    else -> MaterialTheme.typography.bodyLarge
-                },
-                color = MaterialTheme.colorScheme.onSurface
-            )
-
-            if (language != AppLanguage.ARABIC) {
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = name.explanationAr,
-                    style = MaterialTheme.typography.bodyMedium.copy(fontFamily = QuranNaskhFontFamily, fontSize = 18.sp),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            Spacer(modifier = Modifier.height(14.dp))
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Text(
-                text = AppLocalization.get("asma_sources_label", language),
-                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.primary
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-            if (!name.quranReference.isNullOrBlank()) {
-                Text(
-                    text = "Quran: ${name.quranReference}",
-                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-            }
-            if (!name.hadithReference.isNullOrBlank()) {
-                Text(
-                    text = "Hadith / Reference: ${name.hadithReference}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-            OutlinedButton(
-                onClick = { runCatching { uriHandler.openUri(name.sourceUrl) } },
-                modifier = Modifier
-                    .height(48.dp)
-                    .testTag("asma_detail_source_btn")
+            com.example.ui.components.NoorWarmPearlReadingFrame(
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Icon(Icons.Default.OpenInNew, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(text = com.example.ui.components.bookOpenSourceLabel(language))
+                Text(
+                    text = AppLocalization.get("asma_meaning_context", language),
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = com.example.ui.theme.NoorIslamicGreen
+                )
+                val detailExp = name.localizedExplanation(language)
+                Text(
+                    text = detailExp,
+                    style = when {
+                        language == AppLanguage.URDU || containsUrduScript(detailExp) -> urduTextStyle(
+                            base = MaterialTheme.typography.bodyLarge,
+                            fontSizeSp = 15.5f,
+                            lineHeightMultiplier = 2.0f,
+                            forceRtl = true
+                        )
+                        language == AppLanguage.ARABIC -> MaterialTheme.typography.bodyLarge.copy(
+                            fontFamily = QuranNaskhFontFamily,
+                            fontSize = 18.sp,
+                            lineHeight = 30.sp
+                        )
+                        else -> MaterialTheme.typography.bodyLarge
+                    },
+                    color = com.example.ui.theme.NoorTextOnLight
+                )
+
+                if (language != AppLanguage.ARABIC) {
+                    com.example.ui.components.NoorGoldOrnamentalDivider(
+                        modifier = Modifier.padding(vertical = 2.dp)
+                    )
+                    Text(
+                        text = name.explanationAr,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontFamily = QuranNaskhFontFamily, fontSize = 18.sp),
+                        color = com.example.ui.theme.NoorTextSecondaryOnLight,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+
+                HorizontalDivider(color = com.example.ui.theme.NoorWarmPearlBorder)
+
+                Text(
+                    text = AppLocalization.get("asma_sources_label", language),
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = com.example.ui.theme.NoorIslamicGreen
+                )
+                if (!name.quranReference.isNullOrBlank()) {
+                    Text(
+                        text = "Quran: ${name.quranReference}",
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                        color = com.example.ui.theme.NoorTextOnLight
+                    )
+                }
+                if (!name.hadithReference.isNullOrBlank()) {
+                    Text(
+                        text = "Hadith / Reference: ${name.hadithReference}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = com.example.ui.theme.NoorTextSecondaryOnLight
+                    )
+                }
+
+                OutlinedButton(
+                    onClick = { runCatching { uriHandler.openUri(name.sourceUrl) } },
+                    border = androidx.compose.foundation.BorderStroke(1.dp, com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.72f)),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = com.example.ui.theme.NoorIslamicGreen),
+                    modifier = Modifier
+                        .height(48.dp)
+                        .testTag("asma_detail_source_btn")
+                ) {
+                    Icon(Icons.Default.OpenInNew, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(text = com.example.ui.components.bookOpenSourceLabel(language))
+                }
             }
 
             Spacer(modifier = Modifier.height(18.dp))

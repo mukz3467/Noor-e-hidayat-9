@@ -30,6 +30,10 @@ import com.example.data.model.IslamicReference
 import com.example.data.research.ResearchChapter
 import com.example.data.research.ResearchChapterLoader
 import com.example.data.research.ResearchSourceLink
+import com.example.ui.theme.NoorIslamicGreen
+import com.example.ui.theme.NoorTextOnLight
+import com.example.ui.theme.NoorTextSecondaryOnLight
+import com.example.ui.theme.NoorWarmPearlBorder
 import com.example.ui.theme.containsUrduScript
 import com.example.ui.theme.urduTextStyle
 
@@ -235,13 +239,9 @@ fun ResearchChapterSection(
     }
 
     var chapterExpanded by remember(lessonId) { mutableStateOf(true) }
+    val alreadyOnPearl = LocalNoorWarmPearlReading.current
 
-    Column(
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-        modifier = modifier
-            .fillMaxWidth()
-            .testTag("research_chapter_$lessonId")
-    ) {
+    val chapterBody: @Composable ColumnScope.() -> Unit = {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -250,14 +250,14 @@ fun ResearchChapterSection(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = "$headerBadge • $readMeta",
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = MaterialTheme.colorScheme.primary
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = NoorIslamicGreen
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = loaded.title.get(language),
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = NoorTextOnLight
                 )
             }
             IconButton(
@@ -269,7 +269,7 @@ fun ResearchChapterSection(
                 Icon(
                     imageVector = if (chapterExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
                     contentDescription = toggleExpandLabel,
-                    tint = MaterialTheme.colorScheme.primary
+                    tint = NoorIslamicGreen
                 )
             }
         }
@@ -280,11 +280,11 @@ fun ResearchChapterSection(
                 text = sub,
                 language = language,
                 textScale = textScale * 0.94f,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = NoorTextSecondaryOnLight
             )
         }
 
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f))
+        NoorGoldOrnamentalDivider()
 
         AnimatedVisibility(visible = chapterExpanded) {
             Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
@@ -301,7 +301,12 @@ fun ResearchChapterSection(
 
                         val bodyText = block.body.get(language)
                         if (bodyText.isNotBlank()) {
-                            BookProseBody(text = bodyText, language = language, textScale = textScale)
+                            BookProseBody(
+                                text = bodyText,
+                                language = language,
+                                textScale = textScale,
+                                color = NoorTextOnLight
+                            )
                         }
 
                         val bullets = block.bullets.get(language)
@@ -316,7 +321,7 @@ fun ResearchChapterSection(
                                 body = boxText,
                                 language = language,
                                 textScale = textScale,
-                                accentColor = MaterialTheme.colorScheme.secondary
+                                accentColor = NoorIslamicGreen
                             )
                         }
                     }
@@ -324,7 +329,7 @@ fun ResearchChapterSection(
 
                 if (loaded.assessmentQuestions.isNotEmpty()) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
+                        HorizontalDivider(color = NoorWarmPearlBorder)
                         BookSectionHeading(
                             title = selfCheckTitle,
                             language = language,
@@ -345,13 +350,14 @@ fun ResearchChapterSection(
                                     text = "${idx + 1}. ${qa.question.get(language)}",
                                     language = language,
                                     textScale = textScale,
+                                    color = NoorTextOnLight,
                                     bold = true
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(
                                     text = showAnswerLabel,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.primary
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                    color = NoorIslamicGreen
                                 )
                                 AnimatedVisibility(visible = revealed) {
                                     Box(modifier = Modifier.padding(top = 8.dp)) {
@@ -359,7 +365,8 @@ fun ResearchChapterSection(
                                             title = "",
                                             body = qa.modelAnswer.get(language),
                                             language = language,
-                                            textScale = textScale * 0.96f
+                                            textScale = textScale * 0.96f,
+                                            accentColor = NoorIslamicGreen
                                         )
                                     }
                                 }
@@ -389,6 +396,22 @@ fun ResearchChapterSection(
                 }
             }
         }
+    }
+
+    if (alreadyOnPearl) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = modifier
+                .fillMaxWidth()
+                .testTag("research_chapter_$lessonId"),
+            content = chapterBody
+        )
+    } else {
+        NoorWarmPearlReadingFrame(
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = modifier.testTag("research_chapter_$lessonId"),
+            content = chapterBody
+        )
     }
 }
 

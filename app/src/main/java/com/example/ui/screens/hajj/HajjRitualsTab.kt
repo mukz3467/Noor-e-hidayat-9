@@ -279,12 +279,15 @@ private fun GuideStepCard(
     }
 
     Card(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (isCompleted) MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
-            else MaterialTheme.colorScheme.surface
+            containerColor = com.example.ui.theme.NoorRoyalTeal
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        border = androidx.compose.foundation.BorderStroke(
+            1.2.dp,
+            com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.85f)
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("hajj_step_card_${step.id}")
@@ -297,7 +300,16 @@ private fun GuideStepCard(
                 contentDescription = step.title.get(language),
                 height = 58.dp
             )
-            Column(modifier = Modifier.padding(16.dp)) {
+            Surface(
+                shape = RoundedCornerShape(14.dp),
+                color = com.example.ui.theme.NoorWarmPearl,
+                contentColor = com.example.ui.theme.NoorTextOnLight,
+                border = androidx.compose.foundation.BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.78f)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(5.dp)
+            ) {
+            Column(modifier = Modifier.padding(14.dp)) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -310,10 +322,18 @@ private fun GuideStepCard(
                     ) {
                         AssistChip(
                             onClick = {},
+                            colors = AssistChipDefaults.assistChipColors(
+                                containerColor = androidx.compose.ui.graphics.Color(0xFFDFD6C3),
+                                labelColor = com.example.ui.theme.NoorTextOnLight
+                            ),
                             label = { Text(step.stageBadge.get(language), style = MaterialTheme.typography.labelSmall) }
                         )
                         SuggestionChip(
                             onClick = {},
+                            colors = SuggestionChipDefaults.suggestionChipColors(
+                                containerColor = com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.14f),
+                                labelColor = com.example.ui.theme.NoorIslamicGreen
+                            ),
                             label = {
                                 Text(
                                     text = HajjGuideRepository.rulingLabel(step.rulingLevel, language),
@@ -325,83 +345,91 @@ private fun GuideStepCard(
                     Checkbox(
                         checked = isCompleted,
                         onCheckedChange = { onToggleCompleted() },
+                        colors = CheckboxDefaults.colors(
+                            checkedColor = com.example.ui.theme.NoorIslamicGreen,
+                            uncheckedColor = com.example.ui.theme.NoorTextSecondaryOnLight,
+                            checkmarkColor = com.example.ui.theme.NoorTextOnDark
+                        ),
                         modifier = Modifier
                             .minimumInteractiveComponentSize()
                             .testTag("hajj_step_check_${step.id}")
                     )
                 }
 
-                Spacer(modifier = Modifier.height(6.dp))
+                com.example.ui.components.NoorGoldOrnamentalDivider(modifier = Modifier.padding(vertical = 4.dp))
+
                 Text(
                     text = step.instructions.get(language),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = com.example.ui.theme.NoorTextOnLight
+                )
 
-            step.menVsWomenNote?.let { note ->
-                Spacer(modifier = Modifier.height(8.dp))
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.5f))
-                        .padding(10.dp)
-                ) {
-                    Text(
-                        text = "${AppLocalization.get("hajj_men_women_label", language)}: ${note.get(language)}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer
-                    )
-                }
-            }
-
-            step.hajjFormNote?.let { note ->
-                Spacer(modifier = Modifier.height(8.dp))
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f))
-                        .padding(10.dp)
-                ) {
-                    Text(
-                        text = note.get(language),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = "${AppLocalization.get("hajj_ref_label", language)}: ${step.references}",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-
-            if (step.madhhabNotes.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(8.dp))
-                TextButton(
-                    onClick = { showDiff = !showDiff },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("hajj_step_diff_${step.id}")
-                ) {
-                    Icon(
-                        imageVector = if (showDiff) Icons.Default.ExpandLess else Icons.Default.Balance,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(AppLocalization.get("hajj_differences_btn", language))
-                }
-                if (showDiff) {
-                    step.madhhabNotes.forEach { note ->
-                        MadhhabNoteCard(
-                            note = note,
-                            selectedSchool = selectedSchool,
-                            language = language
+                step.menVsWomenNote?.let { note ->
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(androidx.compose.ui.graphics.Color(0xFFDFD6C3))
+                            .padding(10.dp)
+                    ) {
+                        Text(
+                            text = "${AppLocalization.get("hajj_men_women_label", language)}: ${note.get(language)}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = com.example.ui.theme.NoorTextOnLight
                         )
+                    }
+                }
+
+                step.hajjFormNote?.let { note ->
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(androidx.compose.ui.graphics.Color(0xFFDFD6C3))
+                            .padding(10.dp)
+                    ) {
+                        Text(
+                            text = note.get(language),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = com.example.ui.theme.NoorTextOnLight
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = "${AppLocalization.get("hajj_ref_label", language)}: ${step.references}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = com.example.ui.theme.NoorTextSecondaryOnLight
+                )
+
+                if (step.madhhabNotes.isNotEmpty()) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    TextButton(
+                        onClick = { showDiff = !showDiff },
+                        colors = ButtonDefaults.textButtonColors(contentColor = com.example.ui.theme.NoorIslamicGreen),
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .testTag("hajj_step_diff_${step.id}")
+                    ) {
+                        Icon(
+                            imageVector = if (showDiff) Icons.Default.ExpandLess else Icons.Default.Balance,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(AppLocalization.get("hajj_differences_btn", language))
+                    }
+                    if (showDiff) {
+                        step.madhhabNotes.forEach { note ->
+                            MadhhabNoteCard(
+                                note = note,
+                                selectedSchool = selectedSchool,
+                                language = language
+                            )
+                        }
                     }
                 }
             }
@@ -452,32 +480,28 @@ fun MadhhabNoteCard(
     selectedSchool: FiqhSchool,
     language: AppLanguage
 ) {
-    Card(
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f)),
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 4.dp)
+    com.example.ui.components.NoorWarmPearlReadingFrame(
+        modifier = Modifier.padding(vertical = 4.dp)
     ) {
-        Column(modifier = Modifier.padding(12.dp)) {
-            Text(
-                text = note.topic.get(language),
-                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.primary
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-            Text(
-                text = note.viewForSchool(selectedSchool, language),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = note.reference,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
+        Text(
+            text = note.topic.get(language),
+            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+            color = com.example.ui.theme.NoorIslamicGreen
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        com.example.ui.components.NoorGoldOrnamentalDivider()
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = note.viewForSchool(selectedSchool, language),
+            style = MaterialTheme.typography.bodySmall,
+            color = com.example.ui.theme.NoorTextOnLight
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = note.reference,
+            style = MaterialTheme.typography.labelSmall,
+            color = com.example.ui.theme.NoorTextSecondaryOnLight
+        )
     }
 }
 

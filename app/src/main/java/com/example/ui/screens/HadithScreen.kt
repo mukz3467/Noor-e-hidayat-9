@@ -1179,16 +1179,16 @@ fun HadithCard(
     }
 
     Card(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(
             containerColor = if (isHighlighted) {
-                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f)
+                com.example.ui.theme.NoorIslamicGreen
             } else {
-                MaterialTheme.colorScheme.surface
+                com.example.ui.theme.NoorRoyalTeal
             }
         ),
-        border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.32f)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        border = BorderStroke(1.2.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.85f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("hadith_card_${hadith.id}")
@@ -1217,181 +1217,207 @@ fun HadithCard(
                     }
                 }
             )
-            Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
-
-            val appSettings = com.example.ui.theme.LocalAppSettings.current
-            val resolvedArabicSize = appSettings.arabicFontSize.coerceIn(18f, 36f)
-            val resolvedTransSize = appSettings.translationFontSize.coerceIn(12f, 22f)
-
-            // Original Arabic Hadith Text matching exact Quran Surah Reader calligraphy
-            Text(
-                text = hadith.textArabic,
-                style = MaterialTheme.typography.bodyLarge.copy(
-                    fontFamily = QuranNaskhFontFamily,
-                    fontSize = resolvedArabicSize.sp,
-                    lineHeight = (resolvedArabicSize * 1.9f).sp,
-                    fontWeight = FontWeight.Normal,
-                    textDirection = TextDirection.Rtl
-                ),
-                color = MaterialTheme.colorScheme.onSurface,
-                textAlign = TextAlign.End,
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            // Single Active Selected-Language Translation Only (Honest availability; never mixed or substituted)
-            if (language != AppLanguage.ARABIC && appSettings.showInlineTranslation) {
-                Spacer(modifier = Modifier.height(4.dp))
-                if (resolvedTranslation.isAvailable && !resolvedTranslation.text.isNullOrBlank()) {
-                    val isUrduTrans = language == AppLanguage.URDU ||
-                        com.example.ui.theme.containsUrduScript(resolvedTranslation.text)
-                    Text(
-                        text = resolvedTranslation.text,
-                        style = if (isUrduTrans) {
-                            com.example.ui.theme.urduTextStyle(
-                                base = MaterialTheme.typography.bodyMedium,
-                                fontSizeSp = resolvedTransSize,
-                                lineHeightMultiplier = 2.12f,
-                                forceRtl = true
-                            )
-                        } else {
-                            MaterialTheme.typography.bodyMedium.copy(
-                                fontSize = resolvedTransSize.sp,
-                                lineHeight = (resolvedTransSize * 1.38f).sp,
-                                textDirection = TextDirection.Ltr
-                            )
-                        },
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("hadith_single_translation_${hadith.id}")
-                    )
-                } else {
-                    Text(
-                        text = resolvedTranslation.unavailableNotice
-                            ?: AppLocalization.get("hadith_hindi_unavailable_notice", language),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.tertiary,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("hadith_translation_unavailable_${hadith.id}")
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(4.dp))
-
-            Text(
-                text = "${AppLocalization.get("hadith_narrator_label", language)}: ${hadith.narrator}",
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                color = MaterialTheme.colorScheme.primary
-            )
-            if (hadith.editionName.isNotBlank()) {
-                Text(
-                    text = hadith.editionName,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f)
-                )
-            }
-            Text(
-                text = hadith.sourceAttribution,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
-            )
-
-            HorizontalDivider(modifier = Modifier.padding(top = 4.dp, bottom = 2.dp))
-
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-                modifier = Modifier.fillMaxWidth()
+            Surface(
+                shape = RoundedCornerShape(14.dp),
+                color = com.example.ui.theme.NoorWarmPearl,
+                contentColor = com.example.ui.theme.NoorTextOnLight,
+                border = BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.78f)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(5.dp)
             ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    if (hadith.sourceUrl.isNotBlank() && onOpenUrl != null) {
+                Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
+
+                val appSettings = com.example.ui.theme.LocalAppSettings.current
+                val resolvedArabicSize = appSettings.arabicFontSize.coerceIn(18f, 36f)
+                val resolvedTransSize = appSettings.translationFontSize.coerceIn(12f, 22f)
+
+                // Original Arabic Hadith Text matching exact Quran Surah Reader calligraphy
+                Text(
+                    text = hadith.textArabic,
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        fontFamily = QuranNaskhFontFamily,
+                        fontSize = resolvedArabicSize.sp,
+                        lineHeight = (resolvedArabicSize * 1.9f).sp,
+                        fontWeight = FontWeight.Normal,
+                        textDirection = TextDirection.Rtl
+                    ),
+                    color = com.example.ui.theme.NoorTextOnLight,
+                    textAlign = TextAlign.End,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                com.example.ui.components.NoorGoldOrnamentalDivider(
+                    modifier = Modifier.padding(vertical = 8.dp)
+                )
+
+                // Single Active Selected-Language Translation Only (Honest availability; never mixed or substituted)
+                if (language != AppLanguage.ARABIC && appSettings.showInlineTranslation) {
+                    if (resolvedTranslation.isAvailable && !resolvedTranslation.text.isNullOrBlank()) {
+                        val isUrduTrans = language == AppLanguage.URDU ||
+                            com.example.ui.theme.containsUrduScript(resolvedTranslation.text)
                         Text(
-                            text = AppLocalization.get("hadith_open_source_link", language),
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                            color = MaterialTheme.colorScheme.primary,
+                            text = resolvedTranslation.text,
+                            style = if (isUrduTrans) {
+                                com.example.ui.theme.urduTextStyle(
+                                    base = MaterialTheme.typography.bodyMedium,
+                                    fontSizeSp = resolvedTransSize,
+                                    lineHeightMultiplier = 2.12f,
+                                    forceRtl = true
+                                )
+                            } else {
+                                MaterialTheme.typography.bodyMedium.copy(
+                                    fontSize = resolvedTransSize.sp,
+                                    lineHeight = (resolvedTransSize * 1.42f).sp,
+                                    textDirection = TextDirection.Ltr
+                                )
+                            },
+                            color = com.example.ui.theme.NoorTextOnLight,
                             modifier = Modifier
-                                .clickable { onOpenUrl(hadith.sourceUrl) }
-                                .padding(vertical = 4.dp, horizontal = 4.dp)
+                                .fillMaxWidth()
+                                .testTag("hadith_single_translation_${hadith.id}")
+                        )
+                    } else {
+                        Text(
+                            text = resolvedTranslation.unavailableNotice
+                                ?: AppLocalization.get("hadith_hindi_unavailable_notice", language),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = com.example.ui.theme.NoorIslamicGreen,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("hadith_translation_unavailable_${hadith.id}")
                         )
                     }
                 }
 
-                val shareableTranslation = if (language != AppLanguage.ARABIC && resolvedTranslation.isAvailable) {
-                    "\n\n${resolvedTranslation.text}"
-                } else ""
+                Spacer(modifier = Modifier.height(6.dp))
 
-                Row {
-                    IconButton(
-                        onClick = {
-                            onInteract?.invoke()
-                            onToggleBookmark?.invoke()
-                        },
-                        modifier = Modifier.size(48.dp)
-                    ) {
-                        Icon(
-                            imageVector = if (isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
-                            contentDescription = AppLocalization.get("bookmarks", language),
-                            tint = if (isBookmarked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
+                Text(
+                    text = "${AppLocalization.get("hadith_narrator_label", language)}: ${hadith.narrator}",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = com.example.ui.theme.NoorIslamicGreen
+                )
+                if (hadith.editionName.isNotBlank()) {
+                    Text(
+                        text = hadith.editionName,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = com.example.ui.theme.NoorTextSecondaryOnLight
+                    )
+                }
+                Text(
+                    text = hadith.sourceAttribution,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = com.example.ui.theme.NoorTextSecondaryOnLight.copy(alpha = 0.85f)
+                )
 
-                    IconButton(
-                        onClick = {
-                            onInteract?.invoke()
-                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                            val clip = ClipData.newPlainText(
-                                "Hadith",
-                                "${hadith.textArabic}$shareableTranslation\n\n(${hadith.collection} #${hadith.hadithNumber})"
+                HorizontalDivider(
+                    color = com.example.ui.theme.NoorWarmPearlBorder,
+                    modifier = Modifier.padding(top = 6.dp, bottom = 2.dp)
+                )
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        if (hadith.sourceUrl.isNotBlank() && onOpenUrl != null) {
+                            Text(
+                                text = AppLocalization.get("hadith_open_source_link", language),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = com.example.ui.theme.NoorIslamicGreen,
+                                modifier = Modifier
+                                    .clickable { onOpenUrl(hadith.sourceUrl) }
+                                    .padding(vertical = 4.dp, horizontal = 4.dp)
                             )
-                            clipboard.setPrimaryClip(clip)
-                            Toast.makeText(context, AppLocalization.get("hadith_copied", language), Toast.LENGTH_SHORT).show()
-                        },
-                        modifier = Modifier.size(48.dp)
-                    ) {
-                        Icon(Icons.Default.ContentCopy, contentDescription = AppLocalization.get("copy", language), modifier = Modifier.size(20.dp))
+                        }
                     }
 
-                    IconButton(
-                        onClick = {
-                            onInteract?.invoke()
-                            val cardSections = buildList {
-                                val transText = resolvedTranslation.text
-                                if (language != AppLanguage.ARABIC && resolvedTranslation.isAvailable && !transText.isNullOrBlank()) {
-                                    add(
-                                        com.example.ui.components.ShareCardSection(
-                                            label = AppLocalization.get("translation_btn", language),
-                                            body = transText,
-                                            isRtl = language == AppLanguage.URDU
+                    val shareableTranslation = if (language != AppLanguage.ARABIC && resolvedTranslation.isAvailable) {
+                        "\n\n${resolvedTranslation.text}"
+                    } else ""
+
+                    Row {
+                        IconButton(
+                            onClick = {
+                                onInteract?.invoke()
+                                onToggleBookmark?.invoke()
+                            },
+                            modifier = Modifier.size(48.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+                                contentDescription = AppLocalization.get("bookmarks", language),
+                                tint = if (isBookmarked) com.example.ui.theme.NoorIslamicGreen else com.example.ui.theme.NoorTextSecondaryOnLight,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+
+                        IconButton(
+                            onClick = {
+                                onInteract?.invoke()
+                                val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                val clip = ClipData.newPlainText(
+                                    "Hadith",
+                                    "${hadith.textArabic}$shareableTranslation\n\n(${hadith.collection} #${hadith.hadithNumber})"
+                                )
+                                clipboard.setPrimaryClip(clip)
+                                Toast.makeText(context, AppLocalization.get("hadith_copied", language), Toast.LENGTH_SHORT).show()
+                            },
+                            modifier = Modifier.size(48.dp)
+                        ) {
+                            Icon(
+                                Icons.Default.ContentCopy,
+                                contentDescription = AppLocalization.get("copy", language),
+                                tint = com.example.ui.theme.NoorTextOnLight,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+
+                        IconButton(
+                            onClick = {
+                                onInteract?.invoke()
+                                val cardSections = buildList {
+                                    val transText = resolvedTranslation.text
+                                    if (language != AppLanguage.ARABIC && resolvedTranslation.isAvailable && !transText.isNullOrBlank()) {
+                                        add(
+                                            com.example.ui.components.ShareCardSection(
+                                                label = AppLocalization.get("translation_btn", language),
+                                                body = transText,
+                                                isRtl = language == AppLanguage.URDU
+                                            )
                                         )
-                                    )
+                                    }
                                 }
-                            }
-                            com.example.ui.components.VisualCardShareEngine.shareVisualCard(
-                                context = context,
-                                spec = com.example.ui.components.ShareCardSpec(
-                                    artworkRes = hadithArt,
-                                    badgeText = hadith.grade,
-                                    title = "${hadith.collection} #${hadith.hadithNumber}",
-                                    subtitle = chapterSubtitle,
-                                    arabicText = hadith.textArabic,
-                                    sections = cardSections,
-                                    referenceText = "${hadith.collection} • #${hadith.hadithNumber}",
-                                    footerAppName = AppLocalization.get("app_name", language),
-                                    language = language
-                                ),
-                                chooserTitle = AppLocalization.get("share", language)
+                                com.example.ui.components.VisualCardShareEngine.shareVisualCard(
+                                    context = context,
+                                    spec = com.example.ui.components.ShareCardSpec(
+                                        artworkRes = hadithArt,
+                                        badgeText = hadith.grade,
+                                        title = "${hadith.collection} #${hadith.hadithNumber}",
+                                        subtitle = chapterSubtitle,
+                                        arabicText = hadith.textArabic,
+                                        sections = cardSections,
+                                        referenceText = "${hadith.collection} • #${hadith.hadithNumber}",
+                                        footerAppName = AppLocalization.get("app_name", language),
+                                        language = language
+                                    ),
+                                    chooserTitle = AppLocalization.get("share", language)
+                                )
+                            },
+                            modifier = Modifier.size(48.dp)
+                        ) {
+                            Icon(
+                                Icons.Default.Share,
+                                contentDescription = AppLocalization.get("share", language),
+                                tint = com.example.ui.theme.NoorTextOnLight,
+                                modifier = Modifier.size(20.dp)
                             )
-                        },
-                        modifier = Modifier.size(48.dp)
-                    ) {
-                        Icon(Icons.Default.Share, contentDescription = AppLocalization.get("share", language), modifier = Modifier.size(20.dp))
+                        }
                     }
+                }
                 }
             }
-        }
         }
     }
 }

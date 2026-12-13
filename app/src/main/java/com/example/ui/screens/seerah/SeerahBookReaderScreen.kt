@@ -177,31 +177,20 @@ private fun BookInfoSectionCard(
     body: String,
     highlighted: Boolean = false
 ) {
-    Card(
-        shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = if (highlighted) {
-                MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.58f)
-            } else {
-                MaterialTheme.colorScheme.surface
-            }
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = if (highlighted) 0.dp else 1.dp),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Column(modifier = Modifier.padding(14.dp)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.primary
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-            Text(
-                text = body,
-                style = MaterialTheme.typography.bodyMedium,
-                color = if (highlighted) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface
-            )
-        }
+    com.example.ui.components.NoorWarmPearlReadingFrame {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+            color = com.example.ui.theme.NoorIslamicGreen
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        com.example.ui.components.NoorGoldOrnamentalDivider()
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = body,
+            style = MaterialTheme.typography.bodyMedium,
+            color = com.example.ui.theme.NoorTextOnLight
+        )
     }
 }
 
@@ -222,112 +211,103 @@ private fun SeerahBookChapterCard(
             chapterNumber = chapter.number
         )
     }
-    Card(
-        shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = if (highlightedForEra) {
-            BorderStroke(1.2.dp, Feature3DGoldBorder.copy(alpha = 0.85f))
-        } else {
-            null
-        },
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .testTag("seerah_book_chapter_${chapter.number}")
+    com.example.ui.components.NoorWarmPearlReadingFrame(
+        modifier = Modifier.testTag("seerah_book_chapter_${chapter.number}")
     ) {
-        Column(modifier = Modifier.padding(14.dp)) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .defaultMinSize(minHeight = 48.dp)
-                    .clickable(onClick = onToggleExpand)
-            ) {
-                Box(contentAlignment = Alignment.BottomEnd) {
-                    com.example.ui.components.LessonArtworkThumbnail(
-                        artworkRes = chapterArtRes,
-                        contentDescription = chapter.textFor(chapter.title, language),
-                        width = 58.dp,
-                        height = 46.dp
-                    )
-                    Surface(
-                        shape = RoundedCornerShape(6.dp),
-                        color = Feature3DEmeraldBase,
-                        border = BorderStroke(0.7.dp, Feature3DGoldBorder.copy(alpha = 0.8f)),
-                        modifier = Modifier.padding(2.dp)
-                    ) {
-                        Text(
-                            text = "${chapter.number}",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = Feature3DGoldAccent,
-                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.width(10.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = chapter.textFor(chapter.title, language),
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = chapter.textFor(chapter.volumeOrRef, language),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-                Icon(
-                    imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            if (expanded) {
-                HorizontalDivider(modifier = Modifier.padding(vertical = 10.dp))
-                com.example.ui.components.LessonInlineChapterIllustration(
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .defaultMinSize(minHeight = 48.dp)
+                .clickable(onClick = onToggleExpand)
+        ) {
+            Box(contentAlignment = Alignment.BottomEnd) {
+                com.example.ui.components.LessonArtworkThumbnail(
                     artworkRes = chapterArtRes,
                     contentDescription = chapter.textFor(chapter.title, language),
-                    badgeText = "${chapter.number}",
-                    height = 148.dp
+                    width = 58.dp,
+                    height = 46.dp
                 )
-                Spacer(modifier = Modifier.height(10.dp))
+                Surface(
+                    shape = RoundedCornerShape(6.dp),
+                    color = com.example.ui.theme.NoorIslamicGreen,
+                    border = BorderStroke(0.7.dp, Feature3DGoldBorder.copy(alpha = 0.85f)),
+                    modifier = Modifier.padding(2.dp)
+                ) {
+                    Text(
+                        text = "${chapter.number}",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = Feature3DGoldAccent,
+                        modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.width(10.dp))
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = chapter.textFor(chapter.content, language),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface
+                    text = chapter.textFor(chapter.title, language),
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = com.example.ui.theme.NoorTextOnLight
                 )
-                if (chapter.keyReferences.isNotEmpty()) {
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Surface(
-                        shape = RoundedCornerShape(10.dp),
-                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(modifier = Modifier.padding(10.dp)) {
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = chapter.textFor(chapter.volumeOrRef, language),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = com.example.ui.theme.NoorIslamicGreen,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Icon(
+                imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                contentDescription = null,
+                tint = com.example.ui.theme.NoorTextSecondaryOnLight
+            )
+        }
+
+        if (expanded) {
+            com.example.ui.components.NoorGoldOrnamentalDivider(
+                modifier = Modifier.padding(vertical = 8.dp)
+            )
+            com.example.ui.components.LessonInlineChapterIllustration(
+                artworkRes = chapterArtRes,
+                contentDescription = chapter.textFor(chapter.title, language),
+                badgeText = "${chapter.number}",
+                height = 148.dp
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            Text(
+                text = chapter.textFor(chapter.content, language),
+                style = MaterialTheme.typography.bodyMedium,
+                color = com.example.ui.theme.NoorTextOnLight
+            )
+            if (chapter.keyReferences.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(10.dp))
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = androidx.compose.ui.graphics.Color(0xFFDFD6C3),
+                    border = BorderStroke(0.7.dp, com.example.ui.theme.NoorWarmPearlBorder),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(modifier = Modifier.padding(10.dp)) {
+                        Text(
+                            text = seerahBooksLoc(
+                                language,
+                                "Primary References:",
+                                "مستند حوالہ جات:",
+                                "المصادر والمراجع:",
+                                "प्रमुख संदर्भ:"
+                            ),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = com.example.ui.theme.NoorIslamicGreen
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        chapter.keyReferences.forEach { ref ->
                             Text(
-                                text = seerahBooksLoc(
-                                    language,
-                                    "Primary References:",
-                                    "مستند حوالہ جات:",
-                                    "المصادر والمراجع:",
-                                    "प्रमुख संदर्भ:"
-                                ),
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = MaterialTheme.colorScheme.primary
+                                text = "• $ref",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = com.example.ui.theme.NoorTextSecondaryOnLight
                             )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            chapter.keyReferences.forEach { ref ->
-                                Text(
-                                    text = "• $ref",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
                         }
                     }
                 }

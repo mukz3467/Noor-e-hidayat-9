@@ -155,8 +155,9 @@ class MainActivity : ComponentActivity() {
                         is Screen.Bookmarks -> Screen.Settings
                         is Screen.BusinessAcademy -> if (s.returnToMoreHub) Screen.MoreHub else Screen.Home
                         is Screen.RamadanCompanion,
-                        is Screen.HajjUmrah,
-                        is Screen.MosqueFinder,
+                        is Screen.Hadith,
+                        is Screen.Tasbeeh,
+                        is Screen.Zakat,
                         is Screen.Seerah,
                         is Screen.MissedSalahTracker,
                         is Screen.StoriesOfProphets,
@@ -183,7 +184,20 @@ class MainActivity : ComponentActivity() {
                                     )
                                 } else {
                                 Column(modifier = Modifier.fillMaxSize()) {
-                                    Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                                    val showBottomNav = !fullscreenController.isFullscreen &&
+                                        currentScreen !is Screen.QuranReader
+                                    Box(
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .fillMaxWidth()
+                                            .then(
+                                                if (showBottomNav) {
+                                                    Modifier.consumeWindowInsets(WindowInsets.navigationBars)
+                                                } else {
+                                                    Modifier
+                                                }
+                                            )
+                                    ) {
                                 when (val screen = currentScreen) {
                             is Screen.Home -> {
                                 HomeScreen(
@@ -198,6 +212,9 @@ class MainActivity : ComponentActivity() {
                                     onNavigateToHuqooqAcademy = { currentScreen = Screen.HuqooqAcademy },
                                     onNavigateToBusinessAcademy = { currentScreen = Screen.BusinessAcademy(returnToMoreHub = false) },
                                     onNavigateToAsmaUlHusna = { currentScreen = Screen.AsmaUlHusna },
+                                    onNavigateToHajjUmrah = { currentScreen = Screen.HajjUmrah },
+                                    onNavigateToCalendar = { currentScreen = Screen.Calendar },
+                                    onNavigateToMosqueFinder = { currentScreen = Screen.MosqueFinder },
                                     onLanguageChanged = { newLang -> preferencesRepo.setLanguage(newLang) }
                                 )
                             }
@@ -271,7 +288,7 @@ class MainActivity : ComponentActivity() {
                             is Screen.Hadith -> {
                                 HadithScreen(
                                     language = language,
-                                    onBack = { currentScreen = Screen.Home },
+                                    onBack = { currentScreen = Screen.MoreHub },
                                     initialHadithId = screen.initialHadithId
                                 )
                             }
@@ -291,7 +308,7 @@ class MainActivity : ComponentActivity() {
                             is Screen.Zakat -> {
                                 ZakatScreen(
                                     language = language,
-                                    onBack = { currentScreen = Screen.Home }
+                                    onBack = { currentScreen = Screen.MoreHub }
                                 )
                             }
                             is Screen.Duas -> {
@@ -304,7 +321,7 @@ class MainActivity : ComponentActivity() {
                             is Screen.Tasbeeh -> {
                                 TasbeehScreen(
                                     language = language,
-                                    onBack = { currentScreen = Screen.Home }
+                                    onBack = { currentScreen = Screen.MoreHub }
                                 )
                             }
                             is Screen.Calendar -> {
@@ -355,13 +372,13 @@ class MainActivity : ComponentActivity() {
                             is Screen.HajjUmrah -> {
                                 HajjUmrahScreen(
                                     language = language,
-                                    onBack = { currentScreen = Screen.MoreHub }
+                                    onBack = { currentScreen = Screen.Home }
                                 )
                             }
                             is Screen.MosqueFinder -> {
                                 MosqueFinderScreen(
                                     language = language,
-                                    onBack = { currentScreen = Screen.MoreHub }
+                                    onBack = { currentScreen = Screen.Home }
                                 )
                             }
                             is Screen.Seerah -> {
@@ -430,17 +447,20 @@ class MainActivity : ComponentActivity() {
 
                                     // Exact Reference 5-Tab Champagne Gold Bottom Navigation Bar
                                     // Shown cleanly across screens (hidden during QuranReader audio bar and fullscreen video)
-                                    val showBottomNav = !fullscreenController.isFullscreen &&
-                                        currentScreen !is Screen.QuranReader
                                     if (showBottomNav) {
                                         val activeBottomTab = when (currentScreen) {
                                             is Screen.Home,
                                             is Screen.AsmaUlHusna,
+                                            is Screen.PrayerTimes,
                                             is Screen.LiveStream,
                                             is Screen.Lectures,
                                             is Screen.Learning,
                                             is Screen.HuqooqAcademy,
-                                            is Screen.BusinessAcademy -> NoorBottomTab.HOME
+                                            is Screen.BusinessAcademy,
+                                            is Screen.HajjUmrah,
+                                            is Screen.Calendar,
+                                            is Screen.MosqueFinder,
+                                            is Screen.Qibla -> NoorBottomTab.HOME
                                             is Screen.QuranList,
                                             is Screen.QuranReader -> NoorBottomTab.QURAN
                                             is Screen.Duas -> NoorBottomTab.DUAS

@@ -36,16 +36,12 @@ fun MoreHubScreen(
     onBack: () -> Unit,
     onNavigate: (String) -> Unit
 ) {
+    // Strictly unique Islamic Hub options (zero overlap with HomeScreen or Bottom Nav tabs)
     val items = listOf(
         MoreHubItem("hadith", "hadith", Icons.Default.CollectionsBookmark, R.drawable.img_btn_hadith_3d, "Authentic Collections", "hub_item_hadith"),
-        MoreHubItem("duas", "duas", Icons.Default.VolunteerActivism, R.drawable.img_btn_duas_3d, "Supplications", "hub_item_duas"),
         MoreHubItem("tasbeeh", "tasbeeh", Icons.Default.Fingerprint, R.drawable.img_btn_tasbeeh_3d, "Daily Dhikr", "hub_item_tasbeeh"),
-        MoreHubItem("prayer_times", "prayer_times", Icons.Default.AccessTime, R.drawable.img_btn_prayer_times_3d, "Daily Schedule", "hub_item_prayer"),
         MoreHubItem("zakat", "zakat", Icons.Default.Calculate, R.drawable.img_btn_zakat_3d, "Wealth & Nisab", "hub_item_zakat"),
-        MoreHubItem("calendar", "calendar", Icons.Default.CalendarMonth, R.drawable.img_btn_calendar_3d, "Hijri & Events", "hub_item_calendar"),
         MoreHubItem("ramadan_companion", "ramadan_companion", Icons.Default.NightsStay, R.drawable.img_btn_ramadan_3d, "Fasting & Worship", "hub_item_ramadan"),
-        MoreHubItem("hajj_umrah", "hajj_umrah_guide", Icons.Default.Mosque, R.drawable.img_btn_hajj_umrah_3d, "Pilgrimage Guide", "hub_item_hajj_umrah"),
-        MoreHubItem("mosque_finder", "mosque_and_qibla_finder", Icons.Default.LocationSearching, R.drawable.img_btn_mosque_finder_3d, "Nearby Mosques & Qibla", "hub_item_mosque_finder"),
         MoreHubItem("seerah", "seerah", Icons.Default.HistoryEdu, R.drawable.img_ott_seerah_madinah, "Prophetic Biography", "hub_item_seerah"),
         MoreHubItem("missed_salah", "missed_salah_tracker", Icons.Default.EventAvailable, R.drawable.img_btn_missed_salah_3d, "Private Qada Tracker", "hub_item_missed_salah"),
         MoreHubItem("stories_prophets", "stories_of_prophets", Icons.Default.AutoStories, R.drawable.img_ott_stories_prophets, "25 Quranic Prophets", "hub_item_stories_prophets"),
@@ -53,11 +49,18 @@ fun MoreHubScreen(
         MoreHubItem("sins_encyclopedia", "sins_encyclopedia", Icons.Default.Gavel, R.drawable.img_btn_sins_3d, "Major & Minor Sins, Repentance", "hub_item_sins_encyclopedia")
     )
 
+    val hubTitle = when (language) {
+        AppLanguage.URDU -> "اسلامی خصوصیات"
+        AppLanguage.ARABIC -> "المكتبة الإسلامية"
+        AppLanguage.HINDI -> "इस्लामी सुविधाएं"
+        AppLanguage.ENGLISH -> "Islamic Hub"
+    }
+
     Scaffold(
         containerColor = NoorMidnightBlue,
         topBar = {
             NoorTopBar(
-                title = AppLocalization.get("more_options", language),
+                title = hubTitle,
                 language = language,
                 onBackClick = onBack
             )

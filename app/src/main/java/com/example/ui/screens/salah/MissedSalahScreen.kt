@@ -565,140 +565,148 @@ fun MissedSalahScreen(
 
             // Islamic Scholarly Guidance & Verified Sources Card
             item {
-                Card(
-                    shape = RoundedCornerShape(18.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                com.example.ui.components.NoorWarmPearlReadingFrame(
                     modifier = Modifier.fillMaxWidth().testTag("salah_guidance_card")
                 ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                imageVector = Icons.Default.VerifiedUser,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = when (language) {
-                                    AppLanguage.URDU -> "علمی رہنمائی اور مستند حوالہ جات"
-                                    AppLanguage.ARABIC -> "التوجيه الشرعي والمصادر الموثوقة"
-                                    AppLanguage.HINDI -> "शरई मार्गदर्शन व प्रामाणिक संदर्भ"
-                                    AppLanguage.ENGLISH -> "Islamic Guidance & Verified References"
-                                },
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(8.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Default.VerifiedUser,
+                            contentDescription = null,
+                            tint = com.example.ui.theme.NoorIslamicGreen
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = when (language) {
-                                AppLanguage.URDU -> "یہ ٹریکر خود مختار فتویٰ جاری نہیں کرتا۔ بھول/نیند اور عمداً ترک میں فقہاء کا فرق اور علمی آراء نیچے واضح طور پر دی گئی ہیں؛ ذاتی مسئلے کے لیے مستند عالمِ دین سے مشورہ کریں۔"
-                                AppLanguage.ARABIC -> "لا يصدر هذا التطبيق فتاوى مستقلة. يوضح الخلاف الفقهي المعتبر بين النسيان/النوم والترك العمدي، ويُرجع في الأحكام الخاصة إلى عالم موثوق."
-                                AppLanguage.HINDI -> "यह ऐप स्वतंत्र फ़तवा जारी नहीं करता। भूल/नींद और जानबूझकर छोड़ने में विद्वानों का मतभेद नीचे दिया गया है; व्यक्तिगत निर्णय के लिए योग्य आलिम से सलाह लें।"
-                                AppLanguage.ENGLISH -> "This app does not issue independent fatwas. Select how your dashboard counts deliberate logs below, and consult a qualified scholar for personal rulings."
+                                AppLanguage.URDU -> "علمی رہنمائی اور مستند حوالہ جات"
+                                AppLanguage.ARABIC -> "التوجيه الشرعي والمصادر الموثوقة"
+                                AppLanguage.HINDI -> "शरई मार्गदर्शन व प्रामाणिक संदर्भ"
+                                AppLanguage.ENGLISH -> "Islamic Guidance & Verified References"
                             },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            color = com.example.ui.theme.NoorIslamicGreen
                         )
+                    }
+                    com.example.ui.components.NoorGoldOrnamentalDivider(
+                        modifier = Modifier.padding(vertical = 8.dp)
+                    )
+                    Text(
+                        text = when (language) {
+                            AppLanguage.URDU -> "یہ ٹریکر خود مختار فتویٰ جاری نہیں کرتا۔ بھول/نیند اور عمداً ترک میں فقہاء کا فرق اور علمی آراء نیچے واضح طور پر دی گئی ہیں؛ ذاتی مسئلے کے لیے مستند عالمِ دین سے مشورہ کریں۔"
+                            AppLanguage.ARABIC -> "لا يصدر هذا التطبيق فتاوى مستقلة. يوضح الخلاف الفقهي المعتبر بين النسيان/النوم والترك العمدي، ويُرجع في الأحكام الخاصة إلى عالم موثوق."
+                            AppLanguage.HINDI -> "यह ऐप स्वतंत्र फ़तवा जारी नहीं करता। भूल/नींद और जानबूझकर छोड़ने में विद्वानों का मतभेद नीचे दिया गया है; व्यक्तिगत निर्णय के लिए योग्य आलिम से सलाह लें।"
+                            AppLanguage.ENGLISH -> "This app does not issue independent fatwas. Select how your dashboard counts deliberate logs below, and consult a qualified scholar for personal rulings."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = com.example.ui.theme.NoorTextSecondaryOnLight
+                    )
 
-                        Spacer(modifier = Modifier.height(10.dp))
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .horizontalScroll(rememberScrollState()),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            FiqhGuidancePerspective.entries.forEach { mode ->
-                                FilterChip(
-                                    selected = state.guidance == mode,
-                                    onClick = { MissedSalahRepository.setGuidancePerspective(context, mode) },
-                                    label = { Text(mode.title(language)) },
-                                    colors = noorSelectableChipColors(),
-                                    modifier = Modifier.minimumInteractiveComponentSize()
-                                        .testTag("salah_guidance_chip_${mode.id}")
-                                )
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Surface(
-                            shape = RoundedCornerShape(12.dp),
-                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(
-                                text = state.guidance.summary(language),
-                                style = MaterialTheme.typography.bodySmall,
-                                modifier = Modifier.padding(12.dp)
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        FiqhGuidancePerspective.entries.forEach { mode ->
+                            FilterChip(
+                                selected = state.guidance == mode,
+                                onClick = { MissedSalahRepository.setGuidancePerspective(context, mode) },
+                                label = { Text(mode.title(language)) },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    containerColor = androidx.compose.ui.graphics.Color(0xFFDFD6C3),
+                                    labelColor = com.example.ui.theme.NoorTextOnLight,
+                                    selectedContainerColor = com.example.ui.theme.NoorIslamicGreen,
+                                    selectedLabelColor = com.example.ui.theme.NoorTextOnDark
+                                ),
+                                modifier = Modifier.minimumInteractiveComponentSize()
+                                    .testTag("salah_guidance_chip_${mode.id}")
                             )
                         }
+                    }
 
-                        Spacer(modifier = Modifier.height(14.dp))
-                        MissedSalahRepository.VERIFIED_REFERENCES.forEach { ref ->
-                            Surface(
-                                shape = RoundedCornerShape(12.dp),
-                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 4.dp)
-                                    .clickable {
-                                        runCatching { uriHandler.openUri(ref.url) }
-                                    }
-                                    .testTag("salah_ref_${ref.id}")
-                            ) {
-                                Column(modifier = Modifier.padding(12.dp)) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                        modifier = Modifier.fillMaxWidth()
-                                    ) {
-                                        Row(verticalAlignment = Alignment.CenterVertically) {
-                                            Icon(
-                                                imageVector = Icons.Default.MenuBook,
-                                                contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.primary,
-                                                modifier = Modifier.size(16.dp)
-                                            )
-                                            Spacer(modifier = Modifier.width(6.dp))
-                                            Text(
-                                                text = ref.citationTitle,
-                                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                                color = MaterialTheme.colorScheme.primary
-                                            )
-                                        }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = androidx.compose.ui.graphics.Color(0xFFDFD6C3),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.55f)),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            text = state.guidance.summary(language),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = com.example.ui.theme.NoorTextOnLight,
+                            modifier = Modifier.padding(12.dp)
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+                    MissedSalahRepository.VERIFIED_REFERENCES.forEach { ref ->
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = androidx.compose.ui.graphics.Color(0xFFDFD6C3),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.55f)),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp)
+                                .clickable {
+                                    runCatching { uriHandler.openUri(ref.url) }
+                                }
+                                .testTag("salah_ref_${ref.id}")
+                        ) {
+                            Column(modifier = Modifier.padding(12.dp)) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(
-                                            imageVector = Icons.Default.OpenInNew,
-                                            contentDescription = "Open Reference Link",
-                                            tint = MaterialTheme.colorScheme.primary,
+                                            imageVector = Icons.Default.MenuBook,
+                                            contentDescription = null,
+                                            tint = com.example.ui.theme.NoorIslamicGreen,
                                             modifier = Modifier.size(16.dp)
                                         )
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Text(
+                                            text = ref.citationTitle,
+                                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                                            color = com.example.ui.theme.NoorIslamicGreen
+                                        )
                                     }
-                                    Spacer(modifier = Modifier.height(6.dp))
-                                    Text(
-                                        text = ref.arabicText,
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            fontFamily = QuranNaskhFontFamily,
-                                            fontSize = 19.sp,
-                                            lineHeight = 36.sp,
-                                            textDirection = TextDirection.Rtl
-                                        ),
-                                        textAlign = TextAlign.End,
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        modifier = Modifier.fillMaxWidth()
-                                    )
-                                    Spacer(modifier = Modifier.height(4.dp))
-                                    Text(
-                                        text = ref.translations[language] ?: ref.translations[AppLanguage.ENGLISH].orEmpty(),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                    Spacer(modifier = Modifier.height(4.dp))
-                                    Text(
-                                        text = ref.scopeNote[language] ?: ref.scopeNote[AppLanguage.ENGLISH].orEmpty(),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    Icon(
+                                        imageVector = Icons.Default.OpenInNew,
+                                        contentDescription = "Open Reference Link",
+                                        tint = com.example.ui.theme.NoorIslamicGreen,
+                                        modifier = Modifier.size(16.dp)
                                     )
                                 }
+                                Spacer(modifier = Modifier.height(6.dp))
+                                Text(
+                                    text = ref.arabicText,
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        fontFamily = QuranNaskhFontFamily,
+                                        fontSize = 19.sp,
+                                        lineHeight = 36.sp,
+                                        textDirection = TextDirection.Rtl
+                                    ),
+                                    textAlign = TextAlign.End,
+                                    color = com.example.ui.theme.NoorTextOnLight,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                                com.example.ui.components.NoorGoldOrnamentalDivider(
+                                    modifier = Modifier.padding(vertical = 6.dp)
+                                )
+                                Text(
+                                    text = ref.translations[language] ?: ref.translations[AppLanguage.ENGLISH].orEmpty(),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = com.example.ui.theme.NoorTextOnLight
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = ref.scopeNote[language] ?: ref.scopeNote[AppLanguage.ENGLISH].orEmpty(),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = com.example.ui.theme.NoorTextSecondaryOnLight
+                                )
                             }
                         }
                     }

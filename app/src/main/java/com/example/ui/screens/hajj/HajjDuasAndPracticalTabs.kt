@@ -64,9 +64,10 @@ fun HajjDuasTab(
             }
 
             Card(
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.cardColors(containerColor = com.example.ui.theme.NoorRoyalTeal),
+                border = androidx.compose.foundation.BorderStroke(1.2.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.85f)),
+                elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("hajj_dua_card_${dua.id}")
@@ -78,123 +79,135 @@ fun HajjDuasTab(
                         contentDescription = dua.occasion.get(language),
                         height = 52.dp
                     )
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Box(
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = com.example.ui.theme.NoorWarmPearl,
+                        contentColor = com.example.ui.theme.NoorTextOnLight,
+                        border = androidx.compose.foundation.BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.78f)),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f))
-                            .padding(14.dp)
+                            .padding(5.dp)
                     ) {
+                    Column(modifier = Modifier.padding(14.dp)) {
                         Text(
                             text = dua.arabic,
                             style = MaterialTheme.typography.titleLarge.copy(
                                 fontFamily = QuranNaskhFontFamily,
                                 fontSize = 23.sp,
-                                lineHeight = 36.sp
+                                lineHeight = 38.sp
                             ),
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                            color = com.example.ui.theme.NoorTextOnLight,
+                            modifier = Modifier.fillMaxWidth()
                         )
-                    }
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = dua.transliteration,
-                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Text(
-                        text = dua.translation.get(language),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = "${AppLocalization.get("hajj_ref_label", language)}: ${dua.reference}",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(modifier = Modifier.height(10.dp))
+                        com.example.ui.components.NoorGoldOrnamentalDivider(
+                            modifier = Modifier.padding(vertical = 8.dp)
+                        )
+                        Text(
+                            text = dua.transliteration,
+                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                            color = com.example.ui.theme.NoorIslamicGreen
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = dua.translation.get(language),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = com.example.ui.theme.NoorTextOnLight
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = "${AppLocalization.get("hajj_ref_label", language)}: ${dua.reference}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = com.example.ui.theme.NoorTextSecondaryOnLight
+                        )
+                        Spacer(modifier = Modifier.height(10.dp))
 
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        if (canPlayGenuineAudio && linkedDua != null) {
-                            FilledTonalButton(
-                                onClick = { DuaAudioPlayer.playDua(context, linkedDua, repeatTarget = 1) },
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            if (canPlayGenuineAudio && linkedDua != null) {
+                                Button(
+                                    onClick = { DuaAudioPlayer.playDua(context, linkedDua, repeatTarget = 1) },
+                                    colors = com.example.ui.components.noorIslamicGreenButtonColors(),
+                                    modifier = Modifier
+                                        .heightIn(min = 48.dp)
+                                        .testTag("hajj_dua_play_${dua.id}")
+                                ) {
+                                    Icon(
+                                        imageVector = if (isThisPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
+                                        contentDescription = AppLocalization.get("play", language)
+                                    )
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text(
+                                        text = if (isThisPlaying) AppLocalization.get("stop", language)
+                                        else AppLocalization.get("play", language)
+                                    )
+                                }
+                            }
+
+                            OutlinedButton(
+                                onClick = { runCatching { uriHandler.openUri(dua.sourceUrl) } },
+                                border = androidx.compose.foundation.BorderStroke(1.dp, com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.72f)),
+                                colors = ButtonDefaults.outlinedButtonColors(contentColor = com.example.ui.theme.NoorIslamicGreen),
                                 modifier = Modifier
                                     .heightIn(min = 48.dp)
-                                    .testTag("hajj_dua_play_${dua.id}")
+                                    .testTag("hajj_dua_source_${dua.id}")
+                            ) {
+                                Icon(Icons.Default.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text(AppLocalization.get("source_label", language))
+                            }
+
+                            IconButton(
+                                onClick = {
+                                    val hajjArtworkRes = MoreFeaturesVisualThemeResolver.resolveHajjArtwork("dua ${dua.occasion.en}")
+                                    val cardSections = buildList {
+                                        if (dua.transliteration.isNotBlank()) {
+                                            add(
+                                                com.example.ui.components.ShareCardSection(
+                                                    label = AppLocalization.get("dua_transliteration_label", language),
+                                                    body = dua.transliteration,
+                                                    isHighlighted = true
+                                                )
+                                            )
+                                        }
+                                        val trans = dua.translation.get(language)
+                                        if (trans.isNotBlank()) {
+                                            add(
+                                                com.example.ui.components.ShareCardSection(
+                                                    label = AppLocalization.get("translation_btn", language),
+                                                    body = trans,
+                                                    isRtl = language == AppLanguage.URDU || language == AppLanguage.ARABIC
+                                                )
+                                            )
+                                        }
+                                    }
+                                    com.example.ui.components.VisualCardShareEngine.shareVisualCard(
+                                        context = context,
+                                        spec = com.example.ui.components.ShareCardSpec(
+                                            artworkRes = hajjArtworkRes,
+                                            badgeText = AppLocalization.get("hajj_umrah", language),
+                                            title = dua.occasion.get(language),
+                                            arabicText = dua.arabic,
+                                            sections = cardSections,
+                                            referenceText = dua.reference,
+                                            footerAppName = AppLocalization.get("app_name", language),
+                                            language = language
+                                        ),
+                                        chooserTitle = dua.occasion.get(language)
+                                    )
+                                },
+                                modifier = Modifier
+                                    .minimumInteractiveComponentSize()
+                                    .testTag("hajj_dua_share_${dua.id}")
                             ) {
                                 Icon(
-                                    imageVector = if (isThisPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                                    contentDescription = AppLocalization.get("play", language)
-                                )
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text(
-                                    text = if (isThisPlaying) AppLocalization.get("stop", language)
-                                    else AppLocalization.get("play", language)
+                                    Icons.Default.Share,
+                                    contentDescription = AppLocalization.get("share", language),
+                                    tint = com.example.ui.theme.NoorTextOnLight
                                 )
                             }
-                        }
-
-                        OutlinedButton(
-                            onClick = { runCatching { uriHandler.openUri(dua.sourceUrl) } },
-                            modifier = Modifier
-                                .heightIn(min = 48.dp)
-                                .testTag("hajj_dua_source_${dua.id}")
-                        ) {
-                            Icon(Icons.Default.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(AppLocalization.get("source_label", language))
-                        }
-
-                        IconButton(
-                            onClick = {
-                                val hajjArtworkRes = MoreFeaturesVisualThemeResolver.resolveHajjArtwork("dua ${dua.occasion.en}")
-                                val cardSections = buildList {
-                                    if (dua.transliteration.isNotBlank()) {
-                                        add(
-                                            com.example.ui.components.ShareCardSection(
-                                                label = AppLocalization.get("dua_transliteration_label", language),
-                                                body = dua.transliteration,
-                                                isHighlighted = true
-                                            )
-                                        )
-                                    }
-                                    val trans = dua.translation.get(language)
-                                    if (trans.isNotBlank()) {
-                                        add(
-                                            com.example.ui.components.ShareCardSection(
-                                                label = AppLocalization.get("translation_btn", language),
-                                                body = trans,
-                                                isRtl = language == AppLanguage.URDU || language == AppLanguage.ARABIC
-                                            )
-                                        )
-                                    }
-                                }
-                                com.example.ui.components.VisualCardShareEngine.shareVisualCard(
-                                    context = context,
-                                    spec = com.example.ui.components.ShareCardSpec(
-                                        artworkRes = hajjArtworkRes,
-                                        badgeText = AppLocalization.get("hajj_umrah", language),
-                                        title = dua.occasion.get(language),
-                                        arabicText = dua.arabic,
-                                        sections = cardSections,
-                                        referenceText = dua.reference,
-                                        footerAppName = AppLocalization.get("app_name", language),
-                                        language = language
-                                    ),
-                                    chooserTitle = dua.occasion.get(language)
-                                )
-                            },
-                            modifier = Modifier
-                                .minimumInteractiveComponentSize()
-                                .testTag("hajj_dua_share_${dua.id}")
-                        ) {
-                            Icon(Icons.Default.Share, contentDescription = AppLocalization.get("share", language))
                         }
                     }
                     }

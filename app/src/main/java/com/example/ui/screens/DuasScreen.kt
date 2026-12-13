@@ -762,10 +762,10 @@ fun DuaCard(
     }
 
     Card(
-        shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.30f)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = com.example.ui.theme.NoorRoyalTeal),
+        border = BorderStroke(1.2.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.85f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("dua_card_${dua.id}")
@@ -792,7 +792,16 @@ fun DuaCard(
                     }
                 }
             )
-            Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
+            Surface(
+                shape = RoundedCornerShape(14.dp),
+                color = com.example.ui.theme.NoorWarmPearl,
+                contentColor = com.example.ui.theme.NoorTextOnLight,
+                border = BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.78f)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(5.dp)
+            ) {
+            Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
 
             val appSettings = com.example.ui.theme.LocalAppSettings.current
             val resolvedTransSize = appSettings.translationFontSize.coerceIn(12f, 22f)
@@ -807,23 +816,25 @@ fun DuaCard(
                     textDirection = TextDirection.Rtl
                 ),
                 textAlign = TextAlign.End,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = com.example.ui.theme.NoorTextOnLight,
                 modifier = Modifier.fillMaxWidth()
             )
 
-            Spacer(modifier = Modifier.height(3.dp))
+            com.example.ui.components.NoorGoldOrnamentalDivider(
+                modifier = Modifier.padding(vertical = 8.dp)
+            )
 
             Text(
                 text = dua.transliteration,
                 style = MaterialTheme.typography.bodySmall.copy(
                     fontStyle = FontStyle.Italic,
-                    lineHeight = 16.sp
+                    lineHeight = 18.sp
                 ),
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f)
+                color = com.example.ui.theme.NoorTextSecondaryOnLight
             )
 
             if (language != AppLanguage.ARABIC && appSettings.showInlineTranslation) {
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
                 if (resolvedTranslation.isAvailable && !resolvedTranslation.text.isNullOrBlank()) {
                     val isUrduDuaTrans = language == AppLanguage.URDU ||
@@ -840,11 +851,11 @@ fun DuaCard(
                         } else {
                             MaterialTheme.typography.bodyMedium.copy(
                                 fontSize = resolvedTransSize.sp,
-                                lineHeight = (resolvedTransSize * 1.38f).sp,
+                                lineHeight = (resolvedTransSize * 1.42f).sp,
                                 textDirection = TextDirection.Ltr
                             )
                         },
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = com.example.ui.theme.NoorTextOnLight,
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag("dua_single_translation_${dua.id}")
@@ -854,27 +865,27 @@ fun DuaCard(
                         text = resolvedTranslation.unavailableNotice
                             ?: AppLocalization.get("dua_translation_unavailable", language),
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.tertiary,
+                        color = com.example.ui.theme.NoorIslamicGreen,
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(6.dp))
 
             if (dua.narrator.isNotBlank()) {
                 Text(
                     text = "${AppLocalization.get("hadith_narrator_label", language)}: ${dua.narrator}",
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = com.example.ui.theme.NoorTextSecondaryOnLight
                 )
             }
 
             Text(
                 text = dua.reference,
                 style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.Bold,
+                color = com.example.ui.theme.NoorIslamicGreen,
                 modifier = Modifier
                     .fillMaxWidth()
                     .let { mod ->
@@ -884,12 +895,13 @@ fun DuaCard(
                     }
             )
 
-            Spacer(modifier = Modifier.height(5.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
             // Genuine Audio Bar OR Honest "Audio not available" Bar + Copy/Share/Details
             Surface(
                 shape = RoundedCornerShape(10.dp),
-                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.2f),
+                color = Color(0xFFDFD6C3),
+                border = BorderStroke(0.8.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.65f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
@@ -913,12 +925,16 @@ fun DuaCard(
                                     .testTag("dua_play_btn_${dua.id}")
                             ) {
                                 if (isBuffering) {
-                                    CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                                    CircularProgressIndicator(
+                                        color = com.example.ui.theme.NoorIslamicGreen,
+                                        modifier = Modifier.size(20.dp),
+                                        strokeWidth = 2.dp
+                                    )
                                 } else {
                                     Icon(
                                         imageVector = if (isPlaying) Icons.Default.PauseCircle else Icons.Default.PlayCircle,
                                         contentDescription = AppLocalization.get(if (isPlaying) "pause" else "play", language),
-                                        tint = MaterialTheme.colorScheme.primary,
+                                        tint = com.example.ui.theme.NoorIslamicGreen,
                                         modifier = Modifier.size(26.dp)
                                     )
                                 }
@@ -929,7 +945,7 @@ fun DuaCard(
                                     Text(
                                         text = AppLocalization.get("dua_buffering", language),
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.primary
+                                        color = com.example.ui.theme.NoorIslamicGreen
                                     )
                                 } else if (isPlaying) {
                                     Text(
@@ -939,7 +955,7 @@ fun DuaCard(
                                             targetRepeat
                                         ),
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.primary,
+                                        color = com.example.ui.theme.NoorIslamicGreen,
                                         fontWeight = FontWeight.Bold
                                     )
                                 } else {
@@ -950,10 +966,10 @@ fun DuaCard(
                                                 contentAlignment = Alignment.Center,
                                                 modifier = Modifier
                                                     .clip(RoundedCornerShape(6.dp))
-                                                    .background(if (isCur) MaterialTheme.colorScheme.primary else Color.Transparent)
+                                                    .background(if (isCur) com.example.ui.theme.NoorIslamicGreen else Color.Transparent)
                                                     .border(
                                                         width = 1.dp,
-                                                        color = if (isCur) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                                                        color = if (isCur) com.example.ui.theme.NoorIslamicGreen else com.example.ui.theme.NoorWarmPearlBorder,
                                                         shape = RoundedCornerShape(6.dp)
                                                     )
                                                     .clickable { selectedRepeat = times }
@@ -962,7 +978,7 @@ fun DuaCard(
                                                 Text(
                                                     text = "${times}x",
                                                     style = MaterialTheme.typography.labelSmall,
-                                                    color = if (isCur) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                                                    color = if (isCur) com.example.ui.theme.NoorTextOnDark else com.example.ui.theme.NoorTextOnLight
                                                 )
                                             }
                                         }
@@ -971,7 +987,7 @@ fun DuaCard(
                                         Text(
                                             text = "${dua.audioReciter} • ${AppLocalization.get("dua_audio_offline_ready", language)}",
                                             style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-                                            color = MaterialTheme.colorScheme.primary
+                                            color = com.example.ui.theme.NoorIslamicGreen
                                         )
                                     }
                                 }
@@ -988,14 +1004,14 @@ fun DuaCard(
                             Icon(
                                 imageVector = Icons.Default.VolumeOff,
                                 contentDescription = AppLocalization.get("dua_audio_not_available", language),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                                tint = com.example.ui.theme.NoorTextSecondaryOnLight,
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = AppLocalization.get("dua_audio_not_available", language),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = com.example.ui.theme.NoorTextSecondaryOnLight,
                                 maxLines = 2
                             )
                         }
@@ -1018,7 +1034,12 @@ fun DuaCard(
                             },
                             modifier = Modifier.size(48.dp)
                         ) {
-                            Icon(Icons.Default.ContentCopy, contentDescription = AppLocalization.get("copy_dua", language), modifier = Modifier.size(18.dp))
+                            Icon(
+                                Icons.Default.ContentCopy,
+                                contentDescription = AppLocalization.get("copy_dua", language),
+                                tint = com.example.ui.theme.NoorTextOnLight,
+                                modifier = Modifier.size(18.dp)
+                            )
                         }
 
                         IconButton(
@@ -1062,7 +1083,12 @@ fun DuaCard(
                             },
                             modifier = Modifier.size(48.dp)
                         ) {
-                            Icon(Icons.Default.Share, contentDescription = AppLocalization.get("share_dua", language), modifier = Modifier.size(18.dp))
+                            Icon(
+                                Icons.Default.Share,
+                                contentDescription = AppLocalization.get("share_dua", language),
+                                tint = com.example.ui.theme.NoorTextOnLight,
+                                modifier = Modifier.size(18.dp)
+                            )
                         }
 
                         IconButton(
@@ -1072,12 +1098,13 @@ fun DuaCard(
                             Icon(
                                 imageVector = Icons.Default.Info,
                                 contentDescription = AppLocalization.get("dua_recite_details", language),
-                                tint = MaterialTheme.colorScheme.primary,
+                                tint = com.example.ui.theme.NoorIslamicGreen,
                                 modifier = Modifier.size(18.dp)
                             )
                         }
                     }
                 }
+            }
             }
         }
         }
@@ -1218,11 +1245,8 @@ fun DuaDetailBottomSheet(
 
             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
-            Surface(
-                shape = RoundedCornerShape(14.dp),
-                color = com.example.ui.theme.NoorWarmPearl,
-                border = BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.72f)),
-                modifier = Modifier.fillMaxWidth()
+            com.example.ui.components.NoorWarmPearlReadingFrame(
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 val sheetArabicSize = (arabicFontSize + 2f)
                 Text(
@@ -1236,41 +1260,41 @@ fun DuaDetailBottomSheet(
                     ),
                     textAlign = TextAlign.End,
                     color = com.example.ui.theme.NoorTextOnLight,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Text(
-                text = AppLocalization.get("dua_transliteration_label", language),
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
-            )
-            Text(
-                text = dua.transliteration,
-                style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-
-            if (language != AppLanguage.ARABIC) {
-                Spacer(modifier = Modifier.height(8.dp))
-                Card(
-                    shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)),
                     modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                )
+
+                com.example.ui.components.NoorGoldOrnamentalDivider()
+
+                Text(
+                    text = AppLocalization.get("dua_transliteration_label", language),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = com.example.ui.theme.NoorIslamicGreen
+                )
+                Text(
+                    text = dua.transliteration,
+                    style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
+                    color = com.example.ui.theme.NoorTextSecondaryOnLight
+                )
+
+                if (language != AppLanguage.ARABIC) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(Color(0xFFDFD6C3))
+                            .border(0.8.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.65f), RoundedCornerShape(10.dp))
+                            .padding(horizontal = 12.dp, vertical = 10.dp)
+                    ) {
                         Text(
                             text = "${AppLocalization.get("dua_active_translation", language)}:",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = com.example.ui.theme.NoorIslamicGreen,
                             modifier = Modifier.fillMaxWidth(),
                             textAlign = if (language == AppLanguage.URDU) TextAlign.End else TextAlign.Start
                         )
-                        Spacer(modifier = Modifier.height(2.dp))
+                        Spacer(modifier = Modifier.height(4.dp))
                         val sheetTransText = localizedTranslation.text
                             ?: localizedTranslation.unavailableNotice
                             ?: AppLocalization.get("dua_translation_unavailable", language)
@@ -1288,99 +1312,98 @@ fun DuaDetailBottomSheet(
                             } else {
                                 MaterialTheme.typography.bodyMedium.copy(
                                     textDirection = TextDirection.Ltr,
-                                    lineHeight = 20.sp
+                                    lineHeight = 22.sp
                                 )
                             },
-                            color = MaterialTheme.colorScheme.onSurface,
+                            color = com.example.ui.theme.NoorTextOnLight,
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
                 }
-            }
 
-            if (localizedMethod.isAvailable && !localizedMethod.text.isNullOrBlank()) {
-                Spacer(modifier = Modifier.height(8.dp))
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.4f),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                if (localizedMethod.isAvailable && !localizedMethod.text.isNullOrBlank()) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(Color(0xFFDFD6C3))
+                            .border(0.8.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.65f), RoundedCornerShape(10.dp))
+                            .padding(horizontal = 12.dp, vertical = 10.dp)
+                    ) {
                         Text(
                             text = AppLocalization.get("dua_method_label", language),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
+                            color = com.example.ui.theme.NoorIslamicGreen
                         )
-                        Spacer(modifier = Modifier.height(2.dp))
+                        Spacer(modifier = Modifier.height(3.dp))
                         Text(
                             text = localizedMethod.text,
                             style = MaterialTheme.typography.bodySmall.copy(
-                                textDirection = if (isRtl) TextDirection.Rtl else TextDirection.Ltr
+                                textDirection = if (isRtl) TextDirection.Rtl else TextDirection.Ltr,
+                                lineHeight = 20.sp
                             ),
-                            color = MaterialTheme.colorScheme.onSurface,
+                            color = com.example.ui.theme.NoorTextOnLight,
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
                 }
-            }
 
-            if (localizedVirtues.isAvailable && !localizedVirtues.text.isNullOrBlank()) {
-                Spacer(modifier = Modifier.height(8.dp))
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.14f),
-                    border = BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.65f)),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                if (localizedVirtues.isAvailable && !localizedVirtues.text.isNullOrBlank()) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(Color(0xFFDFD6C3))
+                            .border(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.78f), RoundedCornerShape(10.dp))
+                            .padding(horizontal = 12.dp, vertical = 10.dp)
+                    ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.Verified, contentDescription = null, tint = com.example.ui.theme.NoorChampagneGoldBright, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Default.Verified, contentDescription = null, tint = com.example.ui.theme.NoorIslamicGreen, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = AppLocalization.get("virtues_benefits", language),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = com.example.ui.theme.NoorChampagneGoldBright
+                                color = com.example.ui.theme.NoorIslamicGreen
                             )
                         }
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = localizedVirtues.text,
                             style = MaterialTheme.typography.bodySmall.copy(
-                                textDirection = if (isRtl) TextDirection.Rtl else TextDirection.Ltr
+                                textDirection = if (isRtl) TextDirection.Rtl else TextDirection.Ltr,
+                                lineHeight = 20.sp
                             ),
-                            color = MaterialTheme.colorScheme.onSurface,
+                            color = com.example.ui.theme.NoorTextOnLight,
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
                 }
-            }
 
-            // Attribution, Narrator & Direct Verified URL
-            Spacer(modifier = Modifier.height(8.dp))
-            Card(
-                shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                HorizontalDivider(color = com.example.ui.theme.NoorWarmPearlBorder)
+
+                // Attribution, Narrator & Direct Verified URL
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     if (dua.narrator.isNotBlank()) {
                         Text(
                             text = "${AppLocalization.get("hadith_narrator_label", language)}: ${dua.narrator}",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold)
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = com.example.ui.theme.NoorIslamicGreen
                         )
                     }
                     Text(
                         text = "${dua.bookName} • ${dua.reference} (${dua.grade})",
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = com.example.ui.theme.NoorTextSecondaryOnLight
                     )
                     if (dua.sourceUrl.isNotBlank()) {
                         Spacer(modifier = Modifier.height(4.dp))
                         OutlinedButton(
                             onClick = { onOpenUrl(dua.sourceUrl) },
                             shape = RoundedCornerShape(10.dp),
+                            border = BorderStroke(1.dp, com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.7f)),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = com.example.ui.theme.NoorIslamicGreen),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                             modifier = Modifier.defaultMinSize(minWidth = 1.dp, minHeight = 32.dp)
                         ) {

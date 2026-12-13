@@ -57,37 +57,32 @@ fun EvidenceCategoryBadge(
 fun BusinessSectionCard(
     title: String,
     icon: ImageVector? = null,
-    containerColor: Color = MaterialTheme.colorScheme.surface,
-    contentColor: Color = MaterialTheme.colorScheme.onSurface,
+    containerColor: Color = com.example.ui.theme.NoorWarmPearl,
+    contentColor: Color = com.example.ui.theme.NoorTextOnLight,
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Card(
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = containerColor, contentColor = contentColor),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-        modifier = modifier.fillMaxWidth()
-    ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (icon != null) {
-                    Icon(
-                        imageVector = icon,
-                        contentDescription = title,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                }
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary
+    com.example.ui.components.NoorWarmPearlReadingFrame(modifier = modifier) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (icon != null) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = title,
+                    tint = com.example.ui.theme.NoorIslamicGreen,
+                    modifier = Modifier.size(20.dp)
                 )
+                Spacer(modifier = Modifier.width(8.dp))
             }
-            Spacer(modifier = Modifier.height(10.dp))
-            content()
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                color = com.example.ui.theme.NoorIslamicGreen
+            )
         }
+        Spacer(modifier = Modifier.height(6.dp))
+        com.example.ui.components.NoorGoldOrnamentalDivider()
+        Spacer(modifier = Modifier.height(8.dp))
+        content()
     }
 }
 
@@ -202,19 +197,23 @@ fun InteractiveMcqSection(
             Text(
                 text = "${qIdx + 1}. ${mcq.question.get(language)}",
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = MaterialTheme.colorScheme.onSurface
+                color = com.example.ui.theme.NoorTextOnLight
             )
             Spacer(modifier = Modifier.height(6.dp))
             options.forEachIndexed { optIdx, optText ->
                 val isSelected = chosen == optIdx
                 val borderColor = when {
-                    submitted && optIdx == mcq.correctIndex -> MaterialTheme.colorScheme.primary
+                    submitted && optIdx == mcq.correctIndex -> com.example.ui.theme.NoorIslamicGreen
                     submitted && isSelected && optIdx != mcq.correctIndex -> MaterialTheme.colorScheme.error
-                    isSelected -> MaterialTheme.colorScheme.primary
-                    else -> MaterialTheme.colorScheme.outlineVariant
+                    isSelected -> com.example.ui.theme.NoorIslamicGreen
+                    else -> com.example.ui.theme.NoorWarmPearlBorder
                 }
                 OutlinedCard(
                     onClick = { if (!submitted) selections[mcq.id] = optIdx },
+                    colors = CardDefaults.outlinedCardColors(
+                        containerColor = Color(0xFFDFD6C3),
+                        contentColor = com.example.ui.theme.NoorTextOnLight
+                    ),
                     border = BorderStroke(if (isSelected || (submitted && optIdx == mcq.correctIndex)) 2.dp else 1.dp, borderColor),
                     shape = RoundedCornerShape(10.dp),
                     modifier = Modifier
@@ -227,9 +226,20 @@ fun InteractiveMcqSection(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
                     ) {
-                        RadioButton(selected = isSelected, onClick = null)
+                        RadioButton(
+                            selected = isSelected,
+                            onClick = null,
+                            colors = RadioButtonDefaults.colors(
+                                selectedColor = com.example.ui.theme.NoorIslamicGreen,
+                                unselectedColor = com.example.ui.theme.NoorTextSecondaryOnLight
+                            )
+                        )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(text = optText, style = MaterialTheme.typography.bodySmall)
+                        Text(
+                            text = optText,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = com.example.ui.theme.NoorTextOnLight
+                        )
                     }
                 }
             }
@@ -238,7 +248,7 @@ fun InteractiveMcqSection(
                 Text(
                     text = mcq.explanation.get(language),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.primary
+                    color = com.example.ui.theme.NoorIslamicGreen
                 )
             }
             Spacer(modifier = Modifier.height(10.dp))

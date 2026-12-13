@@ -636,36 +636,25 @@ private fun ReaderSectionCard(
 ) {
     val isRtl = language == AppLanguage.URDU || language == AppLanguage.ARABIC
     val baseSp = if (isRtl) 16.5f else 15f
-    Card(
-        shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = if (highlight) {
-                MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.65f)
-            } else {
-                MaterialTheme.colorScheme.surface
-            }
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = if (highlight) 0.dp else 1.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .testTag(testTag)
+    com.example.ui.components.NoorWarmPearlReadingFrame(
+        modifier = Modifier.testTag(testTag)
     ) {
-        Column(modifier = Modifier.padding(14.dp)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.primary
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-            Text(
-                text = body,
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    fontSize = (baseSp * textScale).sp,
-                    lineHeight = ((if (isRtl) 29f else 23f) * textScale).sp
-                ),
-                color = if (highlight) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface
-            )
-        }
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+            color = com.example.ui.theme.NoorIslamicGreen
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        com.example.ui.components.NoorGoldOrnamentalDivider()
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = body,
+            style = MaterialTheme.typography.bodyMedium.copy(
+                fontSize = (baseSp * textScale).sp,
+                lineHeight = ((if (isRtl) 29f else 23f) * textScale).sp
+            ),
+            color = com.example.ui.theme.NoorTextOnLight
+        )
     }
 }
 
@@ -676,67 +665,55 @@ private fun CitationCard(
     textScale: Float = 1.0f
 ) {
     val isTier1 = citation.tier == SourceCredibilityTier.TIER_1_QURAN_HADITH
-    Card(
-        shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = if (isTier1) {
-                MaterialTheme.colorScheme.surface
-            } else {
-                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.72f)
-            }
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = if (isTier1) 2.dp else 0.dp),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Column(modifier = Modifier.padding(14.dp)) {
-            Surface(
-                shape = RoundedCornerShape(8.dp),
-                color = if (isTier1) {
-                    MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
-                } else {
-                    MaterialTheme.colorScheme.secondary.copy(alpha = 0.16f)
-                }
-            ) {
-                Text(
-                    text = citation.tier.shortBadge(language),
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = if (isTier1) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                )
-            }
-            Spacer(modifier = Modifier.height(6.dp))
+    com.example.ui.components.NoorWarmPearlReadingFrame {
+        Surface(
+            shape = RoundedCornerShape(8.dp),
+            color = com.example.ui.theme.NoorIslamicGreen.copy(alpha = if (isTier1) 0.16f else 0.10f),
+            border = BorderStroke(0.8.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.65f))
+        ) {
             Text(
-                text = "${citation.sourceName} • ${citation.referenceCode}",
-                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            if (!citation.arabicQuote.isNullOrBlank()) {
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = citation.arabicQuote,
-                    fontFamily = QuranNaskhFontFamily,
-                    fontSize = (20f * textScale).sp,
-                    lineHeight = (34f * textScale).sp,
-                    textAlign = TextAlign.End,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-            Spacer(modifier = Modifier.height(6.dp))
-            Text(
-                text = citation.quoteTranslation[language] ?: citation.quoteTranslation[AppLanguage.ENGLISH].orEmpty(),
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    fontSize = (15f * textScale).sp,
-                    lineHeight = (24f * textScale).sp
-                ),
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-            Text(
-                text = citation.reliabilityNote[language] ?: citation.reliabilityNote[AppLanguage.ENGLISH].orEmpty(),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                text = citation.tier.shortBadge(language),
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = com.example.ui.theme.NoorIslamicGreen,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
             )
         }
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = "${citation.sourceName} • ${citation.referenceCode}",
+            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+            color = com.example.ui.theme.NoorTextOnLight
+        )
+        if (!citation.arabicQuote.isNullOrBlank()) {
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = citation.arabicQuote,
+                fontFamily = QuranNaskhFontFamily,
+                fontSize = (20f * textScale).sp,
+                lineHeight = (34f * textScale).sp,
+                textAlign = TextAlign.End,
+                color = com.example.ui.theme.NoorTextOnLight,
+                modifier = Modifier.fillMaxWidth()
+            )
+            com.example.ui.components.NoorGoldOrnamentalDivider(
+                modifier = Modifier.padding(vertical = 6.dp)
+            )
+        } else {
+            Spacer(modifier = Modifier.height(6.dp))
+        }
+        Text(
+            text = citation.quoteTranslation[language] ?: citation.quoteTranslation[AppLanguage.ENGLISH].orEmpty(),
+            style = MaterialTheme.typography.bodyMedium.copy(
+                fontSize = (15f * textScale).sp,
+                lineHeight = (24f * textScale).sp
+            ),
+            color = com.example.ui.theme.NoorTextOnLight
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = citation.reliabilityNote[language] ?: citation.reliabilityNote[AppLanguage.ENGLISH].orEmpty(),
+            style = MaterialTheme.typography.bodySmall,
+            color = com.example.ui.theme.NoorTextSecondaryOnLight
+        )
     }
 }

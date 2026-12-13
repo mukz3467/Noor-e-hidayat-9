@@ -98,10 +98,10 @@ fun HajjIntroTab(
             val (title, body) = cards[index]
             val cardArt = MoreFeaturesVisualThemeResolver.resolveHajjArtwork(title.en)
             Card(
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.30f)),
-                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.cardColors(containerColor = com.example.ui.theme.NoorRoyalTeal),
+                border = BorderStroke(1.2.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.85f)),
+                elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("hajj_intro_card_$index")
@@ -113,38 +113,52 @@ fun HajjIntroTab(
                         contentDescription = title.get(language),
                         height = 50.dp
                     )
-                    Column(modifier = Modifier.padding(14.dp)) {
-                    Text(
-                        text = body.get(language),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    if (index == cards.lastIndex) {
-                        Spacer(modifier = Modifier.height(10.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            OutlinedButton(
-                                onClick = { runCatching { uriHandler.openUri("https://www.haj.gov.sa/") } },
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("hajj_intro_moha_btn")
-                            ) {
-                                Icon(Icons.Default.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text("haj.gov.sa")
-                            }
-                            OutlinedButton(
-                                onClick = { runCatching { uriHandler.openUri("https://www.nusuk.sa/") } },
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("hajj_intro_nusuk_btn")
-                            ) {
-                                Icon(Icons.Default.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text("nusuk.sa")
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = com.example.ui.theme.NoorWarmPearl,
+                        contentColor = com.example.ui.theme.NoorTextOnLight,
+                        border = BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.78f)),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(5.dp)
+                    ) {
+                        Column(modifier = Modifier.padding(14.dp)) {
+                            Text(
+                                text = body.get(language),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = com.example.ui.theme.NoorTextOnLight
+                            )
+                            if (index == cards.lastIndex) {
+                                Spacer(modifier = Modifier.height(10.dp))
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    OutlinedButton(
+                                        onClick = { runCatching { uriHandler.openUri("https://www.haj.gov.sa/") } },
+                                        border = BorderStroke(1.dp, com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.72f)),
+                                        colors = ButtonDefaults.outlinedButtonColors(contentColor = com.example.ui.theme.NoorIslamicGreen),
+                                        modifier = Modifier
+                                            .heightIn(min = 48.dp)
+                                            .testTag("hajj_intro_moha_btn")
+                                    ) {
+                                        Icon(Icons.Default.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Text("haj.gov.sa")
+                                    }
+                                    OutlinedButton(
+                                        onClick = { runCatching { uriHandler.openUri("https://www.nusuk.sa/") } },
+                                        border = BorderStroke(1.dp, com.example.ui.theme.NoorIslamicGreen.copy(alpha = 0.72f)),
+                                        colors = ButtonDefaults.outlinedButtonColors(contentColor = com.example.ui.theme.NoorIslamicGreen),
+                                        modifier = Modifier
+                                            .heightIn(min = 48.dp)
+                                            .testTag("hajj_intro_nusuk_btn")
+                                    ) {
+                                        Icon(Icons.Default.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Text("nusuk.sa")
+                                    }
+                                }
                             }
                         }
                     }
-                }
                 }
             }
         }

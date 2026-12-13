@@ -57,38 +57,38 @@ fun HuqooqEvidenceBadge(
 fun HuqooqSectionCard(
     title: String,
     icon: ImageVector? = null,
-    containerColor: Color = MaterialTheme.colorScheme.surface,
-    contentColor: Color = MaterialTheme.colorScheme.onSurface,
-    accentColor: Color = MaterialTheme.colorScheme.primary,
+    containerColor: Color = com.example.ui.theme.NoorWarmPearl,
+    contentColor: Color = com.example.ui.theme.NoorTextOnLight,
+    accentColor: Color = com.example.ui.theme.NoorIslamicGreen,
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Card(
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = containerColor, contentColor = contentColor),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-        modifier = modifier.fillMaxWidth()
-    ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (icon != null) {
-                    Icon(
-                        imageVector = icon,
-                        contentDescription = title,
-                        tint = accentColor,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                }
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = accentColor
+    val resolvedAccent = if (accentColor == MaterialTheme.colorScheme.primary || accentColor == com.example.ui.theme.NoorChampagneGold) {
+        com.example.ui.theme.NoorIslamicGreen
+    } else {
+        accentColor
+    }
+    com.example.ui.components.NoorWarmPearlReadingFrame(modifier = modifier) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (icon != null) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = title,
+                    tint = resolvedAccent,
+                    modifier = Modifier.size(20.dp)
                 )
+                Spacer(modifier = Modifier.width(8.dp))
             }
-            Spacer(modifier = Modifier.height(10.dp))
-            content()
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                color = resolvedAccent
+            )
         }
+        Spacer(modifier = Modifier.height(6.dp))
+        com.example.ui.components.NoorGoldOrnamentalDivider()
+        Spacer(modifier = Modifier.height(8.dp))
+        content()
     }
 }
 
@@ -217,7 +217,7 @@ fun HuqooqBulletList(
                         fontWeight = FontWeight.Bold,
                         fontSize = (14f * textScale).sp
                     ),
-                    color = MaterialTheme.colorScheme.primary,
+                    color = com.example.ui.theme.NoorIslamicGreen,
                     modifier = Modifier.padding(end = 8.dp)
                 )
                 val activeLang = com.example.ui.theme.LocalAppSettings.current.language
@@ -237,7 +237,7 @@ fun HuqooqBulletList(
                             lineHeight = (20f * textScale).sp
                         )
                     },
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = com.example.ui.theme.NoorTextOnLight
                 )
             }
         }
