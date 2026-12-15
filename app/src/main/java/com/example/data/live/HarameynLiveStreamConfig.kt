@@ -835,6 +835,8 @@ object HarameynLiveSourceResolver {
                 .url(url)
                 .header("User-Agent", USER_AGENT)
                 .header("Accept-Language", "en-US,en;q=0.9")
+                .header("Cache-Control", "no-cache, no-store")
+                .header("Pragma", "no-cache")
                 .get()
                 .build()
             httpClient.newCall(req).execute().use { resp ->

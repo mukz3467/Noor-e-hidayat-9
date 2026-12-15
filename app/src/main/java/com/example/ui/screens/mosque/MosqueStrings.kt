@@ -128,10 +128,17 @@ internal object MosqueStrings {
     }
 
     fun gpsReadyCoords(lang: AppLanguage, coords: String): String = when (lang) {
-        AppLanguage.ENGLISH -> "GPS: $coords"
-        AppLanguage.URDU -> "جی پی ایس: $coords"
-        AppLanguage.ARABIC -> "GPS: $coords"
-        AppLanguage.HINDI -> "GPS: $coords"
+        AppLanguage.ENGLISH -> "Auto-GPS: $coords"
+        AppLanguage.URDU -> "آٹو GPS: $coords"
+        AppLanguage.ARABIC -> "GPS مباشر: $coords"
+        AppLanguage.HINDI -> "ऑटो GPS: $coords"
+    }
+
+    fun liveAutoGpsBadge(lang: AppLanguage): String = when (lang) {
+        AppLanguage.ENGLISH -> "Live Auto-GPS"
+        AppLanguage.URDU -> "لائیو آٹو GPS"
+        AppLanguage.ARABIC -> "GPS مباشر"
+        AppLanguage.HINDI -> "लाइव ऑटो GPS"
     }
 
     fun permissionBannerText(lang: AppLanguage, wasDenied: Boolean): String = when (lang) {

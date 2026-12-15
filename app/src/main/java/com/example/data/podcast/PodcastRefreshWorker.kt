@@ -92,6 +92,7 @@ class PodcastRefreshWorker(
 
         fun schedulePeriodicRefresh(context: Context) {
             runCatching {
+                com.example.NoorWorkManagerBootstrap.ensureInitialized(context)
                 WorkManager.getInstance(context).enqueueUniquePeriodicWork(
                     PERIODIC_WORK_NAME,
                     ExistingPeriodicWorkPolicy.KEEP,
@@ -102,6 +103,7 @@ class PodcastRefreshWorker(
 
         fun enqueueImmediateRefresh(context: Context) {
             runCatching {
+                com.example.NoorWorkManagerBootstrap.ensureInitialized(context)
                 val request = OneTimeWorkRequestBuilder<PodcastRefreshWorker>()
                     .setConstraints(
                         Constraints.Builder()

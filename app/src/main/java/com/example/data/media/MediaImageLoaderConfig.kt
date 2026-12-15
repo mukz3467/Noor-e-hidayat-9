@@ -28,8 +28,7 @@ object MediaImageLoaderConfig {
 
     private val initialized = AtomicBoolean(false)
 
-    fun installIfNeeded(context: Context) {
-        if (!initialized.compareAndSet(false, true)) return
+    fun buildImageLoader(context: Context): ImageLoader {
         val appCtx = context.applicationContext ?: context
         val isConstrainedRam = isConstrainedMemoryDevice(appCtx)
 
@@ -46,7 +45,7 @@ object MediaImageLoaderConfig {
             .addInterceptor(MediaAwareImageNetworkInterceptor())
             .build()
 
-        val imageLoader = ImageLoader.Builder(appCtx)
+        return ImageLoader.Builder(appCtx)
             .okHttpClient(imageHttpClient)
             .memoryCache {
                 MemoryCache.Builder(appCtx)
@@ -62,8 +61,14 @@ object MediaImageLoaderConfig {
             .allowRgb565(true)
             .respectCacheHeaders(false)
             .build()
+    }
 
-        Coil.setImageLoader(imageLoader)
+    fun installIfNeeded(context: Context) {
+        if (!initialized.compareAndSet(false, true)) return
+        val appCtx = context.applicationContext ?: context
+        // When NoorApplication implements ImageLoaderFactory, Coil lazily calls newImageLoader() once.
+        if (appCtx is coil.ImageLoaderFactory) return
+        Coil.setImageLoader(buildImageLoader(appCtx))
     }
 
     fun isConstrainedMemoryDevice(context: Context): Boolean {

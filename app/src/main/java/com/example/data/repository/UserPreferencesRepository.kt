@@ -151,17 +151,17 @@ class UserPreferencesRepository(context: Context) {
     val selectedReciterId: StateFlow<String> = CentralSettingsHub.selectedReciterId
     val notificationsEnabled: StateFlow<Boolean> = CentralSettingsHub.notificationsEnabled
 
-    private val _tasbeehCount = MutableStateFlow(prefs.getInt("tasbeeh_count", 0))
-    val tasbeehCount: StateFlow<Int> = _tasbeehCount.asStateFlow()
+    private val _tasbeehCount by lazy { MutableStateFlow(prefs.getInt("tasbeeh_count", 0)) }
+    val tasbeehCount: StateFlow<Int> get() = _tasbeehCount.asStateFlow()
 
-    private val _tasbeehTarget = MutableStateFlow(prefs.getInt("tasbeeh_target", 33))
-    val tasbeehTarget: StateFlow<Int> = _tasbeehTarget.asStateFlow()
+    private val _tasbeehTarget by lazy { MutableStateFlow(prefs.getInt("tasbeeh_target", 33)) }
+    val tasbeehTarget: StateFlow<Int> get() = _tasbeehTarget.asStateFlow()
 
-    private val _bookmarks = MutableStateFlow(loadPersistedBookmarks())
-    val bookmarks: StateFlow<List<BookmarkItem>> = _bookmarks.asStateFlow()
+    private val _bookmarks by lazy { MutableStateFlow(loadPersistedBookmarks()) }
+    val bookmarks: StateFlow<List<BookmarkItem>> get() = _bookmarks.asStateFlow()
 
-    private val _lastReadHadith = MutableStateFlow(loadLastReadHadith())
-    val lastReadHadith: StateFlow<LastReadHadith?> = _lastReadHadith.asStateFlow()
+    private val _lastReadHadith by lazy { MutableStateFlow(loadLastReadHadith()) }
+    val lastReadHadith: StateFlow<LastReadHadith?> get() = _lastReadHadith.asStateFlow()
 
     // --- Section A: Language & Region ---
 

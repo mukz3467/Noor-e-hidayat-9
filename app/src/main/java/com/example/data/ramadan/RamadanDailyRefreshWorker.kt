@@ -45,6 +45,7 @@ class RamadanDailyRefreshWorker(
 
         fun schedulePeriodicRefresh(context: Context) {
             runCatching {
+                com.example.NoorWorkManagerBootstrap.ensureInitialized(context)
                 val request = PeriodicWorkRequestBuilder<RamadanDailyRefreshWorker>(
                     12,
                     TimeUnit.HOURS
@@ -59,6 +60,7 @@ class RamadanDailyRefreshWorker(
 
         fun enqueueImmediateRefresh(context: Context) {
             runCatching {
+                com.example.NoorWorkManagerBootstrap.ensureInitialized(context)
                 val request = OneTimeWorkRequestBuilder<RamadanDailyRefreshWorker>().build()
                 WorkManager.getInstance(context).enqueue(request)
             }

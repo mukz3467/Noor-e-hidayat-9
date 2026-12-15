@@ -161,12 +161,26 @@ fun NooreHidayatTheme(
 ) {
     val systemDark = isSystemInDarkTheme()
     val effectiveSettings = (settings ?: AppSettingsState(theme = selectedTheme))
-    val (colorScheme, _) = resolveColorScheme(effectiveSettings, systemDark)
-    val typography = buildAppTypography(
-        scale = effectiveSettings.uiTextScale,
-        fontStyle = effectiveSettings.uiFontStyle,
-        language = effectiveSettings.language
-    )
+    val colorScheme = androidx.compose.runtime.remember(
+        effectiveSettings.theme,
+        effectiveSettings.appearanceMode,
+        effectiveSettings.customAccentHex,
+        effectiveSettings.highContrastEnabled,
+        systemDark
+    ) {
+        resolveColorScheme(effectiveSettings, systemDark).first
+    }
+    val typography = androidx.compose.runtime.remember(
+        effectiveSettings.uiTextScale,
+        effectiveSettings.uiFontStyle,
+        effectiveSettings.language
+    ) {
+        buildAppTypography(
+            scale = effectiveSettings.uiTextScale,
+            fontStyle = effectiveSettings.uiFontStyle,
+            language = effectiveSettings.language
+        )
+    }
 
     CompositionLocalProvider(
         LocalAppSettings provides effectiveSettings,

@@ -142,30 +142,34 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         installBackgroundSafetyNet()
         val appCtx = applicationContext
-        // Ultra-fast (<10ms) essentials required for Frame 1 only
+        // Ultra-fast (<5ms) essential required for Frame 1 only
         preferencesRepo = UserPreferencesRepository(appCtx)
-        runCatching { QuranData.init(appCtx) }
-        runCatching { QuranTafseerRepository.init(appCtx) }
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
         )
         applyImmersiveFullscreen()
 
-        // Run all heavy disk, WorkManager, AlarmManager, font & repository initializers off the UI thread
-        // so the Home screen renders instantaneously (<1 second) at 60fps.
+        // Run all heavy disk, WorkManager, AlarmManager, font, localization & repository initializers
+        // off the UI thread in staged waves so Frame 1 renders instantaneously (<1 second) at 60fps.
         val bgExceptionHandler = CoroutineExceptionHandler { _, throwable ->
             Log.e("MainActivity", "Background startup task failed safely", throwable)
         }
         lifecycleScope.launch(Dispatchers.IO + bgExceptionHandler) {
-            runCatching { MediaImageLoaderConfig.installIfNeeded(appCtx) }
-            runCatching { com.example.ui.theme.preloadUrduFonts(appCtx) }
             runCatching { AppLocationManager.initializeAndRefreshIfPermitted(appCtx) }
             runCatching { PrayerCalculator.init(appCtx) }
             runCatching { IslamicCalendarRepository.init(appCtx) }
+            runCatching { com.example.ui.theme.preloadUrduFonts(appCtx) }
 
-            // Defer background schedulers & secondary repositories slightly past Frame 1
-            delay(450L)
+            // Wave 2: Warm full localization & Quran metadata off the UI thread after Frame 1
+            delay(350L)
+            runCatching { com.example.localization.AppLocalization.warmUp() }
+            runCatching { QuranData.init(appCtx) }
+            runCatching { QuranTafseerRepository.init(appCtx) }
+
+            // Wave 3: Defer WorkManager, AlarmManager & secondary repositories past startup animation
+            delay(1_850L)
+            runCatching { NoorWorkManagerBootstrap.ensureInitialized(appCtx) }
             runCatching { QuranAudioManager.init(appCtx) }
             runCatching { PrayerNotificationManager.init(appCtx) }
             runCatching { PrayerNotificationManager.scheduleNextRollingWindow(appCtx, reason = "app_cold_start") }

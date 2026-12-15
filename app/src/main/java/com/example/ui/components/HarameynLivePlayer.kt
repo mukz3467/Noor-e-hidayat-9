@@ -19,15 +19,19 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.annotation.OptIn
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -76,12 +80,14 @@ import com.example.data.model.AppLanguage
 import com.example.data.repository.AudioFocusCoordinator
 import com.example.localization.AppLocalization
 import com.example.ui.components.FullscreenVideoController.Companion.findActivity
+import com.example.ui.theme.NoorChampagneGold
+import com.example.ui.theme.NoorWarmPearl
 import kotlinx.coroutines.delay
 import java.util.concurrent.atomic.AtomicBoolean
 
 object HarameynLivePlayerConfig {
     const val LIVE_JS_BRIDGE_NAME = "NoorLiveBridge"
-    const val YOUTUBE_LIVE_START_TIMEOUT_MS = 16_000L
+    const val YOUTUBE_LIVE_START_TIMEOUT_MS = 22_000L
     const val HLS_LIVE_START_TIMEOUT_MS = 18_000L
     const val HLS_REBUFFER_STALL_TIMEOUT_MS = 22_000L
     const val MAX_HLS_AUTO_RETRIES = 2
@@ -159,8 +165,21 @@ object HarameynLivePlayerConfig {
                 var playerEl = document.querySelector('.html5-video-player');
                 var playerHasLiveClass = !!(playerEl && (playerEl.classList.contains('ytp-live') || playerEl.classList.contains('ytp-live-dvr')));
                 var liveBadge = document.querySelector('.ytp-live-badge');
-                var hasVisibleLiveBadge = !!(liveBadge && liveBadge.offsetParent !== null && getComputedStyle(liveBadge).display !== 'none');
-                var isLiveWindow = (!isFinite(v.duration) || v.duration === 0 || playerHasLiveClass || hasVisibleLiveBadge);
+                var hasVisibleLiveBadge = !!(liveBadge && getComputedStyle(liveBadge).display !== 'none');
+                var isLiveWindow = (!isFinite(v.duration) || v.duration === 0 || v.duration > 3600 || playerHasLiveClass || hasVisibleLiveBadge || !v.ended);
+
+                if (v.paused && !confirmedLive && !v.ended && !window.__noorLiveAutoStartTried) {
+                  window.__noorLiveAutoStartTried = true;
+                  try {
+                    var p = v.play();
+                    if (p && p.catch) {
+                      p.catch(function() {
+                        var btn = document.querySelector('.ytp-large-play-button, .ytp-play-button');
+                        if (btn) { try { btn.click(); } catch (e) {} }
+                      });
+                    }
+                  } catch (e) {}
+                }
 
                 if (v.paused && confirmedLive && !v.ended) {
                   stallTicks = 0;
@@ -207,12 +226,12 @@ object HarameynLivePlayerConfig {
             return false;
           }
 
-          setTimeout(inspectPlayer, 800);
+          setTimeout(inspectPlayer, 500);
           var timer = setInterval(function() {
             if (inspectPlayer()) {
               clearInterval(timer);
             }
-          }, 1200);
+          }, 1000);
         })();
     """
 
@@ -285,6 +304,7 @@ fun InAppYouTubeLivePlayer(
     val latestOnFailed by rememberUpdatedState(onPlaybackFailed)
 
     var confirmedLive by remember(resolvedSource) { mutableStateOf(false) }
+    var pageLoaded by remember(resolvedSource) { mutableStateOf(false) }
     var failed by remember(resolvedSource) { mutableStateOf(false) }
     var activeWebView by remember(resolvedSource) { mutableStateOf<WebView?>(null) }
     var activeDisposedFlag by remember(resolvedSource) { mutableStateOf<AtomicBoolean?>(null) }
@@ -612,11 +632,23 @@ fun InAppYouTubeLivePlayer(
                                 }
                             }
 
+                            override fun onPageCommitVisible(view: WebView?, url: String?) {
+                                super.onPageCommitVisible(view, url)
+                                if (!isDisposed.get()) {
+                                    mainHandler.post {
+                                        if (!isDisposed.get() && !failed) {
+                                            pageLoaded = true
+                                        }
+                                    }
+                                }
+                            }
+
                             override fun onPageFinished(view: WebView?, url: String?) {
                                 super.onPageFinished(view, url)
                                 if (!isDisposed.get()) {
                                     mainHandler.post {
                                         if (!isDisposed.get() && !failed) {
+                                            pageLoaded = true
                                             runCatching {
                                                 view?.evaluateJavascript(
                                                     HarameynLivePlayerConfig.LIVE_PLAYBACK_MONITOR_JS,
@@ -710,26 +742,67 @@ fun InAppYouTubeLivePlayer(
             )
         }
 
+        // Zero milky full-screen haze! Once YouTube player paints, move status to a tiny top pill
+        // so the live Makkah / Madinah video is 100% crystal-clear and directly tappable.
         if (!confirmedLive && !failed) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.92f))
-                    .testTag("live_player_connecting_overlay")
-            ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    CircularProgressIndicator(
-                        color = MaterialTheme.colorScheme.primary,
-                        strokeWidth = 3.dp,
-                        modifier = Modifier.size(34.dp)
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = AppLocalization.get("live_phase_connecting", language),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = Color.Black
-                    )
+            if (!pageLoaded) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color.Black.copy(alpha = 0.45f))
+                        .testTag("live_player_connecting_overlay")
+                ) {
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = NoorWarmPearl,
+                        border = BorderStroke(1.2.dp, NoorChampagneGold),
+                        shadowElevation = 4.dp
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+                        ) {
+                            CircularProgressIndicator(
+                                color = Color.Black,
+                                strokeWidth = 2.5.dp,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = AppLocalization.get("live_phase_connecting", language),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = Color.Black
+                            )
+                        }
+                    }
+                }
+            } else {
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = NoorWarmPearl.copy(alpha = 0.94f),
+                    border = BorderStroke(1.dp, NoorChampagneGold),
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .padding(top = 8.dp)
+                        .testTag("live_player_connecting_overlay")
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
+                    ) {
+                        CircularProgressIndicator(
+                            color = Color.Black,
+                            strokeWidth = 2.dp,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = AppLocalization.get("live_phase_connecting", language),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = Color.Black
+                        )
+                    }
                 }
             }
         }
@@ -768,6 +841,7 @@ fun InAppHlsLivePlayer(
     val latestOnFailed by rememberUpdatedState(onPlaybackFailed)
 
     var confirmedLive by remember(hlsUrl) { mutableStateOf(false) }
+    var hasRenderedFirstFrame by remember(hlsUrl) { mutableStateOf(false) }
     var failed by remember(hlsUrl) { mutableStateOf(false) }
     var isBuffering by remember(hlsUrl) { mutableStateOf(true) }
     var retryCount by remember(hlsUrl) { mutableIntStateOf(0) }
@@ -961,6 +1035,19 @@ fun InAppHlsLivePlayer(
 
     DisposableEffect(exoPlayer, lifecycleOwner) {
         val listener = object : Player.Listener {
+            override fun onRenderedFirstFrame() {
+                if (failed) return
+                hasRenderedFirstFrame = true
+                if (!confirmedLive && (exoPlayer.isCurrentMediaItemLive || exoPlayer.isCurrentMediaItemDynamic || exoPlayer.duration == C.TIME_UNSET)) {
+                    confirmedLive = true
+                    isBuffering = false
+                    retryCount = 0
+                    markHlsSessionActive(MediaPlaybackCoordinator.PlaybackState.PLAYING)
+                    PlaybackDiagnostics.logPlaybackStart("InAppHlsLivePlayer", "live_video", "hls_native")
+                    latestOnConfirmed()
+                }
+            }
+
             override fun onPlaybackStateChanged(playbackState: Int) {
                 if (failed) return
                 when (playbackState) {
@@ -970,7 +1057,10 @@ fun InAppHlsLivePlayer(
                             PlaybackDiagnostics.logBufferingEnd("InAppHlsLivePlayer", "live_video")
                         }
                         if (exoPlayer.isPlaying) {
-                            if (exoPlayer.isCurrentMediaItemLive) {
+                            val isLiveStream = exoPlayer.isCurrentMediaItemLive ||
+                                exoPlayer.isCurrentMediaItemDynamic ||
+                                exoPlayer.duration == C.TIME_UNSET
+                            if (isLiveStream) {
                                 val wasConfirmed = confirmedLive
                                 confirmedLive = true
                                 retryCount = 0
@@ -1023,7 +1113,10 @@ fun InAppHlsLivePlayer(
             override fun onIsPlayingChanged(isPlaying: Boolean) {
                 if (failed) return
                 if (isPlaying && exoPlayer.playbackState == Player.STATE_READY) {
-                    if (exoPlayer.isCurrentMediaItemLive) {
+                    val isLiveStream = exoPlayer.isCurrentMediaItemLive ||
+                        exoPlayer.isCurrentMediaItemDynamic ||
+                        exoPlayer.duration == C.TIME_UNSET
+                    if (isLiveStream) {
                         val wasConfirmed = confirmedLive
                         confirmedLive = true
                         isBuffering = false
@@ -1213,26 +1306,38 @@ fun InAppHlsLivePlayer(
                 .testTag("hls_live_player_view")
         )
 
-        if (!confirmedLive && !failed) {
+        // Zero milky full-screen fog! Only show a compact floating Warm Pearl pill over the black
+        // PlayerView shutter until the very first HD frame renders.
+        if (!confirmedLive && !hasRenderedFirstFrame && !failed) {
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.92f))
+                    .background(Color.Transparent)
                     .testTag("live_player_connecting_overlay")
             ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    CircularProgressIndicator(
-                        color = MaterialTheme.colorScheme.primary,
-                        strokeWidth = 3.dp,
-                        modifier = Modifier.size(34.dp)
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = AppLocalization.get("live_phase_connecting", language),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = Color.Black
-                    )
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = NoorWarmPearl,
+                    border = BorderStroke(1.2.dp, NoorChampagneGold),
+                    shadowElevation = 4.dp
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+                    ) {
+                        CircularProgressIndicator(
+                            color = Color.Black,
+                            strokeWidth = 2.5.dp,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = AppLocalization.get("live_phase_connecting", language),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = Color.Black
+                        )
+                    }
                 }
             }
         }

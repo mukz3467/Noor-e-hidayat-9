@@ -129,10 +129,18 @@ internal object QiblaStrings {
 
     fun staticDisplayBadge(lang: AppLanguage) = loc(
         lang,
-        en = "Live Map Qibla Line • No Magnetic Sensor Needed",
-        ur = "لائیو میپ قبلہ لکیر • میگنیٹ سینسر کی ضرورت نہیں",
-        ar = "خط القبلة على الخريطة • لا يحتاج حساس مغناطيسي",
-        hi = "लाइव मैप क़िबला लाइन • मैग्नेट सेंसर की ज़रूरत नहीं"
+        en = "Auto-Updating Live GPS • No Magnetic Sensor Needed",
+        ur = "آٹو اپڈیٹ لائیو GPS • میگنیٹ سینسر کی ضرورت نہیں",
+        ar = "تحديث تلقائي مباشر عبر GPS • لا يحتاج حساس مغناطيسي",
+        hi = "ऑटो-अपडेट लाइव GPS • मैग्नेट सेंसर की ज़रूरत नहीं"
+    )
+
+    fun liveAutoGpsBadge(lang: AppLanguage) = loc(
+        lang,
+        en = "Auto-GPS Live",
+        ur = "لائیو آٹو GPS",
+        ar = "GPS مباشر",
+        hi = "लाइव ऑटो GPS"
     )
 
     fun staticNorthGuidance(lang: AppLanguage) = loc(

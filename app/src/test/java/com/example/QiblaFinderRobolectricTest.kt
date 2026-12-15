@@ -59,12 +59,14 @@ class QiblaFinderRobolectricTest {
     fun setUp() {
         appContext = ApplicationProvider.getApplicationContext()
         QiblaLocationProvider.testFetcherOverride = null
+        QiblaLocationProvider.testLiveFlowOverride = null
         setNetworkConnected(true)
     }
 
     @After
     fun tearDown() {
         QiblaLocationProvider.testFetcherOverride = null
+        QiblaLocationProvider.testLiveFlowOverride = null
     }
 
     private fun setNetworkConnected(connected: Boolean) {
@@ -424,5 +426,42 @@ class QiblaFinderRobolectricTest {
         composeRule.onNodeWithTag("qibla_map_full_path_btn").performScrollTo().assertIsDisplayed().performClick()
         composeRule.onNodeWithTag("qibla_map_recenter_btn").performScrollTo().assertIsDisplayed().performClick()
         composeRule.waitForIdle()
+    }
+
+    @Test
+    fun liveLocationStream_autoUpdatesQiblaBearingAndCoordsWhenDeviceMoves() {
+        val shadowApp = Shadows.shadowOf(appContext)
+        shadowApp.grantPermissions(Manifest.permission.ACCESS_FINE_LOCATION)
+
+        val liveFlow = kotlinx.coroutines.flow.MutableStateFlow<QiblaLocationState>(
+            QiblaLocationState.Ready(
+                fix = QiblaLocationFix(31.5204, 74.3587, 10f, QiblaLocationPrecision.PRECISE, "Lahore, Pakistan"),
+                calculation = QiblaCalculator.calculate(31.5204, 74.3587)!!
+            )
+        )
+        QiblaLocationProvider.testLiveFlowOverride = { liveFlow }
+
+        composeRule.setContent {
+            NooreHidayatTheme {
+                QiblaScreen(language = AppLanguage.ENGLISH, onBack = {})
+            }
+        }
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("qibla_live_auto_gps_badge").assertIsDisplayed()
+        composeRule.onNodeWithTag("qibla_coordinates_text").assertTextContains("31.52040°, 74.35870°")
+        composeRule.onNodeWithTag("qibla_bearing_value").assertTextContains("260.37°")
+
+        // Simulate user travelling to London without tapping Refresh
+        val londonFix = QiblaLocationFix(51.5074, -0.1278, 12f, QiblaLocationPrecision.PRECISE, "London, United Kingdom")
+        liveFlow.value = QiblaLocationState.Ready(
+            fix = londonFix,
+            calculation = QiblaCalculator.calculate(londonFix.latitude, londonFix.longitude)!!
+        )
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("qibla_coordinates_text").assertTextContains("51.50740°, -0.12780°")
+        composeRule.onNodeWithTag("qibla_bearing_value").assertTextContains("118.99°")
+        composeRule.onNodeWithTag("qibla_cardinal_sector").assertTextContains("SE")
     }
 }

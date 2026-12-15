@@ -402,8 +402,8 @@ fun MutedLoopingHeaderVideo(
 
     LaunchedEffect(appContext, videoRawResId, pauseForTests) {
         if (pauseForTests) return@LaunchedEffect
-        // Let Frame 1 (Kaaba poster + feature cards) paint instantaneously before spinning up MediaCodec
-        delay(280L)
+        // Let Frame 1 + opening animation + Home card images finish before spinning up software MediaCodec
+        delay(1_050L)
 
         val sessionId = MutedHeaderVideoConfig.acquireSessionId()
         val scratch = ScratchBuffers()

@@ -109,7 +109,8 @@ object AppLocationManager {
         sourceType = LocationSource.DEFAULT_ESTIMATE
     )
 
-    val PRESET_CITIES: List<CityPreset> = listOf(
+    val PRESET_CITIES: List<CityPreset> by lazy {
+        listOf(
         // Pakistan Major Cities
         CityPreset("Karachi", "کراچی", "كراتشي", "कराची", "Pakistan", 24.8607, 67.0011, "Asia/Karachi"),
         CityPreset("Lahore", "لاہور", "لاهور", "लाहौर", "Pakistan", 31.5204, 74.3587, "Asia/Karachi"),
@@ -220,7 +221,8 @@ object AppLocationManager {
         CityPreset("Perth", "پرتھ", "بيرث", "पर्थ", "Australia", -31.9505, 115.8605, "Australia/Perth"),
         CityPreset("Adelaide", "ایڈیلیڈ", "أديلايد", "एडिलेड", "Australia", -34.9285, 138.6007, "Australia/Adelaide"),
         CityPreset("Auckland", "آکلینڈ", "أوكلاند", "ऑकलैंड", "New Zealand", -36.8485, 174.7633, "Pacific/Auckland")
-    )
+        )
+    }
 
     private val _currentLocation = MutableStateFlow(DEFAULT_LOCATION)
     val currentLocation: StateFlow<UserLocation> = _currentLocation.asStateFlow()

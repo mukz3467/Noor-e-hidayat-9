@@ -11,10 +11,17 @@ import android.location.LocationManager
 import android.os.Build
 import android.os.Looper
 import androidx.core.content.ContextCompat
+import com.google.android.gms.location.LocationCallback
+import com.google.android.gms.location.LocationRequest
+import com.google.android.gms.location.LocationResult
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.CancellationTokenSource
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -56,24 +63,37 @@ sealed interface QiblaLocationState {
 }
 
 /**
- * One-shot, resource-safe GPS/Android location fetcher for the sensor-free Qibla Finder.
+ * Resource-safe foreground GPS/Android location provider for the sensor-free Qibla Finder.
  *
  * Guarantees:
- * - No continuous background or foreground location tracking.
- * - Releases Fused/LocationManager callbacks immediately once a usable fix is obtained,
- *   on timeout, or when the caller cancels.
+ * - Strictly foreground-only (zero background location access).
+ * - Supports live foreground location updates via [observeLiveQiblaLocation] so Qibla bearing,
+ *   distance, city label, and map automatically update whenever the user moves anywhere.
+ * - Immediately unregisters FusedLocationProviderClient callbacks and LocationManager listeners
+ *   when the screen pauses, closes, or the coroutine is cancelled.
  * - Never substitutes a hardcoded city, IP address, or invalid (0.0, 0.0) coordinate on failure.
  */
 object QiblaLocationProvider {
 
     const val LOCATION_TIMEOUT_MS = 10_000L
+    const val LIVE_UPDATE_INTERVAL_MS = 3_000L
+    const val LIVE_MIN_UPDATE_INTERVAL_MS = 2_000L
+    const val LIVE_MIN_DISTANCE_METERS = 8f
+    private const val GEOCODE_REFRESH_DISTANCE_METERS = 250f
 
     /**
      * Optional test hook allowing deterministic unit/Robolectric tests without live GPS hardware.
-     * Must always be null in production.
+     * Must always remain null in production.
      */
     @Volatile
     internal var testFetcherOverride: (suspend (Context) -> QiblaLocationState)? = null
+
+    /**
+     * Optional live stream test hook allowing deterministic multi-location movement tests.
+     * Must always remain null in production.
+     */
+    @Volatile
+    internal var testLiveFlowOverride: ((Context) -> Flow<QiblaLocationState>)? = null
 
     fun hasFinePermission(context: Context): Boolean =
         ContextCompat.checkSelfPermission(
@@ -103,6 +123,208 @@ object QiblaLocationProvider {
             }
             gpsOn || netOn || fusedOn
         }.getOrDefault(false)
+    }
+
+    /**
+     * Continuously observes foreground GPS/network location updates while Qibla Finder is visible.
+     * Automatically recomputes Qibla bearing, distance, and city label whenever the device moves,
+     * and releases all location callbacks immediately when collection stops (e.g., ON_PAUSE / exit).
+     */
+    @SuppressLint("MissingPermission")
+    fun observeLiveQiblaLocation(
+        context: Context,
+        wasDeniedByUser: Boolean = false,
+        minIntervalMs: Long = LIVE_UPDATE_INTERVAL_MS,
+        minDistanceMeters: Float = LIVE_MIN_DISTANCE_METERS
+    ): Flow<QiblaLocationState> {
+        testLiveFlowOverride?.let { flowOverride ->
+            return flowOverride(context)
+        }
+        testFetcherOverride?.let { singleOverride ->
+            return callbackFlow {
+                trySend(QiblaLocationState.Loading)
+                trySend(singleOverride(context))
+                close()
+                awaitClose { }
+            }
+        }
+
+        val appCtx = context.applicationContext
+        return callbackFlow {
+            val fineGranted = hasFinePermission(appCtx)
+            val coarseGranted = hasCoarsePermission(appCtx)
+            if (!fineGranted && !coarseGranted) {
+                trySend(QiblaLocationState.PermissionRequired(wasDenied = wasDeniedByUser))
+                close()
+                return@callbackFlow
+            }
+
+            if (!isLocationServiceEnabled(appCtx)) {
+                trySend(QiblaLocationState.GpsDisabled)
+                close()
+                return@callbackFlow
+            }
+
+            trySend(QiblaLocationState.Loading)
+
+            var hasEmittedReady = false
+            var lastEmittedLocation: Location? = null
+            var lastGeocodedLocation: Location? = null
+            var cachedPlaceLabel: String? = null
+
+            fun handleIncomingLocation(location: Location) {
+                if (!isUsableLocation(location)) return
+
+                val prev = lastEmittedLocation
+                if (prev != null) {
+                    val movedMeters = prev.distanceTo(location)
+                    val accuracyImproved = location.hasAccuracy() &&
+                        (!prev.hasAccuracy() || location.accuracy + 8f < prev.accuracy)
+                    // Skip tiny indoor GPS jitter unless accuracy noticeably improved
+                    if (movedMeters < minDistanceMeters && !accuracyImproved) {
+                        return
+                    }
+                }
+
+                lastEmittedLocation = Location(location)
+                hasEmittedReady = true
+
+                // Sync live location with AppLocationManager so prayer times & home stay current too
+                runCatching { AppLocationManager.updateFromLiveLocation(appCtx, location) }
+
+                val shouldRefreshPlace = cachedPlaceLabel == null ||
+                    lastGeocodedLocation == null ||
+                    (lastGeocodedLocation?.distanceTo(location) ?: Float.MAX_VALUE) >= GEOCODE_REFRESH_DISTANCE_METERS
+
+                // Emit immediate bearing/coordinate update without waiting for network geocoding
+                val immediateState = buildReadyOrInvalidStateImmediate(
+                    location = location,
+                    fineGranted = fineGranted,
+                    placeLabel = if (shouldRefreshPlace && lastGeocodedLocation != null &&
+                        (lastGeocodedLocation?.distanceTo(location) ?: 0f) >= 2_500f
+                    ) {
+                        null
+                    } else {
+                        cachedPlaceLabel
+                    }
+                )
+                trySend(immediateState)
+
+                if (shouldRefreshPlace && immediateState is QiblaLocationState.Ready) {
+                    val geoAnchor = Location(location)
+                    lastGeocodedLocation = geoAnchor
+                    launch(Dispatchers.IO) {
+                        val freshLabel = reverseGeocodeBestEffort(appCtx, location.latitude, location.longitude)
+                        if (!freshLabel.isNullOrBlank()) {
+                            cachedPlaceLabel = freshLabel
+                            val latest = lastEmittedLocation
+                            if (latest != null && latest.distanceTo(geoAnchor) < 500f) {
+                                trySend(
+                                    buildReadyOrInvalidStateImmediate(
+                                        location = latest,
+                                        fineGranted = fineGranted,
+                                        placeLabel = freshLabel
+                                    )
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 1. Register FusedLocationProviderClient continuous foreground updates
+            val fusedClient = runCatching {
+                LocationServices.getFusedLocationProviderClient(appCtx)
+            }.getOrNull()
+
+            val fusedCallback = object : LocationCallback() {
+                override fun onLocationResult(result: LocationResult) {
+                    val latest = result.lastLocation ?: result.locations.lastOrNull() ?: return
+                    handleIncomingLocation(latest)
+                }
+            }
+
+            val priority = if (fineGranted) {
+                Priority.PRIORITY_HIGH_ACCURACY
+            } else {
+                Priority.PRIORITY_BALANCED_POWER_ACCURACY
+            }
+
+            val fusedRegistered = if (fusedClient != null) {
+                runCatching {
+                    val request = LocationRequest.Builder(priority, minIntervalMs)
+                        .setMinUpdateIntervalMillis(LIVE_MIN_UPDATE_INTERVAL_MS.coerceAtMost(minIntervalMs))
+                        .setMinUpdateDistanceMeters(minDistanceMeters)
+                        .setWaitForAccurateLocation(false)
+                        .build()
+                    fusedClient.requestLocationUpdates(request, fusedCallback, Looper.getMainLooper())
+                    true
+                }.getOrDefault(false)
+            } else {
+                false
+            }
+
+            // 2. Register LocationManager listener as resilient fallback (or parallel GPS source)
+            val lm = appCtx.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
+            val lmListener = object : LocationListener {
+                override fun onLocationChanged(location: Location) {
+                    handleIncomingLocation(location)
+                }
+
+                override fun onProviderDisabled(provider: String) {
+                    if (!isLocationServiceEnabled(appCtx)) {
+                        trySend(QiblaLocationState.GpsDisabled)
+                    }
+                }
+            }
+            var lmRegistered = false
+            if (lm != null && !fusedRegistered) {
+                val providers = buildList {
+                    if (fineGranted && runCatching { lm.isProviderEnabled(LocationManager.GPS_PROVIDER) }.getOrDefault(false)) {
+                        add(LocationManager.GPS_PROVIDER)
+                    }
+                    if (runCatching { lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER) }.getOrDefault(false)) {
+                        add(LocationManager.NETWORK_PROVIDER)
+                    }
+                }
+                providers.forEach { provider ->
+                    val ok = runCatching {
+                        lm.requestLocationUpdates(
+                            provider,
+                            minIntervalMs,
+                            minDistanceMeters,
+                            lmListener,
+                            Looper.getMainLooper()
+                        )
+                        true
+                    }.getOrDefault(false)
+                    if (ok) lmRegistered = true
+                }
+            }
+
+            // 3. Kick off an immediate fresh one-shot fix so initial render is instant
+            val initialJob = launch {
+                val freshFix = withTimeoutOrNull(LOCATION_TIMEOUT_MS) {
+                    acquireSingleLocationFix(appCtx, fineGranted)
+                }
+                val resolved = freshFix ?: getBestLastKnownLocation(appCtx, fineGranted)
+                if (resolved != null) {
+                    handleIncomingLocation(resolved)
+                } else if (!hasEmittedReady) {
+                    trySend(QiblaLocationState.Error(QiblaLocationErrorReason.TIMEOUT))
+                }
+            }
+
+            awaitClose {
+                initialJob.cancel()
+                if (fusedRegistered && fusedClient != null) {
+                    runCatching { fusedClient.removeLocationUpdates(fusedCallback) }
+                }
+                if (lmRegistered && lm != null) {
+                    runCatching { lm.removeUpdates(lmListener) }
+                }
+            }
+        }
     }
 
     /**
@@ -142,6 +364,42 @@ object QiblaLocationProvider {
         }
 
         return buildReadyOrInvalidState(appCtx, rawFix, fineGranted)
+    }
+
+    private fun buildReadyOrInvalidStateImmediate(
+        location: Location,
+        fineGranted: Boolean,
+        placeLabel: String?
+    ): QiblaLocationState {
+        val lat = location.latitude
+        val lon = location.longitude
+        if (!isUsableLocation(location)) {
+            return QiblaLocationState.Error(QiblaLocationErrorReason.INVALID_COORDINATES)
+        }
+
+        val calc = QiblaCalculator.calculate(lat, lon)
+            ?: return QiblaLocationState.Error(QiblaLocationErrorReason.INVALID_COORDINATES)
+
+        val accuracy = if (location.hasAccuracy() && location.accuracy.isFinite() && location.accuracy > 0f) {
+            location.accuracy
+        } else {
+            null
+        }
+        val precision = if (fineGranted && (accuracy == null || accuracy <= 150f)) {
+            QiblaLocationPrecision.PRECISE
+        } else {
+            QiblaLocationPrecision.APPROXIMATE
+        }
+
+        val fix = QiblaLocationFix(
+            latitude = lat,
+            longitude = lon,
+            accuracyMeters = accuracy,
+            precision = precision,
+            placeLabel = placeLabel,
+            timestampMs = if (location.time > 0L) location.time else System.currentTimeMillis()
+        )
+        return QiblaLocationState.Ready(fix = fix, calculation = calc)
     }
 
     private suspend fun buildReadyOrInvalidState(

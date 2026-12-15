@@ -23,6 +23,7 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -43,10 +44,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.PlayCircleFilled
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -78,6 +81,8 @@ import com.example.data.repository.AudioFocusCoordinator
 import com.example.data.repository.YouTubeRepository
 import com.example.localization.AppLocalization
 import com.example.ui.components.FullscreenVideoController.Companion.findActivity
+import com.example.ui.theme.NoorChampagneGold
+import com.example.ui.theme.NoorWarmPearl
 import kotlinx.coroutines.delay
 import java.io.File
 import java.util.concurrent.atomic.AtomicBoolean
@@ -186,10 +191,27 @@ object YouTubeIFramePlayerConfig {
               }
             } catch (e) {}
           }
+          function tryAutoStart() {
+            try {
+              if (window.__noorAutoStartTried) return;
+              var v = document.querySelector('video');
+              if (v && v.paused && !v.ended && v.currentTime < 0.2) {
+                window.__noorAutoStartTried = true;
+                var p = v.play();
+                if (p && p.catch) {
+                  p.catch(function() {
+                    var btn = document.querySelector('.ytp-large-play-button, .ytp-play-button');
+                    if (btn) { try { btn.click(); } catch (e) {} }
+                  });
+                }
+              }
+            } catch (e) {}
+          }
           setTimeout(function() {
             checkPlayerError();
+            tryAutoStart();
             reportPlaybackSample();
-          }, 800);
+          }, 500);
           var sampleTimer = setInterval(function() {
             reportPlaybackSample();
             if (checkPlayerError()) {
@@ -546,18 +568,12 @@ fun InAppYouTubePlayer(
         }
     }
 
-    // Timeout safeguard so loading indicator never spins indefinitely on stalled connections
+    // Clear the initial loading veil quickly (max 4s) so YouTube's native player is never hidden/blocked
     LaunchedEffect(cleanVideoId, reloadCount, isLoading, hasError, isRendererCrashed) {
         if (isLoading && !hasError && !isRendererCrashed && cleanVideoId.isNotBlank()) {
-            delay(YouTubeIFramePlayerConfig.LOAD_TIMEOUT_MS)
+            delay(4_000L)
             if (isLoading && !hasError && !isRendererCrashed) {
                 isLoading = false
-                isBuffering = false
-                isNetworkErr = true
-                errorCode = 408
-                hasError = true
-                PlaybackDiagnostics.logNetworkError("InAppYouTubePlayer", "youtube_video", "408", detail = "load_timeout")
-                markVideoSessionStopped("load_timeout")
             }
         }
     }
@@ -1034,6 +1050,17 @@ fun InAppYouTubePlayer(
                                         }
                                     }
 
+                                    override fun onPageCommitVisible(view: WebView?, url: String?) {
+                                        super.onPageCommitVisible(view, url)
+                                        if (!isDisposed.get()) {
+                                            mainHandler.post {
+                                                if (!isDisposed.get()) {
+                                                    isLoading = false
+                                                }
+                                            }
+                                        }
+                                    }
+
                                     override fun onPageFinished(view: WebView?, url: String?) {
                                         super.onPageFinished(view, url)
                                         if (!isDisposed.get()) {
@@ -1160,25 +1187,58 @@ fun InAppYouTubePlayer(
                 }
             }
 
-            if ((isLoading || isBuffering) && !hasError && !isRendererCrashed && cleanVideoId.isNotBlank()) {
+            // Zero full-screen milky haze! Only show a clean compact pill during initial HTML load
+            // or a tiny non-blocking corner indicator while buffering so the video stays crystal-clear & tappable.
+            if (isLoading && !hasError && !isRendererCrashed && cleanVideoId.isNotBlank()) {
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(MaterialTheme.colorScheme.surface.copy(alpha = if (isLoading) 0.92f else 0.78f))
+                        .background(Color.Black.copy(alpha = 0.35f))
                         .testTag("youtube_player_loading")
                 ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = NoorWarmPearl,
+                        border = BorderStroke(1.2.dp, NoorChampagneGold),
+                        shadowElevation = 4.dp
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+                        ) {
+                            CircularProgressIndicator(
+                                color = Color.Black,
+                                strokeWidth = 2.5.dp,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = AppLocalization.get("player_connecting", language),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = Color.Black
+                            )
+                        }
+                    }
+                }
+            } else if (isBuffering && !hasError && !isRendererCrashed && cleanVideoId.isNotBlank()) {
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = NoorWarmPearl.copy(alpha = 0.94f),
+                    border = BorderStroke(1.dp, NoorChampagneGold),
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(8.dp)
+                        .testTag("youtube_player_loading")
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                    ) {
                         CircularProgressIndicator(
-                            color = MaterialTheme.colorScheme.primary,
-                            strokeWidth = 3.dp,
-                            modifier = Modifier.size(36.dp)
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Text(
-                            text = AppLocalization.get("player_connecting", language),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = Color.Black
+                            color = Color.Black,
+                            strokeWidth = 2.dp,
+                            modifier = Modifier.size(14.dp)
                         )
                     }
                 }
@@ -1189,7 +1249,7 @@ fun InAppYouTubePlayer(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(MaterialTheme.colorScheme.surface)
+                        .background(NoorWarmPearl)
                         .padding(16.dp)
                         .testTag("youtube_player_error")
                 ) {
@@ -1202,12 +1262,12 @@ fun InAppYouTubePlayer(
                             modifier = Modifier
                                 .size(48.dp)
                                 .clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
+                                .background(NoorChampagneGold)
                         ) {
                             Icon(
                                 imageVector = Icons.Default.PlayCircleFilled,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
+                                tint = Color.Black,
                                 modifier = Modifier.size(28.dp)
                             )
                         }
@@ -1250,6 +1310,11 @@ fun InAppYouTubePlayer(
                                     onFallbackRequested?.invoke()
                                 },
                                 shape = RoundedCornerShape(10.dp),
+                                colors = ButtonDefaults.outlinedButtonColors(
+                                    containerColor = NoorChampagneGold,
+                                    contentColor = Color.Black
+                                ),
+                                border = BorderStroke(1.2.dp, Color.Black),
                                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                                 modifier = Modifier
                                     .weight(1f, fill = false)
@@ -1284,6 +1349,11 @@ fun InAppYouTubePlayer(
                                         }
                                     },
                                     shape = RoundedCornerShape(10.dp),
+                                    colors = ButtonDefaults.outlinedButtonColors(
+                                        containerColor = NoorChampagneGold,
+                                        contentColor = Color.Black
+                                    ),
+                                    border = BorderStroke(1.2.dp, Color.Black),
                                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                                     modifier = Modifier
                                         .weight(1f, fill = false)

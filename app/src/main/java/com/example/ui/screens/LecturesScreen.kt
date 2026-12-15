@@ -7,6 +7,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,6 +40,7 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -87,6 +89,9 @@ import com.example.data.repository.YouTubeRepository
 import com.example.data.repository.YouTubeVideoItem
 import com.example.localization.AppLocalization
 import com.example.ui.components.InAppYouTubePlayer
+import com.example.ui.theme.NoorChampagneGold
+import com.example.ui.theme.NoorWarmPearl
+import com.example.ui.theme.NoorWarmPearlElevated
 import com.example.ui.viewmodel.LectureLibraryTab
 import com.example.ui.viewmodel.LecturesUiState
 import com.example.ui.viewmodel.LecturesViewModel
@@ -671,7 +676,11 @@ fun LecturesScreen(
                                     OutlinedButton(
                                         onClick = { resolvedViewModel.loadMoreChannelBatches() },
                                         enabled = !uiState.isLoadingMoreBatches,
-                                        border = BorderStroke(1.dp, OttPalette.AccentGold.copy(alpha = 0.6f)),
+                                        colors = ButtonDefaults.outlinedButtonColors(
+                                            containerColor = NoorChampagneGold,
+                                            contentColor = Color.Black
+                                        ),
+                                        border = BorderStroke(1.2.dp, Color.Black),
                                         shape = RoundedCornerShape(50),
                                         modifier = Modifier
                                             .fillMaxWidth()
@@ -680,7 +689,7 @@ fun LecturesScreen(
                                     ) {
                                         if (uiState.isLoadingMoreBatches) {
                                             CircularProgressIndicator(
-                                                color = OttPalette.AccentGold,
+                                                color = Color.Black,
                                                 strokeWidth = 2.dp,
                                                 modifier = Modifier.size(16.dp)
                                             )
@@ -688,8 +697,8 @@ fun LecturesScreen(
                                         }
                                         Text(
                                             text = "Load More Verified Channels (${uiState.feedResult.loadedChannelCount}/${uiState.feedResult.totalMatchingChannels})",
-                                            color = OttPalette.AccentGold,
-                                            fontWeight = FontWeight.Bold
+                                            color = Color.Black,
+                                            fontWeight = FontWeight.ExtraBold
                                         )
                                     }
                                 }
@@ -1221,27 +1230,35 @@ private fun OttLectureGridPosterCard(
                         modifier = Modifier.fillMaxSize()
                     )
                 }
+                // Crisp center play indicator without any milky fog over the thumbnail
                 Box(
+                    contentAlignment = Alignment.Center,
                     modifier = Modifier
-                        .fillMaxSize()
-                        .background(
-                            Brush.verticalGradient(
-                                0.0f to OttPalette.CanvasBg.copy(alpha = 0.25f),
-                                1.0f to OttPalette.ScrimDark.copy(alpha = 0.80f)
-                            )
-                        )
-                )
+                        .align(Alignment.Center)
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .background(NoorChampagneGold.copy(alpha = 0.90f))
+                        .border(1.dp, Color.Black, CircleShape)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.PlayArrow,
+                        contentDescription = null,
+                        tint = Color.Black,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
                 val dur = video.formattedDuration()
                 Surface(
                     shape = RoundedCornerShape(6.dp),
-                    color = OttPalette.SheetBg.copy(alpha = 0.86f),
+                    color = NoorWarmPearl.copy(alpha = 0.96f),
+                    border = BorderStroke(0.8.dp, NoorChampagneGold),
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .padding(6.dp)
                 ) {
                     Text(
                         text = dur ?: if (video.durationStatus == DurationVerificationStatus.CONFIRMED_LONG_FORM) "LONG" else "VIDEO",
-                        color = OttPalette.AccentEmerald,
+                        color = Color.Black,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.ExtraBold,
                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -1254,13 +1271,14 @@ private fun OttLectureGridPosterCard(
                         .padding(6.dp)
                         .size(28.dp)
                         .clip(CircleShape)
-                        .background(OttPalette.SheetBg.copy(alpha = 0.72f))
+                        .background(NoorWarmPearl.copy(alpha = 0.94f))
+                        .border(0.8.dp, NoorChampagneGold, CircleShape)
                         .clickable(onClick = onToggleFavorite)
                 ) {
                     Icon(
                         imageVector = if (isFavorite) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
                         contentDescription = "Save",
-                        tint = if (isFavorite) OttPalette.AccentGold else OttPalette.TextPrimary,
+                        tint = Color.Black,
                         modifier = Modifier.size(15.dp)
                     )
                 }
@@ -1322,10 +1340,10 @@ private fun OttLecturePlayerPanel(
     Surface(
         shape = RoundedCornerShape(18.dp),
         color = OttPalette.CardSurface,
-        border = BorderStroke(1.dp, OttPalette.CardBorderAccent),
+        border = BorderStroke(1.2.dp, OttPalette.CardBorderAccent),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp)
+            .padding(horizontal = 12.dp)
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             InAppYouTubePlayer(
@@ -1336,46 +1354,146 @@ private fun OttLecturePlayerPanel(
                 onDurationDetected = onDurationVerified,
                 modifier = Modifier
                     .fillMaxWidth()
+                    .aspectRatio(16f / 9f)
                     .testTag("in_app_lecture_player")
             )
-            Column(modifier = Modifier.padding(14.dp)) {
-                Row(verticalAlignment = Alignment.Top) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = video.title,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = OttPalette.TextPrimary,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = video.channel,
-                            style = MaterialTheme.typography.labelMedium,
-                            color = OttPalette.AccentGold
-                        )
+            Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
+                Text(
+                    text = video.title,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = Color.Black,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Spacer(modifier = Modifier.height(3.dp))
+                Text(
+                    text = video.channel,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color.Black,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    val saveLabel = when (language) {
+                        AppLanguage.URDU -> if (isFavorite) "محفوظ" else "محفوظ کریں"
+                        AppLanguage.ARABIC -> if (isFavorite) "محفوظ" else "حفظ"
+                        else -> if (isFavorite) "Saved" else "Save"
                     }
-                    IconButton(onClick = onToggleFavorite) {
-                        Icon(
-                            imageVector = if (isFavorite) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
-                            contentDescription = "Save lecture",
-                            tint = if (isFavorite) OttPalette.AccentGold else OttPalette.TextPrimary
-                        )
+                    val youtubeLabel = when (language) {
+                        AppLanguage.URDU -> "یوٹیوب"
+                        AppLanguage.ARABIC -> "يوتيوب"
+                        else -> "YouTube"
                     }
-                    IconButton(onClick = onOpenExternal) {
-                        Icon(
-                            imageVector = Icons.Default.OpenInNew,
-                            contentDescription = "Open in YouTube",
-                            tint = OttPalette.TextSecondary
-                        )
+                    val closeLabel = when (language) {
+                        AppLanguage.URDU -> "بند کریں"
+                        AppLanguage.ARABIC -> "إغلاق"
+                        else -> "Close"
                     }
-                    IconButton(onClick = onClose) {
-                        Icon(
-                            imageVector = Icons.Default.Close,
-                            contentDescription = "Close player",
-                            tint = OttPalette.TextPrimary
-                        )
+
+                    Surface(
+                        onClick = onToggleFavorite,
+                        shape = RoundedCornerShape(50),
+                        color = if (isFavorite) NoorChampagneGold else NoorWarmPearlElevated,
+                        border = BorderStroke(1.dp, if (isFavorite) Color.Black else NoorChampagneGold),
+                        modifier = Modifier
+                            .weight(1f)
+                            .sizeIn(minHeight = 40.dp)
+                            .testTag("lecture_player_save_btn")
+                    ) {
+                        Row(
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (isFavorite) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+                                contentDescription = saveLabel,
+                                tint = Color.Black,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(modifier = Modifier.width(5.dp))
+                            Text(
+                                text = saveLabel,
+                                color = Color.Black,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+
+                    Surface(
+                        onClick = onOpenExternal,
+                        shape = RoundedCornerShape(50),
+                        color = NoorChampagneGold,
+                        border = BorderStroke(1.dp, Color.Black),
+                        modifier = Modifier
+                            .weight(1f)
+                            .sizeIn(minHeight = 40.dp)
+                            .testTag("lecture_player_youtube_btn")
+                    ) {
+                        Row(
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.OpenInNew,
+                                contentDescription = youtubeLabel,
+                                tint = Color.Black,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(modifier = Modifier.width(5.dp))
+                            Text(
+                                text = youtubeLabel,
+                                color = Color.Black,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+
+                    Surface(
+                        onClick = onClose,
+                        shape = RoundedCornerShape(50),
+                        color = NoorWarmPearlElevated,
+                        border = BorderStroke(1.dp, Color.Black),
+                        modifier = Modifier
+                            .weight(1f)
+                            .sizeIn(minHeight = 40.dp)
+                            .testTag("lecture_player_close_btn")
+                    ) {
+                        Row(
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = closeLabel,
+                                tint = Color.Black,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(modifier = Modifier.width(5.dp))
+                            Text(
+                                text = closeLabel,
+                                color = Color.Black,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                     }
                 }
             }
@@ -1497,17 +1615,21 @@ private fun OttEmptyStateCard(
                 Spacer(modifier = Modifier.height(12.dp))
                 OutlinedButton(
                     onClick = onRefresh,
-                    border = BorderStroke(1.dp, OttPalette.AccentGold),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        containerColor = NoorChampagneGold,
+                        contentColor = Color.Black
+                    ),
+                    border = BorderStroke(1.2.dp, Color.Black),
                     modifier = Modifier.sizeIn(minHeight = 48.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.Refresh,
                         contentDescription = null,
-                        tint = OttPalette.AccentGold,
+                        tint = Color.Black,
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Retry", color = OttPalette.AccentGold)
+                    Text("Retry", color = Color.Black, fontWeight = FontWeight.Bold)
                 }
             }
         }

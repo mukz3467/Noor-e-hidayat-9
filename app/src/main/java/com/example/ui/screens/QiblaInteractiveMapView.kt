@@ -316,12 +316,21 @@ fun QiblaInteractiveMapView(
     modifier: Modifier = Modifier
 ) {
     var selectedLayer by remember { mutableStateOf(QiblaMapLayer.SATELLITE) }
-    var centerLat by remember(userLat, userLon) { mutableDoubleStateOf(userLat) }
-    var centerLon by remember(userLat, userLon) { mutableDoubleStateOf(userLon) }
-    var zoomLevel by remember(userLat, userLon) { mutableDoubleStateOf(17.5) }
+    var centerLat by remember { mutableDoubleStateOf(userLat) }
+    var centerLon by remember { mutableDoubleStateOf(userLon) }
+    var zoomLevel by remember { mutableDoubleStateOf(17.5) }
+    var followUserLocation by remember { mutableStateOf(true) }
     var viewportSize by remember { mutableStateOf(IntSize(800, 800)) }
     var tileRevision by remember { mutableIntStateOf(0) }
     var anyTileLoaded by remember { mutableStateOf(false) }
+
+    // Smoothly track user's live GPS movement without resetting their chosen zoom level
+    LaunchedEffect(userLat, userLon, followUserLocation) {
+        if (followUserLocation) {
+            centerLat = userLat
+            centerLon = userLon
+        }
+    }
 
     val waypoints = remember(userLat, userLon) {
         QiblaMapGeoMath.geodesicWaypointsToKaaba(userLat, userLon)
@@ -416,6 +425,9 @@ fun QiblaInteractiveMapView(
                 .testTag("qibla_static_direction_diagram")
                 .pointerInput(Unit) {
                     detectTransformGestures { _, pan, zoomChange, _ ->
+                        if (abs(pan.x) > 1.5f || abs(pan.y) > 1.5f) {
+                            followUserLocation = false
+                        }
                         val newZoom = (zoomLevel + log2(zoomChange.toDouble())).coerceIn(2.0, 18.5)
                         val effectiveTilePx = baseTilePx * 2.0.pow(newZoom - newZoom.roundToInt()).toFloat()
                         val (curX, curY) = QiblaMapGeoMath.latLonToTileXY(centerLat, centerLon, newZoom)
@@ -766,6 +778,7 @@ fun QiblaInteractiveMapView(
         ) {
             Surface(
                 onClick = {
+                    followUserLocation = true
                     centerLat = userLat
                     centerLon = userLon
                     zoomLevel = 17.5
@@ -802,6 +815,7 @@ fun QiblaInteractiveMapView(
 
             Surface(
                 onClick = {
+                    followUserLocation = false
                     val (lat, lon, fitZ) = QiblaMapGeoMath.computeOverviewViewport(
                         waypoints = waypoints,
                         canvasWidthPx = viewportSize.width.toFloat(),

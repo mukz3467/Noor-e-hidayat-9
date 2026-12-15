@@ -130,6 +130,85 @@ object MosqueGoogleMapsHelper {
         return "https://www.google.com/maps/search/?api=1&query=mosques"
     }
 
+    /**
+     * Builds the real Google Maps website URL centered right on GPS coordinates (@lat,lon,zoom)
+     * so nearby mosques pin immediately in the user's exact neighborhood without zooming out.
+     */
+    fun buildInteractiveNearbyMosquesUrl(
+        latitude: Double,
+        longitude: Double,
+        term: String = "mosques",
+        zoom: Int = 15
+    ): String? {
+        if (!isValidCoordinates(latitude, longitude)) return null
+        val latStr = String.format(Locale.US, "%.6f", latitude)
+        val lonStr = String.format(Locale.US, "%.6f", longitude)
+        val cleanTerm = sanitizeSearchInput(term).ifBlank { "mosques" }
+        val encodedTerm = encodeGoogleMapsQuery(cleanTerm)
+        val safeZoom = zoom.coerceIn(11, 19)
+        return "https://www.google.com/maps/search/$encodedTerm/@$latStr,$lonStr,${safeZoom}z"
+    }
+
+    /**
+     * Builds an official Google Maps place pin URL for a specific mosque selected from the list.
+     */
+    fun buildMosquePlaceUrl(
+        mosqueName: String,
+        latitude: Double,
+        longitude: Double
+    ): String? {
+        if (!isValidCoordinates(latitude, longitude)) return null
+        val latStr = String.format(Locale.US, "%.6f", latitude)
+        val lonStr = String.format(Locale.US, "%.6f", longitude)
+        val cleanName = sanitizeSearchInput(mosqueName)
+        val query = if (cleanName.isNotBlank()) "$cleanName $latStr,$lonStr" else "$latStr,$lonStr"
+        return "https://www.google.com/maps/search/?api=1&query=${encodeGoogleMapsQuery(query)}"
+    }
+
+    /**
+     * Builds an official Google Maps walking directions URL strictly inside the embedded WebView.
+     */
+    fun buildMosqueDirectionsUrl(
+        originLat: Double?,
+        originLon: Double?,
+        destLat: Double,
+        destLon: Double
+    ): String? {
+        if (!isValidCoordinates(destLat, destLon)) return null
+        val dLat = String.format(Locale.US, "%.6f", destLat)
+        val dLon = String.format(Locale.US, "%.6f", destLon)
+        return if (originLat != null && originLon != null && isValidCoordinates(originLat, originLon)) {
+            val oLat = String.format(Locale.US, "%.6f", originLat)
+            val oLon = String.format(Locale.US, "%.6f", originLon)
+            "https://www.google.com/maps/dir/?api=1&origin=$oLat,$oLon&destination=$dLat,$dLon&travelmode=walking"
+        } else {
+            "https://www.google.com/maps/dir/?api=1&destination=$dLat,$dLon&travelmode=walking"
+        }
+    }
+
+    /**
+     * Converts a `geo:lat,lon?q=...` URI emitted by Google Maps web into an allowlisted HTTPS
+     * Google Maps search URL so navigation stays inside the WebView without ERR_UNKNOWN_URL_SCHEME.
+     */
+    fun extractSafeUrlFromGeoUri(geoUri: String?): String? {
+        if (geoUri.isNullOrBlank() || !geoUri.startsWith("geo:", ignoreCase = true)) return null
+        val parsed = runCatching { Uri.parse(geoUri) }.getOrNull() ?: return null
+        val queryParam = parsed.getQueryParameter("q")?.trim()
+        if (!queryParam.isNullOrBlank()) {
+            return "https://www.google.com/maps/search/?api=1&query=${encodeGoogleMapsQuery(sanitizeSearchInput(queryParam))}"
+        }
+        val ssp = parsed.schemeSpecificPart?.substringBefore('?')?.trim().orEmpty()
+        val parts = ssp.split(",")
+        if (parts.size >= 2) {
+            val lat = parts[0].toDoubleOrNull()
+            val lon = parts[1].toDoubleOrNull()
+            if (lat != null && lon != null && isValidCoordinates(lat, lon)) {
+                return buildInteractiveNearbyMosquesUrl(lat, lon)
+            }
+        }
+        return null
+    }
+
     internal fun sanitizeSearchInput(raw: String): String {
         return raw.replace(Regex("[\\r\\n\\t]+"), " ")
             .replace(Regex("\\s{2,}"), " ")
@@ -157,11 +236,11 @@ object MosqueGoogleMapsHelper {
     }
 
     internal fun isGoogleMapsRelatedHost(host: String): Boolean {
-        if (host == "google.com" || host == "www.google.com" || host == "maps.google.com") return true
+        if (host == "google.com" || host == "www.google.com" || host == "maps.google.com" || host == "m.google.com") return true
         if (host == "consent.google.com" || host == "accounts.google.com") return true
         if (host == "maps.app.goo.gl" || host == "goo.gl") return true
         // Regional Google domains that Google Maps redirects to (e.g. www.google.com.pk, www.google.co.uk)
-        val regionalGoogle = Regex("^(www\\.|maps\\.|consent\\.)?google\\.(com?\\.[a-z]{2}|[a-z]{2,3})$")
+        val regionalGoogle = Regex("^(www\\.|maps\\.|m\\.|consent\\.)?google\\.(com?\\.[a-z]{2}|[a-z]{2,3})$")
         return regionalGoogle.matches(host)
     }
 

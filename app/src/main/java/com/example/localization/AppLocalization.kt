@@ -5,11 +5,123 @@ import com.example.data.model.AppLanguage
 object AppLocalization {
 
     fun get(key: String, language: AppLanguage): String {
+        fastHomeGet(key, language)?.let { return it }
         val map = strings[key]
             ?: HuqooqLocalization.strings[key]
             ?: ShifaLocalization.strings[key]
             ?: SinsLocalization.strings[key]
         return map?.get(language) ?: map?.get(AppLanguage.ENGLISH) ?: key
+    }
+
+    /**
+     * Pre-warms the full localization maps off the main thread right after Frame 1
+     * so secondary screens also open instantaneously.
+     */
+    fun warmUp() {
+        strings.size
+        HuqooqLocalization.strings.size
+        ShifaLocalization.strings.size
+        SinsLocalization.strings.size
+    }
+
+    private fun fastHomeGet(key: String, language: AppLanguage): String? = when (key) {
+        "app_name" -> when (language) {
+            AppLanguage.ENGLISH -> "Noor-e-Hidayat"
+            AppLanguage.URDU -> "نورِ ہدایت"
+            AppLanguage.ARABIC -> "نور الهداية"
+            AppLanguage.HINDI -> "नूर-ए-हिदायत"
+        }
+        "live_stream" -> when (language) {
+            AppLanguage.ENGLISH -> "Live Makkah & Madinah"
+            AppLanguage.URDU -> "لائیو مکہ و مدینہ"
+            AppLanguage.ARABIC -> "بث مباشر مكة والمدينة"
+            AppLanguage.HINDI -> "लाइव मक्का और मदीना"
+        }
+        "learning" -> when (language) {
+            AppLanguage.ENGLISH -> "Quran Learning"
+            AppLanguage.URDU -> "تعلیم القرآن و تجوید"
+            AppLanguage.ARABIC -> "تعليم القرآن والتجويد"
+            AppLanguage.HINDI -> "क़ुरआन शिक्षण"
+        }
+        "lectures" -> when (language) {
+            AppLanguage.ENGLISH -> "Islamic Lectures"
+            AppLanguage.URDU -> "اسلامی بیانات و دروس"
+            AppLanguage.ARABIC -> "المحاضرات والدروس الإسلامية"
+            AppLanguage.HINDI -> "इस्लामिक व्याख्यान"
+        }
+        "huqooq_academy" -> when (language) {
+            AppLanguage.ENGLISH -> "Huqooq-ul-Ibad Academy"
+            AppLanguage.URDU -> "حقوق العباد اکیڈمی"
+            AppLanguage.ARABIC -> "أكاديمية حقوق العباد"
+            AppLanguage.HINDI -> "हुक़ूक़-उल-इबाद अकादमी"
+        }
+        "home_box_business_course" -> when (language) {
+            AppLanguage.ENGLISH -> "Islami Business Course"
+            AppLanguage.URDU -> "اسلامی کاروبار"
+            AppLanguage.ARABIC -> "التجارة الإسلامية"
+            AppLanguage.HINDI -> "इस्लामी व्यापार"
+        }
+        "hajj_umrah_guide" -> when (language) {
+            AppLanguage.ENGLISH -> "Hajj & Umrah Guide"
+            AppLanguage.URDU -> "حج و عمرہ گائیڈ"
+            AppLanguage.ARABIC -> "دليل الحج والعمرة"
+            AppLanguage.HINDI -> "हज और उमराह गाइड"
+        }
+        "calendar" -> when (language) {
+            AppLanguage.ENGLISH -> "Hijri Calendar"
+            AppLanguage.URDU -> "ہجری تقویم"
+            AppLanguage.ARABIC -> "التقويم الهجري"
+            AppLanguage.HINDI -> "हिजरी कैलेंडर"
+        }
+        "mosque_and_qibla_finder" -> when (language) {
+            AppLanguage.ENGLISH -> "Mosque and Qibla Finder"
+            AppLanguage.URDU -> "مسجد اور قبلہ تلاش کریں"
+            AppLanguage.ARABIC -> "الباحث عن المساجد والقبلة"
+            AppLanguage.HINDI -> "मस्जिद और क़िबला खोजक"
+        }
+        "prayer_times" -> when (language) {
+            AppLanguage.ENGLISH -> "Prayer Times"
+            AppLanguage.URDU -> "اوقاتِ نماز"
+            AppLanguage.ARABIC -> "مواقيت الصلاة"
+            AppLanguage.HINDI -> "नमाज़ के औक़ात"
+        }
+        "fajr" -> when (language) {
+            AppLanguage.ENGLISH -> "Fajr"
+            AppLanguage.URDU -> "فجر"
+            AppLanguage.ARABIC -> "الفجر"
+            AppLanguage.HINDI -> "फ़ज्र"
+        }
+        "dhuhr" -> when (language) {
+            AppLanguage.ENGLISH -> "Dhuhr"
+            AppLanguage.URDU -> "ظہر"
+            AppLanguage.ARABIC -> "الظهر"
+            AppLanguage.HINDI -> "ज़ुहर"
+        }
+        "asr" -> when (language) {
+            AppLanguage.ENGLISH -> "Asr"
+            AppLanguage.URDU -> "عصر"
+            AppLanguage.ARABIC -> "العصر"
+            AppLanguage.HINDI -> "अस्र"
+        }
+        "maghrib" -> when (language) {
+            AppLanguage.ENGLISH -> "Maghrib"
+            AppLanguage.URDU -> "مغرب"
+            AppLanguage.ARABIC -> "المغرب"
+            AppLanguage.HINDI -> "मग़रिब"
+        }
+        "city_location_not_set" -> when (language) {
+            AppLanguage.ENGLISH -> "Location Not Set"
+            AppLanguage.URDU -> "مقام منتخب نہیں"
+            AppLanguage.ARABIC -> "لم يتم تحديد الموقع"
+            AppLanguage.HINDI -> "स्थान चयनित नहीं"
+        }
+        "city_detected_location" -> when (language) {
+            AppLanguage.ENGLISH -> "Detected Location"
+            AppLanguage.URDU -> "موجودہ مقام"
+            AppLanguage.ARABIC -> "الموقع المكتشف"
+            AppLanguage.HINDI -> "पता लगाया गया स्थान"
+        }
+        else -> null
     }
 
     private val strings: Map<String, Map<AppLanguage, String>> by lazy {

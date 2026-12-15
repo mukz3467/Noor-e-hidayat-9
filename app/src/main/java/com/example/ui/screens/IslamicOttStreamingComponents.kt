@@ -311,17 +311,18 @@ internal fun OttTopBar(
             )
         }
 
-        // Top-Left Keywords Button (hides keywords cleanly until tapped!)
+        // Top-Left Keywords Button (crisp Champagne Gold / Warm Pearl pill with pure Black text)
         Surface(
             onClick = onOpenKeywords,
             shape = RoundedCornerShape(50),
-            color = if (activeKeywordCount > 0) OttPalette.AccentGold else Color(0x22FFFFFF),
+            color = if (activeKeywordCount > 0) NoorChampagneGold else NoorWarmPearlElevated,
             border = BorderStroke(
-                1.dp,
-                if (activeKeywordCount > 0) OttPalette.AccentGold else Color(0x38FFFFFF)
+                1.2.dp,
+                if (activeKeywordCount > 0) Color.Black else NoorChampagneGold
             ),
+            shadowElevation = if (activeKeywordCount > 0) 2.dp else 0.dp,
             modifier = Modifier
-                .sizeIn(minHeight = 40.dp)
+                .sizeIn(minHeight = 42.dp)
                 .testTag(keywordsButtonTag)
         ) {
             Row(
@@ -331,15 +332,15 @@ internal fun OttTopBar(
                 Icon(
                     imageVector = Icons.Default.Tune,
                     contentDescription = keywordsButtonLabel,
-                    tint = if (activeKeywordCount > 0) OttPalette.PillActiveFg else OttPalette.AccentGold,
+                    tint = Color.Black,
                     modifier = Modifier.size(16.dp)
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
                     text = keywordsButtonLabel,
                     style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = if (activeKeywordCount > 0) OttPalette.PillActiveFg else OttPalette.TextPrimary,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = Color.Black,
                     maxLines = 1
                 )
                 if (activeKeywordCount > 0) {
@@ -347,13 +348,14 @@ internal fun OttTopBar(
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
-                            .size(18.dp)
+                            .size(20.dp)
                             .clip(CircleShape)
-                            .background(OttPalette.PillActiveFg)
+                            .background(NoorWarmPearl)
+                            .border(1.dp, Color.Black, CircleShape)
                     ) {
                         Text(
                             text = activeKeywordCount.toString(),
-                            color = OttPalette.AccentGold,
+                            color = Color.Black,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.ExtraBold
                         )
@@ -425,8 +427,8 @@ internal fun OttSearchBar(
 ) {
     Surface(
         shape = RoundedCornerShape(50),
-        color = Color(0x1CFFFFFF),
-        border = BorderStroke(1.dp, Color(0x2EFFFFFF)),
+        color = NoorWarmPearl,
+        border = BorderStroke(1.2.dp, NoorChampagneGold),
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
@@ -498,8 +500,11 @@ internal fun OttPillTab(
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(50),
-        color = if (selected) OttPalette.PillActiveBg else Color.Transparent,
-        border = if (selected) null else BorderStroke(1.dp, Color(0x1EFFFFFF)),
+        color = if (selected) NoorChampagneGold else NoorWarmPearlElevated,
+        border = BorderStroke(
+            width = if (selected) 1.2.dp else 1.dp,
+            color = if (selected) Color.Black else NoorChampagneGold
+        ),
         modifier = modifier
             .sizeIn(minHeight = 40.dp)
             .testTag(testTag)
@@ -596,16 +601,16 @@ internal fun OttHeroPosterCarousel(
                     )
                 }
 
-                // Warm Pearl readability veil for pure black cinema titles
+                // Keep top/center hero artwork 100% crystal-clear; Warm Pearl band ONLY behind bottom title
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
                         .background(
                             Brush.verticalGradient(
-                                0.0f to NoorWarmPearl.copy(alpha = 0.25f),
-                                0.35f to Color.Transparent,
-                                0.62f to NoorWarmPearl.copy(alpha = 0.80f),
-                                1.0f to NoorWarmPearlCanvas.copy(alpha = 0.97f)
+                                0.0f to Color.Transparent,
+                                0.58f to Color.Transparent,
+                                0.78f to NoorWarmPearl.copy(alpha = 0.88f),
+                                1.0f to NoorWarmPearlCanvas.copy(alpha = 0.98f)
                             )
                         )
                 )
@@ -718,7 +723,8 @@ internal fun OttHeroPosterCarousel(
             Surface(
                 onClick = { onWatchNow(activeItem) },
                 shape = RoundedCornerShape(50),
-                color = OttPalette.PillActiveBg,
+                color = NoorChampagneGold,
+                border = BorderStroke(1.2.dp, Color.Black),
                 shadowElevation = 4.dp,
                 modifier = Modifier
                     .sizeIn(minHeight = 48.dp)
@@ -912,15 +918,15 @@ internal fun OttVideoPosterCard(
             )
         }
 
-        // Warm Pearl vignette scrim for crisp black typography
+        // Keep video thumbnail crystal-clear (zero top/mid fog); Warm Pearl strip ONLY behind bottom caption
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        0.0f to NoorWarmPearl.copy(alpha = 0.20f),
-                        0.40f to Color.Transparent,
-                        0.66f to NoorWarmPearl.copy(alpha = 0.86f),
+                        0.0f to Color.Transparent,
+                        0.56f to Color.Transparent,
+                        0.76f to NoorWarmPearl.copy(alpha = 0.90f),
                         1.0f to NoorWarmPearlCanvas.copy(alpha = 0.98f)
                     )
                 )
@@ -1061,9 +1067,9 @@ internal fun OttSeriesPosterCard(
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        0.0f to NoorWarmPearl.copy(alpha = 0.22f),
-                        0.45f to Color.Transparent,
-                        0.70f to NoorWarmPearl.copy(alpha = 0.86f),
+                        0.0f to Color.Transparent,
+                        0.56f to Color.Transparent,
+                        0.76f to NoorWarmPearl.copy(alpha = 0.90f),
                         1.0f to NoorWarmPearlCanvas.copy(alpha = 0.98f)
                     )
                 )
@@ -1184,15 +1190,15 @@ internal fun OttScholarPosterCard(
             )
         }
 
-        // Warm Pearl gradient for crisp pure-black legibility
+        // Keep portrait artwork crisp; Warm Pearl band ONLY behind bottom scholar name
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        0.0f to NoorWarmPearl.copy(alpha = 0.35f),
-                        0.45f to NoorWarmPearl.copy(alpha = 0.22f),
-                        0.72f to NoorWarmPearl.copy(alpha = 0.88f),
+                        0.0f to Color.Transparent,
+                        0.58f to Color.Transparent,
+                        0.78f to NoorWarmPearl.copy(alpha = 0.90f),
                         1.0f to NoorWarmPearlCanvas.copy(alpha = 0.98f)
                     )
                 )
@@ -1378,13 +1384,14 @@ internal fun OttKeywordsBottomSheet(
                                 onDismiss()
                             },
                             shape = RoundedCornerShape(50),
-                            color = OttPalette.CardSurfaceElevated
+                            color = NoorChampagneGold,
+                            border = BorderStroke(1.dp, Color.Black)
                         ) {
                             Text(
                                 text = "Reset",
                                 color = Color.Black,
                                 fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.ExtraBold,
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                             )
                         }

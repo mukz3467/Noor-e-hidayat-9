@@ -116,6 +116,9 @@ fun QiblaScreen(
     var refreshTrigger by remember { mutableIntStateOf(0) }
     var permissionDeniedByUser by remember { mutableStateOf(false) }
     var isOnline by remember { mutableStateOf(QiblaGoogleMapsHelper.isInternetAvailable(context)) }
+    var isScreenResumed by remember {
+        mutableStateOf(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+    }
 
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions()
@@ -137,29 +140,44 @@ fun QiblaScreen(
         )
     }
 
-    // Re-check status cleanly when returning from system Location Settings
+    // Lifecycle-aware foreground GPS tracking: active while screen is resumed, paused cleanly on ON_PAUSE
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) {
-                isOnline = QiblaGoogleMapsHelper.isInternetAvailable(context)
-                val current = locationState
-                if (current is QiblaLocationState.GpsDisabled || current is QiblaLocationState.PermissionRequired) {
-                    refreshTrigger += 1
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> {
+                    isOnline = QiblaGoogleMapsHelper.isInternetAvailable(context)
+                    if (QiblaLocationProvider.hasAnyLocationPermission(context)) {
+                        permissionDeniedByUser = false
+                    }
+                    isScreenResumed = true
                 }
+                Lifecycle.Event.ON_PAUSE -> {
+                    isScreenResumed = false
+                }
+                else -> Unit
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    // One-shot GPS location fetch; automatically cancelled if user leaves or refreshes
-    LaunchedEffect(refreshTrigger) {
+    // Live foreground GPS stream: automatically updates Qibla bearing, map, and city as the user moves anywhere
+    LaunchedEffect(isScreenResumed, refreshTrigger) {
+        if (!isScreenResumed) return@LaunchedEffect
         isOnline = QiblaGoogleMapsHelper.isInternetAvailable(context)
-        locationState = QiblaLocationState.Loading
-        locationState = QiblaLocationProvider.fetchSingleQiblaLocation(
+        val isManualRefresh = refreshTrigger > 0
+        QiblaLocationProvider.observeLiveQiblaLocation(
             context = context,
             wasDeniedByUser = permissionDeniedByUser
-        )
+        ).collect { incoming ->
+            if (incoming is QiblaLocationState.Loading &&
+                locationState is QiblaLocationState.Ready &&
+                !isManualRefresh
+            ) {
+                return@collect
+            }
+            locationState = incoming
+        }
     }
 
     val handleOpenKaabaOnMaps: () -> Unit = {
@@ -712,11 +730,36 @@ private fun QiblaLocationStatusCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(
-                    text = QiblaStrings.locationUsedLabel(language),
-                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = NoorPureBlack
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(
+                        text = QiblaStrings.locationUsedLabel(language),
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                        color = NoorPureBlack,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = NoorWarmPearlElevated,
+                        border = BorderStroke(0.9.dp, NoorIslamicGreen),
+                        modifier = Modifier.testTag("qibla_live_auto_gps_badge")
+                    ) {
+                        Text(
+                            text = QiblaStrings.liveAutoGpsBadge(language),
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 10.sp
+                            ),
+                            color = NoorPureBlack,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.width(6.dp))
                 Surface(
                     shape = RoundedCornerShape(20.dp),
                     color = if (isPrecise) NoorChampagneGold else NoorWarmPearlElevated,

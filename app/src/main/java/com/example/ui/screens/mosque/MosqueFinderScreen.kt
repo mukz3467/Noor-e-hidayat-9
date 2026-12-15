@@ -164,7 +164,19 @@ fun MosqueFinderScreen(
     var isLoadingMosques by remember { mutableStateOf(false) }
     var isLoadingRoute by remember { mutableStateOf(false) }
     var mosqueErrorMsg by remember { mutableStateOf<String?>(null) }
-    var mapReloadToken by remember { mutableIntStateOf(0) }
+    var mapLoadError by remember { mutableStateOf(false) }
+    val mapsController = remember { EmbeddedGoogleMapsController() }
+    val initialGoogleMapsUrl = remember { MosqueGoogleMapsHelper.buildGeneralMosquesUrl() }
+
+    // Live foreground auto-GPS tracking state
+    var isScreenResumed by remember {
+        mutableStateOf(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+    }
+    var liveTrackingTrigger by remember { mutableIntStateOf(0) }
+    var isFollowingLiveGps by remember { mutableStateOf(true) }
+    var lastSyncedMapLat by remember { mutableStateOf<Double?>(null) }
+    var lastSyncedMapLon by remember { mutableStateOf<Double?>(null) }
+    var lastSyncedJamiMode by remember { mutableStateOf<Boolean?>(null) }
 
     var activeLocateJob by remember { mutableStateOf<Job?>(null) }
     var activeSearchJob by remember { mutableStateOf<Job?>(null) }
@@ -221,8 +233,46 @@ fun MosqueFinderScreen(
         }
     }
 
+    val applyLiveFixToMapAndList: (MosqueLocationFix, Boolean, Boolean) -> Unit = { fix, onlyJami, forceRefresh ->
+        lastFix = fix
+        locationStatus = MosqueLocationStatus.FixAvailable(fix)
+        val prevLat = lastSyncedMapLat
+        val prevLon = lastSyncedMapLon
+        val movedEnough = prevLat == null || prevLon == null ||
+            MosqueLocationProvider.distanceMetersBetween(
+                prevLat,
+                prevLon,
+                fix.latitude,
+                fix.longitude
+            ) >= MosqueLocationProvider.AUTO_MAP_REFRESH_DISTANCE_METERS
+        val jamiChanged = lastSyncedJamiMode != onlyJami
+
+        if (forceRefresh || (isFollowingLiveGps && (movedEnough || jamiChanged))) {
+            lastSyncedMapLat = fix.latitude
+            lastSyncedMapLon = fix.longitude
+            lastSyncedJamiMode = onlyJami
+            jamiOnlyFilter = onlyJami
+            mapLoadError = false
+            val gmapsUrl = MosqueGoogleMapsHelper.buildInteractiveNearbyMosquesUrl(
+                latitude = fix.latitude,
+                longitude = fix.longitude,
+                term = if (onlyJami) "Jami Masjid" else "mosques",
+                zoom = 15
+            ) ?: MosqueGoogleMapsHelper.buildGeneralMosquesUrl()
+            mapsController.loadUrl(gmapsUrl, forceReloadIfSame = forceRefresh)
+            loadNearbyMosquesForCoords(
+                fix.latitude,
+                fix.longitude,
+                null,
+                if (onlyJami) 10_000 else 5_000
+            )
+        }
+    }
+
     val fetchGpsAndLoadMosques: (Boolean) -> Unit = { onlyJami ->
         activeLocateJob?.cancel()
+        isFollowingLiveGps = true
+        jamiOnlyFilter = onlyJami
         val online = MosqueGoogleMapsHelper.isInternetAvailable(context)
         isOffline = !online
         if (!online) {
@@ -240,16 +290,10 @@ fun MosqueFinderScreen(
                 )
                 locationStatus = result
                 if (result is MosqueLocationStatus.FixAvailable) {
-                    lastFix = result.fix
-                    jamiOnlyFilter = onlyJami
-                    loadNearbyMosquesForCoords(
-                        result.fix.latitude,
-                        result.fix.longitude,
-                        null,
-                        if (onlyJami) 10_000 else 5_000
-                    )
+                    applyLiveFixToMapAndList(result.fix, onlyJami, true)
                 }
             }
+            liveTrackingTrigger += 1
         }
     }
 
@@ -306,11 +350,20 @@ fun MosqueFinderScreen(
                 jamiOnlyFilter = false
                 requestNearbyGpsWithPermission(false)
             } else {
+                // Pause auto-GPS map recentering while exploring a manually typed city/mosque
+                isFollowingLiveGps = false
                 activeSearchJob?.cancel()
                 activeRouteJob?.cancel()
                 activeRoute = null
                 selectedMosqueId = null
                 jamiOnlyFilter = false
+                mapLoadError = false
+                val searchMapUrl = MosqueGoogleMapsHelper.buildSearchMosquesUrl(
+                    rawQuery = cleaned,
+                    latitude = lastFix?.latitude,
+                    longitude = lastFix?.longitude
+                )
+                mapsController.loadUrl(searchMapUrl, forceReloadIfSame = true)
                 activeSearchJob = scope.launch {
                     isLoadingMosques = true
                     mosqueErrorMsg = null
@@ -348,9 +401,20 @@ fun MosqueFinderScreen(
     }
 
     val requestRouteToMosque: (NearbyMosque) -> Unit = { mosque ->
+        isFollowingLiveGps = false
         selectedMosqueId = mosque.id
         val originLat = lastFix?.latitude ?: mapCenterLat
         val originLon = lastFix?.longitude ?: mapCenterLon
+        // Load live walking directions directly inside the embedded real Google Maps WebView
+        MosqueGoogleMapsHelper.buildMosqueDirectionsUrl(
+            originLat = originLat,
+            originLon = originLon,
+            destLat = mosque.latitude,
+            destLon = mosque.longitude
+        )?.let { dirUrl ->
+            mapLoadError = false
+            mapsController.loadUrl(dirUrl, forceReloadIfSame = true)
+        }
         if (originLat != null && originLon != null) {
             activeRouteJob?.cancel()
             activeRouteJob = scope.launch {
@@ -366,46 +430,72 @@ fun MosqueFinderScreen(
         }
     }
 
-    // Automatically acquire one-shot GPS + fetch verified nearby mosques when permission & GPS are ready
-    LaunchedEffect(Unit) {
+    // Live foreground GPS stream while Mosque Finder tab is active & resumed.
+    // Automatically updates nearby mosques and Google Maps whenever the user moves anywhere,
+    // and cleanly unregisters GPS callbacks on ON_PAUSE or when switching to Qibla tab.
+    LaunchedEffect(isScreenResumed, activeSectionTab, liveTrackingTrigger) {
+        if (!isScreenResumed || activeSectionTab != 0) return@LaunchedEffect
         val online = MosqueGoogleMapsHelper.isInternetAvailable(context)
         isOffline = !online
-        if (online &&
-            MosqueLocationProvider.hasAnyLocationPermission(context) &&
-            MosqueLocationProvider.isLocationServiceEnabled(context)
-        ) {
-            fetchGpsAndLoadMosques(false)
+        if (!online) {
+            locationStatus = MosqueLocationStatus.Offline
+            return@LaunchedEffect
+        }
+        if (!MosqueLocationProvider.hasAnyLocationPermission(context)) {
+            locationStatus = MosqueLocationStatus.PermissionRequired(wasDenied = permissionDeniedByUser)
+            return@LaunchedEffect
+        }
+        if (!MosqueLocationProvider.isLocationServiceEnabled(context)) {
+            locationStatus = MosqueLocationStatus.GpsDisabled
+            return@LaunchedEffect
+        }
+
+        MosqueLocationProvider.observeLiveMosqueLocation(
+            context = context,
+            wasDeniedByUser = permissionDeniedByUser
+        ).collect { incoming ->
+            when (incoming) {
+                is MosqueLocationStatus.Locating -> {
+                    if (lastFix == null) {
+                        locationStatus = incoming
+                    }
+                }
+                is MosqueLocationStatus.FixAvailable -> {
+                    applyLiveFixToMapAndList(incoming.fix, jamiOnlyFilter, false)
+                }
+                else -> {
+                    locationStatus = incoming
+                }
+            }
         }
     }
 
-    // Cleanly handle Back: Qibla tab -> Mosque tab
-    BackHandler(enabled = activeSectionTab == 1) {
-        activeSectionTab = 0
+    // Cleanly handle Back: Qibla tab -> Mosque tab, or WebView history -> Screen exit
+    BackHandler(enabled = activeSectionTab == 1 || mapsController.canGoBack) {
+        if (activeSectionTab == 1) {
+            activeSectionTab = 0
+        } else if (!mapsController.goBack()) {
+            onBack()
+        }
     }
 
-    // Re-check status on resume and cancel background jobs when leaving screen
+    // Lifecycle-aware GPS tracking: resume live updates on ON_RESUME, pause on ON_PAUSE
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) {
-                val online = MosqueGoogleMapsHelper.isInternetAvailable(context)
-                isOffline = !online
-                if (MosqueLocationProvider.hasAnyLocationPermission(context)) {
-                    permissionDeniedByUser = false
-                }
-                if (locationStatus is MosqueLocationStatus.PermissionRequired ||
-                    locationStatus is MosqueLocationStatus.GpsDisabled ||
-                    locationStatus is MosqueLocationStatus.Offline
-                ) {
-                    val refreshed = MosqueLocationProvider.inspectCurrentStatus(
-                        context = context,
-                        wasDeniedByUser = permissionDeniedByUser,
-                        lastFix = lastFix
-                    )
-                    locationStatus = refreshed
-                    if (refreshed is MosqueLocationStatus.IdleReady && allMosques.isEmpty()) {
-                        fetchGpsAndLoadMosques(jamiOnlyFilter)
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> {
+                    val online = MosqueGoogleMapsHelper.isInternetAvailable(context)
+                    isOffline = !online
+                    if (MosqueLocationProvider.hasAnyLocationPermission(context)) {
+                        permissionDeniedByUser = false
                     }
+                    isScreenResumed = true
+                    liveTrackingTrigger += 1
                 }
+                Lifecycle.Event.ON_PAUSE -> {
+                    isScreenResumed = false
+                }
+                else -> Unit
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -448,6 +538,22 @@ fun MosqueFinderScreen(
                     val nextJami = !jamiOnlyFilter
                     jamiOnlyFilter = nextJami
                     val fix = lastFix
+                    mapLoadError = false
+                    val jamiMapUrl = if (fix != null) {
+                        MosqueGoogleMapsHelper.buildInteractiveNearbyMosquesUrl(
+                            latitude = fix.latitude,
+                            longitude = fix.longitude,
+                            term = if (nextJami) "Jami Masjid" else "mosques",
+                            zoom = 15
+                        )
+                    } else {
+                        MosqueGoogleMapsHelper.buildTermNearCoordinatesUrl(
+                            term = if (nextJami) "Jami Masjid" else "mosques",
+                            latitude = null,
+                            longitude = null
+                        )
+                    }
+                    jamiMapUrl?.let { mapsController.loadUrl(it, forceReloadIfSame = true) }
                     if (nextJami && fix != null && allMosques.none { it.isJamiMasjid }) {
                         loadNearbyMosquesForCoords(fix.latitude, fix.longitude, null, 15_000)
                     } else if (fix == null && MosqueLocationProvider.hasAnyLocationPermission(context) &&
@@ -461,7 +567,8 @@ fun MosqueFinderScreen(
                     val online = MosqueGoogleMapsHelper.isInternetAvailable(context)
                     isOffline = !online
                     if (online) {
-                        mapReloadToken += 1
+                        mapLoadError = false
+                        mapsController.reload()
                         val cLat = mapCenterLat ?: lastFix?.latitude
                         val cLon = mapCenterLon ?: lastFix?.longitude
                         if (cLat != null && cLon != null) {
@@ -518,7 +625,8 @@ fun MosqueFinderScreen(
                             val online = MosqueGoogleMapsHelper.isInternetAvailable(context)
                             isOffline = !online
                             if (online) {
-                                mapReloadToken += 1
+                                mapLoadError = false
+                                mapsController.reload()
                                 if (MosqueLocationProvider.hasAnyLocationPermission(context) &&
                                     MosqueLocationProvider.isLocationServiceEnabled(context)
                                 ) {
@@ -529,32 +637,66 @@ fun MosqueFinderScreen(
                         modifier = Modifier.fillMaxSize()
                     )
                 } else {
-                    // Top Half: Interactive Mosque-Only Map (ZERO non-mosque clutter)
+                    // Top Section: Real Google Maps Website embedded directly inside the app
                     Box(
                         modifier = Modifier
-                            .weight(0.52f)
+                            .weight(0.60f)
                             .fillMaxWidth()
                     ) {
-                        MosqueOnlyMapWebView(
-                            centerLatitude = mapCenterLat ?: lastFix?.latitude,
-                            centerLongitude = mapCenterLon ?: lastFix?.longitude,
-                            userLatitude = lastFix?.latitude,
-                            userLongitude = lastFix?.longitude,
-                            mosques = displayedMosques,
-                            selectedMosqueId = selectedMosqueId,
-                            routePoints = activeRoute?.points.orEmpty(),
-                            language = language,
-                            isLoadingMosques = isLoadingMosques,
-                            reloadToken = mapReloadToken,
-                            onSelectMosque = { clickedId ->
-                                selectedMosqueId = clickedId
-                                val idx = displayedMosques.indexOfFirst { it.id == clickedId }
-                                if (idx >= 0) {
-                                    scope.launch { listState.animateScrollToItem(idx) }
-                                }
-                            },
+                        EmbeddedGoogleMapsWebView(
+                            initialUrl = initialGoogleMapsUrl,
+                            controller = mapsController,
+                            onMapError = { mapLoadError = true },
+                            onMapLoaded = { mapLoadError = false },
                             modifier = Modifier.fillMaxSize()
                         )
+
+                        if (mapLoadError) {
+                            Surface(
+                                shape = RoundedCornerShape(14.dp),
+                                color = NoorWarmPearl.copy(alpha = 0.96f),
+                                border = BorderStroke(1.2.dp, NoorChampagneGold),
+                                shadowElevation = 6.dp,
+                                modifier = Modifier
+                                    .align(Alignment.Center)
+                                    .padding(16.dp)
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.WifiOff,
+                                        contentDescription = null,
+                                        tint = NoorIslamicGreen,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    Text(
+                                        text = MosqueStrings.chipReload(language),
+                                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                                        color = NoorPureBlack
+                                    )
+                                    Button(
+                                        onClick = {
+                                            mapLoadError = false
+                                            mapsController.reload()
+                                        },
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = NoorChampagneGold,
+                                            contentColor = NoorPureBlack
+                                        ),
+                                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
+                                    ) {
+                                        Text(
+                                            text = MosqueStrings.chipReload(language),
+                                            fontWeight = FontWeight.Bold,
+                                            color = NoorPureBlack
+                                        )
+                                    }
+                                }
+                            }
+                        }
 
                         // Floating Mosque-Only Count Pill
                         if (displayedMosques.isNotEmpty() || isLoadingMosques) {
@@ -646,10 +788,10 @@ fun MosqueFinderScreen(
 
                     HorizontalDivider(thickness = 1.4.dp, color = NoorChampagneGold)
 
-                    // Bottom Half: Exact Verified Nearby Mosques List (Sorted Nearest-First)
+                    // Bottom Section: Exact Verified Nearby Mosques List (Sorted Nearest-First)
                     Box(
                         modifier = Modifier
-                            .weight(0.48f)
+                            .weight(0.40f)
                             .fillMaxWidth()
                             .background(NoorWarmPearlCanvas)
                     ) {
@@ -754,8 +896,17 @@ fun MosqueFinderScreen(
                                             isSelected = mosque.id == selectedMosqueId,
                                             isLoadingRoute = isLoadingRoute && mosque.id == selectedMosqueId,
                                             onSelect = {
+                                                isFollowingLiveGps = false
                                                 selectedMosqueId = mosque.id
                                                 activeRoute = null
+                                                MosqueGoogleMapsHelper.buildMosquePlaceUrl(
+                                                    mosqueName = mosque.displayName(language),
+                                                    latitude = mosque.latitude,
+                                                    longitude = mosque.longitude
+                                                )?.let { placeUrl ->
+                                                    mapLoadError = false
+                                                    mapsController.loadUrl(placeUrl, forceReloadIfSame = true)
+                                                }
                                             },
                                             onRouteClick = { requestRouteToMosque(mosque) },
                                             modifier = Modifier.testTag("mosque_list_item_$index")

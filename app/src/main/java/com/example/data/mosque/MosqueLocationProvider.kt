@@ -10,9 +10,17 @@ import android.location.LocationManager
 import android.os.Build
 import android.os.Looper
 import androidx.core.content.ContextCompat
+import com.example.data.location.AppLocationManager
+import com.google.android.gms.location.LocationCallback
+import com.google.android.gms.location.LocationRequest
+import com.google.android.gms.location.LocationResult
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.CancellationTokenSource
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.resume
@@ -47,18 +55,23 @@ sealed interface MosqueLocationStatus {
 }
 
 /**
- * On-demand, one-shot location fetcher for Mosque Finder.
+ * Resource-safe foreground GPS/Android location provider for Mosque Finder.
  *
  * Guarantees:
- * - Zero continuous or background location tracking.
- * - Obtains location ONLY when the user explicitly requests a nearby mosque search.
+ * - Strictly foreground-only (zero background location access).
+ * - Supports live foreground location tracking via [observeLiveMosqueLocation] so nearby mosques
+ *   and the embedded Google Maps view automatically follow the user wherever they travel.
  * - Immediately cancels FusedLocationProviderClient tokens and unregisters LocationManager
- *   listeners upon receiving a fix, timing out, or coroutine cancellation.
+ *   listeners when the screen pauses, closes, or the coroutine cancels.
  * - Never returns hardcoded city coordinates or uninitialized (0.0, 0.0) locations.
  */
 object MosqueLocationProvider {
 
     const val LOCATION_TIMEOUT_MS = 10_000L
+    const val LIVE_UPDATE_INTERVAL_MS = 4_000L
+    const val LIVE_MIN_UPDATE_INTERVAL_MS = 2_500L
+    const val LIVE_MIN_DISTANCE_METERS = 15f
+    const val AUTO_MAP_REFRESH_DISTANCE_METERS = 75f
 
     /**
      * Optional test hook for deterministic unit/Robolectric testing without live GPS hardware.
@@ -66,6 +79,13 @@ object MosqueLocationProvider {
      */
     @Volatile
     internal var testFetcherOverride: (suspend (Context) -> MosqueLocationStatus)? = null
+
+    /**
+     * Optional live stream test hook allowing deterministic multi-location movement tests.
+     * Must always remain null in production.
+     */
+    @Volatile
+    internal var testLiveFlowOverride: ((Context) -> Flow<MosqueLocationStatus>)? = null
 
     fun hasFinePermission(context: Context): Boolean =
         ContextCompat.checkSelfPermission(
@@ -123,6 +143,191 @@ object MosqueLocationProvider {
     }
 
     /**
+     * Computes great-circle distance in meters between two valid coordinates using Android [Location.distanceBetween].
+     */
+    fun distanceMetersBetween(
+        startLat: Double,
+        startLon: Double,
+        endLat: Double,
+        endLon: Double
+    ): Float {
+        val results = FloatArray(1)
+        Location.distanceBetween(startLat, startLon, endLat, endLon, results)
+        return results[0]
+    }
+
+    /**
+     * Continuously observes foreground GPS/network location updates while Mosque Finder is active.
+     * Automatically emits fresh fixes as the user moves anywhere, syncs with [AppLocationManager],
+     * and cleanly releases all location listeners as soon as collection stops.
+     */
+    @SuppressLint("MissingPermission")
+    fun observeLiveMosqueLocation(
+        context: Context,
+        wasDeniedByUser: Boolean = false,
+        minIntervalMs: Long = LIVE_UPDATE_INTERVAL_MS,
+        minDistanceMeters: Float = LIVE_MIN_DISTANCE_METERS
+    ): Flow<MosqueLocationStatus> {
+        testLiveFlowOverride?.let { flowOverride ->
+            return flowOverride(context)
+        }
+        testFetcherOverride?.let { singleOverride ->
+            return callbackFlow {
+                val appCtx = context.applicationContext
+                if (!MosqueGoogleMapsHelper.isInternetAvailable(appCtx)) {
+                    trySend(MosqueLocationStatus.Offline)
+                } else if (!hasAnyLocationPermission(appCtx)) {
+                    trySend(MosqueLocationStatus.PermissionRequired(wasDenied = wasDeniedByUser))
+                } else if (!isLocationServiceEnabled(appCtx)) {
+                    trySend(MosqueLocationStatus.GpsDisabled)
+                } else {
+                    trySend(MosqueLocationStatus.Locating)
+                    trySend(singleOverride(context))
+                }
+                close()
+                awaitClose { }
+            }
+        }
+
+        val appCtx = context.applicationContext
+        return callbackFlow {
+            if (!MosqueGoogleMapsHelper.isInternetAvailable(appCtx)) {
+                trySend(MosqueLocationStatus.Offline)
+                close()
+                return@callbackFlow
+            }
+
+            val fineGranted = hasFinePermission(appCtx)
+            val coarseGranted = hasCoarsePermission(appCtx)
+            if (!fineGranted && !coarseGranted) {
+                trySend(MosqueLocationStatus.PermissionRequired(wasDenied = wasDeniedByUser))
+                close()
+                return@callbackFlow
+            }
+
+            if (!isLocationServiceEnabled(appCtx)) {
+                trySend(MosqueLocationStatus.GpsDisabled)
+                close()
+                return@callbackFlow
+            }
+
+            trySend(MosqueLocationStatus.Locating)
+
+            var hasEmittedFix = false
+            var lastEmittedLocation: Location? = null
+
+            fun handleIncomingLocation(location: Location) {
+                if (!isUsableLocation(location)) return
+
+                val prev = lastEmittedLocation
+                if (prev != null) {
+                    val movedMeters = prev.distanceTo(location)
+                    val accuracyImproved = location.hasAccuracy() &&
+                        (!prev.hasAccuracy() || location.accuracy + 10f < prev.accuracy)
+                    if (movedMeters < minDistanceMeters && !accuracyImproved) {
+                        return
+                    }
+                }
+
+                lastEmittedLocation = Location(location)
+                hasEmittedFix = true
+                runCatching { AppLocationManager.updateFromLiveLocation(appCtx, location) }
+                trySend(buildFixStatus(location, fineGranted))
+            }
+
+            val fusedClient = runCatching {
+                LocationServices.getFusedLocationProviderClient(appCtx)
+            }.getOrNull()
+
+            val fusedCallback = object : LocationCallback() {
+                override fun onLocationResult(result: LocationResult) {
+                    val latest = result.lastLocation ?: result.locations.lastOrNull() ?: return
+                    handleIncomingLocation(latest)
+                }
+            }
+
+            val priority = if (fineGranted) {
+                Priority.PRIORITY_HIGH_ACCURACY
+            } else {
+                Priority.PRIORITY_BALANCED_POWER_ACCURACY
+            }
+
+            val fusedRegistered = if (fusedClient != null) {
+                runCatching {
+                    val request = LocationRequest.Builder(priority, minIntervalMs)
+                        .setMinUpdateIntervalMillis(LIVE_MIN_UPDATE_INTERVAL_MS.coerceAtMost(minIntervalMs))
+                        .setMinUpdateDistanceMeters(minDistanceMeters)
+                        .setWaitForAccurateLocation(false)
+                        .build()
+                    fusedClient.requestLocationUpdates(request, fusedCallback, Looper.getMainLooper())
+                    true
+                }.getOrDefault(false)
+            } else {
+                false
+            }
+
+            val lm = appCtx.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
+            val lmListener = object : LocationListener {
+                override fun onLocationChanged(location: Location) {
+                    handleIncomingLocation(location)
+                }
+
+                override fun onProviderDisabled(provider: String) {
+                    if (!isLocationServiceEnabled(appCtx)) {
+                        trySend(MosqueLocationStatus.GpsDisabled)
+                    }
+                }
+            }
+            var lmRegistered = false
+            if (lm != null && !fusedRegistered) {
+                val providers = buildList {
+                    if (fineGranted && runCatching { lm.isProviderEnabled(LocationManager.GPS_PROVIDER) }.getOrDefault(false)) {
+                        add(LocationManager.GPS_PROVIDER)
+                    }
+                    if (runCatching { lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER) }.getOrDefault(false)) {
+                        add(LocationManager.NETWORK_PROVIDER)
+                    }
+                }
+                providers.forEach { provider ->
+                    val ok = runCatching {
+                        lm.requestLocationUpdates(
+                            provider,
+                            minIntervalMs,
+                            minDistanceMeters,
+                            lmListener,
+                            Looper.getMainLooper()
+                        )
+                        true
+                    }.getOrDefault(false)
+                    if (ok) lmRegistered = true
+                }
+            }
+
+            val initialJob = launch {
+                val freshFix = withTimeoutOrNull(LOCATION_TIMEOUT_MS) {
+                    acquireSingleLocationFix(appCtx, fineGranted)
+                }
+                val resolved = freshFix ?: getBestLastKnownLocation(appCtx, fineGranted)
+                if (resolved != null) {
+                    handleIncomingLocation(resolved)
+                } else if (!hasEmittedFix) {
+                    trySend(MosqueLocationStatus.Error(MosqueLocationErrorReason.TIMEOUT))
+                }
+            }
+
+            awaitClose {
+                initialJob.cancel()
+                if (fusedRegistered && fusedClient != null) {
+                    runCatching { fusedClient.removeLocationUpdates(fusedCallback) }
+                }
+                if (lmRegistered && lm != null) {
+                    runCatching { lm.removeUpdates(lmListener) }
+                }
+            }
+        }
+    }
+
+    /**
      * Acquires a single real device location fix on demand and immediately releases resources.
      */
     suspend fun fetchSingleMosqueLocation(
@@ -155,6 +360,7 @@ object MosqueLocationProvider {
         val resolved = freshFix ?: getBestLastKnownLocation(appCtx, fineGranted)
             ?: return MosqueLocationStatus.Error(MosqueLocationErrorReason.TIMEOUT)
 
+        runCatching { AppLocationManager.updateFromLiveLocation(appCtx, resolved) }
         return buildFixStatus(resolved, fineGranted)
     }
 

@@ -34,7 +34,7 @@ import com.example.data.mosque.MosqueLocationProvider
 
 /**
  * Controller for communicating imperative actions (search URL, reload, back navigation)
- * with the embedded Google Maps [WebView] strictly inside the app.
+ * with the embedded real Google Maps website [WebView] strictly inside the app.
  */
 class EmbeddedGoogleMapsController {
     internal var webView: WebView? = null
@@ -45,13 +45,16 @@ class EmbeddedGoogleMapsController {
     var canGoBack by mutableStateOf(false)
         internal set
 
-    fun loadUrl(url: String) {
+    fun loadUrl(url: String, forceReloadIfSame: Boolean = false) {
         if (!MosqueGoogleMapsHelper.isAllowedInAppGoogleMapsUrl(url)) return
         lastRequestedUrl = url
         val view = webView
         if (view != null) {
-            lastDispatchedUrl = url
-            view.loadUrl(url)
+            if (forceReloadIfSame || lastDispatchedUrl != url) {
+                lastDispatchedUrl = url
+                view.stopLoading()
+                view.loadUrl(url)
+            }
         }
     }
 
@@ -78,7 +81,7 @@ class EmbeddedGoogleMapsController {
         } else {
             lastRequestedUrl?.let { url ->
                 lastDispatchedUrl = null
-                loadUrl(url)
+                loadUrl(url, forceReloadIfSame = true)
             }
         }
     }
@@ -87,6 +90,7 @@ class EmbeddedGoogleMapsController {
         val view = webView ?: return false
         return if (view.canGoBack()) {
             view.goBack()
+            canGoBack = view.canGoBack()
             true
         } else {
             false
@@ -95,13 +99,16 @@ class EmbeddedGoogleMapsController {
 }
 
 /**
- * Full interactive Google Maps view embedded directly inside Mosque Finder.
+ * Full interactive real Google Maps website embedded directly inside Mosque Finder.
  *
- * Guarantees:
- * - Never leaves the app (intercepts `intent://` and external links inside [WebViewClient]).
- * - Hardened WebView settings (HTTPS only, no file/content access, no popup windows).
- * - Grants browser geolocation strictly for allowlisted HTTPS Google Maps origins and only
- *   when Android location permission is already granted by the user.
+ * Bug fixes & guarantees:
+ * - Never leaves the app (intercepts `intent://`, `geo:`, and external links cleanly inside [WebViewClient]).
+ * - Strips `; wv` from User-Agent and enables DOM storage, database, & cookies so Google Maps
+ *   renders its full interactive mobile web map with pins, street view, and directions.
+ * - Automatically hides intrusive "Get the Google Maps app" promo bars inside the WebView.
+ * - Grants browser geolocation strictly for allowlisted HTTPS Google Maps origins when Android
+ *   location permission is granted so the user's live blue GPS dot works accurately.
+ * - Ignores benign aborted sub-requests when switching searches rapidly to avoid false error screens.
  */
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
@@ -152,12 +159,15 @@ fun EmbeddedGoogleMapsWebView(
                     settings.apply {
                         javaScriptEnabled = true
                         domStorageEnabled = true
+                        databaseEnabled = true
                         loadWithOverviewMode = true
                         useWideViewPort = true
                         builtInZoomControls = true
                         displayZoomControls = false
                         setSupportZoom(true)
                         setGeolocationEnabled(true)
+                        cacheMode = WebSettings.LOAD_DEFAULT
+                        javaScriptCanOpenWindowsAutomatically = false
                         // Security hardening
                         allowFileAccess = false
                         allowContentAccess = false
@@ -186,6 +196,13 @@ fun EmbeddedGoogleMapsWebView(
                             val safeFallback = MosqueGoogleMapsHelper.extractSafeFallbackUrlFromIntentUri(targetUrl)
                             if (safeFallback != null) {
                                 view?.loadUrl(safeFallback)
+                                return true
+                            }
+                            // Convert geo: links cleanly to HTTPS Google Maps inside WebView
+                            val safeGeo = MosqueGoogleMapsHelper.extractSafeUrlFromGeoUri(targetUrl)
+                            if (safeGeo != null) {
+                                view?.loadUrl(safeGeo)
+                                return true
                             }
                             // Block all external apps, non-HTTPS schemes, and non-Google domains
                             return true
@@ -200,6 +217,8 @@ fun EmbeddedGoogleMapsWebView(
                             isLoading = false
                             loadProgress = 100
                             controller.canGoBack = view?.canGoBack() == true
+                            // Gently hide Google Maps "Open in app" promo overlays inside WebView
+                            view?.evaluateJavascript(HIDE_APP_PROMO_JS, null)
                             onMapLoaded()
                         }
 
@@ -208,7 +227,14 @@ fun EmbeddedGoogleMapsWebView(
                             request: WebResourceRequest?,
                             error: WebResourceError?
                         ) {
-                            if (request?.isForMainFrame == true) {
+                            if (request?.isForMainFrame != true) return
+                            val code = error?.errorCode ?: WebViewClient.ERROR_UNKNOWN
+                            val isFatalNetworkError = code == WebViewClient.ERROR_HOST_LOOKUP ||
+                                code == WebViewClient.ERROR_CONNECT ||
+                                code == WebViewClient.ERROR_TIMEOUT ||
+                                code == WebViewClient.ERROR_IO ||
+                                code == WebViewClient.ERROR_FAILED_SSL_HANDSHAKE
+                            if (isFatalNetworkError) {
                                 isLoading = false
                                 onMapError()
                             }
@@ -256,3 +282,19 @@ fun EmbeddedGoogleMapsWebView(
         }
     }
 }
+
+private const val HIDE_APP_PROMO_JS = """
+(function() {
+  try {
+    var styleId = 'noor-gmaps-clean-style';
+    if (!document.getElementById(styleId)) {
+      var st = document.createElement('style');
+      st.id = styleId;
+      st.textContent =
+        '[aria-label*="Get the app"], [aria-label*="Open in app"], [aria-label*="Use the app"], ' +
+        '.ml-promotion-container, .ml-upsell-banner, .app-promo-banner { display: none !important; }';
+      document.head.appendChild(st);
+    }
+  } catch (e) {}
+})();
+"""

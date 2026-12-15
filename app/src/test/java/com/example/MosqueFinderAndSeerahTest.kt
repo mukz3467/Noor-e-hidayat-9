@@ -62,7 +62,9 @@ class MosqueFinderAndSeerahTest {
         appContext = ApplicationProvider.getApplicationContext()
         MosqueGoogleMapsHelper.testInternetOverride = true
         MosqueLocationProvider.testFetcherOverride = null
+        MosqueLocationProvider.testLiveFlowOverride = null
         QiblaLocationProvider.testFetcherOverride = null
+        QiblaLocationProvider.testLiveFlowOverride = null
         NearbyMosqueRepository.testSearchOverride = { lat, lon, label ->
             MosqueSearchResult(
                 centerLatitude = lat,
@@ -109,7 +111,9 @@ class MosqueFinderAndSeerahTest {
     fun tearDown() {
         MosqueGoogleMapsHelper.testInternetOverride = null
         MosqueLocationProvider.testFetcherOverride = null
+        MosqueLocationProvider.testLiveFlowOverride = null
         QiblaLocationProvider.testFetcherOverride = null
+        QiblaLocationProvider.testLiveFlowOverride = null
         NearbyMosqueRepository.testSearchOverride = null
     }
 
@@ -481,6 +485,65 @@ class MosqueFinderAndSeerahTest {
         composeRule.onNodeWithTag("mosque_tab_qibla").performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("mosque_embedded_qibla_pane").assertIsDisplayed()
+    }
+
+    @Test
+    fun mosqueFinderScreen_liveLocationMovement_autoRefreshesNearbyMosques() {
+        shadowOf(appContext).grantPermissions(
+            Manifest.permission.ACCESS_FINE_LOCATION,
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        )
+        setGpsProviderEnabled(true)
+
+        val fetchedCoords = mutableListOf<Pair<Double, Double>>()
+        NearbyMosqueRepository.testSearchOverride = { lat, lon, label ->
+            fetchedCoords.add(lat to lon)
+            MosqueSearchResult(
+                centerLatitude = lat,
+                centerLongitude = lon,
+                areaLabel = label,
+                mosques = listOf(
+                    NearbyMosque(
+                        id = "mosque_${lat.toInt()}_${lon.toInt()}",
+                        nameDefault = if (lat > 32.0) "Faisal Mosque" else "Badshahi Mosque",
+                        nameEn = if (lat > 32.0) "Faisal Mosque" else "Badshahi Mosque",
+                        nameUr = null,
+                        nameAr = null,
+                        nameHi = null,
+                        latitude = lat + 0.001,
+                        longitude = lon + 0.001,
+                        distanceMeters = 120.0,
+                        bearingDegrees = 30.0,
+                        address = "Auto-GPS Area",
+                        isJamiMasjid = true
+                    )
+                ),
+                searchRadiusMeters = 5_000,
+                errorMessage = null
+            )
+        }
+
+        val liveFlow = kotlinx.coroutines.flow.MutableStateFlow<MosqueLocationStatus>(
+            MosqueLocationStatus.FixAvailable(
+                MosqueLocationFix(31.5204, 74.3587, 12f, MosqueLocationPrecision.PRECISE)
+            )
+        )
+        MosqueLocationProvider.testLiveFlowOverride = { liveFlow }
+
+        composeRule.setContent {
+            NooreHidayatTheme(selectedTheme = AppTheme.EMERALD_GOLD) {
+                MosqueFinderScreen(language = AppLanguage.ENGLISH, onBack = {})
+            }
+        }
+        composeRule.waitUntil(3_000L) { fetchedCoords.size >= 1 }
+        assertEquals(31.5204, fetchedCoords.first().first, 0.001)
+
+        // Simulate travelling to Islamabad (>75m away) -> should automatically re-fetch mosques without tapping Refresh
+        liveFlow.value = MosqueLocationStatus.FixAvailable(
+            MosqueLocationFix(33.7294, 73.0372, 10f, MosqueLocationPrecision.PRECISE)
+        )
+        composeRule.waitUntil(3_000L) { fetchedCoords.any { it.first > 33.0 } }
+        assertEquals(33.7294, fetchedCoords.last().first, 0.001)
     }
 
     // -------------------------------------------------------------------------

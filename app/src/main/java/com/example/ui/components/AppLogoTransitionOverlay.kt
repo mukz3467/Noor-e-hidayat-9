@@ -89,7 +89,7 @@ fun AppLogoTransitionOverlay(
             val boundsOpts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             BitmapFactory.decodeResource(context.resources, R.drawable.ic_launcher_fg_3d, boundsOpts)
             var sample = 1
-            while ((boundsOpts.outWidth / (sample * 2)) >= 384 && (boundsOpts.outHeight / (sample * 2)) >= 384) {
+            while ((boundsOpts.outWidth / (sample * 2)) >= 256 && (boundsOpts.outHeight / (sample * 2)) >= 256) {
                 sample *= 2
             }
             val decodeOpts = BitmapFactory.Options().apply {
@@ -102,20 +102,17 @@ fun AppLogoTransitionOverlay(
     }
 
     val overlayAlpha = remember(mode) { Animatable(if (mode == AppLogoTransitionMode.OPENING) 1f else 0f) }
-    val logoScale = remember(mode) { Animatable(if (mode == AppLogoTransitionMode.OPENING) 0.72f else 1.12f) }
-    val logoAlpha = remember(mode) { Animatable(if (mode == AppLogoTransitionMode.OPENING) 0f else 0f) }
-    val ringRotation = remember(mode) { Animatable(if (mode == AppLogoTransitionMode.OPENING) -28f else 22f) }
-    val haloScale = remember(mode) { Animatable(if (mode == AppLogoTransitionMode.OPENING) 0.65f else 1.24f) }
+    val logoScale = remember(mode) { Animatable(if (mode == AppLogoTransitionMode.OPENING) 0.78f else 1.12f) }
+    val logoAlpha = remember(mode) { Animatable(if (mode == AppLogoTransitionMode.OPENING) 1f else 0f) }
+    val ringRotation = remember(mode) { Animatable(if (mode == AppLogoTransitionMode.OPENING) -24f else 22f) }
+    val haloScale = remember(mode) { Animatable(if (mode == AppLogoTransitionMode.OPENING) 0.72f else 1.24f) }
     val titleAlpha = remember(mode) { Animatable(0f) }
-    val titleOffsetY = remember(mode) { Animatable(if (mode == AppLogoTransitionMode.OPENING) 18f else -10f) }
+    val titleOffsetY = remember(mode) { Animatable(if (mode == AppLogoTransitionMode.OPENING) 14f else -10f) }
     val accentLineFraction = remember(mode) { Animatable(0f) }
 
     LaunchedEffect(mode) {
         if (mode == AppLogoTransitionMode.OPENING) {
-            // Phase 1: Crisp luminous entrance (0ms - 360ms)
-            launch {
-                logoAlpha.animateTo(1f, tween(durationMillis = 220, easing = LinearOutSlowInEasing))
-            }
+            // Phase 1: Instant crisp luminous entrance (0ms - 320ms)
             launch {
                 logoScale.animateTo(
                     targetValue = 1f,
@@ -126,38 +123,38 @@ fun AppLogoTransitionOverlay(
                 )
             }
             launch {
-                ringRotation.animateTo(0f, tween(durationMillis = 480, easing = FastOutSlowInEasing))
+                ringRotation.animateTo(0f, tween(durationMillis = 380, easing = FastOutSlowInEasing))
             }
             launch {
-                haloScale.animateTo(1.06f, tween(durationMillis = 420, easing = FastOutSlowInEasing))
+                haloScale.animateTo(1.06f, tween(durationMillis = 360, easing = FastOutSlowInEasing))
+            }
+            launch {
+                delay(60L)
+                titleAlpha.animateTo(1f, tween(durationMillis = 200, easing = LinearOutSlowInEasing))
+            }
+            launch {
+                delay(60L)
+                titleOffsetY.animateTo(0f, tween(durationMillis = 220, easing = FastOutSlowInEasing))
             }
             launch {
                 delay(90L)
-                titleAlpha.animateTo(1f, tween(durationMillis = 240, easing = LinearOutSlowInEasing))
-            }
-            launch {
-                delay(90L)
-                titleOffsetY.animateTo(0f, tween(durationMillis = 260, easing = FastOutSlowInEasing))
-            }
-            launch {
-                delay(120L)
-                accentLineFraction.animateTo(1f, tween(durationMillis = 260, easing = FastOutSlowInEasing))
+                accentLineFraction.animateTo(1f, tween(durationMillis = 220, easing = FastOutSlowInEasing))
             }
 
             // Phase 2: Brief graceful hold
-            delay(560L)
+            delay(430L)
 
-            // Phase 3: Smooth reveal into Home screen (total ~840ms)
+            // Phase 3: Smooth reveal into Home screen (total ~670ms)
             launch {
-                logoScale.animateTo(1.10f, tween(durationMillis = 260, easing = FastOutLinearInEasing))
+                logoScale.animateTo(1.10f, tween(durationMillis = 220, easing = FastOutLinearInEasing))
             }
             launch {
-                haloScale.animateTo(1.22f, tween(durationMillis = 260, easing = FastOutLinearInEasing))
+                haloScale.animateTo(1.22f, tween(durationMillis = 220, easing = FastOutLinearInEasing))
             }
             launch {
-                ringRotation.animateTo(14f, tween(durationMillis = 260, easing = FastOutLinearInEasing))
+                ringRotation.animateTo(14f, tween(durationMillis = 220, easing = FastOutLinearInEasing))
             }
-            overlayAlpha.animateTo(0f, tween(durationMillis = 260, easing = FastOutLinearInEasing))
+            overlayAlpha.animateTo(0f, tween(durationMillis = 220, easing = FastOutLinearInEasing))
             onFinished()
         } else {
             // ENDING: Graceful closing logo farewell (~720ms)

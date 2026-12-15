@@ -222,15 +222,25 @@ fun LiveStreamScreen(
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.weight(1f)
                             )
-                            TextButton(
+                            Surface(
                                 onClick = { viewModel.returnToLiveBroadcast() },
-                                modifier = Modifier.testTag("return_to_live_btn")
+                                shape = RoundedCornerShape(50),
+                                color = NoorChampagneGold,
+                                border = BorderStroke(1.dp, NoorPureBlack),
+                                modifier = Modifier
+                                    .sizeIn(minHeight = 36.dp)
+                                    .testTag("return_to_live_btn")
                             ) {
-                                Text(
-                                    text = AppLocalization.get("live_return_to_live", language),
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = NoorPureBlack
-                                )
+                                Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                                ) {
+                                    Text(
+                                        text = AppLocalization.get("live_return_to_live", language),
+                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.ExtraBold),
+                                        color = NoorPureBlack
+                                    )
+                                }
                             }
                         }
                     }
@@ -300,6 +310,88 @@ fun LiveStreamScreen(
                                         modifier = Modifier.fillMaxSize()
                                     )
                                 }
+                            }
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(10.dp))
+                    // Crisp labeled Live Action Bar (Reload Live + Watch on YouTube with pure black text)
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        val reloadLabel = when (language) {
+                            AppLanguage.URDU -> "دوبارہ چلائیں"
+                            AppLanguage.ARABIC -> "إعادة التشغيل"
+                            AppLanguage.HINDI -> "फिर से चलाएं"
+                            AppLanguage.ENGLISH -> "Reload Live"
+                        }
+                        val openYtLabel = when (language) {
+                            AppLanguage.URDU -> "یوٹیوب پر دیکھیں"
+                            AppLanguage.ARABIC -> "مشاهدة على يوتيوب"
+                            AppLanguage.HINDI -> "यूट्यूब पर देखें"
+                            AppLanguage.ENGLISH -> "Watch on YouTube"
+                        }
+                        Surface(
+                            onClick = { viewModel.retryAllSources() },
+                            shape = RoundedCornerShape(50),
+                            color = NoorChampagneGold,
+                            border = BorderStroke(1.2.dp, NoorPureBlack),
+                            modifier = Modifier
+                                .weight(1f)
+                                .sizeIn(minHeight = 44.dp)
+                                .testTag("live_bar_reload_btn")
+                        ) {
+                            Row(
+                                horizontalArrangement = Arrangement.Center,
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Refresh,
+                                    contentDescription = reloadLabel,
+                                    tint = NoorPureBlack,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = reloadLabel,
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.ExtraBold),
+                                    color = NoorPureBlack,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                        Surface(
+                            onClick = { openExternalUrl(context, activeLiveSource.externalOpenUrl) },
+                            shape = RoundedCornerShape(50),
+                            color = NoorWarmPearlElevated,
+                            border = BorderStroke(1.2.dp, NoorChampagneGold),
+                            modifier = Modifier
+                                .weight(1f)
+                                .sizeIn(minHeight = 44.dp)
+                                .testTag("live_bar_youtube_btn")
+                        ) {
+                            Row(
+                                horizontalArrangement = Arrangement.Center,
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                                    contentDescription = openYtLabel,
+                                    tint = NoorPureBlack,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = openYtLabel,
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.ExtraBold),
+                                    color = NoorPureBlack,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
                             }
                         }
                     }
@@ -540,13 +632,13 @@ fun LiveStreamScreen(
                                         modifier = Modifier
                                             .size(34.dp)
                                             .clip(CircleShape)
-                                            .background(Feature3DEmeraldBase.copy(alpha = 0.78f))
-                                            .border(1.2.dp, Feature3DGoldBorder, CircleShape)
+                                            .background(NoorChampagneGold.copy(alpha = 0.92f))
+                                            .border(1.2.dp, NoorPureBlack, CircleShape)
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.PlayArrow,
                                             contentDescription = AppLocalization.get("live_watch_recorded", language),
-                                            tint = Feature3DGoldAccent,
+                                            tint = NoorPureBlack,
                                             modifier = Modifier.size(18.dp)
                                         )
                                     }
@@ -631,19 +723,10 @@ private fun Harameyn3DChannelCard(
                     .fillMaxSize()
                     .background(
                         Brush.verticalGradient(
-                            colors = if (selected) {
-                                listOf(
-                                    Color.Transparent,
-                                    NoorWarmPearl.copy(alpha = 0.65f),
-                                    NoorChampagneGold.copy(alpha = 0.94f)
-                                )
-                            } else {
-                                listOf(
-                                    Color.Transparent,
-                                    NoorWarmPearl.copy(alpha = 0.70f),
-                                    NoorWarmPearl.copy(alpha = 0.96f)
-                                )
-                            }
+                            0.0f to Color.Transparent,
+                            0.48f to Color.Transparent,
+                            0.74f to if (selected) NoorChampagneGold.copy(alpha = 0.82f) else NoorWarmPearl.copy(alpha = 0.84f),
+                            1.0f to if (selected) NoorChampagneGold.copy(alpha = 0.96f) else NoorWarmPearl.copy(alpha = 0.96f)
                         )
                     )
             )
@@ -701,37 +784,22 @@ private fun Harameyn3DPlayerFrame(
     val innerShape = RoundedCornerShape(16.dp)
     Card(
         shape = outerShape,
-        colors = CardDefaults.cardColors(containerColor = Feature3DEmeraldBase),
-        border = BorderStroke(1.6.dp, Feature3DGoldBorder.copy(alpha = 0.72f)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 10.dp),
+        colors = CardDefaults.cardColors(containerColor = NoorWarmPearl),
+        border = BorderStroke(1.6.dp, Feature3DGoldBorder.copy(alpha = 0.85f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .height(248.dp)
+            .aspectRatio(16f / 9f)
             .testTag(testTagName)
     ) {
-        Box(modifier = Modifier.fillMaxSize()) {
-            // Subtle 3D Harameyn bezel glow behind the player viewport
-            Image(
-                painter = painterResource(id = backdropRes),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Feature3DEmeraldBase.copy(alpha = 0.72f))
-            )
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(4.dp)
-                    .clip(innerShape)
-                    .background(Color.Black)
-                    .border(0.8.dp, Feature3DGoldBorder.copy(alpha = 0.35f), innerShape)
-            ) {
-                content()
-            }
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(3.dp)
+                .clip(innerShape)
+                .background(Color.Black)
+        ) {
+            content()
         }
     }
 }
