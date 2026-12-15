@@ -131,6 +131,25 @@ object MosqueGoogleMapsHelper {
     }
 
     /**
+     * Builds the full interactive real Google Maps website URL (complete native Google Maps
+     * interface with its own search bar, nearby mosques, directions, reviews, and layers).
+     */
+    fun buildFullGoogleMapsUrl(
+        latitude: Double? = null,
+        longitude: Double? = null,
+        languageCode: String = "en"
+    ): String {
+        val hl = sanitizeLangCode(languageCode)
+        return if (latitude != null && longitude != null && isValidCoordinates(latitude, longitude)) {
+            val latStr = String.format(Locale.US, "%.6f", latitude)
+            val lonStr = String.format(Locale.US, "%.6f", longitude)
+            "https://www.google.com/maps/search/mosque/@$latStr,$lonStr,15z?hl=$hl"
+        } else {
+            "https://www.google.com/maps/search/mosque?hl=$hl"
+        }
+    }
+
+    /**
      * General embed Google Maps URL (never blocked by EEA Google consent/sign-in walls).
      */
     fun buildGeneralEmbedMosquesUrl(languageCode: String = "en"): String {
@@ -281,7 +300,7 @@ object MosqueGoogleMapsHelper {
             val lat = parts[0].toDoubleOrNull()
             val lon = parts[1].toDoubleOrNull()
             if (lat != null && lon != null && isValidCoordinates(lat, lon)) {
-                return buildInteractiveNearbyMosquesUrl(lat, lon)
+                return buildFullGoogleMapsUrl(lat, lon)
             }
         }
         return null

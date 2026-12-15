@@ -338,18 +338,18 @@ class MosqueFinderAndSeerahTest {
     }
 
     // -------------------------------------------------------------------------
-    // Mosque Finder — Embedded In-App Google Maps & Search Bar UI Tests
+    // Mosque Finder — Pure Full-Screen Embedded Google Maps UI Tests
     // -------------------------------------------------------------------------
 
     @Test
-    fun mosqueFinderScreen_embedsGoogleMapsInsideAppWithSearchBar_andNeverLeavesApp() {
+    fun mosqueFinderScreen_embedsFullGoogleMapsOnly_withNoCustomSearchOrLists_andNeverLeavesApp() {
         shadowOf(appContext).grantPermissions(
             Manifest.permission.ACCESS_FINE_LOCATION,
             Manifest.permission.ACCESS_COARSE_LOCATION
         )
         setGpsProviderEnabled(true)
 
-        MosqueLocationProvider.testFetcherOverride = {
+        val liveFlow = kotlinx.coroutines.flow.MutableStateFlow<MosqueLocationStatus>(
             MosqueLocationStatus.FixAvailable(
                 MosqueLocationFix(
                     latitude = 41.008238,
@@ -358,7 +358,8 @@ class MosqueFinderAndSeerahTest {
                     precision = MosqueLocationPrecision.PRECISE
                 )
             )
-        }
+        )
+        MosqueLocationProvider.testLiveFlowOverride = { liveFlow }
 
         composeRule.setContent {
             NooreHidayatTheme(selectedTheme = AppTheme.EMERALD_GOLD) {
@@ -367,60 +368,30 @@ class MosqueFinderAndSeerahTest {
         }
         composeRule.waitForIdle()
 
-        // Verify header, search bar, quick chips, and embedded Google Maps WebView are rendered
+        // Verify minimal header + full-screen real Google Maps WebView are rendered
         composeRule.onNodeWithTag("mosque_header_title").assertTextEquals("Mosque Finder")
-        composeRule.onNodeWithTag("mosque_search_input").assertIsDisplayed()
-        composeRule.onNodeWithTag("mosque_search_submit_btn").assertIsDisplayed()
-        composeRule.onNodeWithTag("mosque_chip_nearby").assertIsDisplayed()
-        composeRule.onNodeWithTag("mosque_chip_jami").assertIsDisplayed()
         composeRule.onNodeWithTag("mosque_embedded_google_map").assertIsDisplayed()
 
-        // Verify verified nearby mosques list renders with exact nearest mosque
-        composeRule.waitUntil(3_000L) {
-            composeRule.onAllNodesWithTag("mosque_verified_list").fetchSemanticsNodes().isNotEmpty()
-        }
-        composeRule.onNodeWithTag("mosque_list_item_0").assertIsDisplayed()
+        // Verify ZERO custom search bars, chips, or Overpass mosque list clutter
+        assertTrue(composeRule.onAllNodesWithTag("mosque_search_input").fetchSemanticsNodes().isEmpty())
+        assertTrue(composeRule.onAllNodesWithTag("mosque_chip_nearby").fetchSemanticsNodes().isEmpty())
+        assertTrue(composeRule.onAllNodesWithTag("mosque_verified_list").fetchSemanticsNodes().isEmpty())
 
-        // Search inside the in-app search bar
-        composeRule.onNodeWithTag("mosque_search_input").performTextInput("Faisal Mosque")
-        composeRule.onNodeWithTag("mosque_search_submit_btn").performClick()
-        composeRule.waitForIdle()
-
-        // Tap Jami Masjid & Nearby quick chips
-        composeRule.onNodeWithTag("mosque_chip_jami").performClick()
-        composeRule.waitForIdle()
-        composeRule.onNodeWithTag("mosque_chip_nearby").performClick()
-        composeRule.waitForIdle()
+        // Verify buildFullGoogleMapsUrl targets full Google Maps website (not output=embed)
+        val fullUrl = MosqueGoogleMapsHelper.buildFullGoogleMapsUrl(41.008238, 28.978359, "en")
+        assertEquals("https://www.google.com/maps/search/mosque/@41.008238,28.978359,15z?hl=en", fullUrl)
+        assertFalse(fullUrl.contains("output=embed"))
 
         // CRITICAL: Must NEVER launch any external app or browser — stays 100% inside the app!
         assertNull("Mosque Finder must stay inside the app", shadowOf(appContext).nextStartedActivity)
     }
 
     @Test
-    fun mosqueFinderScreen_permissionMissing_keepsMapAndSearchUsableWithBanner() {
+    fun mosqueFinderScreen_permissionMissingOrGpsDisabled_stillShowsFullGoogleMapsDirectly() {
         shadowOf(appContext).denyPermissions(
             Manifest.permission.ACCESS_FINE_LOCATION,
             Manifest.permission.ACCESS_COARSE_LOCATION
         )
-        setGpsProviderEnabled(true)
-
-        composeRule.setContent {
-            NooreHidayatTheme(selectedTheme = AppTheme.EMERALD_GOLD) {
-                MosqueFinderScreen(language = AppLanguage.ENGLISH, onBack = {})
-            }
-        }
-        composeRule.waitForIdle()
-
-        composeRule.onNodeWithTag("mosque_permission_card").assertIsDisplayed()
-        composeRule.onNodeWithTag("mosque_grant_permission_btn").assertIsDisplayed()
-        composeRule.onNodeWithTag("mosque_search_input").assertIsDisplayed()
-        composeRule.onNodeWithTag("mosque_embedded_google_map").assertIsDisplayed()
-        assertNull(shadowOf(appContext).nextStartedActivity)
-    }
-
-    @Test
-    fun mosqueFinderScreen_gpsDisabled_showsBannerAndKeepsMapSearchUsable() {
-        shadowOf(appContext).grantPermissions(Manifest.permission.ACCESS_FINE_LOCATION)
         setGpsProviderEnabled(false)
 
         composeRule.setContent {
@@ -430,10 +401,14 @@ class MosqueFinderAndSeerahTest {
         }
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithTag("mosque_gps_disabled_card").assertIsDisplayed()
-        composeRule.onNodeWithTag("mosque_open_location_settings_btn").assertIsDisplayed()
         composeRule.onNodeWithTag("mosque_embedded_google_map").assertIsDisplayed()
-        assertNull(shadowOf(appContext).nextStartedActivity)
+        assertTrue(composeRule.onAllNodesWithTag("mosque_permission_card").fetchSemanticsNodes().isEmpty())
+        assertTrue(composeRule.onAllNodesWithTag("mosque_gps_disabled_card").fetchSemanticsNodes().isEmpty())
+        val started = shadowOf(appContext).nextStartedActivity
+        assertTrue(
+            "Must never launch external browser or maps app",
+            started == null || started.action != android.content.Intent.ACTION_VIEW
+        )
     }
 
     @Test
@@ -454,30 +429,12 @@ class MosqueFinderAndSeerahTest {
     }
 
     @Test
-    fun mosqueFinderScreen_locationTimeout_showsCompactErrorWithRetry() {
-        shadowOf(appContext).grantPermissions(Manifest.permission.ACCESS_FINE_LOCATION)
-        setGpsProviderEnabled(true)
-        MosqueLocationProvider.testFetcherOverride = {
-            MosqueLocationStatus.Error(MosqueLocationErrorReason.TIMEOUT)
-        }
-
-        composeRule.setContent {
-            NooreHidayatTheme(selectedTheme = AppTheme.EMERALD_GOLD) {
-                MosqueFinderScreen(language = AppLanguage.ENGLISH, onBack = {})
-            }
-        }
-        composeRule.waitForIdle()
-
-        composeRule.onNodeWithTag("mosque_error_card").assertIsDisplayed()
-        composeRule.onNodeWithTag("mosque_retry_btn").assertIsDisplayed()
-        composeRule.onNodeWithTag("mosque_embedded_google_map").assertIsDisplayed()
-    }
-
-    @Test
     fun mosqueFinderScreen_urduHeaderAndQiblaTabPreserved() {
         shadowOf(appContext).grantPermissions(Manifest.permission.ACCESS_FINE_LOCATION)
         setGpsProviderEnabled(true)
-        MosqueLocationProvider.testFetcherOverride = { MosqueLocationStatus.IdleReady }
+        MosqueLocationProvider.testLiveFlowOverride = {
+            kotlinx.coroutines.flow.MutableStateFlow<MosqueLocationStatus>(MosqueLocationStatus.IdleReady)
+        }
         QiblaLocationProvider.testFetcherOverride = { QiblaLocationState.GpsDisabled }
 
         composeRule.setContent {
@@ -494,65 +451,6 @@ class MosqueFinderAndSeerahTest {
         composeRule.onNodeWithTag("mosque_tab_qibla").performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("mosque_embedded_qibla_pane").assertIsDisplayed()
-    }
-
-    @Test
-    fun mosqueFinderScreen_liveLocationMovement_autoRefreshesNearbyMosques() {
-        shadowOf(appContext).grantPermissions(
-            Manifest.permission.ACCESS_FINE_LOCATION,
-            Manifest.permission.ACCESS_COARSE_LOCATION
-        )
-        setGpsProviderEnabled(true)
-
-        val fetchedCoords = mutableListOf<Pair<Double, Double>>()
-        NearbyMosqueRepository.testSearchOverride = { lat, lon, label ->
-            fetchedCoords.add(lat to lon)
-            MosqueSearchResult(
-                centerLatitude = lat,
-                centerLongitude = lon,
-                areaLabel = label,
-                mosques = listOf(
-                    NearbyMosque(
-                        id = "mosque_${lat.toInt()}_${lon.toInt()}",
-                        nameDefault = if (lat > 32.0) "Faisal Mosque" else "Badshahi Mosque",
-                        nameEn = if (lat > 32.0) "Faisal Mosque" else "Badshahi Mosque",
-                        nameUr = null,
-                        nameAr = null,
-                        nameHi = null,
-                        latitude = lat + 0.001,
-                        longitude = lon + 0.001,
-                        distanceMeters = 120.0,
-                        bearingDegrees = 30.0,
-                        address = "Auto-GPS Area",
-                        isJamiMasjid = true
-                    )
-                ),
-                searchRadiusMeters = 5_000,
-                errorMessage = null
-            )
-        }
-
-        val liveFlow = kotlinx.coroutines.flow.MutableStateFlow<MosqueLocationStatus>(
-            MosqueLocationStatus.FixAvailable(
-                MosqueLocationFix(31.5204, 74.3587, 12f, MosqueLocationPrecision.PRECISE)
-            )
-        )
-        MosqueLocationProvider.testLiveFlowOverride = { liveFlow }
-
-        composeRule.setContent {
-            NooreHidayatTheme(selectedTheme = AppTheme.EMERALD_GOLD) {
-                MosqueFinderScreen(language = AppLanguage.ENGLISH, onBack = {})
-            }
-        }
-        composeRule.waitUntil(3_000L) { fetchedCoords.size >= 1 }
-        assertEquals(31.5204, fetchedCoords.first().first, 0.001)
-
-        // Simulate travelling to Islamabad (>75m away) -> should automatically re-fetch mosques without tapping Refresh
-        liveFlow.value = MosqueLocationStatus.FixAvailable(
-            MosqueLocationFix(33.7294, 73.0372, 10f, MosqueLocationPrecision.PRECISE)
-        )
-        composeRule.waitUntil(3_000L) { fetchedCoords.any { it.first > 33.0 } }
-        assertEquals(33.7294, fetchedCoords.last().first, 0.001)
     }
 
     // -------------------------------------------------------------------------

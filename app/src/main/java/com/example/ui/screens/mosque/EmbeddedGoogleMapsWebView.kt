@@ -242,10 +242,9 @@ fun EmbeddedGoogleMapsWebView(
                             val cm = CookieManager.getInstance()
                             cm.setAcceptCookie(true)
                             cm.setAcceptThirdPartyCookies(this, true)
-                            // Prevent EEA "Before you continue to Google" cookie wall from blocking the map
-                            val consentCookie = "CONSENT=YES+cb.20230531-04-p0.en+FX+999; path=/; Secure; SameSite=None"
-                            val socsCookie = "SOCS=CAESHAgBEhJnd3NfMjAyMzA4MTAtMF9SQzIaAmVuIAEaBgiAo_CmBg; path=/; Secure; SameSite=None"
-                            listOf("https://maps.google.com", "https://www.google.com", "https://consent.google.com").forEach { host ->
+                            val consentCookie = "CONSENT=YES+cb.20230531-04-p0.en+FX+999; Domain=.google.com; Path=/; Secure; SameSite=None"
+                            val socsCookie = "SOCS=CAESHAgBEhJnd3NfMjAyMzA4MTAtMF9SQzIaAmVuIAEaBgiAo_CmBg; Domain=.google.com; Path=/; Secure; SameSite=None"
+                            listOf("https://www.google.com", "https://maps.google.com", "https://consent.google.com").forEach { host ->
                                 cm.setCookie(host, consentCookie)
                                 cm.setCookie(host, socsCookie)
                             }
@@ -269,7 +268,7 @@ fun EmbeddedGoogleMapsWebView(
                             allowContentAccess = false
                             setSupportMultipleWindows(false)
                             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
-                            // Strip "; wv" token so Google Maps serves the full interactive mobile map
+                            // Strip "; wv" token so Google Maps serves the full interactive mobile Chrome web interface
                             val defaultUa = runCatching {
                                 WebSettings.getDefaultUserAgent(ctx)
                             }.getOrDefault("")
@@ -284,13 +283,7 @@ fun EmbeddedGoogleMapsWebView(
                                 request: WebResourceRequest?
                             ): Boolean {
                                 val targetUrl = request?.url?.toString() ?: return true
-                                // Never get trapped on Google's EEA cookie consent wall -> convert directly to embed map
-                                val bypassedConsent = MosqueGoogleMapsHelper.convertConsentRedirectToEmbedUrl(targetUrl)
-                                if (bypassedConsent != null) {
-                                    controller.loadUrl(bypassedConsent, forceReloadIfSame = true)
-                                    return true
-                                }
-                                // Keep allowlisted HTTPS Google Maps URLs right inside the WebView / iframe
+                                // Keep all allowlisted HTTPS Google Maps website pages right inside the WebView
                                 if (MosqueGoogleMapsHelper.isAllowedInAppGoogleMapsUrl(targetUrl)) {
                                     return false
                                 }
@@ -300,7 +293,7 @@ fun EmbeddedGoogleMapsWebView(
                                     controller.loadUrl(safeFallback, forceReloadIfSame = true)
                                     return true
                                 }
-                                // Convert geo: links cleanly to HTTPS Google Maps inside WebView
+                                // Convert geo: links cleanly to full HTTPS Google Maps inside WebView
                                 val safeGeo = MosqueGoogleMapsHelper.extractSafeUrlFromGeoUri(targetUrl)
                                 if (safeGeo != null) {
                                     controller.loadUrl(safeGeo, forceReloadIfSame = true)
