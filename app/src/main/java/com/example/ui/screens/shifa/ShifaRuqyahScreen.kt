@@ -47,6 +47,8 @@ fun ShifaRuqyahScreen(
 
     val favoriteIds by ShifaRuqyahRepository.favoriteIds.collectAsStateWithLifecycle()
     val bookmarkedIds by ShifaRuqyahRepository.bookmarkedIds.collectAsStateWithLifecycle()
+    val readIds by ShifaRuqyahRepository.readIds.collectAsStateWithLifecycle()
+    val textScale by ShifaRuqyahRepository.textScale.collectAsStateWithLifecycle()
 
     var selectedCategory by rememberSaveable { mutableStateOf(initialCategory) }
     var searchQuery by remember { mutableStateOf("") }
@@ -135,7 +137,33 @@ fun ShifaRuqyahScreen(
             NoorTopBar(
                 title = AppLocalization.get("shifa_ruqyah", language),
                 language = language,
-                onBackClick = onBack
+                onBackClick = onBack,
+                actions = {
+                    TextButton(
+                        onClick = { ShifaRuqyahRepository.adjustTextScale(context, -0.10f) },
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .testTag("shifa_font_decrease_btn")
+                    ) {
+                        Text(
+                            text = "A-",
+                            fontWeight = FontWeight.Bold,
+                            color = Color.Black
+                        )
+                    }
+                    TextButton(
+                        onClick = { ShifaRuqyahRepository.adjustTextScale(context, 0.10f) },
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .testTag("shifa_font_increase_btn")
+                    ) {
+                        Text(
+                            text = "A+",
+                            fontWeight = FontWeight.Bold,
+                            color = Color.Black
+                        )
+                    }
+                }
             )
         }
     ) { innerPadding ->
@@ -246,14 +274,51 @@ fun ShifaRuqyahScreen(
                         ShifaScopeNoticeBanner(language = language)
                     }
 
-                // Active Category Subtitle & Saved Filter Strip (All / Favorites / Bookmarks)
+                // Active Category Subtitle, Reading Progress & Saved Filter Strip (All / Favorites / Bookmarks)
                 item(key = "category_header_filters") {
+                    val totalShifaItems = ShifaRuqyahRepository.allItems.size.coerceAtLeast(1)
+                    val readCount = readIds.count { id -> ShifaRuqyahRepository.allItems.any { it.id == id } }
+                    val progressFraction = (readCount.toFloat() / totalShifaItems.toFloat()).coerceIn(0f, 1f)
+                    val progressPercent = (progressFraction * 100f).toInt()
+                    val progressLabel = when (language) {
+                        AppLanguage.URDU -> "مطالعہ کی پیشرفت: $readCount / $totalShifaItems ($progressPercent%)"
+                        AppLanguage.ARABIC -> "تقدم القراءة: $readCount / $totalShifaItems ($progressPercent%)"
+                        AppLanguage.HINDI -> "पठन प्रगति: $readCount / $totalShifaItems ($progressPercent%)"
+                        AppLanguage.ENGLISH -> "Reading Progress: $readCount / $totalShifaItems ($progressPercent%)"
+                    }
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
                             text = selectedCategory.subtitle(language),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = com.example.ui.theme.NoorWarmPearl,
+                            border = BorderStroke(1.dp, com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.65f)),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("shifa_reading_progress_card")
+                        ) {
+                            Column(
+                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                            ) {
+                                Text(
+                                    text = progressLabel,
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                                    color = Color.Black
+                                )
+                                LinearProgressIndicator(
+                                    progress = { progressFraction },
+                                    color = com.example.ui.theme.NoorIslamicGreen,
+                                    trackColor = com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.30f),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(6.dp)
+                                )
+                            }
+                        }
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             modifier = Modifier.fillMaxWidth()
@@ -460,10 +525,13 @@ fun ShifaRuqyahScreen(
                         language = language,
                         isFavorite = item.id in favoriteIds,
                         isBookmarked = item.id in bookmarkedIds,
+                        isRead = item.id in readIds,
+                        textScale = textScale,
                         isPlayingAudio = isThisPlaying,
                         isBufferingAudio = isThisBuffering,
                         onToggleFavorite = { ShifaRuqyahRepository.toggleFavorite(context, item.id) },
                         onToggleBookmark = { ShifaRuqyahRepository.toggleBookmark(context, item.id) },
+                        onToggleRead = { ShifaRuqyahRepository.toggleRead(context, item.id) },
                         onToggleAudio = {
                             audioNotice = ShifaRuqyahRepository.toggleAudioPlayback(context, item)
                         },
@@ -488,6 +556,34 @@ fun ShifaRuqyahScreen(
                                 }
                             }
                         }
+                    )
+                }
+
+                // Previous / Next Chapter (Category) Digital Book Pager
+                item(key = "shifa_chapter_pager") {
+                    val categories = ShifaCategory.entries
+                    val currentIndex = categories.indexOf(selectedCategory).coerceAtLeast(0)
+                    com.example.ui.components.DigitalBookPagerBar(
+                        currentPage = currentIndex + 1,
+                        totalPages = categories.size,
+                        language = language,
+                        onPrevious = {
+                            if (currentIndex > 0) {
+                                selectedCategory = categories[currentIndex - 1]
+                                selectedTopic = null
+                                scope.launch { listState.scrollToItem(0) }
+                            }
+                        },
+                        onNext = {
+                            if (currentIndex < categories.lastIndex) {
+                                selectedCategory = categories[currentIndex + 1]
+                                selectedTopic = null
+                                scope.launch { listState.scrollToItem(0) }
+                            }
+                        },
+                        prevTestTag = "shifa_prev_chapter_btn",
+                        nextTestTag = "shifa_next_chapter_btn",
+                        modifier = Modifier.padding(top = 6.dp, bottom = 14.dp)
                     )
                 }
             }

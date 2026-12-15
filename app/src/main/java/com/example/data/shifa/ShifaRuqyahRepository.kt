@@ -31,6 +31,8 @@ object ShifaRuqyahRepository {
     private const val PREFS_NAME = "shifa_ruqyah_prefs"
     private const val KEY_FAVORITES = "shifa_favorite_ids"
     private const val KEY_BOOKMARKS = "shifa_bookmark_ids"
+    private const val KEY_READ_IDS = "shifa_read_ids"
+    private const val KEY_TEXT_SCALE = "shifa_text_scale"
 
     val allItems: List<ShifaRuqyahItem> =
         ShifaQuranAndRuqyahData.items + ShifaTibHadithData.items
@@ -43,6 +45,12 @@ object ShifaRuqyahRepository {
 
     private val _bookmarkedIds = MutableStateFlow<Set<String>>(emptySet())
     val bookmarkedIds: StateFlow<Set<String>> = _bookmarkedIds.asStateFlow()
+
+    private val _readIds = MutableStateFlow<Set<String>>(emptySet())
+    val readIds: StateFlow<Set<String>> = _readIds.asStateFlow()
+
+    private val _textScale = MutableStateFlow(1.0f)
+    val textScale: StateFlow<Float> = _textScale.asStateFlow()
 
     private val onlineTafseerCache = ConcurrentHashMap<String, OnlineShifaTafseerCacheEntry>()
     private val resolvedCache = ConcurrentHashMap<String, ResolvedShifaEntry>()
@@ -57,6 +65,8 @@ object ShifaRuqyahRepository {
                     val prefs = prefs(context)
                     _favoriteIds.value = prefs.getStringSet(KEY_FAVORITES, emptySet())?.toSet() ?: emptySet()
                     _bookmarkedIds.value = prefs.getStringSet(KEY_BOOKMARKS, emptySet())?.toSet() ?: emptySet()
+                    _readIds.value = prefs.getStringSet(KEY_READ_IDS, emptySet())?.toSet() ?: emptySet()
+                    _textScale.value = prefs.getFloat(KEY_TEXT_SCALE, 1.0f).coerceIn(0.85f, 1.45f)
                     prefsInitialized = true
                 }
             }
@@ -67,6 +77,8 @@ object ShifaRuqyahRepository {
         prefs(context).edit().clear().apply()
         _favoriteIds.value = emptySet()
         _bookmarkedIds.value = emptySet()
+        _readIds.value = emptySet()
+        _textScale.value = 1.0f
         onlineTafseerCache.clear()
         resolvedCache.clear()
         prefsInitialized = false
@@ -90,6 +102,21 @@ object ShifaRuqyahRepository {
         if (!updated.add(itemId)) updated.remove(itemId)
         _bookmarkedIds.value = updated
         prefs(context).edit().putStringSet(KEY_BOOKMARKS, updated).apply()
+    }
+
+    fun toggleRead(context: Context, itemId: String) {
+        init(context)
+        val updated = _readIds.value.toMutableSet()
+        if (!updated.add(itemId)) updated.remove(itemId)
+        _readIds.value = updated
+        prefs(context).edit().putStringSet(KEY_READ_IDS, updated).apply()
+    }
+
+    fun adjustTextScale(context: Context, delta: Float) {
+        init(context)
+        val clamped = (_textScale.value + delta).coerceIn(0.85f, 1.45f)
+        _textScale.value = clamped
+        prefs(context).edit().putFloat(KEY_TEXT_SCALE, clamped).apply()
     }
 
     fun allReferenceUrls(): Set<String> {

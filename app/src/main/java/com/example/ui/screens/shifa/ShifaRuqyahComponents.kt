@@ -183,7 +183,10 @@ fun ShifaEntryCard(
     onToggleBookmark: () -> Unit,
     onToggleAudio: () -> Unit,
     onLoadOnlineTafseer: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isRead: Boolean = false,
+    textScale: Float = 1.0f,
+    onToggleRead: () -> Unit = {}
 ) {
     val item = entry.item
     val uriHandler = LocalUriHandler.current
@@ -229,12 +232,30 @@ fun ShifaEntryCard(
                     .padding(5.dp)
             ) {
                 Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
-                    // 1. Bookmark / Favorite / Share action row
+                    // 1. Mark Read / Bookmark / Favorite / Share action row
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.End,
                         modifier = Modifier.fillMaxWidth()
                     ) {
+                        val readActionDesc = when (language) {
+                            AppLanguage.URDU -> "پڑھا ہوا نشان زد کریں"
+                            AppLanguage.ARABIC -> "تحديد كمقروء"
+                            AppLanguage.HINDI -> "पढ़ा हुआ चिह्नित करें"
+                            AppLanguage.ENGLISH -> "Mark as read"
+                        }
+                        IconButton(
+                            onClick = onToggleRead,
+                            modifier = Modifier
+                                .minimumInteractiveComponentSize()
+                                .testTag("shifa_read_${item.id}")
+                        ) {
+                            Icon(
+                                imageVector = if (isRead) Icons.Filled.CheckCircle else Icons.Default.CheckCircleOutline,
+                                contentDescription = readActionDesc,
+                                tint = if (isRead) com.example.ui.theme.NoorIslamicGreen else com.example.ui.theme.NoorTextSecondaryOnLight
+                            )
+                        }
                         IconButton(
                             onClick = onToggleFavorite,
                             modifier = Modifier
@@ -292,11 +313,12 @@ fun ShifaEntryCard(
                                 )
                                 Spacer(modifier = Modifier.height(6.dp))
                                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                                    val scaledArabicSp = (appSettings.arabicFontSize.coerceIn(20f, 30f) * textScale).coerceIn(18f, 38f)
                                     Text(
                                         text = entry.arabicText,
                                         fontFamily = arabicFont,
-                                        fontSize = (appSettings.arabicFontSize.coerceIn(20f, 30f)).sp,
-                                        lineHeight = (appSettings.arabicFontSize.coerceIn(20f, 30f) * 1.65f).sp,
+                                        fontSize = scaledArabicSp.sp,
+                                        lineHeight = (scaledArabicSp * 1.65f).sp,
                                         color = com.example.ui.theme.NoorTextOnLight,
                                         textAlign = TextAlign.Right,
                                         modifier = Modifier.fillMaxWidth()
@@ -366,10 +388,15 @@ fun ShifaEntryCard(
                                 )
                                 Spacer(modifier = Modifier.height(if (language == AppLanguage.URDU) 8.dp else 4.dp))
                                 val transDir = if (language.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
+                                val bodyMedBase = MaterialTheme.typography.bodyMedium
+                                val scaledBodyMed = bodyMedBase.copy(
+                                    fontSize = bodyMedBase.fontSize * textScale,
+                                    lineHeight = bodyMedBase.lineHeight * textScale
+                                )
                                 CompositionLocalProvider(LocalLayoutDirection provides transDir) {
                                     Text(
                                         text = entry.translationText,
-                                        style = MaterialTheme.typography.bodyMedium,
+                                        style = scaledBodyMed,
                                         color = com.example.ui.theme.NoorTextOnLight,
                                         modifier = Modifier.fillMaxWidth()
                                     )
@@ -408,9 +435,13 @@ fun ShifaEntryCard(
                                 val activeTafseerAttr = entry.onlineTafseerAttribution ?: entry.offlineTafseerAttribution
 
                                 if (!activeTafseerText.isNullOrBlank()) {
+                                    val tafseerBase = MaterialTheme.typography.bodyMedium
                                     Text(
                                         text = activeTafseerText,
-                                        style = MaterialTheme.typography.bodyMedium,
+                                        style = tafseerBase.copy(
+                                            fontSize = tafseerBase.fontSize * textScale,
+                                            lineHeight = tafseerBase.lineHeight * textScale
+                                        ),
                                         color = com.example.ui.theme.NoorTextOnLight
                                     )
                                     if (!activeTafseerAttr.isNullOrBlank()) {
@@ -481,9 +512,13 @@ fun ShifaEntryCard(
                             color = Color.Black
                         )
                         Spacer(modifier = Modifier.height(if (language == AppLanguage.URDU) 8.dp else 4.dp))
+                        val contextBase = MaterialTheme.typography.bodySmall
                         Text(
                             text = item.islamicContext.get(language),
-                            style = MaterialTheme.typography.bodySmall,
+                            style = contextBase.copy(
+                                fontSize = contextBase.fontSize * textScale,
+                                lineHeight = contextBase.lineHeight * textScale
+                            ),
                             color = com.example.ui.theme.NoorTextOnLight
                         )
                     }

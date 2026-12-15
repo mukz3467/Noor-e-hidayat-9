@@ -71,18 +71,19 @@ class QuranLearningBookLibraryTest {
 
         val verified = manifest.filter { it.isCompleteVerified }
         val staged = manifest.filter { !it.isCompleteVerified }
-        assertEquals(1, verified.size)
-        assertEquals("s1_l1", verified.first().lessonId)
-        assertEquals(8, verified.first().englishPageCount)
-        assertEquals(8, verified.first().urduPageCount)
-        assertEquals(8, verified.first().arabicPageCount)
-        assertEquals(8, verified.first().hindiPageCount)
-        assertTrue(verified.first().referencesVerified)
+        assertEquals("All 47 Quran Learning lessons must be COMPLETE_VERIFIED", 47, verified.size)
+        assertEquals(0, staged.size)
 
-        assertEquals(46, staged.size)
-        assertTrue(staged.all { it.completionStatus == LearningBookCompletionStatus.IN_PROGRESS_STAGED })
-        assertTrue(staged.all { it.englishPageCount == 0 && it.urduPageCount == 0 && it.arabicPageCount == 0 && it.hindiPageCount == 0 })
-        assertTrue(staged.all { it.mappedReferenceBooks.isNotEmpty() })
+        val s1l1 = verified.first { it.lessonId == "s1_l1" }
+        assertEquals(8, s1l1.englishPageCount)
+        assertEquals(8, s1l1.urduPageCount)
+        assertEquals(8, s1l1.arabicPageCount)
+        assertEquals(8, s1l1.hindiPageCount)
+        assertTrue(s1l1.referencesVerified)
+
+        assertTrue(verified.all { it.completionStatus == LearningBookCompletionStatus.COMPLETE_VERIFIED })
+        assertTrue(verified.all { it.englishPageCount >= 5 && it.englishPageCount == it.urduPageCount && it.urduPageCount == it.arabicPageCount && it.arabicPageCount == it.hindiPageCount })
+        assertTrue(verified.all { it.mappedReferenceBooks.isNotEmpty() })
 
         val roadmap = QuranLearningBookLoader.loadSpecialExpansionRoadmap(appContext)
         assertEquals(5, roadmap.size)
@@ -133,8 +134,27 @@ class QuranLearningBookLibraryTest {
         assertTrue(QuranLearningBookLoader.searchInBook(book, "الفطرة", AppLanguage.ARABIC).isNotEmpty())
         assertTrue(QuranLearningBookLoader.searchInBook(book, "फ़ितरत", AppLanguage.HINDI).isNotEmpty())
 
-        // Verify staged lessons return null book document honestly
-        assertNull(QuranLearningBookLoader.loadBook(appContext, "s1_l2"))
+        // Verify all 47 lessons load and pass strict 4-language + verbatim Quran validation
+        val allManifest = QuranLearningBookLoader.loadManifest(appContext)
+        allManifest.forEach { entry ->
+            val doc = QuranLearningBookLoader.loadBook(appContext, entry.lessonId)
+            assertNotNull("Expected completed book asset for ${entry.lessonId}", doc)
+            doc!!
+            val validation = QuranLearningBookLoader.validateBookDocument(doc)
+            assertTrue(
+                "Validation failed for ${entry.lessonId}: ${validation.errors.joinToString("; ")}",
+                validation.isValid
+            )
+            doc.pages.forEach { page ->
+                if (page.quranReferences.isNotEmpty()) {
+                    val resolved = QuranLearningBookLoader.resolveQuranCitations(appContext, page.quranReferences)
+                    assertEquals(page.quranReferences.size, resolved.size)
+                    resolved.forEach { cit ->
+                        assertTrue("Blank Arabic for ${entry.lessonId} ${cit.referenceLabel}", cit.arabicText.isNotBlank())
+                    }
+                }
+            }
+        }
     }
 
     @Test
@@ -193,7 +213,11 @@ class QuranLearningBookLibraryTest {
         composeRule.onNodeWithTag("stage_detail_1")
             .performScrollToNode(hasTestTag("lesson_card_s1_l1"))
         composeRule.onNodeWithTag("lesson_verified_book_badge_s1_l1", useUnmergedTree = true).assertExists()
-        assertEquals(0, composeRule.onAllNodesWithTag("lesson_verified_book_badge_s1_l2", useUnmergedTree = true).fetchSemanticsNodes().size)
+        composeRule.onNodeWithTag("stage_detail_1")
+            .performScrollToNode(hasTestTag("lesson_card_s1_l2"))
+        composeRule.onNodeWithTag("lesson_verified_book_badge_s1_l2", useUnmergedTree = true).assertExists()
+        composeRule.onNodeWithTag("stage_detail_1")
+            .performScrollToNode(hasTestTag("lesson_card_s1_l1"))
 
         // 4. Open s1_l1 -> defaults to Book Mode at Page 1 of 8
         composeRule.onNodeWithTag("lesson_card_s1_l1").performClick()
@@ -276,7 +300,7 @@ class QuranLearningBookLibraryTest {
         composeRule.waitForIdle()
         assertTrue(QuranLearningRepository.getProgress(appContext).completedLessonIds.contains("s1_l1"))
 
-        // 11. Back to Stage 1 -> Open s1_l2 -> verify cluttered staged notice banner is absent
+        // 11. Back to Stage 1 -> Open s1_l2 -> verify s1_l2 now opens as a full 5-chapter digital book
         composeRule.onNodeWithTag("academy_back_btn").performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("stage_detail_1")
@@ -284,6 +308,7 @@ class QuranLearningBookLibraryTest {
         composeRule.onNodeWithTag("lesson_card_s1_l2").performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("ql_staged_book_notice_card").assertDoesNotExist()
+        composeRule.onNodeWithTag("ql_book_page_indicator").assertTextContains("5", substring = true)
 
         // 12. Back to Roadmap -> Verify Stage 7 Hafs 'an Asim notice & Stage 9 Hifz honesty notice
         composeRule.onNodeWithTag("academy_back_btn").performClick()

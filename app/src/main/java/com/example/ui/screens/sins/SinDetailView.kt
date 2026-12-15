@@ -32,6 +32,12 @@ fun SinDetailView(
     sinId: String,
     language: AppLanguage,
     isBookmarked: Boolean,
+    textScale: Float = 1.0f,
+    chapterIndex: Int = 1,
+    totalChapters: Int = 1,
+    onAdjustTextScale: (Float) -> Unit = {},
+    onPreviousSin: (() -> Unit)? = null,
+    onNextSin: (() -> Unit)? = null,
     onToggleBookmark: () -> Unit,
     onSelectRelatedSin: (String) -> Unit,
     onBack: () -> Unit,
@@ -126,17 +132,43 @@ fun SinDetailView(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         SinClassificationBadge(entry.classification, language)
-                        IconButton(
-                            onClick = onToggleBookmark,
-                            modifier = Modifier
-                                .minimumInteractiveComponentSize()
-                                .testTag("sin_detail_bookmark_btn")
-                        ) {
-                            Icon(
-                                imageVector = if (isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
-                                contentDescription = if (isBookmarked) "Remove bookmark" else "Save bookmark",
-                                tint = androidx.compose.ui.graphics.Color.Black
-                            )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            IconButton(
+                                onClick = { onAdjustTextScale(-0.1f) },
+                                modifier = Modifier
+                                    .minimumInteractiveComponentSize()
+                                    .testTag("sin_font_decrease_btn")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.TextDecrease,
+                                    contentDescription = "Decrease font size",
+                                    tint = androidx.compose.ui.graphics.Color.Black
+                                )
+                            }
+                            IconButton(
+                                onClick = { onAdjustTextScale(0.1f) },
+                                modifier = Modifier
+                                    .minimumInteractiveComponentSize()
+                                    .testTag("sin_font_increase_btn")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.TextIncrease,
+                                    contentDescription = "Increase font size",
+                                    tint = androidx.compose.ui.graphics.Color.Black
+                                )
+                            }
+                            IconButton(
+                                onClick = onToggleBookmark,
+                                modifier = Modifier
+                                    .minimumInteractiveComponentSize()
+                                    .testTag("sin_detail_bookmark_btn")
+                            ) {
+                                Icon(
+                                    imageVector = if (isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+                                    contentDescription = if (isBookmarked) "Remove bookmark" else "Save bookmark",
+                                    tint = androidx.compose.ui.graphics.Color.Black
+                                )
+                            }
                         }
                     }
                 }
@@ -153,13 +185,20 @@ fun SinDetailView(
             ) {
                 Text(
                     text = entry.definition.get(language),
-                    style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = (16f * textScale).sp,
+                        lineHeight = (24f * textScale).sp
+                    ),
                     color = com.example.ui.theme.NoorTextOnLight
                 )
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
                     text = entry.explanation.get(language),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        fontSize = (14.5f * textScale).sp,
+                        lineHeight = (23f * textScale).sp
+                    ),
                     color = com.example.ui.theme.NoorTextSecondaryOnLight
                 )
             }
@@ -494,6 +533,20 @@ fun SinDetailView(
                         }
                     }
                 }
+            }
+        }
+
+        if (totalChapters > 1) {
+            item(key = "chapter_pager") {
+                com.example.ui.components.DigitalBookPagerBar(
+                    currentPage = chapterIndex,
+                    totalPages = totalChapters,
+                    language = language,
+                    onPrevious = { onPreviousSin?.invoke() },
+                    onNext = { onNextSin?.invoke() },
+                    prevTestTag = "sin_prev_chapter_btn",
+                    nextTestTag = "sin_next_chapter_btn"
+                )
             }
         }
 

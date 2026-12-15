@@ -11,8 +11,8 @@
     "hi"
   ],
   "totalTargetPageInstances": 3760,
-  "completedVerifiedLessons": 1,
-  "stagedRemainingLessons": 46,
+  "completedVerifiedLessons": 47,
+  "stagedRemainingLessons": 0,
   "primaryReferenceSources": [
     {
       "bookId": "ulum_al_quran_von_denffer",
@@ -135,21 +135,21 @@
         "ar": "٢. من هو الله؟ التوحيد والرحمة الإلهية",
         "hi": "2. अल्लाह कौन है? एकेश्वरवाद (तौहीद) और दया"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Ulum al-Qur'an (Ahmad von Denffer)",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s1_l2.json.gz"
     },
     {
       "stageId": "stage_1",
@@ -162,21 +162,21 @@
         "ar": "٣. من هو النبي محمد ﷺ؟",
         "hi": "3. पैगंबर मुहम्मद ﷺ कौन थे?"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Ulum al-Qur'an (Ahmad von Denffer)",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s1_l3.json.gz"
     },
     {
       "stageId": "stage_1",
@@ -189,21 +189,21 @@
         "ar": "٤. ما هو القرآن الكريم؟",
         "hi": "4. पवित्र क़ुरआन क्या है?"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Ulum al-Qur'an (Ahmad von Denffer)",
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s1_l4.json.gz"
     },
     {
       "stageId": "stage_1",
@@ -216,21 +216,21 @@
         "ar": "٥. الدخول في الإسلام: الشهادتان",
         "hi": "5. इस्लाम में प्रवेश: शहादा (कलमा)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Ulum al-Qur'an (Ahmad von Denffer)",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s1_l5.json.gz"
     },
     {
       "stageId": "stage_1",
@@ -243,21 +243,21 @@
         "ar": "٦. أولويات المسلم الجديد",
         "hi": "6. नए मुसलमान के लिए पहली प्राथमिकताएं"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Ulum al-Qur'an (Ahmad von Denffer)",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s1_l6.json.gz"
     },
     {
       "stageId": "stage_2",
@@ -270,20 +270,20 @@
         "ar": "١. مفهوم الطهارة وشروط نظافة الصلاة",
         "hi": "1. तहारत (पवित्रता) का अर्थ और नमाज़ की शुद्धता"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s2_l1.json.gz"
     },
     {
       "stageId": "stage_2",
@@ -296,20 +296,20 @@
         "ar": "٢. الاستنجاء وآداب قضاء الحاجة",
         "hi": "2. इस्तिंजा और शौचालय के शिष्टाचार"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s2_l2.json.gz"
     },
     {
       "stageId": "stage_2",
@@ -322,20 +322,20 @@
         "ar": "٣. صفة الوضوء الكاملة خطوة بخطوة",
         "hi": "3. वुज़ू करने का पूरा चरण-दर-चरण तरीक़ा"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s2_l3.json.gz"
     },
     {
       "stageId": "stage_2",
@@ -348,20 +348,20 @@
         "ar": "٤. الغسل: موجباته وفرائضه وصفته المسنونة",
         "hi": "4. ग़ुस्ल (बड़ा स्नान): कारण और सही तरीक़ा"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s2_l4.json.gz"
     },
     {
       "stageId": "stage_2",
@@ -374,20 +374,20 @@
         "ar": "٥. التيمم والمسح على الخفين والجوربين",
         "hi": "5. तयम्मुम और चमड़े/मोटे मोज़ों पर मसह"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s2_l5.json.gz"
     },
     {
       "stageId": "stage_3",
@@ -400,20 +400,20 @@
         "ar": "١. الصلوات الخمس وعدد ركعاتها وأوقاتها",
         "hi": "1. पाँच समय की नमाज़ें और रकअतों की संख्या"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "TTS_ARABIC_RECITATIONS",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s3_l1.json.gz"
     },
     {
       "stageId": "stage_3",
@@ -426,20 +426,20 @@
         "ar": "٢. استقبال القبلة والنية وتكبيرة الإحرام ودعاء الاستفتاح",
         "hi": "2. क़िबला, नीयत, तकबीर-ए-तहरीमा और सना"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "TTS_ARABIC_RECITATIONS",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s3_l2.json.gz"
     },
     {
       "stageId": "stage_3",
@@ -452,20 +452,20 @@
         "ar": "٣. قراءة سورة الفاتحة وما تيسر من القرآن",
         "hi": "3. सूरह अल-फ़ातिहा और छोटी सूरह का पाठ"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "TTS_ARABIC_RECITATIONS",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s3_l3.json.gz"
     },
     {
       "stageId": "stage_3",
@@ -478,20 +478,20 @@
         "ar": "٤. الركوع والاعتدال منه",
         "hi": "4. रुकू (झुकना) और क़ौमा (सीधे खड़े होना)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "TTS_ARABIC_RECITATIONS",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s3_l4.json.gz"
     },
     {
       "stageId": "stage_3",
@@ -504,20 +504,20 @@
         "ar": "٥. السجود والجلوس بين السجدتين",
         "hi": "5. सजदा और दो सजदों के बीच बैठना (जलसा)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "TTS_ARABIC_RECITATIONS",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s3_l5.json.gz"
     },
     {
       "stageId": "stage_3",
@@ -530,20 +530,20 @@
         "ar": "٦. التشهد والصلاة الإبراهيمية والدعاء والتسليم",
         "hi": "6. तशह्हुद (अत्तहिय्यात), दुरूद इब्राहीम, दुआ और सलाम"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "TTS_ARABIC_RECITATIONS",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s3_l6.json.gz"
     },
     {
       "stageId": "stage_3",
@@ -556,20 +556,20 @@
         "ar": "٧. صلاة الجماعة والجمعة وقصر المسافر",
         "hi": "7. जमाअत से नमाज़, जुमुआ और सफ़र (क़स्र)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "TTS_ARABIC_RECITATIONS",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s3_l7.json.gz"
     },
     {
       "stageId": "stage_3",
@@ -582,20 +582,20 @@
         "ar": "٨. تجنب الأخطاء الشائعة وتحصيل الخشوع",
         "hi": "8. नमाज़ की आम गलतियों से बचाव और ख़ुशू (एकाग्रता)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "TTS_ARABIC_RECITATIONS",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s3_l8.json.gz"
     },
     {
       "stageId": "stage_4",
@@ -608,20 +608,20 @@
         "ar": "١. الصدق والأمانة وضبط الغضب",
         "hi": "1. सच्चाई, ईमानदारी (अमानत) और क्रोध पर नियंत्रण"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s4_l1.json.gz"
     },
     {
       "stageId": "stage_4",
@@ -634,20 +634,20 @@
         "ar": "٢. بر الوالدين وصلة الأهل والأقارب من غير المسلمين",
         "hi": "2. माता-पिता, परिवार और अन्य धर्मों के रिश्तेदारों से सद्व्यवहार"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s4_l2.json.gz"
     },
     {
       "stageId": "stage_4",
@@ -660,20 +660,20 @@
         "ar": "٣. الضوابط الشرعية في الطعام والشراب واللباس",
         "hi": "3. हलाल व हराम खान-पान और शालीन पहनावा"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s4_l3.json.gz"
     },
     {
       "stageId": "stage_4",
@@ -686,20 +686,20 @@
         "ar": "٤. حفظ اللسان واجتناب الغيبة وحرمة الخصوصية",
         "hi": "4. वाणी पर संयम, निजता का सम्मान और विनम्रता"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s4_l4.json.gz"
     },
     {
       "stageId": "stage_4",
@@ -712,20 +712,20 @@
         "ar": "٥. الكسب الحلال والجود وخدمة المجتمع",
         "hi": "5. ईमानदार आजीविका, उदारता और मानव सेवा"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s4_l5.json.gz"
     },
     {
       "stageId": "stage_5",
@@ -738,20 +738,20 @@
         "ar": "١. الركن الأول: شهادة أن لا إله إلا الله وأن محمداً رسول الله",
         "hi": "1. पहला स्तंभ: शहादा (ईमान की गवाही)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s5_l1.json.gz"
     },
     {
       "stageId": "stage_5",
@@ -764,20 +764,20 @@
         "ar": "٢. الركن الثاني: إقام الصلاة",
         "hi": "2. दूसरा स्तंभ: नमाज़ क़ायम करना (सलाह)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s5_l2.json.gz"
     },
     {
       "stageId": "stage_5",
@@ -790,20 +790,20 @@
         "ar": "٣. الركن الثالث: الزكاة (الأصل المبسط والتفصيل الفقهي)",
         "hi": "3. तीसरा स्तंभ: ज़कात (बुनियादी नियम बनाम विस्तृत फ़िक़ह)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s5_l3.json.gz"
     },
     {
       "stageId": "stage_5",
@@ -816,20 +816,20 @@
         "ar": "٤. الركن الرابع: صوم رمضان",
         "hi": "4. चौथा स्तंभ: रमज़ान के रोज़े (उपवास)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s5_l4.json.gz"
     },
     {
       "stageId": "stage_5",
@@ -842,20 +842,20 @@
         "ar": "٥. الركن الخامس: الحج (الفرض الأساسي والمناسك التفصيلية)",
         "hi": "5. पाँचवाँ स्तंभ: हज (बुनियादी फ़र्ज़ बनाम विस्तृत नियम)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s5_l5.json.gz"
     },
     {
       "stageId": "stage_6",
@@ -868,20 +868,20 @@
         "ar": "١. الإيمان بالله تعالى ربوبيته وألوهيته وأسمائه الحسنى",
         "hi": "1. अल्लाह पर ईमान (सृष्टिकर्ता, स्वामी और एकमात्र पूज्य)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s6_l1.json.gz"
     },
     {
       "stageId": "stage_6",
@@ -894,20 +894,20 @@
         "ar": "٢. الإيمان بالملائكة",
         "hi": "2. फ़रिश्तों पर ईमान"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s6_l2.json.gz"
     },
     {
       "stageId": "stage_6",
@@ -920,20 +920,20 @@
         "ar": "٣. الإيمان بالكتب السماوية المنزلة",
         "hi": "3. आसमानी किताबों (ग्रंथों) पर ईमान"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s6_l3.json.gz"
     },
     {
       "stageId": "stage_6",
@@ -946,20 +946,20 @@
         "ar": "٤. الإيمان بجميع الأنبياء والمرسلين",
         "hi": "4. सभी पैगंबरों और रसूलों पर ईमान"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s6_l4.json.gz"
     },
     {
       "stageId": "stage_6",
@@ -972,20 +972,20 @@
         "ar": "٥. الإيمان باليوم الآخر والحساب والبعث",
         "hi": "5. अंतिम दिन (क़यामत), हिसाब और आख़िरत पर ईमान"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s6_l5.json.gz"
     },
     {
       "stageId": "stage_6",
@@ -998,20 +998,20 @@
         "ar": "٦. الإيمان بالقدر خيره وشره والعمل بالأسباب",
         "hi": "6. तक़दीर (क़द्र) और इंसान के प्रयास व ज़िम्मेदारी पर ईमान"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s6_l6.json.gz"
     },
     {
       "stageId": "stage_7",
@@ -1024,21 +1024,21 @@
         "ar": "١. منهج الدروس الخمسة عشر للقاعدة النورانية",
         "hi": "1. पूरे 15-पाठ नूरानी क़ाइदा की संरचना"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "TTS_ARABIC_AND_BUNDLED_MISHARY_13_SURAHS",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tuhfat al-Atfal (Imam Sulayman al-Jamzuri)",
         "Al-Muqaddimah al-Jazariyyah (Imam Ibn al-Jazari)",
         "Ulum al-Qur'an (Ahmad von Denffer)",
         "Quran.com / Tanzil.net (Hafs 'an Asim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s7_l1.json.gz"
     },
     {
       "stageId": "stage_7",
@@ -1051,21 +1051,21 @@
         "ar": "٢. مخارج الحروف وأحكام التجويد الأساسية",
         "hi": "2. मख़ारिज (उच्चारण स्थान) और तजवीद के नियम"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "TTS_ARABIC_AND_BUNDLED_MISHARY_13_SURAHS",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tuhfat al-Atfal (Imam Sulayman al-Jamzuri)",
         "Al-Muqaddimah al-Jazariyyah (Imam Ibn al-Jazari)",
         "Ulum al-Qur'an (Ahmad von Denffer)",
         "Quran.com / Tanzil.net (Hafs 'an Asim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s7_l2.json.gz"
     },
     {
       "stageId": "stage_7",
@@ -1078,21 +1078,21 @@
         "ar": "٣. خطة الانتقال من القاعدة إلى قراءة المصحف بطلاقة",
         "hi": "3. क़ाइदा से संपूर्ण मुसहफ़ (क़ुरआन) पढ़ने की योजना"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "TTS_ARABIC_AND_BUNDLED_MISHARY_13_SURAHS",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tuhfat al-Atfal (Imam Sulayman al-Jamzuri)",
         "Al-Muqaddimah al-Jazariyyah (Imam Ibn al-Jazari)",
         "Ulum al-Qur'an (Ahmad von Denffer)",
         "Quran.com / Tanzil.net (Hafs 'an Asim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s7_l3.json.gz"
     },
     {
       "stageId": "stage_8",
@@ -1105,21 +1105,21 @@
         "ar": "١. أثر فهم معاني الكلمات في الخشوع بالصلاة",
         "hi": "1. शब्द-दर-शब्द अर्थ समझने से नमाज़ में गहराई"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Ulum al-Qur'an (Ahmad von Denffer)",
         "Tafsir Ibn Kathir",
         "Quranic Arabic Corpus (corpus.quran.com)",
         "Quran.com / Tafsir.app / Tanzil.net"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s8_l1.json.gz"
     },
     {
       "stageId": "stage_8",
@@ -1132,21 +1132,21 @@
         "ar": "٢. ضوابط فهم أسباب النزول وسياق السورة",
         "hi": "2. तफ़सीर और अवतरण के प्रसंग (असबाब-उन-नुज़ूल) की सही समझ"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Ulum al-Qur'an (Ahmad von Denffer)",
         "Tafsir Ibn Kathir",
         "Quranic Arabic Corpus (corpus.quran.com)",
         "Quran.com / Tafsir.app / Tanzil.net"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s8_l2.json.gz"
     },
     {
       "stageId": "stage_9",
@@ -1159,21 +1159,21 @@
         "ar": "١. منهج الحفظ المتين: الجديد والقريب والبعيد",
         "hi": "1. पक्का हिफ़्ज़ रखने की विधि: सबक़, सबक़ी और दोहर"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_MISHARY_13_SURAHS_AND_STREAM_FALLBACK",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Wilaya Trust Hifz Programme Framework (Traditional Sabaq/Sabqi/Dhor)",
         "Ulum al-Qur'an (Ahmad von Denffer - Ch. 8)",
         "Al-Muqaddimah al-Jazariyyah (Imam Ibn al-Jazari)",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s9_l1.json.gz"
     },
     {
       "stageId": "stage_10",
@@ -1186,20 +1186,20 @@
         "ar": "١. العهد المكي: الصبر والدعوة والسابقون الأولون",
         "hi": "1. मक्की काल: धैर्य, सत्य का संदेश और पहले विश्वासी"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s10_l1.json.gz"
     },
     {
       "stageId": "stage_10",
@@ -1212,20 +1212,20 @@
         "ar": "٢. العهد المدني: المؤاخاة، وثيقة المدينة، والعفو عند فتح مكة",
         "hi": "2. मदनी काल: भाईचारा, मदीना का चार्टर और मक्का विजय पर क्षमा"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s10_l2.json.gz"
     },
     {
       "stageId": "stage_10",
@@ -1238,20 +1238,20 @@
         "ar": "٣. أمهات المؤمنين ومآثر الصحابة والصحابيات",
         "hi": "3. उम्मुल मोमिनीन और सहाबा-सहाबियात का आदर्श जीवन"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s10_l3.json.gz"
     },
     {
       "stageId": "stage_10",
@@ -1264,20 +1264,20 @@
         "ar": "٤. الخلفاء الراشدون الأربعة رضي الله عنهم",
         "hi": "4. चार नेक ख़लीफ़ा (अबू बक्र, उमर, उस्मान, अली रज़ि.)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s10_l4.json.gz"
     },
     {
       "stageId": "stage_10",
@@ -1290,20 +1290,20 @@
         "ar": "٥. منهج قراءة التاريخ: الثابت المتفق عليه مقابل المرويات المختلف فيها",
         "hi": "5. इतिहास पढ़ने का सही तरीक़ा: सर्वमान्य तथ्य बनाम विवादित विवरण"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Tafsir Ibn Kathir",
         "Quran.com / Tanzil.net",
         "Sunnah.com (Sahih al-Bukhari & Sahih Muslim)"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s10_l5.json.gz"
     },
     {
       "stageId": "stage_11",
@@ -1316,21 +1316,21 @@
         "ar": "١. ضوابط التقييم والمراجعة الذاتية",
         "hi": "1. मूल्यांकन और प्रगति जांच के नियम"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referencesVerified": false,
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referencesVerified": true,
       "audioAvailability": "BUNDLED_QURAN_TEXT_AND_TTS_OPTIONAL",
-      "reviewStatus": "STAGED_FOR_20_PAGE_EXPANSION",
-      "completionStatus": "IN_PROGRESS_STAGED",
+      "reviewStatus": "VERIFIED_COMPLETE",
+      "completionStatus": "COMPLETE_VERIFIED",
       "mappedReferenceBooks": [
         "Ulum al-Qur'an (Ahmad von Denffer)",
         "Tafsir Ibn Kathir",
         "Tuhfat al-Atfal & Al-Muqaddimah al-Jazariyyah",
         "Wilaya Trust Hifz Framework"
       ],
-      "bookAssetPath": null
+      "bookAssetPath": "learning/books/s11_l1.json.gz"
     }
   ]
 }

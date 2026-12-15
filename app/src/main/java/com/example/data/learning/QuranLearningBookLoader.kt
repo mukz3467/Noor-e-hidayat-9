@@ -6,11 +6,13 @@ import com.example.data.repository.QuranData
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.io.InputStream
 import java.util.concurrent.ConcurrentHashMap
+import java.util.zip.GZIPInputStream
 
 /**
  * Loads the 47-lesson Quran Learning Academy completion manifest, special expansion roadmap,
- * and individual 20-page 4-language educational book JSON documents offline.
+ * and individual 4-language educational book JSON/JSON.GZ documents offline.
  * Resolves Quranic verses verbatim from bundled QuranData without altering Arabic text,
  * and enforces strict academic & linguistic quality validation.
  */
@@ -99,13 +101,15 @@ object QuranLearningBookLoader {
     }
 
     /**
-     * Lazily loads a complete 20-page 4-language book document for [lessonId] if bundled & verified.
+     * Lazily loads a complete 4-language book document for [lessonId] if bundled & verified.
      */
     fun loadBook(context: Context?, lessonId: String): LearningBookDocument? {
         bookCache[lessonId]?.let { return it }
         val manifestEntry = loadManifestMap(context)[lessonId]
-        val assetPath = manifestEntry?.bookAssetPath ?: "learning/books/$lessonId.json"
-        val raw = readAssetTextOrNull(context, assetPath) ?: return null
+        val primaryPath = manifestEntry?.bookAssetPath ?: "learning/books/$lessonId.json"
+        val raw = readAssetTextOrNull(context, primaryPath)
+            ?: if (!primaryPath.endsWith(".gz")) readAssetTextOrNull(context, "$primaryPath.gz") else null
+            ?: return null
         val parsed = parseBookDocument(JSONObject(raw))
         bookCache[lessonId] = parsed
         return parsed
@@ -293,11 +297,14 @@ object QuranLearningBookLoader {
         text.any { ch -> ch in '\u0900'..'\u097F' }
 
     private fun readAssetTextOrNull(context: Context?, assetPath: String): String? {
+        val isGz = assetPath.endsWith(".gz")
+        fun readStream(raw: InputStream): String {
+            val stream = if (isGz) GZIPInputStream(raw) else raw
+            return stream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+        }
         if (context != null) {
             try {
-                context.assets.open(assetPath).bufferedReader(Charsets.UTF_8).use {
-                    return it.readText()
-                }
+                return readStream(context.assets.open(assetPath))
             } catch (_: Exception) {
                 // Fall through to local file lookup for JVM/Robolectric tests
             }
@@ -308,7 +315,7 @@ object QuranLearningBookLoader {
         )
         for (file in candidates) {
             if (file.exists()) {
-                return file.readText(Charsets.UTF_8)
+                return readStream(file.inputStream())
             }
         }
         return null

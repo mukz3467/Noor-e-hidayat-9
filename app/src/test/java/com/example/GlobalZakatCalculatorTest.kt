@@ -51,7 +51,7 @@ import java.math.BigDecimal
 import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+@Config(sdk = [34])
 class GlobalZakatCalculatorTest {
 
     @get:Rule

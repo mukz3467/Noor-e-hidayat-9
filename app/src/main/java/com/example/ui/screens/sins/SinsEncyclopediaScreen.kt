@@ -43,6 +43,8 @@ fun SinsEncyclopediaScreen(
 
     val bookmarkedIds by SinsPreferencesStore.bookmarkedIds.collectAsStateWithLifecycle()
     val recentIds by SinsPreferencesStore.recentIds.collectAsStateWithLifecycle()
+    val studiedIds by SinsPreferencesStore.studiedIds.collectAsStateWithLifecycle()
+    val textScale by SinsPreferencesStore.textScale.collectAsStateWithLifecycle()
 
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
     var selectedCategoryId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -110,10 +112,24 @@ fun SinsEncyclopediaScreen(
                 val activeId = selectedSinId
                 when {
                     activeId != null -> {
+                        val activeOrder = remember(allSummaries, selectedCategory) {
+                            if (selectedCategory != null) {
+                                allSummaries.filter { it.category == selectedCategory }.map { it.id }
+                            } else {
+                                allSummaries.map { it.id }
+                            }
+                        }
+                        val activeIdx = activeOrder.indexOf(activeId)
                         SinDetailView(
                             sinId = activeId,
                             language = language,
                             isBookmarked = activeId in bookmarkedIds,
+                            textScale = textScale,
+                            chapterIndex = if (activeIdx >= 0) activeIdx + 1 else 1,
+                            totalChapters = activeOrder.size.coerceAtLeast(1),
+                            onAdjustTextScale = { delta -> SinsPreferencesStore.adjustTextScale(context, delta) },
+                            onPreviousSin = activeOrder.getOrNull(activeIdx - 1)?.let { prevId -> { selectedSinId = prevId } },
+                            onNextSin = activeOrder.getOrNull(activeIdx + 1)?.let { nextId -> { selectedSinId = nextId } },
                             onToggleBookmark = { SinsPreferencesStore.toggleBookmark(context, activeId) },
                             onSelectRelatedSin = { nextId -> selectedSinId = nextId },
                             onBack = { selectedSinId = null }
@@ -169,6 +185,7 @@ fun SinsEncyclopediaScreen(
                                 language = language,
                                 allSummaries = allSummaries,
                                 categoryCounts = categoryCounts,
+                                studiedCount = studiedIds.size,
                                 recentSummaries = recentIds.mapNotNull { summariesById[it] },
                                 onSelectCategory = { cat -> selectedCategoryId = cat.id },
                                 onOpenRepentance = { selectedTab = 2 },
@@ -211,6 +228,7 @@ private fun CategoriesOverviewTab(
     language: AppLanguage,
     allSummaries: List<SinSummary>,
     categoryCounts: Map<SinCategory, Int>,
+    studiedCount: Int,
     recentSummaries: List<SinSummary>,
     onSelectCategory: (SinCategory) -> Unit,
     onOpenRepentance: () -> Unit,
@@ -219,6 +237,8 @@ private fun CategoriesOverviewTab(
     val majorCount = remember(allSummaries) { allSummaries.count { it.classification == SinClassification.MAJOR } }
     val minorCount = remember(allSummaries) { allSummaries.count { it.classification == SinClassification.MINOR } }
     val disputedCount = remember(allSummaries) { allSummaries.count { it.classification == SinClassification.DISPUTED } }
+    val totalCount = allSummaries.size.coerceAtLeast(1)
+    val progressPct = ((studiedCount * 100) / totalCount).coerceIn(0, 100)
 
     LazyColumn(
         contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
@@ -301,6 +321,35 @@ private fun CategoriesOverviewTab(
                             )
                         }
                     }
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        val progLabel = when (language) {
+                            AppLanguage.URDU -> "مطالعہ پیش رفت: $studiedCount / ${allSummaries.size} ($progressPct%)"
+                            AppLanguage.ARABIC -> "تقدم القراءة: $studiedCount / ${allSummaries.size} ($progressPct%)"
+                            AppLanguage.HINDI -> "पठन प्रगति: $studiedCount / ${allSummaries.size} ($progressPct%)"
+                            AppLanguage.ENGLISH -> "Reading Progress: $studiedCount / ${allSummaries.size} ($progressPct%)"
+                        }
+                        Text(
+                            text = progLabel,
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                            color = Color.Black,
+                            modifier = Modifier.testTag("sins_reading_progress_text")
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(4.dp))
+                    LinearProgressIndicator(
+                        progress = { studiedCount.toFloat() / totalCount.toFloat() },
+                        color = com.example.ui.theme.NoorIslamicGreen,
+                        trackColor = com.example.ui.theme.NoorChampagneGold.copy(alpha = 0.25f),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(6.dp)
+                            .testTag("sins_reading_progress_bar")
+                    )
                 }
             }
         }

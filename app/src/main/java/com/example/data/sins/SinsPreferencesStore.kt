@@ -14,6 +14,8 @@ object SinsPreferencesStore {
     private const val PREFS_NAME = "noor_sins_encyclopedia_prefs"
     private const val KEY_BOOKMARKS = "bookmarked_sin_ids"
     private const val KEY_RECENT = "recent_sin_ids"
+    private const val KEY_STUDIED = "studied_sin_ids"
+    private const val KEY_TEXT_SCALE = "sins_text_scale"
     private const val MAX_RECENT = 20
 
     private val _bookmarkedIds = MutableStateFlow<Set<String>>(emptySet())
@@ -21,6 +23,12 @@ object SinsPreferencesStore {
 
     private val _recentIds = MutableStateFlow<List<String>>(emptyList())
     val recentIds: StateFlow<List<String>> = _recentIds.asStateFlow()
+
+    private val _studiedIds = MutableStateFlow<Set<String>>(emptySet())
+    val studiedIds: StateFlow<Set<String>> = _studiedIds.asStateFlow()
+
+    private val _textScale = MutableStateFlow(1.0f)
+    val textScale: StateFlow<Float> = _textScale.asStateFlow()
 
     @Volatile
     private var initialized = false
@@ -32,6 +40,8 @@ object SinsPreferencesStore {
             val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             _bookmarkedIds.value = readStringList(prefs.getString(KEY_BOOKMARKS, null)).toSet()
             _recentIds.value = readStringList(prefs.getString(KEY_RECENT, null))
+            _studiedIds.value = readStringList(prefs.getString(KEY_STUDIED, null)).toSet()
+            _textScale.value = prefs.getFloat(KEY_TEXT_SCALE, 1.0f).coerceIn(0.85f, 1.45f)
             initialized = true
         }
     }
@@ -56,15 +66,32 @@ object SinsPreferencesStore {
             }
         }
         _recentIds.value = updated
+        val updatedStudied = _studiedIds.value + sinId
+        _studiedIds.value = updatedStudied
         if (context != null) {
             val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            prefs.edit().putString(KEY_RECENT, writeStringList(updated)).apply()
+            prefs.edit()
+                .putString(KEY_RECENT, writeStringList(updated))
+                .putString(KEY_STUDIED, writeStringList(updatedStudied.toList()))
+                .apply()
         }
+    }
+
+    fun adjustTextScale(context: Context?, delta: Float): Float {
+        val next = (_textScale.value + delta).coerceIn(0.85f, 1.45f)
+        _textScale.value = next
+        if (context != null) {
+            val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            prefs.edit().putFloat(KEY_TEXT_SCALE, next).apply()
+        }
+        return next
     }
 
     fun clearForTesting(context: Context? = null) {
         _bookmarkedIds.value = emptySet()
         _recentIds.value = emptyList()
+        _studiedIds.value = emptySet()
+        _textScale.value = 1.0f
         initialized = false
         if (context != null) {
             context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)

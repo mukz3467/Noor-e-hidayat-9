@@ -34,7 +34,7 @@
       <p class="lead">Explore Quran, prayer times, Qibla, daily duas, Hadith and Islamic learning — together in one thoughtfully designed app.</p>
       <p class="urdu" lang="ur">قرآن، عبادات اور اسلامی علم — ایک ہی جگہ</p>
       <div class="actions">
-        <a class="btn btn-primary" id="heroDownload" href="https://github.com/mukz3467/Noor-e-hidayat-8/releases/download/latest/Noor-e-Hidayat.apk">
+        <a class="btn btn-primary" id="heroDownload" href="https://github.com/mukz3467/Noor-e-hidayat-9/releases/download/latest/Noor-e-Hidayat.apk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
           Download for Android
         </a>
@@ -97,7 +97,7 @@
   <section class="wrap" id="download">
     <div class="download-panel">
       <div><div class="kicker">Get started today</div><h2>Bring Noor-e-Hidayat<br>to your Android device.</h2><p>Download the latest Android APK from the official GitHub release.</p></div>
-      <div class="download-actions"><a class="btn btn-primary" id="mainDownload" href="https://github.com/mukz3467/Noor-e-hidayat-8/releases/download/latest/Noor-e-Hidayat.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>Download APK</a><div class="release-meta" id="releaseMeta">Latest release · Android APK</div><a href="https://github.com/mukz3467/Noor-e-hidayat-8/releases/latest" target="_blank" rel="noopener">View release details ↗</a></div>
+      <div class="download-actions"><a class="btn btn-primary" id="mainDownload" href="https://github.com/mukz3467/Noor-e-hidayat-9/releases/download/latest/Noor-e-Hidayat.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>Download APK</a><div class="release-meta" id="releaseMeta">Latest release · Android APK</div><a href="https://github.com/mukz3467/Noor-e-hidayat-9/releases/latest" target="_blank" rel="noopener">View release details ↗</a></div>
     </div>
   </section>
   <section class="wrap" id="install">
@@ -113,10 +113,10 @@
 <footer class="wrap footer"><div><b>NOOR-E-HIDAYAT</b><br>Knowledge · Worship · Growth</div><div>Official Android download page<br>© Noor-e-Hidayat</div></footer>
 <script>
 (async function(){
-  const fallback="https://github.com/mukz3467/Noor-e-hidayat-8/releases/download/latest/Noor-e-Hidayat.apk";
+  const fallback="https://github.com/mukz3467/Noor-e-hidayat-9/releases/download/latest/Noor-e-Hidayat.apk";
   const links=[document.getElementById("heroDownload"),document.getElementById("mainDownload")];
   try{
-    const response=await fetch("https://api.github.com/repos/mukz3467/Noor-e-hidayat-8/releases/latest",{headers:{Accept:"application/vnd.github+json"}});
+    const response=await fetch("https://api.github.com/repos/mukz3467/Noor-e-hidayat-9/releases/latest",{headers:{Accept:"application/vnd.github+json"}});
     if(!response.ok) throw new Error("Release lookup unavailable");
     const release=await response.json();
     const asset=(release.assets||[]).find(item=>item.name==="Noor-e-Hidayat.apk");

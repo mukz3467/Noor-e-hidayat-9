@@ -40,7 +40,7 @@ import org.robolectric.annotation.Config
 import java.util.Calendar
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+@Config(sdk = [34])
 class LearningAcademyAndCleanupTest {
 
     @get:Rule

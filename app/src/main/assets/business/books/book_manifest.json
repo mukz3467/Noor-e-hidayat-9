@@ -28,13 +28,13 @@
         "ar": "الآيات المؤسسة للتجارة والوفاء والتراضي والوزن",
         "hi": "व्यापार की मूल आयतें: नाप-तौल, सहमति और ईमानदारी"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l1_m2.json.gz"
     },
     {
       "itemId": "lesson_l1_m3",
@@ -45,13 +45,13 @@
         "ar": "المحرمات والمشتبهات وأحكام تطهير المال",
         "hi": "अवैध वस्तुएं, संदिग्ध मामले और धन शुद्धिकरण"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l1_m3.json.gz"
     },
     {
       "itemId": "lesson_l1_m4",
@@ -62,13 +62,13 @@
         "ar": "الإبانة ومنع الغش والاحتكار والنجش",
         "hi": "सच्चाई, दोष प्रकटीकरण, जमाखोरी निषेध और नैतिक विज्ञापन"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l1_m4.json.gz"
     },
     {
       "itemId": "lesson_l1_m5",
@@ -79,13 +79,13 @@
         "ar": "الصادق الأمين، والمضاربة مع خديجة رضي الله عنها، وتنظيم سوق المدينة",
         "hi": "अस-सादिक़ अल-अमीन, हज़रत ख़दीजा (रज़ि.) संग व्यापार और मदीना बाज़ार व्यवस्था"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l1_m5.json.gz"
     },
     {
       "itemId": "lesson_l1_m6",
@@ -96,13 +96,13 @@
         "ar": "عبد الرحمن بن عوف، عثمان بن عفان، أبو بكر الصديق، وطلحة بن عبيد الله رضي الله عنهم",
         "hi": "अब्दुर्रहमान बिन औफ़, उस्मान, अबू बक्र व तल्हा (रज़ि.) के व्यापारिक सिद्धांत"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l1_m6.json.gz"
     },
     {
       "itemId": "lesson_l2_m7",
@@ -113,13 +113,13 @@
         "ar": "الإيجاب والقبول والملك والقبض وتجنب الغرر",
         "hi": "प्रस्ताव-स्वीकृति, स्वामित्व, क़ब्ज़ और ग़रर से बचाव"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l2_m7.json.gz"
     },
     {
       "itemId": "lesson_l2_m8",
@@ -130,13 +130,13 @@
         "ar": "ضوابط الربح والتسعير: لماذا لا تحدد نسبة الربح وحدها الحلّ والحرمة؟",
         "hi": "केवल लाभ का प्रतिशत हलाल-हराम तय नहीं करता — वास्तविक मानदंड"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l2_m8.json.gz"
     },
     {
       "itemId": "lesson_l2_m9",
@@ -147,13 +147,13 @@
         "ar": "آيات تحريم الربا (٢:٢٧٥-٢٧٩)، ربا النسيئة وربا الفضل وغرامات التأخير",
         "hi": "रिबा पर क़ुरआनी चेतावनी (2:275-279), प्रकार, बैंक ब्याज और विलंब दंड"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l2_m9.json.gz"
     },
     {
       "itemId": "lesson_l2_m10",
@@ -164,13 +164,13 @@
         "ar": "اختيار العقد الشرعي المناسب: البيوع، الشركات، الإجارة، والضمانات",
         "hi": "सही हलाल अनुबंध चुनना: व्यापार, साझेदारी, पट्टा और जमानत"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l2_m10.json.gz"
     },
     {
       "itemId": "lesson_l2_m11",
@@ -181,13 +181,13 @@
         "ar": "تقويم الحصص، توزيع الربح والخسارة، التخارج والمحاسبة",
         "hi": "पूंजी मूल्यांकन, लाभ बनाम हानि नियम, निकास और लेखांकन"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l2_m11.json.gz"
     },
     {
       "itemId": "lesson_l2_m12",
@@ -198,13 +198,13 @@
         "ar": "حرمة المماطلة (البخاري ٢٤٠٠)، إنظار المعسر (٢:٢٨٠)، والالتزام بالتصدق",
         "hi": "टालमटोल का निषेध (बुखारी 2400), देनदार को मोहलत (2:280) और दान-आधारित दंड"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l2_m12.json.gz"
     },
     {
       "itemId": "lesson_l2_m13",
@@ -215,13 +215,13 @@
         "ar": "الميسر والقمار والتسويق الشبكي الهرمي والرشوة والمشتقات المضاربية",
         "hi": "जुआ (मैसिर), पिरामिड MLM, रिश्वत, सट्टा और एकाधिकार"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l2_m13.json.gz"
     },
     {
       "itemId": "lesson_l2_m14",
@@ -232,13 +232,13 @@
         "ar": "توثيق العقود (٢:٢٨٢)، التحكيم، الصلح، والالتزام التنظيمي",
         "hi": "लिखित अनुबंध (2:282), मध्यस्थता (तहकीम), सुलह और कानूनी नियम"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l2_m14.json.gz"
     },
     {
       "itemId": "lesson_l4_m15",
@@ -249,13 +249,13 @@
         "ar": "الوفاء بالأجر فوراً (ابن ماجه ٢٤٤٣) وضوابط التوظيف والعدالة",
         "hi": "समय पर उचित वेतन (इब्न माजा 2443), स्पष्ट अनुबंध व श्रमिक सम्मान"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l4_m15.json.gz"
     },
     {
       "itemId": "lesson_l4_m16",
@@ -266,13 +266,13 @@
         "ar": "تقييم عروض التجارة، النقد، الذمم المدينة، وحسم الالتزامات الحالة",
         "hi": "ज़कात योग्य व्यापारिक स्टॉक, नक़द, प्राप्य और देनदारियों की गणना"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l4_m16.json.gz"
     },
     {
       "itemId": "lesson_l4_m17",
@@ -283,13 +283,13 @@
         "ar": "إدارة السيولة، ضبط الديون، الميزانية، وإعادة الاستثمار الحلال",
         "hi": "नक़दी भंडार, ऋण संयम, बजट और हलाल पुनर्निवेश"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l4_m17.json.gz"
     },
     {
       "itemId": "lesson_l4_m18",
@@ -300,13 +300,13 @@
         "ar": "الشورى، والأمانة القيادية (مسلم ١٨٢٩)، والإتقان في العمل",
         "hi": "शुरा परामर्श, नेतृत्व जवाबदेही (मुस्लिम 1829) और कार्य दक्षता"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l4_m18.json.gz"
     },
     {
       "itemId": "lesson_l4_m19",
@@ -317,13 +317,13 @@
         "ar": "البركة المجتمعية، حماية البيئة، والوقف التجاري",
         "hi": "लाभ से आगे: सामुदायिक सेवा, पर्यावरण संरक्षण और कॉर्पोरेट वक़्फ़"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l4_m19.json.gz"
     },
     {
       "itemId": "lesson_l4_m20",
@@ -334,13 +334,13 @@
         "ar": "الذمة المالية المستقلة للمرأة (النساء ٣٢)، نموذج خديجة رضي الله عنها وضوابط العمل",
         "hi": "महिलाओं के स्वतंत्र वित्तीय अधिकार (4:32), हज़रत ख़दीजा (रज़ि.) मॉडल और शालीन उद्यमिता"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l4_m20.json.gz"
     },
     {
       "itemId": "lesson_l4_m21",
@@ -351,13 +351,13 @@
         "ar": "أحكام الصرف الفوري، والاعتمادات المستندية الإسلامية، والأمانة الجمركية",
         "hi": "तत्काल मुद्रा विनिमय (सर्फ़), इस्लामी लेटर ऑफ़ क्रेडिट और कस्टम ईमानदारी"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l4_m21.json.gz"
     },
     {
       "itemId": "lesson_l4_m22",
@@ -368,13 +368,13 @@
         "ar": "أمازون، دراز، الدروبشيبينغ، التسويق بالعمولة، العمل الحر، الإعلانات والمحافظ الرقمية",
         "hi": "अमेज़न, दराज़, ड्रॉपशीपिंग, एफ़िलिएट, फ़्रीलांसिंग, डिजिटल सेवाएं, विज्ञापन व डिजिटल वॉलेट"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l4_m22.json.gz"
     },
     {
       "itemId": "lesson_l4_m23",
@@ -385,13 +385,13 @@
         "ar": "التوسع دون ديون ربوية، السمعة الحسنة، الصبر والتوكل",
         "hi": "ऋण जाल के बिना विस्तार, गुणवत्ता साख, सब्र और तवक्कुल"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l4_m23.json.gz"
     },
     {
       "itemId": "lesson_l4_m24",
@@ -402,13 +402,13 @@
         "ar": "خطة التأسيس الشاملة: من النية والفحص الشرعي إلى العقود والتسويق والزكاة",
         "hi": "कैपस्टोन ब्लूप्रिंट: नीयत व शरीअत जांच से लेकर अनुबंध, लॉन्च और ज़कात योजना तक"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/lesson_l4_m24.json.gz"
     },
     {
       "itemId": "contract_murabaha",
@@ -436,13 +436,13 @@
         "ar": "٢. المضاربة",
         "hi": "2. मुदारबाह (पूंजी व श्रम साझेदारी)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/contract_mudarabah.json.gz"
     },
     {
       "itemId": "contract_musharakah",
@@ -453,13 +453,13 @@
         "ar": "٣. المشاركة (شركة العقد)",
         "hi": "3. मुशारकाह (संयुक्त इक्विटी साझेदारी)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/contract_musharakah.json.gz"
     },
     {
       "itemId": "contract_diminishing_musharakah",
@@ -470,13 +470,13 @@
         "ar": "٤. المشاركة المتناقصة المنتهية بالتمليك",
         "hi": "4. डिमिनिशिंग मुशारकाह (क्रमिक स्वामित्व साझेदारी)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/contract_diminishing_musharakah.json.gz"
     },
     {
       "itemId": "contract_ijarah",
@@ -487,13 +487,13 @@
         "ar": "٥. الإجارة",
         "hi": "5. इजाराह (इस्लामी पट्टा व सेवा अनुबंध)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/contract_ijarah.json.gz"
     },
     {
       "itemId": "contract_salam",
@@ -504,13 +504,13 @@
         "ar": "٦. بيع السلم",
         "hi": "6. सलम (पूर्ण अग्रिम भुगतान सहित भविष्य विक्रय)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/contract_salam.json.gz"
     },
     {
       "itemId": "contract_istisna",
@@ -521,13 +521,13 @@
         "ar": "٧. عقد الاستصناع",
         "hi": "7. इस्तिसना (विनिर्माण और निर्माण अनुबंध)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/contract_istisna.json.gz"
     },
     {
       "itemId": "contract_wakalah",
@@ -538,13 +538,13 @@
         "ar": "٨. الوكالة",
         "hi": "8. वकालह (व्यापारिक एवं निवेश एजेंसी)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/contract_wakalah.json.gz"
     },
     {
       "itemId": "contract_kafalah",
@@ -555,13 +555,13 @@
         "ar": "٩. الكفالة والضمان",
         "hi": "9. कफ़ालह (तीसरे पक्ष की गारंटी व जमानत)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/contract_kafalah.json.gz"
     },
     {
       "itemId": "contract_qard_hasan",
@@ -572,13 +572,13 @@
         "ar": "١٠. القرض الحسن",
         "hi": "10. क़र्ज़-ए-हसन (ब्याज-मुक्त परोपकारी ऋण)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/contract_qard_hasan.json.gz"
     },
     {
       "itemId": "contract_rahn",
@@ -589,13 +589,13 @@
         "ar": "١١. عقد الرهن",
         "hi": "11. रहन (हलाल जमानत व गिरवी अनुबंध)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/contract_rahn.json.gz"
     },
     {
       "itemId": "contract_hawalah",
@@ -606,13 +606,13 @@
         "ar": "١٢. الحوالة",
         "hi": "12. हवालह (ऋण हस्तांतरण एवं प्रेषण अनुबंध)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/contract_hawalah.json.gz"
     },
     {
       "itemId": "contract_musawamah",
@@ -623,13 +623,13 @@
         "ar": "١٣. بيع المساومة",
         "hi": "13. मुसावमह (आपसी मोलभाव से बिक्री)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/contract_musawamah.json.gz"
     },
     {
       "itemId": "contract_jualah",
@@ -640,13 +640,13 @@
         "ar": "١٤. الجعالة",
         "hi": "14. जुआलाह (परिणाम-आधारित पुरस्कार/कमीशन अनुबंध)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/contract_jualah.json.gz"
     },
     {
       "itemId": "sector_1_retail",
@@ -674,13 +674,13 @@
         "ar": "٢. تجارة الجملة والتوزيع",
         "hi": "2. थोक एवं वितरण व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_2_wholesale.json.gz"
     },
     {
       "itemId": "sector_3_grocery",
@@ -691,13 +691,13 @@
         "ar": "٣. البقالة والمواد الغذائية",
         "hi": "3. किराना और खाद्य भंडार"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_3_grocery.json.gz"
     },
     {
       "itemId": "sector_4_restaurant",
@@ -708,13 +708,13 @@
         "ar": "٤. المطاعم والتموين الغذائي الحلال",
         "hi": "4. हलाल रेस्टोरेंट और केटरिंग व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_4_restaurant.json.gz"
     },
     {
       "itemId": "sector_5_clothing",
@@ -725,13 +725,13 @@
         "ar": "٥. تجارة الملابس والأزياء",
         "hi": "5. वस्त्र और फ़ैशन व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_5_clothing.json.gz"
     },
     {
       "itemId": "sector_6_ecommerce",
@@ -742,13 +742,13 @@
         "ar": "٦. التجارة الإلكترونية والمتاجر الرقمية",
         "hi": "6. ई-कॉमर्स और ऑनलाइन स्टोर व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_6_ecommerce.json.gz"
     },
     {
       "itemId": "sector_7_dropship_affiliate",
@@ -759,13 +759,13 @@
         "ar": "٧. الدروبشيبينغ والتسويق بالعمولة",
         "hi": "7. ड्रॉपशीपिंग और एफ़िलिएट व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_7_dropship_affiliate.json.gz"
     },
     {
       "itemId": "sector_8_realestate",
@@ -776,13 +776,13 @@
         "ar": "٨. العقارات والوساطة العقارية",
         "hi": "8. रियल एस्टेट और प्रॉपर्टी व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_8_realestate.json.gz"
     },
     {
       "itemId": "sector_9_construction",
@@ -793,13 +793,13 @@
         "ar": "٩. المقاولات والإنشاءات",
         "hi": "9. निर्माण और ठेकेदारी व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_9_construction.json.gz"
     },
     {
       "itemId": "sector_10_agriculture",
@@ -810,13 +810,13 @@
         "ar": "١٠. الزراعة والإنتاج النباتي",
         "hi": "10. कृषि और खेती व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_10_agriculture.json.gz"
     },
     {
       "itemId": "sector_11_livestock",
@@ -827,13 +827,13 @@
         "ar": "١١. الثروة الحيوانية ومزارع الألبان",
         "hi": "11. पशुपालन और डेयरी व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_11_livestock.json.gz"
     },
     {
       "itemId": "sector_12_textile",
@@ -844,13 +844,13 @@
         "ar": "١٢. صناعة النسيج والملبوسات",
         "hi": "12. टेक्सटाइल और गारमेंट्स उद्योग"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_12_textile.json.gz"
     },
     {
       "itemId": "sector_13_import_export",
@@ -861,13 +861,13 @@
         "ar": "١٣. تجارة الاستيراد والتصدير",
         "hi": "13. आयात और निर्यात व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_13_import_export.json.gz"
     },
     {
       "itemId": "sector_14_transport",
@@ -878,13 +878,13 @@
         "ar": "١٤. النقل والخدمات اللوجستية",
         "hi": "14. परिवहन और लॉजिस्टिक्स व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_14_transport.json.gz"
     },
     {
       "itemId": "sector_15_automobiles",
@@ -895,13 +895,13 @@
         "ar": "١٥. تجارة السيارات والمعارض",
         "hi": "15. ऑटोमोबाइल खरीद और बिक्री व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_15_automobiles.json.gz"
     },
     {
       "itemId": "sector_16_tech_software",
@@ -912,13 +912,13 @@
         "ar": "١٦. شركات التكنولوجيا والبرمجيات",
         "hi": "16. प्रौद्योगिकी और सॉफ्टवेयर व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_16_tech_software.json.gz"
     },
     {
       "itemId": "sector_17_freelancing",
@@ -929,13 +929,13 @@
         "ar": "١٧. العمل الحر والوكالات الرقمية",
         "hi": "17. फ़्रीलांसिंग और डिजिटल एजेंसी व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_17_freelancing.json.gz"
     },
     {
       "itemId": "sector_18_education",
@@ -946,13 +946,13 @@
         "ar": "١٨. التعليم والدورات التدريبية",
         "hi": "18. शिक्षा और ऑनलाइन पाठ्यक्रम व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_18_education.json.gz"
     },
     {
       "itemId": "sector_19_healthcare",
@@ -963,13 +963,13 @@
         "ar": "١٩. الرعاية الصحية والصيدليات والعيادات",
         "hi": "19. स्वास्थ्य सेवा, फ़ार्मेसी और क्लिनिक"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_19_healthcare.json.gz"
     },
     {
       "itemId": "sector_20_cosmetics",
@@ -980,13 +980,13 @@
         "ar": "٢٠. مستحضرات التجميل والعناية الشخصية الحلال",
         "hi": "20. हलाल कॉस्मेटिक्स और पर्सनल केयर व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_20_cosmetics.json.gz"
     },
     {
       "itemId": "sector_21_manufacturing",
@@ -997,13 +997,13 @@
         "ar": "٢١. التصنيع والمصانع الإنتاجية",
         "hi": "21. विनिर्माण और फ़ैक्टरी व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_21_manufacturing.json.gz"
     },
     {
       "itemId": "sector_22_repair",
@@ -1014,13 +1014,13 @@
         "ar": "٢٢. خدمات الصيانة والإصلاح",
         "hi": "22. मरम्मत और रखरखाव सेवा व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_22_repair.json.gz"
     },
     {
       "itemId": "sector_23_printing",
@@ -1031,13 +1031,13 @@
         "ar": "٢٣. الطباعة والنشر والإعلام الهادف",
         "hi": "23. प्रिंटिंग, प्रकाशन और मीडिया व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_23_printing.json.gz"
     },
     {
       "itemId": "sector_24_photography",
@@ -1048,13 +1048,13 @@
         "ar": "٢٤. التصوير الفوتوغرافي والفيديو وصناعة المحتوى",
         "hi": "24. फ़ोटोग्राफ़ी, वीडियोग्राफ़ी और कंटेंट क्रिएशन"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_24_photography.json.gz"
     },
     {
       "itemId": "sector_25_events",
@@ -1065,13 +1065,13 @@
         "ar": "٢٥. تنظيم الفعاليات والمؤتمرات",
         "hi": "25. इवेंट मैनेजमेंट और सम्मेलन व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_25_events.json.gz"
     },
     {
       "itemId": "sector_26_travel_hajj",
@@ -1082,13 +1082,13 @@
         "ar": "٢٦. السفر والسياحة وخدمات الحج والعمرة",
         "hi": "26. यात्रा, पर्यटन और हज/उमराह सेवाएं"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_26_travel_hajj.json.gz"
     },
     {
       "itemId": "sector_27_delivery",
@@ -1099,13 +1099,13 @@
         "ar": "٢٧. التوصيل والبريد السريع",
         "hi": "27. डिलीवरी और कूरियर व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_27_delivery.json.gz"
     },
     {
       "itemId": "sector_28_recycling",
@@ -1116,13 +1116,13 @@
         "ar": "٢٨. إعادة التدوير وإدارة النفايات",
         "hi": "28. रीसाइक्लिंग और अपशिष्ट प्रबंधन व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_28_recycling.json.gz"
     },
     {
       "itemId": "sector_29_solar",
@@ -1133,13 +1133,13 @@
         "ar": "٢٩. الطاقة المتجددة وأعمال الطاقة الشمسية",
         "hi": "29. नवीकरणीय ऊर्जा और सोलर व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_29_solar.json.gz"
     },
     {
       "itemId": "sector_30_homebased",
@@ -1150,13 +1150,13 @@
         "ar": "٣٠. المشاريع المنزلية الصغيرة",
         "hi": "30. घरेलू स्तर के लघु व्यवसाय"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 6,
+      "englishPageCount": 6,
+      "arabicPageCount": 6,
+      "hindiPageCount": 6,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/sector_30_homebased.json.gz"
     },
     {
       "itemId": "spec_01_currency_exchange",
@@ -1167,13 +1167,13 @@
         "ar": "١. الصرف وتبادل العملات",
         "hi": "1. मुद्रा विनिमय (सर्फ़)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_01_currency_exchange.json.gz"
     },
     {
       "itemId": "spec_02_gold_silver",
@@ -1184,13 +1184,13 @@
         "ar": "٢. أحكام بيع الذهب والفضة",
         "hi": "2. सोना और चांदी के लेनदेन"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_02_gold_silver.json.gz"
     },
     {
       "itemId": "spec_03_agriculture",
@@ -1201,13 +1201,13 @@
         "ar": "٣. عقود المزارعة والمساقاة",
         "hi": "3. कृषि अनुबंध (मुज़ारआ व मुसाक़ात)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_03_agriculture.json.gz"
     },
     {
       "itemId": "spec_04_livestock",
@@ -1218,13 +1218,13 @@
         "ar": "٤. عقود تربية المواشي والألبان",
         "hi": "4. पशुपालन और डेयरी अनुबंध"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_04_livestock.json.gz"
     },
     {
       "itemId": "spec_05_manufacturing",
@@ -1235,13 +1235,13 @@
         "ar": "٥. عقود التصنيع والاستصناع",
         "hi": "5. विनिर्माण अनुबंध (इस्तिसना)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_05_manufacturing.json.gz"
     },
     {
       "itemId": "spec_06_construction",
@@ -1252,13 +1252,13 @@
         "ar": "٦. عقود المقاولات والإنشاءات",
         "hi": "6. निर्माण और बुनियादी ढांचा अनुबंध"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_06_construction.json.gz"
     },
     {
       "itemId": "spec_07_rent_leasing",
@@ -1269,13 +1269,13 @@
         "ar": "٧. الإيجار والتأجير وأحكام الصيانة",
         "hi": "7. किराया, लीज़िंग और रखरखाव नियम (इजाराह)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_07_rent_leasing.json.gz"
     },
     {
       "itemId": "spec_08_franchise",
@@ -1286,13 +1286,13 @@
         "ar": "٨. عقود الامتياز التجاري (الفرنشايز)",
         "hi": "8. फ्रेंचाइज़ी समझौते"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_08_franchise.json.gz"
     },
     {
       "itemId": "spec_09_agency_commission",
@@ -1303,13 +1303,13 @@
         "ar": "٩. الوكالة والسمسرة والجعالة",
         "hi": "9. एजेंसी व कमीशन व्यवसाय (वकालह, दलाली, जुआलाह)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_09_agency_commission.json.gz"
     },
     {
       "itemId": "spec_10_insurance_takaful",
@@ -1320,13 +1320,13 @@
         "ar": "١٠. التأمين التجاري التقليدي والتكافل الإسلامي",
         "hi": "10. पारंपरिक बीमा बनाम तकाफ़ुल"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_10_insurance_takaful.json.gz"
     },
     {
       "itemId": "spec_11_shares_stocks",
@@ -1337,13 +1337,13 @@
         "ar": "١١. الأسهم والضوابط الشرعية لسوق المال",
         "hi": "11. कंपनी शेयर और स्टॉक मार्केट निवेश"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_11_shares_stocks.json.gz"
     },
     {
       "itemId": "spec_12_sukuk",
@@ -1354,13 +1354,13 @@
         "ar": "١٢. الصكوك الإسلامية وضوابطها (أيوفي ١٧)",
         "hi": "12. सुकूक की मूल बातें (AAOIFI 17)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_12_sukuk.json.gz"
     },
     {
       "itemId": "spec_13_intellectual_property",
@@ -1371,13 +1371,13 @@
         "ar": "١٣. الحقوق المعنوية والملكية الفكرية (المجمع ٤٣)",
         "hi": "13. बौद्धिक संपदा अधिकार (IIFA प्रस्ताव 43)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_13_intellectual_property.json.gz"
     },
     {
       "itemId": "spec_14_digital_ownership",
@@ -1388,13 +1388,13 @@
         "ar": "١٤. الملكية الرقمية وتراخيص البرمجيات والبيانات",
         "hi": "14. डिजिटल स्वामित्व अधिकार और SaaS लाइसेंस"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_14_digital_ownership.json.gz"
     },
     {
       "itemId": "spec_15_cryptocurrency",
@@ -1422,13 +1422,13 @@
         "ar": "١٦. أحكام الإفلاس وإعسار التاجر",
         "hi": "16. दिवालियापन और शोधन अक्षमता नियम"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_16_bankruptcy.json.gz"
     },
     {
       "itemId": "spec_17_debt_restructuring",
@@ -1439,13 +1439,13 @@
         "ar": "١٧. جدولة الديون دون ربا",
         "hi": "17. सूद-मुक्त ऋण पुनर्गठन"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_17_debt_restructuring.json.gz"
     },
     {
       "itemId": "spec_18_consumer_protection",
@@ -1456,13 +1456,13 @@
         "ar": "١٨. حماية المستهلك (نظام الحسبة والخيارات)",
         "hi": "18. उपभोक्ता संरक्षण (हिसबा व ख़ियार अधिकार)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_18_consumer_protection.json.gz"
     },
     {
       "itemId": "spec_19_monopoly",
@@ -1473,13 +1473,13 @@
         "ar": "١٩. المنافسة العادلة وتحريم الاحتكار",
         "hi": "19. निष्पक्ष प्रतिस्पर्धा व एकाधिकार निषेध (इह्तिकार)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_19_monopoly.json.gz"
     },
     {
       "itemId": "spec_20_succession",
@@ -1490,13 +1490,13 @@
         "ar": "٢٠. تخطيط تعاقب الأعمال وانتقال التركة (الميراث)",
         "hi": "20. व्यापार उत्तराधिकार और विरासत हस्तांतरण (मीरास)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_20_succession.json.gz"
     },
     {
       "itemId": "spec_21_family_business",
@@ -1507,13 +1507,13 @@
         "ar": "٢١. الشركات العائلية والحوكمة الشرعية",
         "hi": "21. पारिवारिक व्यवसाय और शासन प्रणाली"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_21_family_business.json.gz"
     },
     {
       "itemId": "spec_22_wills",
@@ -1524,13 +1524,13 @@
         "ar": "٢٢. الوصية التجارية وأحكامها الشرعية",
         "hi": "22. व्यापारिक वसीयत (वसीयत की सीमाएं)"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_22_wills.json.gz"
     },
     {
       "itemId": "spec_23_charity_zakat",
@@ -1541,13 +1541,13 @@
         "ar": "٢٣. زكاة التجارة والصدقة والتخطيط الوقفي",
         "hi": "23. व्यापारिक ज़कात, सदक़ा और वक़्फ़ योजना"
       },
-      "urduPageCount": 0,
-      "englishPageCount": 0,
-      "arabicPageCount": 0,
-      "hindiPageCount": 0,
-      "referenceVerificationStatus": "PENDING",
-      "completionStatus": "IN_PROGRESS_STAGED",
-      "bookAssetPath": ""
+      "urduPageCount": 5,
+      "englishPageCount": 5,
+      "arabicPageCount": 5,
+      "hindiPageCount": 5,
+      "referenceVerificationStatus": "VERIFIED",
+      "completionStatus": "COMPLETE_VERIFIED",
+      "bookAssetPath": "business/books/spec_23_charity_zakat.json.gz"
     }
   ]
 }
