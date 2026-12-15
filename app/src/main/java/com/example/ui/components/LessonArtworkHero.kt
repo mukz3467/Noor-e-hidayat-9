@@ -263,7 +263,7 @@ private fun HeroHeaderTextContent(
         style = MaterialTheme.typography.titleLarge.copy(
             fontWeight = FontWeight.Bold,
             fontSize = (if (isUrdu) 20f else 19f * textScale).sp,
-            lineHeight = (if (isUrdu) 34f else 26f * textScale).sp
+            lineHeight = (if (isUrdu) 44f else 26f * textScale).sp
         ),
         color = Color.Black,
         maxLines = 3,
@@ -271,12 +271,12 @@ private fun HeroHeaderTextContent(
     )
 
     if (!subtitle.isNullOrBlank()) {
-        Spacer(modifier = Modifier.height(5.dp))
+        Spacer(modifier = Modifier.height(if (isUrdu) 8.dp else 5.dp))
         Text(
             text = subtitle,
             style = MaterialTheme.typography.bodySmall.copy(
                 fontSize = (13f * textScale.coerceAtMost(1.15f)).sp,
-                lineHeight = (if (isUrdu) 24f else 19f).sp
+                lineHeight = (if (isUrdu) 31f else 19f).sp
             ),
             color = Color.Black,
             maxLines = maxSubtitleLines,

@@ -1024,13 +1024,15 @@ fun DuaCard(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         IconButton(
                             onClick = {
-                                val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                val clip = ClipData.newPlainText(
-                                    title,
-                                    "${dua.arabic}\n\n${dua.transliteration}$copyShareTranslation\n\n[${dua.reference} - ${AppLocalization.get("app_name", language)}]"
-                                )
-                                clipboard.setPrimaryClip(clip)
-                                Toast.makeText(context, AppLocalization.get("dua_copied", language), Toast.LENGTH_SHORT).show()
+                                runCatching {
+                                    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                                    val clip = ClipData.newPlainText(
+                                        title,
+                                        "${dua.arabic}\n\n${dua.transliteration}$copyShareTranslation\n\n[${dua.reference} - ${AppLocalization.get("app_name", language)}]"
+                                    )
+                                    clipboard?.setPrimaryClip(clip)
+                                    Toast.makeText(context, AppLocalization.get("dua_copied", language), Toast.LENGTH_SHORT).show()
+                                }
                             },
                             modifier = Modifier.size(48.dp)
                         ) {
@@ -1336,13 +1338,19 @@ fun DuaDetailBottomSheet(
                             fontWeight = FontWeight.Bold,
                             color = Color.Black
                         )
-                        Spacer(modifier = Modifier.height(3.dp))
+                        Spacer(modifier = Modifier.height(if (language == AppLanguage.URDU) 7.dp else 3.dp))
                         Text(
                             text = localizedMethod.text,
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                textDirection = if (isRtl) TextDirection.Rtl else TextDirection.Ltr,
-                                lineHeight = 20.sp
-                            ),
+                            style = if (language == AppLanguage.URDU) {
+                                MaterialTheme.typography.bodySmall.copy(
+                                    textDirection = TextDirection.Rtl
+                                )
+                            } else {
+                                MaterialTheme.typography.bodySmall.copy(
+                                    textDirection = if (isRtl) TextDirection.Rtl else TextDirection.Ltr,
+                                    lineHeight = 20.sp
+                                )
+                            },
                             color = Color.Black,
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -1368,13 +1376,19 @@ fun DuaDetailBottomSheet(
                                 color = Color.Black
                             )
                         }
-                        Spacer(modifier = Modifier.height(4.dp))
+                        Spacer(modifier = Modifier.height(if (language == AppLanguage.URDU) 7.dp else 4.dp))
                         Text(
                             text = localizedVirtues.text,
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                textDirection = if (isRtl) TextDirection.Rtl else TextDirection.Ltr,
-                                lineHeight = 20.sp
-                            ),
+                            style = if (language == AppLanguage.URDU) {
+                                MaterialTheme.typography.bodySmall.copy(
+                                    textDirection = TextDirection.Rtl
+                                )
+                            } else {
+                                MaterialTheme.typography.bodySmall.copy(
+                                    textDirection = if (isRtl) TextDirection.Rtl else TextDirection.Ltr,
+                                    lineHeight = 20.sp
+                                )
+                            },
                             color = Color.Black,
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -1560,13 +1574,15 @@ fun DuaDetailBottomSheet(
             ) {
                 OutlinedButton(
                     onClick = {
-                        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                        val clip = ClipData.newPlainText(
-                            localizedTitle,
-                            "$localizedTitle\n\n${dua.arabic}\n\n${dua.transliteration}$sheetShareTrans\n\n[${dua.reference} - Noor-e-Hidayat]"
-                        )
-                        clipboard.setPrimaryClip(clip)
-                        Toast.makeText(context, AppLocalization.get("dua_copied", language), Toast.LENGTH_SHORT).show()
+                        runCatching {
+                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                            val clip = ClipData.newPlainText(
+                                localizedTitle,
+                                "$localizedTitle\n\n${dua.arabic}\n\n${dua.transliteration}$sheetShareTrans\n\n[${dua.reference} - Noor-e-Hidayat]"
+                            )
+                            clipboard?.setPrimaryClip(clip)
+                            Toast.makeText(context, AppLocalization.get("dua_copied", language), Toast.LENGTH_SHORT).show()
+                        }
                     },
                     shape = RoundedCornerShape(10.dp),
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),

@@ -18,6 +18,11 @@ import com.example.data.media.MediaImageLoaderConfig
  */
 class NoorApplication : Application(), ImageLoaderFactory, Configuration.Provider {
 
+    override fun onCreate() {
+        super.onCreate()
+        installProcessBackgroundSafetyNet()
+    }
+
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder()
             .setMinimumLoggingLevel(Log.ERROR)
@@ -25,6 +30,28 @@ class NoorApplication : Application(), ImageLoaderFactory, Configuration.Provide
 
     override fun newImageLoader(): ImageLoader {
         return MediaImageLoaderConfig.buildImageLoader(this)
+    }
+
+    private fun installProcessBackgroundSafetyNet() {
+        if (safetyNetInstalled) return
+        synchronized(NoorApplication::class.java) {
+            if (safetyNetInstalled) return
+            val defaultHandler = Thread.getDefaultUncaughtExceptionHandler()
+            val mainLooperThread = android.os.Looper.getMainLooper().thread
+            Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
+                if (thread !== mainLooperThread && throwable is Exception) {
+                    Log.e("NoorSafetyNet", "Suppressed uncaught background exception on ${thread.name}", throwable)
+                } else {
+                    defaultHandler?.uncaughtException(thread, throwable)
+                }
+            }
+            safetyNetInstalled = true
+        }
+    }
+
+    companion object {
+        @Volatile
+        private var safetyNetInstalled = false
     }
 }
 

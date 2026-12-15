@@ -41,21 +41,28 @@ class EmbeddedGoogleMapsController {
     internal var lastRequestedUrl: String? = null
         private set
     private var lastDispatchedUrl: String? = null
+    private val historyStack = ArrayDeque<String>()
 
     var canGoBack by mutableStateOf(false)
         internal set
 
     fun loadUrl(url: String, forceReloadIfSame: Boolean = false) {
         if (!MosqueGoogleMapsHelper.isAllowedInAppGoogleMapsUrl(url)) return
+        val previous = lastRequestedUrl
+        if (previous != null && previous != url) {
+            if (historyStack.lastOrNull() != previous) {
+                historyStack.addLast(previous)
+                if (historyStack.size > 15) historyStack.removeFirst()
+            }
+        }
         lastRequestedUrl = url
         val view = webView
         if (view != null) {
             if (forceReloadIfSame || lastDispatchedUrl != url) {
-                lastDispatchedUrl = url
-                view.stopLoading()
-                view.loadUrl(url)
+                dispatchToWebView(view, url)
             }
         }
+        syncCanGoBack()
     }
 
     internal fun attachAndSync(view: WebView, fallbackInitialUrl: String) {
@@ -63,10 +70,9 @@ class EmbeddedGoogleMapsController {
         val target = lastRequestedUrl ?: fallbackInitialUrl
         if (MosqueGoogleMapsHelper.isAllowedInAppGoogleMapsUrl(target) && lastDispatchedUrl != target) {
             lastRequestedUrl = target
-            lastDispatchedUrl = target
-            view.loadUrl(target)
+            dispatchToWebView(view, target)
         }
-        canGoBack = view.canGoBack()
+        syncCanGoBack()
     }
 
     internal fun detach() {
@@ -75,27 +81,108 @@ class EmbeddedGoogleMapsController {
     }
 
     fun reload() {
-        val current = webView?.url
-        if (!current.isNullOrBlank() && MosqueGoogleMapsHelper.isAllowedInAppGoogleMapsUrl(current)) {
-            webView?.reload()
+        val view = webView ?: return
+        val target = lastRequestedUrl
+        if (!target.isNullOrBlank() && MosqueGoogleMapsHelper.isAllowedInAppGoogleMapsUrl(target)) {
+            dispatchToWebView(view, target)
         } else {
-            lastRequestedUrl?.let { url ->
-                lastDispatchedUrl = null
-                loadUrl(url, forceReloadIfSame = true)
+            runCatching {
+                val current = view.url
+                if (!current.isNullOrBlank() && MosqueGoogleMapsHelper.isAllowedInAppGoogleMapsUrl(current)) {
+                    view.reload()
+                }
             }
         }
     }
 
     fun goBack(): Boolean {
         val view = webView ?: return false
-        return if (view.canGoBack()) {
-            view.goBack()
-            canGoBack = view.canGoBack()
-            true
-        } else {
-            false
+        if (historyStack.isNotEmpty()) {
+            val prevUrl = historyStack.removeLast()
+            lastRequestedUrl = prevUrl
+            dispatchToWebView(view, prevUrl)
+            syncCanGoBack()
+            return true
+        }
+        return runCatching {
+            if (view.canGoBack()) {
+                view.goBack()
+                syncCanGoBack()
+                true
+            } else {
+                false
+            }
+        }.getOrDefault(false)
+    }
+
+    internal fun syncCanGoBack() {
+        canGoBack = historyStack.isNotEmpty() || runCatching { webView?.canGoBack() == true }.getOrDefault(false)
+    }
+
+    private fun dispatchToWebView(view: WebView, url: String) {
+        lastDispatchedUrl = url
+        runCatching {
+            view.stopLoading()
+            if (url.contains("output=embed", ignoreCase = true)) {
+                // Google Maps Embed requires running inside an <iframe> (window.self !== window.top)
+                view.loadDataWithBaseURL(
+                    "https://www.google.com/",
+                    buildGoogleMapsIframeHtml(url),
+                    "text/html",
+                    "UTF-8",
+                    null
+                )
+            } else {
+                view.loadUrl(url)
+            }
         }
     }
+}
+
+internal fun buildGoogleMapsIframeHtml(embedUrl: String): String {
+    val safeUrl = embedUrl
+        .replace("&", "&amp;")
+        .replace("\"", "&quot;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+    return """
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="utf-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+          <style>
+            html, body {
+              margin: 0;
+              padding: 0;
+              width: 100%;
+              height: 100%;
+              overflow: hidden;
+              background: #F5F2EB;
+            }
+            iframe {
+              border: 0;
+              width: 100%;
+              height: 100%;
+              display: block;
+            }
+          </style>
+        </head>
+        <body>
+          <iframe
+            src="$safeUrl"
+            width="100%"
+            height="100%"
+            frameborder="0"
+            style="border:0"
+            allow="geolocation"
+            loading="eager"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </body>
+        </html>
+    """.trimIndent()
 }
 
 /**
@@ -130,7 +217,7 @@ fun EmbeddedGoogleMapsWebView(
                 runCatching {
                     wv.stopLoading()
                     wv.webChromeClient = null
-                    wv.webViewClient = WebViewClient()
+                    wv.webViewClient = SAFE_GOOGLE_MAPS_TEARDOWN_CLIENT
                     wv.destroy()
                 }
             }
@@ -142,129 +229,168 @@ fun EmbeddedGoogleMapsWebView(
         AndroidView(
             modifier = Modifier.fillMaxSize(),
             factory = { ctx ->
-                WebView(ctx).apply {
-                    layoutParams = ViewGroup.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                        ViewGroup.LayoutParams.MATCH_PARENT
-                    )
-                    isFocusable = true
-                    isFocusableInTouchMode = true
+                runCatching {
+                    WebView(ctx).apply {
+                        layoutParams = ViewGroup.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT,
+                            ViewGroup.LayoutParams.MATCH_PARENT
+                        )
+                        isFocusable = true
+                        isFocusableInTouchMode = true
 
-                    runCatching {
-                        val cm = CookieManager.getInstance()
-                        cm.setAcceptCookie(true)
-                        cm.setAcceptThirdPartyCookies(this, true)
-                    }
-
-                    settings.apply {
-                        javaScriptEnabled = true
-                        domStorageEnabled = true
-                        databaseEnabled = true
-                        loadWithOverviewMode = true
-                        useWideViewPort = true
-                        builtInZoomControls = true
-                        displayZoomControls = false
-                        setSupportZoom(true)
-                        setGeolocationEnabled(true)
-                        cacheMode = WebSettings.LOAD_DEFAULT
-                        javaScriptCanOpenWindowsAutomatically = false
-                        // Security hardening
-                        allowFileAccess = false
-                        allowContentAccess = false
-                        setSupportMultipleWindows(false)
-                        mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
-                        // Strip "; wv" token so Google Maps serves the full interactive mobile map
-                        val defaultUa = runCatching {
-                            WebSettings.getDefaultUserAgent(ctx)
-                        }.getOrDefault("")
-                        if (defaultUa.isNotBlank()) {
-                            userAgentString = defaultUa.replace("; wv", "")
-                        }
-                    }
-
-                    webViewClient = object : WebViewClient() {
-                        override fun shouldOverrideUrlLoading(
-                            view: WebView?,
-                            request: WebResourceRequest?
-                        ): Boolean {
-                            val targetUrl = request?.url?.toString() ?: return true
-                            // Keep allowlisted HTTPS Google Maps URLs right inside the WebView
-                            if (MosqueGoogleMapsHelper.isAllowedInAppGoogleMapsUrl(targetUrl)) {
-                                return false
+                        runCatching {
+                            val cm = CookieManager.getInstance()
+                            cm.setAcceptCookie(true)
+                            cm.setAcceptThirdPartyCookies(this, true)
+                            // Prevent EEA "Before you continue to Google" cookie wall from blocking the map
+                            val consentCookie = "CONSENT=YES+cb.20230531-04-p0.en+FX+999; path=/; Secure; SameSite=None"
+                            val socsCookie = "SOCS=CAESHAgBEhJnd3NfMjAyMzA4MTAtMF9SQzIaAmVuIAEaBgiAo_CmBg; path=/; Secure; SameSite=None"
+                            listOf("https://maps.google.com", "https://www.google.com", "https://consent.google.com").forEach { host ->
+                                cm.setCookie(host, consentCookie)
+                                cm.setCookie(host, socsCookie)
                             }
-                            // Intercept intent:// redirects so Google Maps NEVER kicks the user outside the app
-                            val safeFallback = MosqueGoogleMapsHelper.extractSafeFallbackUrlFromIntentUri(targetUrl)
-                            if (safeFallback != null) {
-                                view?.loadUrl(safeFallback)
+                            cm.flush()
+                        }
+
+                        settings.apply {
+                            javaScriptEnabled = true
+                            domStorageEnabled = true
+                            databaseEnabled = true
+                            loadWithOverviewMode = true
+                            useWideViewPort = true
+                            builtInZoomControls = true
+                            displayZoomControls = false
+                            setSupportZoom(true)
+                            setGeolocationEnabled(true)
+                            cacheMode = WebSettings.LOAD_DEFAULT
+                            javaScriptCanOpenWindowsAutomatically = false
+                            // Security hardening
+                            allowFileAccess = false
+                            allowContentAccess = false
+                            setSupportMultipleWindows(false)
+                            mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+                            // Strip "; wv" token so Google Maps serves the full interactive mobile map
+                            val defaultUa = runCatching {
+                                WebSettings.getDefaultUserAgent(ctx)
+                            }.getOrDefault("")
+                            if (defaultUa.isNotBlank()) {
+                                userAgentString = defaultUa.replace("; wv", "")
+                            }
+                        }
+
+                        webViewClient = object : WebViewClient() {
+                            override fun shouldOverrideUrlLoading(
+                                view: WebView?,
+                                request: WebResourceRequest?
+                            ): Boolean {
+                                val targetUrl = request?.url?.toString() ?: return true
+                                // Never get trapped on Google's EEA cookie consent wall -> convert directly to embed map
+                                val bypassedConsent = MosqueGoogleMapsHelper.convertConsentRedirectToEmbedUrl(targetUrl)
+                                if (bypassedConsent != null) {
+                                    controller.loadUrl(bypassedConsent, forceReloadIfSame = true)
+                                    return true
+                                }
+                                // Keep allowlisted HTTPS Google Maps URLs right inside the WebView / iframe
+                                if (MosqueGoogleMapsHelper.isAllowedInAppGoogleMapsUrl(targetUrl)) {
+                                    return false
+                                }
+                                // Intercept intent:// redirects so Google Maps NEVER kicks the user outside the app
+                                val safeFallback = MosqueGoogleMapsHelper.extractSafeFallbackUrlFromIntentUri(targetUrl)
+                                if (safeFallback != null) {
+                                    controller.loadUrl(safeFallback, forceReloadIfSame = true)
+                                    return true
+                                }
+                                // Convert geo: links cleanly to HTTPS Google Maps inside WebView
+                                val safeGeo = MosqueGoogleMapsHelper.extractSafeUrlFromGeoUri(targetUrl)
+                                if (safeGeo != null) {
+                                    controller.loadUrl(safeGeo, forceReloadIfSame = true)
+                                    return true
+                                }
+                                // Block all external apps, non-HTTPS schemes, and non-Google domains
                                 return true
                             }
-                            // Convert geo: links cleanly to HTTPS Google Maps inside WebView
-                            val safeGeo = MosqueGoogleMapsHelper.extractSafeUrlFromGeoUri(targetUrl)
-                            if (safeGeo != null) {
-                                view?.loadUrl(safeGeo)
-                                return true
+
+                            override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
+                                isLoading = true
+                                controller.syncCanGoBack()
                             }
-                            // Block all external apps, non-HTTPS schemes, and non-Google domains
-                            return true
-                        }
 
-                        override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
-                            isLoading = true
-                            controller.canGoBack = view?.canGoBack() == true
-                        }
+                            override fun onPageFinished(view: WebView?, url: String?) {
+                                isLoading = false
+                                loadProgress = 100
+                                controller.syncCanGoBack()
+                                // Gently hide Google Maps "Open in app" promo overlays inside WebView
+                                runCatching { view?.evaluateJavascript(HIDE_APP_PROMO_JS, null) }
+                                onMapLoaded()
+                            }
 
-                        override fun onPageFinished(view: WebView?, url: String?) {
-                            isLoading = false
-                            loadProgress = 100
-                            controller.canGoBack = view?.canGoBack() == true
-                            // Gently hide Google Maps "Open in app" promo overlays inside WebView
-                            view?.evaluateJavascript(HIDE_APP_PROMO_JS, null)
-                            onMapLoaded()
-                        }
+                            override fun onReceivedError(
+                                view: WebView?,
+                                request: WebResourceRequest?,
+                                error: WebResourceError?
+                            ) {
+                                if (request?.isForMainFrame != true) return
+                                val code = error?.errorCode ?: WebViewClient.ERROR_UNKNOWN
+                                val isFatalNetworkError = code == WebViewClient.ERROR_HOST_LOOKUP ||
+                                    code == WebViewClient.ERROR_CONNECT ||
+                                    code == WebViewClient.ERROR_TIMEOUT ||
+                                    code == WebViewClient.ERROR_IO ||
+                                    code == WebViewClient.ERROR_FAILED_SSL_HANDSHAKE
+                                if (isFatalNetworkError) {
+                                    isLoading = false
+                                    onMapError()
+                                }
+                            }
 
-                        override fun onReceivedError(
-                            view: WebView?,
-                            request: WebResourceRequest?,
-                            error: WebResourceError?
-                        ) {
-                            if (request?.isForMainFrame != true) return
-                            val code = error?.errorCode ?: WebViewClient.ERROR_UNKNOWN
-                            val isFatalNetworkError = code == WebViewClient.ERROR_HOST_LOOKUP ||
-                                code == WebViewClient.ERROR_CONNECT ||
-                                code == WebViewClient.ERROR_TIMEOUT ||
-                                code == WebViewClient.ERROR_IO ||
-                                code == WebViewClient.ERROR_FAILED_SSL_HANDSHAKE
-                            if (isFatalNetworkError) {
+                            override fun onRenderProcessGone(
+                                view: WebView?,
+                                detail: android.webkit.RenderProcessGoneDetail?
+                            ): Boolean {
+                                controller.detach()
+                                if (webViewInstance === view) {
+                                    webViewInstance = null
+                                }
+                                runCatching {
+                                    (view?.parent as? ViewGroup)?.removeView(view)
+                                    view?.webChromeClient = null
+                                    view?.webViewClient = SAFE_GOOGLE_MAPS_TEARDOWN_CLIENT
+                                    view?.destroy()
+                                }
                                 isLoading = false
                                 onMapError()
-                            }
-                        }
-                    }
-
-                    webChromeClient = object : WebChromeClient() {
-                        override fun onProgressChanged(view: WebView?, newProgress: Int) {
-                            loadProgress = newProgress
-                            if (newProgress >= 100) {
-                                isLoading = false
+                                return true
                             }
                         }
 
-                        override fun onGeolocationPermissionsShowPrompt(
-                            origin: String?,
-                            callback: GeolocationPermissions.Callback?
-                        ) {
-                            val allowedOrigin = MosqueGoogleMapsHelper.isAllowedInAppGoogleMapsUrl(origin)
-                            val hasAndroidPermission = MosqueLocationProvider.hasAnyLocationPermission(ctx)
-                            callback?.invoke(origin, allowedOrigin && hasAndroidPermission, false)
-                        }
-                    }
+                        webChromeClient = object : WebChromeClient() {
+                            override fun onProgressChanged(view: WebView?, newProgress: Int) {
+                                loadProgress = newProgress
+                                if (newProgress >= 100) {
+                                    isLoading = false
+                                }
+                            }
 
-                    webViewInstance = this
-                    controller.attachAndSync(this, initialUrl)
+                            override fun onGeolocationPermissionsShowPrompt(
+                                origin: String?,
+                                callback: GeolocationPermissions.Callback?
+                            ) {
+                                val allowedOrigin = MosqueGoogleMapsHelper.isAllowedInAppGoogleMapsUrl(origin)
+                                val hasAndroidPermission = MosqueLocationProvider.hasAnyLocationPermission(ctx)
+                                callback?.invoke(origin, allowedOrigin && hasAndroidPermission, false)
+                            }
+                        }
+
+                        webViewInstance = this
+                        controller.attachAndSync(this, initialUrl)
+                    }
+                }.getOrElse {
+                    isLoading = false
+                    onMapError()
+                    android.view.View(ctx)
                 }
             },
             update = { view ->
-                controller.attachAndSync(view, initialUrl)
+                (view as? WebView)?.let { controller.attachAndSync(it, initialUrl) }
             }
         )
 
@@ -281,6 +407,13 @@ fun EmbeddedGoogleMapsWebView(
             )
         }
     }
+}
+
+private val SAFE_GOOGLE_MAPS_TEARDOWN_CLIENT = object : WebViewClient() {
+    override fun onRenderProcessGone(
+        view: WebView?,
+        detail: android.webkit.RenderProcessGoneDetail?
+    ): Boolean = true
 }
 
 private const val HIDE_APP_PROMO_JS = """

@@ -430,7 +430,9 @@ object PrayerNotificationManager {
                 // Fall back to inexact alarm cleanly
             }
         }
-        AlarmManagerCompat.setAndAllowWhileIdle(am, AlarmManager.RTC_WAKEUP, triggerAt, pi)
+        runCatching {
+            AlarmManagerCompat.setAndAllowWhileIdle(am, AlarmManager.RTC_WAKEUP, triggerAt, pi)
+        }
         return false
     }
 
@@ -569,7 +571,7 @@ object PrayerNotificationManager {
         }
 
         val nm = appCtx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
-        nm.notify(notifId, builder.build())
+        runCatching { nm.notify(notifId, builder.build()) }
     }
 
     fun sendTestNotification(

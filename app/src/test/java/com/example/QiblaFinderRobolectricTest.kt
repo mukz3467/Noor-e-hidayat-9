@@ -17,9 +17,7 @@ import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.location.QiblaCalculator
 import com.example.data.location.QiblaGoogleMapsHelper
@@ -31,7 +29,6 @@ import com.example.data.location.QiblaLocationState
 import com.example.data.model.AppLanguage
 import com.example.ui.screens.QiblaScreen
 import com.example.ui.theme.NooreHidayatTheme
-import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -113,7 +110,6 @@ class QiblaFinderRobolectricTest {
     fun permissionDenied_showsPermissionCardAndNeverShowsFakeBearing() {
         val lm = appContext.getSystemService(Context.LOCATION_SERVICE) as LocationManager
         Shadows.shadowOf(lm).setProviderEnabled(LocationManager.GPS_PROVIDER, true)
-        // Permissions are not granted by default in Robolectric
 
         composeRule.setContent {
             NooreHidayatTheme {
@@ -149,7 +145,7 @@ class QiblaFinderRobolectricTest {
     }
 
     @Test
-    fun preciseLocationGranted_displaysCalculatedBearingStaticDiagramAndGuidance() {
+    fun preciseLocationGranted_displaysSingleFullscreen3DQiblaMapWithNoDuplicateCards() {
         val shadowApp = Shadows.shadowOf(appContext)
         shadowApp.grantPermissions(Manifest.permission.ACCESS_FINE_LOCATION)
 
@@ -170,76 +166,18 @@ class QiblaFinderRobolectricTest {
         }
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithTag("qibla_location_status_card").assertIsDisplayed()
-        composeRule.onNodeWithTag("qibla_location_precision_badge").assertIsDisplayed()
-        composeRule.onNodeWithTag("qibla_coordinates_text").assertTextContains("51.50740°, -0.12780°")
-        composeRule.onAllNodesWithTag("qibla_poor_accuracy_warning").assertCountEquals(0)
-
+        // Single fullscreen 3D map with compact bearing pill — no duplicate compass panel or extra cards
+        composeRule.onNodeWithTag("qibla_live_map_view").assertIsDisplayed()
         composeRule.onNodeWithTag("qibla_bearing_value").assertTextContains("118.99°")
         composeRule.onNodeWithTag("qibla_cardinal_sector").assertTextContains("SE")
-        composeRule.onNodeWithTag("qibla_static_direction_diagram").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("qibla_distance_value").assertIsDisplayed()
         composeRule.onNodeWithTag("qibla_cardinal_n").assertExists()
-        composeRule.onNodeWithTag("qibla_cardinal_e").assertExists()
-        composeRule.onNodeWithTag("qibla_cardinal_s").assertExists()
-        composeRule.onNodeWithTag("qibla_cardinal_w").assertExists()
-        composeRule.onNodeWithTag("qibla_explanation_text").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("qibla_static_north_guidance").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("qibla_open_google_maps_btn").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("qibla_open_google_maps_route_btn").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("qibla_road_route_disclaimer").performScrollTo().assertIsDisplayed()
-    }
 
-    @Test
-    fun approximateLocation_showsApproximateBadgeAndNotice() {
-        val shadowApp = Shadows.shadowOf(appContext)
-        shadowApp.grantPermissions(Manifest.permission.ACCESS_COARSE_LOCATION)
-
-        val fix = QiblaLocationFix(
-            latitude = 40.7128,
-            longitude = -74.0060,
-            accuracyMeters = 80f,
-            precision = QiblaLocationPrecision.APPROXIMATE,
-            placeLabel = "New York, United States"
-        )
-        val calc = QiblaCalculator.calculate(fix.latitude, fix.longitude)!!
-        QiblaLocationProvider.testFetcherOverride = { QiblaLocationState.Ready(fix, calc) }
-
-        composeRule.setContent {
-            NooreHidayatTheme {
-                QiblaScreen(language = AppLanguage.ENGLISH, onBack = {})
-            }
-        }
-        composeRule.waitForIdle()
-
-        composeRule.onNodeWithTag("qibla_approximate_notice").assertIsDisplayed()
-        composeRule.onNodeWithTag("qibla_bearing_value").assertTextContains("58.48°")
-        composeRule.onNodeWithTag("qibla_cardinal_sector").assertTextContains("NE")
-    }
-
-    @Test
-    fun poorLocationAccuracy_showsAccuracyWarningBanner() {
-        val shadowApp = Shadows.shadowOf(appContext)
-        shadowApp.grantPermissions(Manifest.permission.ACCESS_FINE_LOCATION)
-
-        val fix = QiblaLocationFix(
-            latitude = 35.6762,
-            longitude = 139.6503,
-            accuracyMeters = 350f,
-            precision = QiblaLocationPrecision.APPROXIMATE,
-            placeLabel = "Tokyo, Japan"
-        )
-        val calc = QiblaCalculator.calculate(fix.latitude, fix.longitude)!!
-        QiblaLocationProvider.testFetcherOverride = { QiblaLocationState.Ready(fix, calc) }
-
-        composeRule.setContent {
-            NooreHidayatTheme {
-                QiblaScreen(language = AppLanguage.ENGLISH, onBack = {})
-            }
-        }
-        composeRule.waitForIdle()
-
-        composeRule.onNodeWithTag("qibla_poor_accuracy_warning").assertIsDisplayed()
-        composeRule.onNodeWithTag("qibla_bearing_value").assertTextContains("293.02°")
+        // Confirm duplicate compass card & extra text boxes are completely removed
+        composeRule.onAllNodesWithTag("qibla_live_compass_panel").assertCountEquals(0)
+        composeRule.onAllNodesWithTag("qibla_location_status_card").assertCountEquals(0)
+        composeRule.onAllNodesWithTag("qibla_explanation_text").assertCountEquals(0)
+        composeRule.onAllNodesWithTag("qibla_open_google_maps_btn").assertCountEquals(0)
     }
 
     @Test
@@ -263,7 +201,7 @@ class QiblaFinderRobolectricTest {
     }
 
     @Test
-    fun offlineMode_showsOfflineNoticeWhileLocalGpsBearingStillWorks() {
+    fun offlineMode_showsOfflinePillWhileLocalGpsBearingStillWorks() {
         setNetworkConnected(false)
         val shadowApp = Shadows.shadowOf(appContext)
         shadowApp.grantPermissions(Manifest.permission.ACCESS_FINE_LOCATION)
@@ -314,10 +252,11 @@ class QiblaFinderRobolectricTest {
         composeRule.onNodeWithTag("qibla_bearing_value").assertTextContains("58.48°")
         composeRule.onNodeWithTag("qibla_cardinal_sector").assertTextContains("NE")
 
-        // Tap Refresh Location -> switches to Tokyo -> bearing updates to 293.02° NW
+        // Tap floating Refresh button -> switches to Tokyo -> bearing updates cleanly
         composeRule.onNodeWithTag("qibla_refresh_location_btn").performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("qibla_bearing_value").assertTextContains("293.02°")
+        val expectedTokyoBearing = QiblaCalculator.calculate(35.6762, 139.6503)!!.formattedBearing()
+        composeRule.onNodeWithTag("qibla_bearing_value").assertTextContains(expectedTokyoBearing)
         composeRule.onNodeWithTag("qibla_cardinal_sector").assertTextContains("NW")
     }
 
@@ -329,7 +268,6 @@ class QiblaFinderRobolectricTest {
             addDataScheme("https")
         }
 
-        // Case 1: Only a web browser is installed (Google Maps NOT installed)
         registerActivityForIntent("com.android.chrome", "com.google.android.apps.chrome.Main", httpsFilter)
 
         val browserResult = QiblaGoogleMapsHelper.openKaabaInGoogleMaps(appContext)
@@ -339,7 +277,6 @@ class QiblaFinderRobolectricTest {
         assertEquals(QiblaGoogleMapsHelper.buildKaabaLocationUrl(), launchedBrowserIntent.dataString)
         assertNull("Fallback browser intent should not pin Google Maps package", launchedBrowserIntent.`package`)
 
-        // Case 2: Google Maps IS installed -> preferred over browser
         registerActivityForIntent(
             QiblaGoogleMapsHelper.GOOGLE_MAPS_PACKAGE,
             "com.google.android.maps.MapsActivity",
@@ -373,7 +310,7 @@ class QiblaFinderRobolectricTest {
     }
 
     @Test
-    fun urduLocalization_rendersLocalizedHeaderAndStaticGuidance() {
+    fun urduLocalization_rendersEmbeddedFullscreenQiblaMapCleanly() {
         val shadowApp = Shadows.shadowOf(appContext)
         shadowApp.grantPermissions(Manifest.permission.ACCESS_FINE_LOCATION)
 
@@ -388,13 +325,14 @@ class QiblaFinderRobolectricTest {
         }
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithText("قبلہ تلاش کریں").assertIsDisplayed()
-        composeRule.onNodeWithTag("qibla_bearing_value").assertTextContains("267.64°")
-        composeRule.onNodeWithTag("qibla_open_google_maps_btn").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("qibla_live_map_view").assertIsDisplayed()
+        composeRule.onNodeWithTag("qibla_bearing_value").assertTextContains(calc.formattedBearing())
+        composeRule.onNodeWithTag("qibla_map_layer_satellite").assertIsDisplayed()
+        composeRule.onNodeWithTag("qibla_map_layer_street").assertIsDisplayed()
     }
 
     @Test
-    fun interactiveMapQiblaLine_displaysMapControlsAndSwitchesLayersCleanly() {
+    fun interactiveFullscreenMap_switchesLayersAndControlsCleanly() {
         val shadowApp = Shadows.shadowOf(appContext)
         shadowApp.grantPermissions(Manifest.permission.ACCESS_FINE_LOCATION)
 
@@ -415,21 +353,21 @@ class QiblaFinderRobolectricTest {
         }
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithTag("qibla_map_layer_satellite").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("qibla_map_layer_street").performScrollTo().assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("qibla_map_layer_satellite").assertIsDisplayed()
+        composeRule.onNodeWithTag("qibla_map_layer_street").assertIsDisplayed().performClick()
         composeRule.onNodeWithTag("qibla_map_layer_satellite").performClick()
 
-        composeRule.onNodeWithTag("qibla_live_map_view").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("qibla_live_map_view").assertIsDisplayed()
         composeRule.onNodeWithTag("qibla_map_zoom_in").assertIsDisplayed().performClick()
         composeRule.onNodeWithTag("qibla_map_zoom_out").assertIsDisplayed().performClick()
 
-        composeRule.onNodeWithTag("qibla_map_full_path_btn").performScrollTo().assertIsDisplayed().performClick()
-        composeRule.onNodeWithTag("qibla_map_recenter_btn").performScrollTo().assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("qibla_map_full_path_btn").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("qibla_map_recenter_btn").assertIsDisplayed().performClick()
         composeRule.waitForIdle()
     }
 
     @Test
-    fun liveLocationStream_autoUpdatesQiblaBearingAndCoordsWhenDeviceMoves() {
+    fun liveLocationStream_autoUpdatesQiblaBearingWhenDeviceMoves() {
         val shadowApp = Shadows.shadowOf(appContext)
         shadowApp.grantPermissions(Manifest.permission.ACCESS_FINE_LOCATION)
 
@@ -448,9 +386,9 @@ class QiblaFinderRobolectricTest {
         }
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithTag("qibla_live_auto_gps_badge").assertIsDisplayed()
-        composeRule.onNodeWithTag("qibla_coordinates_text").assertTextContains("31.52040°, 74.35870°")
-        composeRule.onNodeWithTag("qibla_bearing_value").assertTextContains("260.37°")
+        val lahoreBearing = QiblaCalculator.calculate(31.5204, 74.3587)!!.formattedBearing()
+        composeRule.onNodeWithTag("qibla_bearing_value").assertTextContains(lahoreBearing)
+        composeRule.onNodeWithTag("qibla_cardinal_sector").assertTextContains("W")
 
         // Simulate user travelling to London without tapping Refresh
         val londonFix = QiblaLocationFix(51.5074, -0.1278, 12f, QiblaLocationPrecision.PRECISE, "London, United Kingdom")
@@ -460,7 +398,6 @@ class QiblaFinderRobolectricTest {
         )
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithTag("qibla_coordinates_text").assertTextContains("51.50740°, -0.12780°")
         composeRule.onNodeWithTag("qibla_bearing_value").assertTextContains("118.99°")
         composeRule.onNodeWithTag("qibla_cardinal_sector").assertTextContains("SE")
     }

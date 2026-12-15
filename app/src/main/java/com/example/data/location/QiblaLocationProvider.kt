@@ -11,6 +11,8 @@ import android.location.LocationManager
 import android.os.Build
 import android.os.Looper
 import androidx.core.content.ContextCompat
+import com.google.android.gms.location.CurrentLocationRequest
+import com.google.android.gms.location.Granularity
 import com.google.android.gms.location.LocationCallback
 import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationResult
@@ -76,10 +78,10 @@ sealed interface QiblaLocationState {
 object QiblaLocationProvider {
 
     const val LOCATION_TIMEOUT_MS = 10_000L
-    const val LIVE_UPDATE_INTERVAL_MS = 3_000L
-    const val LIVE_MIN_UPDATE_INTERVAL_MS = 2_000L
-    const val LIVE_MIN_DISTANCE_METERS = 8f
-    private const val GEOCODE_REFRESH_DISTANCE_METERS = 250f
+    const val LIVE_UPDATE_INTERVAL_MS = 2_000L
+    const val LIVE_MIN_UPDATE_INTERVAL_MS = 1_000L
+    const val LIVE_MIN_DISTANCE_METERS = 3f
+    private const val GEOCODE_REFRESH_DISTANCE_METERS = 150f
 
     /**
      * Optional test hook allowing deterministic unit/Robolectric tests without live GPS hardware.
@@ -169,24 +171,31 @@ object QiblaLocationProvider {
 
             var hasEmittedReady = false
             var lastEmittedLocation: Location? = null
+            var lastAcceptedTimeMs = 0L
             var lastGeocodedLocation: Location? = null
             var cachedPlaceLabel: String? = null
 
             fun handleIncomingLocation(location: Location) {
                 if (!isUsableLocation(location)) return
 
+                val incomingTime = if (location.time > 0L) location.time else System.currentTimeMillis()
+                // Reject stale cached fixes that are older than the latest live fix we already accepted
+                if (lastAcceptedTimeMs > 0L && incomingTime < lastAcceptedTimeMs - 2_000L) {
+                    return
+                }
+
                 val prev = lastEmittedLocation
                 if (prev != null) {
                     val movedMeters = prev.distanceTo(location)
                     val accuracyImproved = location.hasAccuracy() &&
-                        (!prev.hasAccuracy() || location.accuracy + 8f < prev.accuracy)
-                    // Skip tiny indoor GPS jitter unless accuracy noticeably improved
+                        (!prev.hasAccuracy() || location.accuracy + 5f < prev.accuracy)
                     if (movedMeters < minDistanceMeters && !accuracyImproved) {
                         return
                     }
                 }
 
                 lastEmittedLocation = Location(location)
+                lastAcceptedTimeMs = maxOf(lastAcceptedTimeMs, incomingTime)
                 hasEmittedReady = true
 
                 // Sync live location with AppLocationManager so prayer times & home stay current too
@@ -232,7 +241,7 @@ object QiblaLocationProvider {
                 }
             }
 
-            // 1. Register FusedLocationProviderClient continuous foreground updates
+            // 1. Register FusedLocationProviderClient continuous foreground updates (zero stale cache)
             val fusedClient = runCatching {
                 LocationServices.getFusedLocationProviderClient(appCtx)
             }.getOrNull()
@@ -255,6 +264,7 @@ object QiblaLocationProvider {
                     val request = LocationRequest.Builder(priority, minIntervalMs)
                         .setMinUpdateIntervalMillis(LIVE_MIN_UPDATE_INTERVAL_MS.coerceAtMost(minIntervalMs))
                         .setMinUpdateDistanceMeters(minDistanceMeters)
+                        .setGranularity(Granularity.GRANULARITY_PERMISSION_LEVEL)
                         .setWaitForAccurateLocation(false)
                         .build()
                     fusedClient.requestLocationUpdates(request, fusedCallback, Looper.getMainLooper())
@@ -264,7 +274,8 @@ object QiblaLocationProvider {
                 false
             }
 
-            // 2. Register LocationManager listener as resilient fallback (or parallel GPS source)
+            // 2. ALSO register Android LocationManager (GPS + Network) in parallel so devices
+            //    where Play Services Fused caches/lags still stream real-time movement immediately!
             val lm = appCtx.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
             val lmListener = object : LocationListener {
                 override fun onLocationChanged(location: Location) {
@@ -278,7 +289,7 @@ object QiblaLocationProvider {
                 }
             }
             var lmRegistered = false
-            if (lm != null && !fusedRegistered) {
+            if (lm != null) {
                 val providers = buildList {
                     if (fineGranted && runCatching { lm.isProviderEnabled(LocationManager.GPS_PROVIDER) }.getOrDefault(false)) {
                         add(LocationManager.GPS_PROVIDER)
@@ -302,7 +313,7 @@ object QiblaLocationProvider {
                 }
             }
 
-            // 3. Kick off an immediate fresh one-shot fix so initial render is instant
+            // 3. Kick off an immediate fresh one-shot fix (maxUpdateAgeMillis = 0) so initial render is instant
             val initialJob = launch {
                 val freshFix = withTimeoutOrNull(LOCATION_TIMEOUT_MS) {
                     acquireSingleLocationFix(appCtx, fineGranted)
@@ -490,7 +501,13 @@ object QiblaLocationProvider {
 
         val started = runCatching {
             val client = LocationServices.getFusedLocationProviderClient(context)
-            client.getCurrentLocation(priority, cts.token)
+            val req = CurrentLocationRequest.Builder()
+                .setPriority(priority)
+                .setMaxUpdateAgeMillis(0L)
+                .setDurationMillis(7_000L)
+                .setGranularity(Granularity.GRANULARITY_PERMISSION_LEVEL)
+                .build()
+            client.getCurrentLocation(req, cts.token)
                 .addOnSuccessListener { loc ->
                     if (cont.isActive) cont.resume(loc)
                 }

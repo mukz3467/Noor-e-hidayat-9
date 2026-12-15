@@ -364,7 +364,7 @@ fun ShifaEntryCard(
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                     color = Color.Black
                                 )
-                                Spacer(modifier = Modifier.height(4.dp))
+                                Spacer(modifier = Modifier.height(if (language == AppLanguage.URDU) 8.dp else 4.dp))
                                 val transDir = if (language.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
                                 CompositionLocalProvider(LocalLayoutDirection provides transDir) {
                                     Text(
@@ -403,7 +403,7 @@ fun ShifaEntryCard(
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                     color = Color.Black
                                 )
-                                Spacer(modifier = Modifier.height(4.dp))
+                                Spacer(modifier = Modifier.height(if (language == AppLanguage.URDU) 8.dp else 4.dp))
                                 val activeTafseerText = entry.onlineTafseerText ?: entry.offlineTafseerText
                                 val activeTafseerAttr = entry.onlineTafseerAttribution ?: entry.offlineTafseerAttribution
 
@@ -480,7 +480,7 @@ fun ShifaEntryCard(
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = Color.Black
                         )
-                        Spacer(modifier = Modifier.height(4.dp))
+                        Spacer(modifier = Modifier.height(if (language == AppLanguage.URDU) 8.dp else 4.dp))
                         Text(
                             text = item.islamicContext.get(language),
                             style = MaterialTheme.typography.bodySmall,
@@ -506,7 +506,7 @@ fun ShifaEntryCard(
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                         color = Color.Black
                                     )
-                                    Spacer(modifier = Modifier.height(3.dp))
+                                    Spacer(modifier = Modifier.height(if (language == AppLanguage.URDU) 8.dp else 3.dp))
                                     Text(
                                         text = actionText.get(language),
                                         style = MaterialTheme.typography.bodySmall,
@@ -530,7 +530,7 @@ fun ShifaEntryCard(
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                         color = Color.Black
                                     )
-                                    Spacer(modifier = Modifier.height(3.dp))
+                                    Spacer(modifier = Modifier.height(if (language == AppLanguage.URDU) 8.dp else 3.dp))
                                     Text(
                                         text = scholarText.get(language),
                                         style = MaterialTheme.typography.bodySmall,
@@ -556,7 +556,7 @@ fun ShifaEntryCard(
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                         color = Color.Black
                                     )
-                                    Spacer(modifier = Modifier.height(2.dp))
+                                    Spacer(modifier = Modifier.height(if (language == AppLanguage.URDU) 8.dp else 2.dp))
                                     Text(
                                         text = method.get(language),
                                         style = MaterialTheme.typography.bodySmall,

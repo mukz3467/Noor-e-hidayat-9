@@ -43,7 +43,7 @@ class AzanPlaybackService : Service() {
             return START_NOT_STICKY
         }
 
-        PrayerNotificationManager.init(applicationContext)
+        runCatching { PrayerNotificationManager.init(applicationContext) }
         val prayerKey = intent?.getStringExtra(PrayerAlarmReceiver.EXTRA_PRAYER_KEY) ?: ""
         val rawTitle = intent?.getStringExtra(PrayerAlarmReceiver.EXTRA_PRAYER_TITLE) ?: ""
         val prayerTime = intent?.getStringExtra(PrayerAlarmReceiver.EXTRA_PRAYER_TIME) ?: ""
@@ -51,65 +51,77 @@ class AzanPlaybackService : Service() {
         val eventId = intent?.getStringExtra(PrayerAlarmReceiver.EXTRA_EVENT_ID)
             ?: "${prayerKey.lowercase()}:$prayerTime:${adhanSound.lowercase()}"
 
-        val lang = UserPreferencesRepository(applicationContext).language.value
-        val stopLabel = AppLocalization.get("azan_stop_notif_action", lang)
-        val localizedSubject = when {
-            prayerKey.lowercase() in listOf("fajr", "dhuhr", "asr", "maghrib", "isha") ->
-                AppLocalization.get(prayerKey.lowercase(), lang)
-            prayerKey.isNotBlank() ->
-                RamadanAlarmScheduler.localizedTitleForKey(prayerKey, lang)
-                    ?: rawTitle.ifBlank { AppLocalization.get("prayer_times", lang) }
-            else -> rawTitle.ifBlank { AppLocalization.get("prayer_times", lang) }
-        }
-        val soundLabel = when (adhanSound.lowercase()) {
-            "makkah" -> AppLocalization.get("azan_makkah", lang)
-            "madina", "madinah" -> AppLocalization.get("azan_madinah", lang)
-            "fajr" -> AppLocalization.get("azan_fajr", lang)
-            else -> adhanSound
-        }
-        val titlePrefix = AppLocalization.get("notif_azan_title_suffix", lang)
-        val timeSuffix = if (prayerTime.isNotBlank()) " ($prayerTime)" else ""
-        val notifTitle = "🕌 $localizedSubject — $titlePrefix$timeSuffix"
-        val notifBody = when (lang) {
-            AppLanguage.URDU -> "$soundLabel کی اذان جاری ہے"
-            AppLanguage.ARABIC -> "جاري تشغيل أذان $soundLabel"
-            AppLanguage.HINDI -> "$soundLabel की अज़ान चल रही है"
-            AppLanguage.ENGLISH -> "Playing $soundLabel"
-        }
+        val notif = runCatching {
+            val lang = runCatching {
+                UserPreferencesRepository(applicationContext).language.value
+            }.getOrDefault(AppLanguage.ENGLISH)
+            val stopLabel = AppLocalization.get("azan_stop_notif_action", lang)
+            val localizedSubject = when {
+                prayerKey.lowercase() in listOf("fajr", "dhuhr", "asr", "maghrib", "isha") ->
+                    AppLocalization.get(prayerKey.lowercase(), lang)
+                prayerKey.isNotBlank() ->
+                    RamadanAlarmScheduler.localizedTitleForKey(prayerKey, lang)
+                        ?: rawTitle.ifBlank { AppLocalization.get("prayer_times", lang) }
+                else -> rawTitle.ifBlank { AppLocalization.get("prayer_times", lang) }
+            }
+            val soundLabel = when (adhanSound.lowercase()) {
+                "makkah" -> AppLocalization.get("azan_makkah", lang)
+                "madina", "madinah" -> AppLocalization.get("azan_madinah", lang)
+                "fajr" -> AppLocalization.get("azan_fajr", lang)
+                else -> adhanSound
+            }
+            val titlePrefix = AppLocalization.get("notif_azan_title_suffix", lang)
+            val timeSuffix = if (prayerTime.isNotBlank()) " ($prayerTime)" else ""
+            val notifTitle = "🕌 $localizedSubject — $titlePrefix$timeSuffix"
+            val notifBody = when (lang) {
+                AppLanguage.URDU -> "$soundLabel کی اذان جاری ہے"
+                AppLanguage.ARABIC -> "جاري تشغيل أذان $soundLabel"
+                AppLanguage.HINDI -> "$soundLabel की अज़ान चल रही है"
+                AppLanguage.ENGLISH -> "Playing $soundLabel"
+            }
 
-        val openIntent = Intent(applicationContext, MainActivity::class.java).apply {
-            this.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-        }
-        val openPi = PendingIntent.getActivity(
-            applicationContext,
-            10,
-            openIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
+            val openIntent = Intent(applicationContext, MainActivity::class.java).apply {
+                this.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            }
+            val openPi = PendingIntent.getActivity(
+                applicationContext,
+                10,
+                openIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
 
-        val stopIntent = Intent(applicationContext, PrayerAlarmReceiver::class.java).apply {
-            action = PrayerAlarmReceiver.ACTION_STOP_AZAN
-        }
-        val stopPi = PendingIntent.getBroadcast(
-            applicationContext,
-            990003,
-            stopIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
+            val stopIntent = Intent(applicationContext, PrayerAlarmReceiver::class.java).apply {
+                action = PrayerAlarmReceiver.ACTION_STOP_AZAN
+            }
+            val stopPi = PendingIntent.getBroadcast(
+                applicationContext,
+                990003,
+                stopIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
 
-        val notif = NotificationCompat.Builder(applicationContext, PrayerNotificationManager.CHANNEL_ID_NOVIB)
-            .setSmallIcon(R.mipmap.ic_launcher)
-            .setContentTitle(notifTitle)
-            .setContentText(notifBody)
-            .setOngoing(true)
-            .setSilent(true)
-            .setSound(null)
-            .setDefaults(0)
-            .setVibrate(longArrayOf(0L))
-            .setOnlyAlertOnce(true)
-            .setContentIntent(openPi)
-            .addAction(android.R.drawable.ic_media_pause, stopLabel, stopPi)
-            .build()
+            NotificationCompat.Builder(applicationContext, PrayerNotificationManager.CHANNEL_ID_NOVIB)
+                .setSmallIcon(R.mipmap.ic_launcher)
+                .setContentTitle(notifTitle)
+                .setContentText(notifBody)
+                .setOngoing(true)
+                .setSilent(true)
+                .setSound(null)
+                .setDefaults(0)
+                .setVibrate(longArrayOf(0L))
+                .setOnlyAlertOnce(true)
+                .setContentIntent(openPi)
+                .addAction(android.R.drawable.ic_media_pause, stopLabel, stopPi)
+                .build()
+        }.getOrElse {
+            NotificationCompat.Builder(applicationContext, PrayerNotificationManager.CHANNEL_ID_NOVIB)
+                .setSmallIcon(R.mipmap.ic_launcher)
+                .setContentTitle("Noor-e-Hidayat")
+                .setContentText("Azan")
+                .setOngoing(true)
+                .setSilent(true)
+                .build()
+        }
 
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -122,7 +134,7 @@ class AzanPlaybackService : Service() {
                 startForeground(PrayerNotificationManager.NOTIF_ID_SERVICE, notif)
             }
         } catch (_: Exception) {
-            stopSelf()
+            runCatching { stopSelf() }
             return START_NOT_STICKY
         }
 
@@ -145,20 +157,24 @@ class AzanPlaybackService : Service() {
         }
 
         if (shouldStartPlayback) {
-            com.example.data.media.PlaybackDiagnostics.logPlayerInit(
-                component = "AzanPlaybackService",
-                mediaType = "azan",
-                reused = false,
-                detail = adhanSound
-            )
-            QuranAudioManager.playAzan(
-                context = applicationContext,
-                azanType = adhanSound,
-                useAlarmUsage = true,
-                onCompletion = {
-                    stopAzanAndService(resetActiveEvent = false)
-                }
-            )
+            runCatching {
+                com.example.data.media.PlaybackDiagnostics.logPlayerInit(
+                    component = "AzanPlaybackService",
+                    mediaType = "azan",
+                    reused = false,
+                    detail = adhanSound
+                )
+                QuranAudioManager.playAzan(
+                    context = applicationContext,
+                    azanType = adhanSound,
+                    useAlarmUsage = true,
+                    onCompletion = {
+                        stopAzanAndService(resetActiveEvent = false)
+                    }
+                )
+            }.onFailure {
+                stopAzanAndService(resetActiveEvent = true)
+            }
         }
 
         return START_NOT_STICKY
@@ -168,19 +184,21 @@ class AzanPlaybackService : Service() {
         if (resetActiveEvent) {
             resetActiveEventForTest()
         }
-        com.example.data.media.PlaybackDiagnostics.logPlaybackStop(
-            component = "AzanPlaybackService",
-            mediaType = "azan",
-            reason = if (resetActiveEvent) "stopped" else "completed"
-        )
-        QuranAudioManager.stopMedia()
+        runCatching {
+            com.example.data.media.PlaybackDiagnostics.logPlaybackStop(
+                component = "AzanPlaybackService",
+                mediaType = "azan",
+                reason = if (resetActiveEvent) "stopped" else "completed"
+            )
+        }
+        runCatching { QuranAudioManager.stopMedia() }
         runCatching { stopForeground(STOP_FOREGROUND_REMOVE) }
-        stopSelf()
+        runCatching { stopSelf() }
     }
 
     override fun onDestroy() {
         resetActiveEventForTest()
-        QuranAudioManager.stopMedia()
+        runCatching { QuranAudioManager.stopMedia() }
         super.onDestroy()
     }
 }

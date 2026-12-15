@@ -88,7 +88,9 @@ fun MosqueOnlyMapWebView(
         val wv = webViewInstance ?: return@LaunchedEffect
         if (mapReady) {
             val escaped = JSONObject.quote(payloadJson)
-            wv.evaluateJavascript("window.updateMosqueMap && window.updateMosqueMap(JSON.parse($escaped));", null)
+            runCatching {
+                wv.evaluateJavascript("window.updateMosqueMap && window.updateMosqueMap(JSON.parse($escaped));", null)
+            }
         }
     }
 
@@ -96,13 +98,15 @@ fun MosqueOnlyMapWebView(
         if (reloadToken > 0) {
             webViewInstance?.let { wv ->
                 mapReady = false
-                wv.loadDataWithBaseURL(
-                    "https://noor-mosque-map.local/",
-                    MOSQUE_MAP_HTML,
-                    "text/html",
-                    "UTF-8",
-                    null
-                )
+                runCatching {
+                    wv.loadDataWithBaseURL(
+                        "https://noor-mosque-map.local/",
+                        MOSQUE_MAP_HTML,
+                        "text/html",
+                        "UTF-8",
+                        null
+                    )
+                }
             }
         }
     }
@@ -113,7 +117,7 @@ fun MosqueOnlyMapWebView(
                 runCatching {
                     wv.removeJavascriptInterface("MosqueMapBridge")
                     wv.stopLoading()
-                    wv.webViewClient = WebViewClient()
+                    wv.webViewClient = SAFE_MOSQUE_MAP_TEARDOWN_CLIENT
                     wv.destroy()
                 }
             }
@@ -125,68 +129,90 @@ fun MosqueOnlyMapWebView(
         AndroidView(
             modifier = Modifier.fillMaxSize(),
             factory = { ctx ->
-                WebView(ctx).apply {
-                    layoutParams = ViewGroup.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                        ViewGroup.LayoutParams.MATCH_PARENT
-                    )
-                    isFocusable = true
-                    isFocusableInTouchMode = true
+                runCatching {
+                    WebView(ctx).apply {
+                        layoutParams = ViewGroup.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT,
+                            ViewGroup.LayoutParams.MATCH_PARENT
+                        )
+                        isFocusable = true
+                        isFocusableInTouchMode = true
 
-                    settings.apply {
-                        javaScriptEnabled = true
-                        domStorageEnabled = true
-                        loadWithOverviewMode = true
-                        useWideViewPort = true
-                        builtInZoomControls = false
-                        displayZoomControls = false
-                        setSupportZoom(true)
-                        // Strict security hardening
-                        allowFileAccess = false
-                        allowContentAccess = false
-                        setSupportMultipleWindows(false)
-                        mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
-                    }
+                        settings.apply {
+                            javaScriptEnabled = true
+                            domStorageEnabled = true
+                            loadWithOverviewMode = true
+                            useWideViewPort = true
+                            builtInZoomControls = false
+                            displayZoomControls = false
+                            setSupportZoom(true)
+                            // Strict security hardening
+                            allowFileAccess = false
+                            allowContentAccess = false
+                            setSupportMultipleWindows(false)
+                            mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+                        }
 
-                    addJavascriptInterface(
-                        object {
-                            @JavascriptInterface
-                            fun onMosqueClicked(id: String) {
-                                if (id.isNotBlank()) {
-                                    mainHandler.post { latestOnSelect(id) }
+                        addJavascriptInterface(
+                            object {
+                                @JavascriptInterface
+                                fun onMosqueClicked(id: String) {
+                                    if (id.isNotBlank()) {
+                                        mainHandler.post { latestOnSelect(id) }
+                                    }
+                                }
+                            },
+                            "MosqueMapBridge"
+                        )
+
+                        webViewClient = object : WebViewClient() {
+                            override fun shouldOverrideUrlLoading(
+                                view: WebView?,
+                                request: WebResourceRequest?
+                            ): Boolean {
+                                // Never allow leaving the local mosque map HTML
+                                return true
+                            }
+
+                            override fun onPageFinished(view: WebView?, url: String?) {
+                                mapReady = true
+                                val escaped = JSONObject.quote(payloadJson)
+                                runCatching {
+                                    view?.evaluateJavascript(
+                                        "window.updateMosqueMap && window.updateMosqueMap(JSON.parse($escaped));",
+                                        null
+                                    )
                                 }
                             }
-                        },
-                        "MosqueMapBridge"
-                    )
 
-                    webViewClient = object : WebViewClient() {
-                        override fun shouldOverrideUrlLoading(
-                            view: WebView?,
-                            request: WebResourceRequest?
-                        ): Boolean {
-                            // Never allow leaving the local mosque map HTML
-                            return true
+                            override fun onRenderProcessGone(
+                                view: WebView?,
+                                detail: android.webkit.RenderProcessGoneDetail?
+                            ): Boolean {
+                                if (webViewInstance === view) {
+                                    webViewInstance = null
+                                }
+                                mapReady = false
+                                runCatching {
+                                    (view?.parent as? ViewGroup)?.removeView(view)
+                                    view?.webViewClient = SAFE_MOSQUE_MAP_TEARDOWN_CLIENT
+                                    view?.destroy()
+                                }
+                                return true
+                            }
                         }
 
-                        override fun onPageFinished(view: WebView?, url: String?) {
-                            mapReady = true
-                            val escaped = JSONObject.quote(payloadJson)
-                            view?.evaluateJavascript(
-                                "window.updateMosqueMap && window.updateMosqueMap(JSON.parse($escaped));",
-                                null
-                            )
-                        }
+                        webViewInstance = this
+                        loadDataWithBaseURL(
+                            "https://noor-mosque-map.local/",
+                            MOSQUE_MAP_HTML,
+                            "text/html",
+                            "UTF-8",
+                            null
+                        )
                     }
-
-                    webViewInstance = this
-                    loadDataWithBaseURL(
-                        "https://noor-mosque-map.local/",
-                        MOSQUE_MAP_HTML,
-                        "text/html",
-                        "UTF-8",
-                        null
-                    )
+                }.getOrElse {
+                    android.view.View(ctx)
                 }
             }
         )
@@ -203,6 +229,13 @@ fun MosqueOnlyMapWebView(
             )
         }
     }
+}
+
+private val SAFE_MOSQUE_MAP_TEARDOWN_CLIENT = object : WebViewClient() {
+    override fun onRenderProcessGone(
+        view: WebView?,
+        detail: android.webkit.RenderProcessGoneDetail?
+    ): Boolean = true
 }
 
 private fun buildMapStateJson(

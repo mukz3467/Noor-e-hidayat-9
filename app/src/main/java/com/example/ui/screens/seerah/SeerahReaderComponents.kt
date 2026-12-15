@@ -282,7 +282,7 @@ fun SeerahDeepSectionCard(
     }
     val scaledBodySp = (baseBodySp * textScale).sp
     val scaledLineHeightSp = when (language) {
-        AppLanguage.URDU -> (baseBodySp * 1.95f * textScale).sp
+        AppLanguage.URDU -> (baseBodySp * 2.38f * textScale).sp
         AppLanguage.ARABIC -> (baseBodySp * 1.85f * textScale).sp
         AppLanguage.HINDI -> (baseBodySp * 1.70f * textScale).sp
         AppLanguage.ENGLISH -> (baseBodySp * 1.62f * textScale).sp
@@ -315,7 +315,11 @@ fun SeerahDeepSectionCard(
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.Bold,
                     fontSize = (16.5f * textScale.coerceAtMost(1.25f)).sp,
-                    lineHeight = (if (isRtlScript) 28f else 23f).sp * textScale.coerceAtMost(1.25f)
+                    lineHeight = (when (language) {
+                        AppLanguage.URDU -> 37f
+                        AppLanguage.ARABIC -> 28f
+                        else -> 23f
+                    }).sp * textScale.coerceAtMost(1.25f)
                 ),
                 color = Color.Black,
                 modifier = Modifier.weight(1f)
@@ -368,7 +372,11 @@ fun SeerahDeepSectionCard(
                             text = quoteTrans,
                             style = MaterialTheme.typography.bodySmall.copy(
                                 fontSize = (14.5f * textScale).sp,
-                                lineHeight = (if (isRtlScript) 26f else 22f).sp * textScale,
+                                lineHeight = (when (language) {
+                                    AppLanguage.URDU -> 35f
+                                    AppLanguage.ARABIC -> 26f
+                                    else -> 22f
+                                }).sp * textScale,
                                 fontWeight = FontWeight.Medium
                             ),
                             color = com.example.ui.theme.NoorTextSecondaryOnLight

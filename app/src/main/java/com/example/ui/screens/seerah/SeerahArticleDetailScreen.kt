@@ -651,7 +651,11 @@ private fun ReaderSectionCard(
             text = body,
             style = MaterialTheme.typography.bodyMedium.copy(
                 fontSize = (baseSp * textScale).sp,
-                lineHeight = ((if (isRtl) 29f else 23f) * textScale).sp
+                lineHeight = ((when (language) {
+                    AppLanguage.URDU -> 39f
+                    AppLanguage.ARABIC -> 29f
+                    else -> 23f
+                }) * textScale).sp
             ),
             color = com.example.ui.theme.NoorTextOnLight
         )
@@ -705,7 +709,7 @@ private fun CitationCard(
             text = citation.quoteTranslation[language] ?: citation.quoteTranslation[AppLanguage.ENGLISH].orEmpty(),
             style = MaterialTheme.typography.bodyMedium.copy(
                 fontSize = (15f * textScale).sp,
-                lineHeight = (24f * textScale).sp
+                lineHeight = ((if (language == AppLanguage.URDU) 36f else 24f) * textScale).sp
             ),
             color = com.example.ui.theme.NoorTextOnLight
         )

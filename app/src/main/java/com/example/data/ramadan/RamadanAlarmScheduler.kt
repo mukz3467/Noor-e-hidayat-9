@@ -505,7 +505,7 @@ object RamadanAlarmScheduler {
         }
 
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
-        nm?.notify(notifId, builder.build())
+        runCatching { nm?.notify(notifId, builder.build()) }
 
         val adhanAudio = soundType.adhanAudioKey
         if (!adhanAudio.isNullOrBlank() && soundType != AlarmSoundType.SILENT) {
@@ -550,7 +550,9 @@ object RamadanAlarmScheduler {
                 // Fall back gracefully
             }
         }
-        AlarmManagerCompat.setAndAllowWhileIdle(am, AlarmManager.RTC_WAKEUP, triggerAtMillis, pi)
+        runCatching {
+            AlarmManagerCompat.setAndAllowWhileIdle(am, AlarmManager.RTC_WAKEUP, triggerAtMillis, pi)
+        }
         return false
     }
 }

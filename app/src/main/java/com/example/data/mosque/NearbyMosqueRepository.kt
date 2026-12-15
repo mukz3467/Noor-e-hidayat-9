@@ -218,9 +218,9 @@ object NearbyMosqueRepository {
             }
         }
 
-        val merged = coroutineScope {
+        var merged = coroutineScope {
             val overpassDeferred = async(Dispatchers.IO) {
-                withTimeoutOrNull(7_500L) {
+                withTimeoutOrNull(7_000L) {
                     queryOverpassFastRace(latitude, longitude, effectiveRadius)
                 }.orEmpty()
             }
@@ -233,6 +233,20 @@ object NearbyMosqueRepository {
             val overpassList = overpassDeferred.await()
             val photonList = photonDeferred.await()
             mergeAndDeduplicateMosques(overpassList, photonList)
+        }
+
+        // Progressive radius expansion for rural/low-density regions so nearest verified mosques still appear
+        if (merged.isEmpty()) {
+            val expanded40km = withTimeoutOrNull(6_000L) {
+                queryOverpassFastRace(latitude, longitude, 40_000)
+            }.orEmpty()
+            merged = expanded40km
+        }
+        if (merged.isEmpty()) {
+            val expanded100km = withTimeoutOrNull(6_000L) {
+                queryOverpassFastRace(latitude, longitude, 100_000)
+            }.orEmpty()
+            merged = expanded100km
         }
 
         val finalResult = MosqueSearchResult(
@@ -476,7 +490,7 @@ object NearbyMosqueRepository {
     ): List<NearbyMosque> {
         val latStr = String.format(Locale.US, "%.5f", latitude)
         val lonStr = String.format(Locale.US, "%.5f", longitude)
-        val queries = listOf("mosque", "masjid")
+        val queries = listOf("mosque", "masjid", "islamic+center")
         val collected = ArrayList<NearbyMosque>()
 
         for (q in queries) {

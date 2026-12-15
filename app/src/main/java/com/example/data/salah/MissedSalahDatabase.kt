@@ -78,7 +78,9 @@ abstract class MissedSalahDatabase : RoomDatabase() {
                     context.applicationContext,
                     MissedSalahDatabase::class.java,
                     "missed_salah_private.db"
-                ).build()
+                )
+                    .fallbackToDestructiveMigrationOnDowngrade()
+                    .build()
                 INSTANCE = instance
                 instance
             }

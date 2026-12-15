@@ -81,6 +81,7 @@ abstract class BusinessAcademyDatabase : RoomDatabase() {
                     "noor_business_academy.db"
                 )
                     .addMigrations(MIGRATION_1_2)
+                    .fallbackToDestructiveMigrationOnDowngrade()
                     .build()
                 INSTANCE = instance
                 instance

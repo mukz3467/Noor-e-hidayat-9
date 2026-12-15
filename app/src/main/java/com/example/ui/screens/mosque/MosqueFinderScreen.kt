@@ -166,7 +166,17 @@ fun MosqueFinderScreen(
     var mosqueErrorMsg by remember { mutableStateOf<String?>(null) }
     var mapLoadError by remember { mutableStateOf(false) }
     val mapsController = remember { EmbeddedGoogleMapsController() }
-    val initialGoogleMapsUrl = remember { MosqueGoogleMapsHelper.buildGeneralMosquesUrl() }
+    val mapLangCode = remember(language) {
+        when (language) {
+            AppLanguage.URDU -> "ur"
+            AppLanguage.ARABIC -> "ar"
+            AppLanguage.HINDI -> "hi"
+            AppLanguage.ENGLISH -> "en"
+        }
+    }
+    val initialGoogleMapsUrl = remember(mapLangCode) {
+        MosqueGoogleMapsHelper.buildGeneralEmbedMosquesUrl(mapLangCode)
+    }
 
     // Live foreground auto-GPS tracking state
     var isScreenResumed by remember {
@@ -257,8 +267,9 @@ fun MosqueFinderScreen(
                 latitude = fix.latitude,
                 longitude = fix.longitude,
                 term = if (onlyJami) "Jami Masjid" else "mosques",
-                zoom = 15
-            ) ?: MosqueGoogleMapsHelper.buildGeneralMosquesUrl()
+                zoom = 15,
+                languageCode = mapLangCode
+            ) ?: MosqueGoogleMapsHelper.buildGeneralEmbedMosquesUrl(mapLangCode)
             mapsController.loadUrl(gmapsUrl, forceReloadIfSame = forceRefresh)
             loadNearbyMosquesForCoords(
                 fix.latitude,
@@ -358,10 +369,11 @@ fun MosqueFinderScreen(
                 selectedMosqueId = null
                 jamiOnlyFilter = false
                 mapLoadError = false
-                val searchMapUrl = MosqueGoogleMapsHelper.buildSearchMosquesUrl(
+                val searchMapUrl = MosqueGoogleMapsHelper.buildInteractiveSearchMosquesUrl(
                     rawQuery = cleaned,
                     latitude = lastFix?.latitude,
-                    longitude = lastFix?.longitude
+                    longitude = lastFix?.longitude,
+                    languageCode = mapLangCode
                 )
                 mapsController.loadUrl(searchMapUrl, forceReloadIfSame = true)
                 activeSearchJob = scope.launch {
@@ -410,7 +422,8 @@ fun MosqueFinderScreen(
             originLat = originLat,
             originLon = originLon,
             destLat = mosque.latitude,
-            destLon = mosque.longitude
+            destLon = mosque.longitude,
+            languageCode = mapLangCode
         )?.let { dirUrl ->
             mapLoadError = false
             mapsController.loadUrl(dirUrl, forceReloadIfSame = true)
@@ -544,13 +557,15 @@ fun MosqueFinderScreen(
                             latitude = fix.latitude,
                             longitude = fix.longitude,
                             term = if (nextJami) "Jami Masjid" else "mosques",
-                            zoom = 15
+                            zoom = 15,
+                            languageCode = mapLangCode
                         )
                     } else {
-                        MosqueGoogleMapsHelper.buildTermNearCoordinatesUrl(
-                            term = if (nextJami) "Jami Masjid" else "mosques",
+                        MosqueGoogleMapsHelper.buildInteractiveSearchMosquesUrl(
+                            rawQuery = if (nextJami) "Jami Masjid" else "mosques",
                             latitude = null,
-                            longitude = null
+                            longitude = null,
+                            languageCode = mapLangCode
                         )
                     }
                     jamiMapUrl?.let { mapsController.loadUrl(it, forceReloadIfSame = true) }
@@ -902,7 +917,8 @@ fun MosqueFinderScreen(
                                                 MosqueGoogleMapsHelper.buildMosquePlaceUrl(
                                                     mosqueName = mosque.displayName(language),
                                                     latitude = mosque.latitude,
-                                                    longitude = mosque.longitude
+                                                    longitude = mosque.longitude,
+                                                    languageCode = mapLangCode
                                                 )?.let { placeUrl ->
                                                     mapLoadError = false
                                                     mapsController.loadUrl(placeUrl, forceReloadIfSame = true)

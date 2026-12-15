@@ -207,7 +207,7 @@ fun HuqooqLessonDetailScreen(
                         text = lesson.introduction.get(language),
                         style = MaterialTheme.typography.bodyMedium.copy(
                             fontSize = (14f * textScale).sp,
-                            lineHeight = (21f * textScale).sp
+                            lineHeight = ((if (language == AppLanguage.URDU) 33f else 21f) * textScale).sp
                         )
                     )
                 }
@@ -219,7 +219,7 @@ fun HuqooqLessonDetailScreen(
                         text = lesson.explanation.get(language),
                         style = MaterialTheme.typography.bodyMedium.copy(
                             fontSize = (14f * textScale).sp,
-                            lineHeight = (22f * textScale).sp
+                            lineHeight = ((if (language == AppLanguage.URDU) 33f else 22f) * textScale).sp
                         )
                     )
                 }

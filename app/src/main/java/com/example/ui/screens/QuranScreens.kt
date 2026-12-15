@@ -1769,7 +1769,7 @@ fun QuranReaderScreen(
                                                 Text(
                                                     text = langScopeNote,
                                                     style = MaterialTheme.typography.bodySmall.copy(
-                                                        lineHeight = if (language == AppLanguage.URDU) 28.sp else 20.sp,
+                                                        lineHeight = if (language == AppLanguage.URDU) 32.sp else 20.sp,
                                                         textDirection = contentTextDirection
                                                     ),
                                                     color = NoorPureBlack
@@ -2024,10 +2024,12 @@ fun AyahCard(
                             // Copy Ayah
                             IconButton(
                                 onClick = {
-                                    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                    val clip = ClipData.newPlainText("Quran Ayah", "${ayah.textArabic}\n(Surah ${ayah.surahNumber}:${ayah.ayahNumber})")
-                                    clipboard.setPrimaryClip(clip)
-                                    Toast.makeText(context, AppLocalization.get("copied", language), Toast.LENGTH_SHORT).show()
+                                    runCatching {
+                                        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                                        val clip = ClipData.newPlainText("Quran Ayah", "${ayah.textArabic}\n(Surah ${ayah.surahNumber}:${ayah.ayahNumber})")
+                                        clipboard?.setPrimaryClip(clip)
+                                        Toast.makeText(context, AppLocalization.get("copied", language), Toast.LENGTH_SHORT).show()
+                                    }
                                 },
                                 modifier = Modifier.size(48.dp)
                             ) {

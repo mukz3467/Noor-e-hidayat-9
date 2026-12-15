@@ -140,7 +140,7 @@ fun HuqooqStagedBookNoticeCard(
                     text = HuqooqBookStrings.stagedExpansionNotice(language),
                     style = MaterialTheme.typography.bodySmall.copy(
                         fontSize = (13f * textScale).sp,
-                        lineHeight = (19f * textScale).sp
+                        lineHeight = ((if (language == AppLanguage.URDU) 31f else 19f) * textScale).sp
                     ),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

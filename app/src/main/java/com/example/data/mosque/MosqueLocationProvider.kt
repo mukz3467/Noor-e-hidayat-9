@@ -11,6 +11,8 @@ import android.os.Build
 import android.os.Looper
 import androidx.core.content.ContextCompat
 import com.example.data.location.AppLocationManager
+import com.google.android.gms.location.CurrentLocationRequest
+import com.google.android.gms.location.Granularity
 import com.google.android.gms.location.LocationCallback
 import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationResult
@@ -68,10 +70,10 @@ sealed interface MosqueLocationStatus {
 object MosqueLocationProvider {
 
     const val LOCATION_TIMEOUT_MS = 10_000L
-    const val LIVE_UPDATE_INTERVAL_MS = 4_000L
-    const val LIVE_MIN_UPDATE_INTERVAL_MS = 2_500L
-    const val LIVE_MIN_DISTANCE_METERS = 15f
-    const val AUTO_MAP_REFRESH_DISTANCE_METERS = 75f
+    const val LIVE_UPDATE_INTERVAL_MS = 2_500L
+    const val LIVE_MIN_UPDATE_INTERVAL_MS = 1_500L
+    const val LIVE_MIN_DISTANCE_METERS = 5f
+    const val AUTO_MAP_REFRESH_DISTANCE_METERS = 40f
 
     /**
      * Optional test hook for deterministic unit/Robolectric testing without live GPS hardware.
@@ -215,21 +217,28 @@ object MosqueLocationProvider {
 
             var hasEmittedFix = false
             var lastEmittedLocation: Location? = null
+            var lastAcceptedTimeMs = 0L
 
             fun handleIncomingLocation(location: Location) {
                 if (!isUsableLocation(location)) return
+
+                val incomingTime = if (location.time > 0L) location.time else System.currentTimeMillis()
+                if (lastAcceptedTimeMs > 0L && incomingTime < lastAcceptedTimeMs - 2_000L) {
+                    return
+                }
 
                 val prev = lastEmittedLocation
                 if (prev != null) {
                     val movedMeters = prev.distanceTo(location)
                     val accuracyImproved = location.hasAccuracy() &&
-                        (!prev.hasAccuracy() || location.accuracy + 10f < prev.accuracy)
+                        (!prev.hasAccuracy() || location.accuracy + 6f < prev.accuracy)
                     if (movedMeters < minDistanceMeters && !accuracyImproved) {
                         return
                     }
                 }
 
                 lastEmittedLocation = Location(location)
+                lastAcceptedTimeMs = maxOf(lastAcceptedTimeMs, incomingTime)
                 hasEmittedFix = true
                 runCatching { AppLocationManager.updateFromLiveLocation(appCtx, location) }
                 trySend(buildFixStatus(location, fineGranted))
@@ -257,6 +266,7 @@ object MosqueLocationProvider {
                     val request = LocationRequest.Builder(priority, minIntervalMs)
                         .setMinUpdateIntervalMillis(LIVE_MIN_UPDATE_INTERVAL_MS.coerceAtMost(minIntervalMs))
                         .setMinUpdateDistanceMeters(minDistanceMeters)
+                        .setGranularity(Granularity.GRANULARITY_PERMISSION_LEVEL)
                         .setWaitForAccurateLocation(false)
                         .build()
                     fusedClient.requestLocationUpdates(request, fusedCallback, Looper.getMainLooper())
@@ -266,6 +276,7 @@ object MosqueLocationProvider {
                 false
             }
 
+            // ALSO register LocationManager (GPS + Network) in parallel for instant live updates on all phones
             val lm = appCtx.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
             val lmListener = object : LocationListener {
                 override fun onLocationChanged(location: Location) {
@@ -279,7 +290,7 @@ object MosqueLocationProvider {
                 }
             }
             var lmRegistered = false
-            if (lm != null && !fusedRegistered) {
+            if (lm != null) {
                 val providers = buildList {
                     if (fineGranted && runCatching { lm.isProviderEnabled(LocationManager.GPS_PROVIDER) }.getOrDefault(false)) {
                         add(LocationManager.GPS_PROVIDER)
@@ -433,7 +444,13 @@ object MosqueLocationProvider {
 
         val started = runCatching {
             val client = LocationServices.getFusedLocationProviderClient(context)
-            client.getCurrentLocation(priority, cts.token)
+            val req = CurrentLocationRequest.Builder()
+                .setPriority(priority)
+                .setMaxUpdateAgeMillis(0L)
+                .setDurationMillis(7_000L)
+                .setGranularity(Granularity.GRANULARITY_PERMISSION_LEVEL)
+                .build()
+            client.getCurrentLocation(req, cts.token)
                 .addOnSuccessListener { loc ->
                     if (cont.isActive) cont.resume(loc)
                 }

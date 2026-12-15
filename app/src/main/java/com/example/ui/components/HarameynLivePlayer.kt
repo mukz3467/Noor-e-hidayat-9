@@ -442,7 +442,8 @@ fun InAppYouTubeLivePlayer(
                         reused = false,
                         detail = resolvedSource.config.id.name
                     )
-                    WebView(ctx).apply {
+                    try {
+                        WebView(ctx).apply {
                         layoutParams = ViewGroup.LayoutParams(
                             ViewGroup.LayoutParams.MATCH_PARENT,
                             ViewGroup.LayoutParams.MATCH_PARENT
@@ -722,8 +723,18 @@ fun InAppYouTubeLivePlayer(
                             if (isAttachedToWindow) startNav()
                         }
                     }
+                    } catch (_: Throwable) {
+                        mainHandler.post {
+                            if (!failed) {
+                                failed = true
+                                latestOnFailed("System WebView unavailable — switching to native HLS fallback.")
+                            }
+                        }
+                        View(ctx)
+                    }
                 },
-                onRelease = { wv ->
+                onRelease = { view ->
+                    val wv = view as? WebView ?: return@AndroidView
                     if (activeWebView === wv) {
                         activeWebView = null
                         activeDisposedFlag = null

@@ -56,14 +56,14 @@ val NotoNastaliqUrduFontFamily = FontFamily(
     Font(R.font.noto_nastaliq_urdu_bold, FontWeight.Black)
 )
 
-// Disable legacy font padding and trim excess top/bottom sky from Noto Nastaliq's tall 2.5x glyph box
-// so buttons, chips, search bars, and cards keep the same sleek, compact height as English while preserving Bold Nastaliq legibility.
+// Keep clean vertical Nastaliq breathing room above and below every line (Trim.None + Alignment.Center)
+// so tall Urdu ascenders, descenders, and ﷺ ligatures never collide between consecutive lines or heading/body blocks.
 @Suppress("DEPRECATION")
 val UrduPlatformTextStyle = PlatformTextStyle(includeFontPadding = false)
 
 val UrduLineHeightStyle = LineHeightStyle(
-    alignment = LineHeightStyle.Alignment.Proportional,
-    trim = LineHeightStyle.Trim.Both
+    alignment = LineHeightStyle.Alignment.Center,
+    trim = LineHeightStyle.Trim.None
 )
 
 /**
@@ -125,17 +125,23 @@ fun containsPersoArabicScript(text: String): Boolean {
 
 /**
  * Builds an authentic Noto Nastaliq Urdu TextStyle with proper RTL shaping, zero letter-spacing
- * (to preserve connected Nastaliq ligatures), includeFontPadding = true, and generous line height.
+ * (to preserve connected Nastaliq ligatures), and generous vertical line height so lines never overlap.
  */
 fun urduTextStyle(
     base: TextStyle,
     fontSizeSp: Float? = null,
-    lineHeightMultiplier: Float = 1.90f,
+    lineHeightMultiplier: Float = 2.32f,
     forceRtl: Boolean = true
 ): TextStyle {
     val resolvedFontSize = fontSizeSp?.sp ?: base.fontSize
+    // Ensure generous Nastaliq vertical separation (Noto Nastaliq glyph box is ~2.3x em)
+    val safeMultiplier = if (lineHeightMultiplier >= 1.75f) {
+        maxOf(lineHeightMultiplier, 2.30f)
+    } else {
+        maxOf(lineHeightMultiplier, 1.75f)
+    }
     val resolvedLineHeight = if (resolvedFontSize.isSp) {
-        (resolvedFontSize.value * lineHeightMultiplier).sp
+        (resolvedFontSize.value * safeMultiplier).sp
     } else {
         base.lineHeight
     }
@@ -164,7 +170,7 @@ fun adaptiveUrduTextStyle(
     activeLanguage: AppLanguage,
     fontSizeSp: Float? = null,
     nonUrduLineHeightSp: Float? = null,
-    urduLineHeightMultiplier: Float = 1.85f,
+    urduLineHeightMultiplier: Float = 2.32f,
     forceUrdu: Boolean = false
 ): TextStyle {
     val isUrdu = forceUrdu || activeLanguage == AppLanguage.URDU || containsUrduScript(text)
@@ -228,7 +234,7 @@ fun buildAppTypography(
         baseLineHeight: Float,
         weight: FontWeight,
         urduSizeFactor: Float = 0.92f,
-        urduLineHeightRatio: Float = 2.0f
+        urduLineHeightRatio: Float = 2.35f
     ): TextStyle {
         return if (isUrduUi) {
             val fs = baseFontSize * urduSizeFactor * s
@@ -258,21 +264,21 @@ fun buildAppTypography(
     }
 
     return Typography(
-        displayLarge = style(57f, 64f, FontWeight.Bold, urduSizeFactor = 0.80f, urduLineHeightRatio = 1.40f),
-        displayMedium = style(45f, 52f, FontWeight.Bold, urduSizeFactor = 0.80f, urduLineHeightRatio = 1.44f),
-        displaySmall = style(36f, 44f, FontWeight.Bold, urduSizeFactor = 0.82f, urduLineHeightRatio = 1.48f),
-        headlineLarge = style(32f, 40f, FontWeight.Bold, urduSizeFactor = 0.82f, urduLineHeightRatio = 1.52f),
-        headlineMedium = style(28f, 36f, FontWeight.Bold, urduSizeFactor = 0.82f, urduLineHeightRatio = 1.56f),
-        headlineSmall = style(24f, 32f, FontWeight.Bold, urduSizeFactor = 0.84f, urduLineHeightRatio = 1.58f),
-        titleLarge = style(20f, 28f, FontWeight.Bold, urduSizeFactor = 0.88f, urduLineHeightRatio = 1.62f),
-        titleMedium = style(16f, 24f, FontWeight.SemiBold, urduSizeFactor = 0.90f, urduLineHeightRatio = 1.66f),
-        titleSmall = style(14f, 20f, FontWeight.SemiBold, urduSizeFactor = 0.92f, urduLineHeightRatio = 1.64f),
-        bodyLarge = style(16f, 24f, FontWeight.Normal, urduSizeFactor = 0.91f, urduLineHeightRatio = 1.75f),
-        bodyMedium = style(14f, 20f, FontWeight.Normal, urduSizeFactor = 0.92f, urduLineHeightRatio = 1.75f),
-        bodySmall = style(12f, 16f, FontWeight.Normal, urduSizeFactor = 0.94f, urduLineHeightRatio = 1.72f),
-        labelLarge = style(14f, 20f, FontWeight.Medium, urduSizeFactor = 0.89f, urduLineHeightRatio = 1.62f),
-        labelMedium = style(12f, 16f, FontWeight.Medium, urduSizeFactor = 0.92f, urduLineHeightRatio = 1.60f),
-        labelSmall = style(11f, 16f, FontWeight.Medium, urduSizeFactor = 0.93f, urduLineHeightRatio = 1.60f)
+        displayLarge = style(57f, 64f, FontWeight.Bold, urduSizeFactor = 0.80f, urduLineHeightRatio = 1.80f),
+        displayMedium = style(45f, 52f, FontWeight.Bold, urduSizeFactor = 0.80f, urduLineHeightRatio = 1.85f),
+        displaySmall = style(36f, 44f, FontWeight.Bold, urduSizeFactor = 0.82f, urduLineHeightRatio = 1.90f),
+        headlineLarge = style(32f, 40f, FontWeight.Bold, urduSizeFactor = 0.82f, urduLineHeightRatio = 1.95f),
+        headlineMedium = style(28f, 36f, FontWeight.Bold, urduSizeFactor = 0.82f, urduLineHeightRatio = 2.00f),
+        headlineSmall = style(24f, 32f, FontWeight.Bold, urduSizeFactor = 0.84f, urduLineHeightRatio = 2.05f),
+        titleLarge = style(20f, 28f, FontWeight.Bold, urduSizeFactor = 0.88f, urduLineHeightRatio = 2.10f),
+        titleMedium = style(16f, 24f, FontWeight.SemiBold, urduSizeFactor = 0.90f, urduLineHeightRatio = 2.20f),
+        titleSmall = style(14f, 20f, FontWeight.SemiBold, urduSizeFactor = 0.92f, urduLineHeightRatio = 2.22f),
+        bodyLarge = style(16f, 24f, FontWeight.Normal, urduSizeFactor = 0.91f, urduLineHeightRatio = 2.38f),
+        bodyMedium = style(14f, 20f, FontWeight.Normal, urduSizeFactor = 0.92f, urduLineHeightRatio = 2.40f),
+        bodySmall = style(12f, 16f, FontWeight.Normal, urduSizeFactor = 0.94f, urduLineHeightRatio = 2.42f),
+        labelLarge = style(14f, 20f, FontWeight.Medium, urduSizeFactor = 0.89f, urduLineHeightRatio = 2.05f),
+        labelMedium = style(12f, 16f, FontWeight.Medium, urduSizeFactor = 0.92f, urduLineHeightRatio = 2.10f),
+        labelSmall = style(11f, 16f, FontWeight.Medium, urduSizeFactor = 0.93f, urduLineHeightRatio = 2.18f)
     )
 }
 

@@ -1356,13 +1356,15 @@ fun HadithCard(
                         IconButton(
                             onClick = {
                                 onInteract?.invoke()
-                                val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                val clip = ClipData.newPlainText(
-                                    "Hadith",
-                                    "${hadith.textArabic}$shareableTranslation\n\n(${hadith.collection} #${hadith.hadithNumber})"
-                                )
-                                clipboard.setPrimaryClip(clip)
-                                Toast.makeText(context, AppLocalization.get("hadith_copied", language), Toast.LENGTH_SHORT).show()
+                                runCatching {
+                                    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                                    val clip = ClipData.newPlainText(
+                                        "Hadith",
+                                        "${hadith.textArabic}$shareableTranslation\n\n(${hadith.collection} #${hadith.hadithNumber})"
+                                    )
+                                    clipboard?.setPrimaryClip(clip)
+                                    Toast.makeText(context, AppLocalization.get("hadith_copied", language), Toast.LENGTH_SHORT).show()
+                                }
                             },
                             modifier = Modifier.size(48.dp)
                         ) {

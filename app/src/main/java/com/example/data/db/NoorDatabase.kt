@@ -37,11 +37,14 @@ abstract class NoorDatabase : RoomDatabase() {
                     NoorDatabase::class.java,
                     "noor_e_hidayat_quran.db"
                 )
+                    .fallbackToDestructiveMigrationOnDowngrade()
                     .addCallback(object : Callback() {
                         override fun onCreate(db: SupportSQLiteDatabase) {
                             super.onCreate(db)
                             CoroutineScope(Dispatchers.IO).launch {
-                                INSTANCE?.let { NoorDatabaseSeeder.seedIfEmpty(it.tafseerDao()) }
+                                runCatching {
+                                    INSTANCE?.let { NoorDatabaseSeeder.seedIfEmpty(it.tafseerDao()) }
+                                }
                             }
                         }
                     })

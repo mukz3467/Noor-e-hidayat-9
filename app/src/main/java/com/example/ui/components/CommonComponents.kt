@@ -393,7 +393,7 @@ fun NoorLuxuryHorizontalButtonCard(
                         },
                         fontWeight = FontWeight.Bold,
                         fontSize = if (isUrduTitle) 12.sp else 12.5.sp,
-                        lineHeight = if (isUrduTitle) 19.sp else 15.5.sp
+                        lineHeight = if (isUrduTitle) 25.sp else 15.5.sp
                     ),
                     color = Color.Black,
                     textAlign = TextAlign.Start,
@@ -661,7 +661,7 @@ fun NoorLuxuryBottomNavBar(
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                     fontSize = if (language == AppLanguage.URDU) 10.sp else 11.sp,
-                                    lineHeight = if (language == AppLanguage.URDU) 15.sp else 13.sp
+                                    lineHeight = if (language == AppLanguage.URDU) 19.sp else 13.sp
                                 ),
                                 color = Color.Black,
                                 maxLines = 1,

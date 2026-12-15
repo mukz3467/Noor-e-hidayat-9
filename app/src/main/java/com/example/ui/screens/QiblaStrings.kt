@@ -143,6 +143,54 @@ internal object QiblaStrings {
         hi = "लाइव ऑटो GPS"
     )
 
+    fun compassAlignedLabel(lang: AppLanguage) = loc(
+        lang,
+        en = "Facing Qibla ✓",
+        ur = "قبلہ کی درست سمت مل گئی ✓",
+        ar = "أنت باتجاه القبلة تماماً ✓",
+        hi = "क़िबला की सही दिशा मिल गई ✓"
+    )
+
+    fun compassTurnRightLabel(lang: AppLanguage, degrees: Int) = loc(
+        lang,
+        en = "Turn right $degrees° toward Qibla",
+        ur = "دائیں طرف $degrees° گھمائیں",
+        ar = "استدر يميناً بمقدار $degrees° نحو القبلة",
+        hi = "क़िबला की ओर दाएँ $degrees° घूमें"
+    )
+
+    fun compassTurnLeftLabel(lang: AppLanguage, degrees: Int) = loc(
+        lang,
+        en = "Turn left $degrees° toward Qibla",
+        ur = "بائیں طرف $degrees° گھمائیں",
+        ar = "استدر يساراً بمقدار $degrees° نحو القبلة",
+        hi = "क़िबला की ओर बाएँ $degrees° घूमें"
+    )
+
+    fun compassCalibratingHint(lang: AppLanguage) = loc(
+        lang,
+        en = "Hold phone flat & move gently to calibrate compass",
+        ur = "موبائل سیدھا پکڑیں اور ہلکا سا گھمائیں",
+        ar = "أمسك الهاتف بشكل مستوٍ وحركه بلطف للمعايرة",
+        hi = "फ़ोन सीधा पकड़ें और हल्का घुमाएँ"
+    )
+
+    fun compassHeadingReadout(lang: AppLanguage, headingDeg: Int) = loc(
+        lang,
+        en = "Phone Facing: $headingDeg° • Auto-updating live",
+        ur = "موبائل کا رخ: $headingDeg° • لائیو آٹو اپڈیٹ",
+        ar = "اتجاه الهاتف: $headingDeg° • تحديث مباشر",
+        hi = "फ़ोन की दिशा: $headingDeg° • लाइव ऑटो-अपडेट"
+    )
+
+    fun compassFallbackMapNotice(lang: AppLanguage) = loc(
+        lang,
+        en = "Live Map Qibla Mode active (compass sensor not detected on this device).",
+        ur = "لائیو میپ قبلہ موڈ فعال ہے (اس ڈیوائس میں کمپاس سینسر موجود نہیں)۔",
+        ar = "وضع خريطة القبلة المباشرة نشط (لا يوجد حساس بوصلة في هذا الجهاز).",
+        hi = "लाइव मैप क़िबला मोड सक्रिय है (इस डिवाइस में कम्पास सेंसर नहीं है)।"
+    )
+
     fun staticNorthGuidance(lang: AppLanguage) = loc(
         lang,
         en = "Works without any magnetic sensor. Match your building, roof, or nearby street on the Satellite or Street map above, then face directly along the glowing gold Qibla line.",

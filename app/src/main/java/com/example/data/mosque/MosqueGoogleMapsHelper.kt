@@ -131,59 +131,137 @@ object MosqueGoogleMapsHelper {
     }
 
     /**
-     * Builds the real Google Maps website URL centered right on GPS coordinates (@lat,lon,zoom)
-     * so nearby mosques pin immediately in the user's exact neighborhood without zooming out.
+     * General embed Google Maps URL (never blocked by EEA Google consent/sign-in walls).
+     */
+    fun buildGeneralEmbedMosquesUrl(languageCode: String = "en"): String {
+        val hl = sanitizeLangCode(languageCode)
+        return "https://maps.google.com/maps?q=mosques&hl=$hl&z=13&output=embed"
+    }
+
+    /**
+     * Builds the real Google Maps embed website URL centered right on GPS coordinates
+     * so nearby mosques pin immediately with zero Google consent wall ("Before you continue")
+     * and zero "Get the app" upsell banner.
      */
     fun buildInteractiveNearbyMosquesUrl(
         latitude: Double,
         longitude: Double,
         term: String = "mosques",
-        zoom: Int = 15
+        zoom: Int = 15,
+        languageCode: String = "en"
     ): String? {
         if (!isValidCoordinates(latitude, longitude)) return null
         val latStr = String.format(Locale.US, "%.6f", latitude)
         val lonStr = String.format(Locale.US, "%.6f", longitude)
         val cleanTerm = sanitizeSearchInput(term).ifBlank { "mosques" }
-        val encodedTerm = encodeGoogleMapsQuery(cleanTerm)
+        val encodedQuery = encodeGoogleMapsQuery("$cleanTerm near $latStr,$lonStr")
         val safeZoom = zoom.coerceIn(11, 19)
-        return "https://www.google.com/maps/search/$encodedTerm/@$latStr,$lonStr,${safeZoom}z"
+        val hl = sanitizeLangCode(languageCode)
+        return "https://maps.google.com/maps?q=$encodedQuery&ll=$latStr,$lonStr&z=$safeZoom&hl=$hl&output=embed"
     }
 
     /**
-     * Builds an official Google Maps place pin URL for a specific mosque selected from the list.
+     * Builds an embed Google Maps URL for user search queries strictly inside the in-app WebView
+     * without hitting European/EEA cookie consent walls.
+     */
+    fun buildInteractiveSearchMosquesUrl(
+        rawQuery: String,
+        latitude: Double? = null,
+        longitude: Double? = null,
+        languageCode: String = "en"
+    ): String {
+        val hl = sanitizeLangCode(languageCode)
+        val cleaned = sanitizeSearchInput(rawQuery)
+        if (cleaned.isBlank()) {
+            return if (latitude != null && longitude != null && isValidCoordinates(latitude, longitude)) {
+                buildInteractiveNearbyMosquesUrl(latitude, longitude, "mosques", 15, hl)
+                    ?: buildGeneralEmbedMosquesUrl(hl)
+            } else {
+                buildGeneralEmbedMosquesUrl(hl)
+            }
+        }
+
+        val lower = cleaned.lowercase(Locale.ROOT)
+        if (lower in GENERIC_SINGLE_MOSQUE_WORDS) {
+            return if (latitude != null && longitude != null && isValidCoordinates(latitude, longitude)) {
+                buildInteractiveNearbyMosquesUrl(latitude, longitude, "mosques", 15, hl)
+                    ?: buildGeneralEmbedMosquesUrl(hl)
+            } else {
+                buildGeneralEmbedMosquesUrl(hl)
+            }
+        }
+
+        val alreadyMentionsMosque = MOSQUE_KEYWORDS.any { keyword -> lower.contains(keyword) }
+        val finalQuery = if (alreadyMentionsMosque) cleaned else "mosques near $cleaned"
+        val encoded = encodeGoogleMapsQuery(finalQuery)
+        return "https://maps.google.com/maps?q=$encoded&hl=$hl&z=14&output=embed"
+    }
+
+    /**
+     * Builds an official Google Maps embed place pin URL for a specific mosque selected from the list.
      */
     fun buildMosquePlaceUrl(
         mosqueName: String,
         latitude: Double,
-        longitude: Double
+        longitude: Double,
+        languageCode: String = "en"
     ): String? {
         if (!isValidCoordinates(latitude, longitude)) return null
         val latStr = String.format(Locale.US, "%.6f", latitude)
         val lonStr = String.format(Locale.US, "%.6f", longitude)
         val cleanName = sanitizeSearchInput(mosqueName)
-        val query = if (cleanName.isNotBlank()) "$cleanName $latStr,$lonStr" else "$latStr,$lonStr"
-        return "https://www.google.com/maps/search/?api=1&query=${encodeGoogleMapsQuery(query)}"
+        val query = if (cleanName.isNotBlank()) "$cleanName @$latStr,$lonStr" else "$latStr,$lonStr"
+        val hl = sanitizeLangCode(languageCode)
+        return "https://maps.google.com/maps?q=${encodeGoogleMapsQuery(query)}&ll=$latStr,$lonStr&z=17&hl=$hl&output=embed"
     }
 
     /**
-     * Builds an official Google Maps walking directions URL strictly inside the embedded WebView.
+     * Builds an official Google Maps walking directions embed URL strictly inside the embedded WebView.
      */
     fun buildMosqueDirectionsUrl(
         originLat: Double?,
         originLon: Double?,
         destLat: Double,
-        destLon: Double
+        destLon: Double,
+        languageCode: String = "en"
     ): String? {
         if (!isValidCoordinates(destLat, destLon)) return null
         val dLat = String.format(Locale.US, "%.6f", destLat)
         val dLon = String.format(Locale.US, "%.6f", destLon)
+        val hl = sanitizeLangCode(languageCode)
         return if (originLat != null && originLon != null && isValidCoordinates(originLat, originLon)) {
             val oLat = String.format(Locale.US, "%.6f", originLat)
             val oLon = String.format(Locale.US, "%.6f", originLon)
-            "https://www.google.com/maps/dir/?api=1&origin=$oLat,$oLon&destination=$dLat,$dLon&travelmode=walking"
+            "https://maps.google.com/maps?saddr=$oLat,$oLon&daddr=$dLat,$dLon&dirflg=w&hl=$hl&output=embed"
         } else {
-            "https://www.google.com/maps/dir/?api=1&destination=$dLat,$dLon&travelmode=walking"
+            "https://maps.google.com/maps?daddr=$dLat,$dLon&dirflg=w&hl=$hl&output=embed"
         }
+    }
+
+    /**
+     * Converts any Google consent wall redirect (`consent.google.com/...?continue=...`) back into
+     * a clean embed Google Maps URL so the map is never blocked by a cookie consent screen.
+     */
+    fun convertConsentRedirectToEmbedUrl(consentUrl: String?, languageCode: String = "en"): String? {
+        if (consentUrl.isNullOrBlank()) return null
+        val uri = runCatching { Uri.parse(consentUrl) }.getOrNull() ?: return null
+        val host = uri.host?.lowercase(Locale.ROOT) ?: return null
+        if (!host.startsWith("consent.google.")) return null
+        val cont = uri.getQueryParameter("continue")
+        if (!cont.isNullOrBlank()) {
+            val contUri = runCatching { Uri.parse(cont) }.getOrNull()
+            val q = contUri?.getQueryParameter("q")
+                ?: contUri?.getQueryParameter("query")
+            if (!q.isNullOrBlank()) {
+                return "https://maps.google.com/maps?q=${encodeGoogleMapsQuery(q)}&hl=${sanitizeLangCode(languageCode)}&z=15&output=embed"
+            }
+        }
+        return buildGeneralEmbedMosquesUrl(languageCode)
+    }
+
+    private fun sanitizeLangCode(code: String): String {
+        val clean = code.trim().lowercase(Locale.ROOT)
+        return if (clean in setOf("en", "ur", "ar", "hi")) clean else "en"
     }
 
     /**

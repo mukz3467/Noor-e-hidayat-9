@@ -27,20 +27,24 @@ class PrayerBootReceiver : BroadcastReceiver() {
         if (action !in supportedActions) return
 
         val appCtx = context.applicationContext ?: context
-        AppLocationManager.init(appCtx)
-        PrayerCalculator.init(appCtx)
-        PrayerNotificationManager.init(appCtx)
-        PrayerNotificationManager.rescheduleAllAlarms(
-            context = appCtx,
-            reason = "system_event:$action"
-        )
-        DailyReminderScheduler.rescheduleAll(appCtx)
-        RamadanRepository.init(appCtx)
-        RamadanRepository.rescheduleAlarmsOfflineFallback(
-            context = appCtx,
-            reason = "system_event:$action"
-        )
-        RamadanDailyRefreshWorker.schedulePeriodicRefresh(appCtx)
-        PodcastRefreshWorker.schedulePeriodicRefresh(appCtx)
+        runCatching { AppLocationManager.init(appCtx) }
+        runCatching { PrayerCalculator.init(appCtx) }
+        runCatching { PrayerNotificationManager.init(appCtx) }
+        runCatching {
+            PrayerNotificationManager.rescheduleAllAlarms(
+                context = appCtx,
+                reason = "system_event:$action"
+            )
+        }
+        runCatching { DailyReminderScheduler.rescheduleAll(appCtx) }
+        runCatching { RamadanRepository.init(appCtx) }
+        runCatching {
+            RamadanRepository.rescheduleAlarmsOfflineFallback(
+                context = appCtx,
+                reason = "system_event:$action"
+            )
+        }
+        runCatching { RamadanDailyRefreshWorker.schedulePeriodicRefresh(appCtx) }
+        runCatching { PodcastRefreshWorker.schedulePeriodicRefresh(appCtx) }
     }
 }

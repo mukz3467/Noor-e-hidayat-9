@@ -244,6 +244,7 @@ abstract class HuqooqAcademyDatabase : RoomDatabase() {
                     "noor_huqooq_academy.db"
                 )
                     .addMigrations(MIGRATION_1_2)
+                    .fallbackToDestructiveMigrationOnDowngrade()
                     .build()
                 INSTANCE = instance
                 instance

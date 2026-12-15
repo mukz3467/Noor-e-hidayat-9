@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import android.graphics.BitmapFactory
 import android.util.LruCache
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -15,7 +16,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -23,11 +23,15 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.SatelliteAlt
+import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -42,11 +46,13 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
@@ -54,8 +60,13 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -81,6 +92,8 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import java.text.NumberFormat
+import java.util.Locale
 import java.util.concurrent.TimeUnit
 import kotlin.math.PI
 import kotlin.math.abs
@@ -117,8 +130,8 @@ private object QiblaMapTileLoader {
             .build()
     }
 
-    // Memory LRU cache keeping up to ~96 map tiles (lightweight for 4GB devices)
-    private val memoryCache = object : LruCache<String, ImageBitmap>(96) {}
+    // Memory LRU cache keeping up to 128 map tiles for smooth fullscreen panning & rotation
+    private val memoryCache = object : LruCache<String, ImageBitmap>(128) {}
 
     fun getCached(layer: QiblaMapLayer, z: Int, x: Int, y: Int): ImageBitmap? {
         return memoryCache.get("${layer.id}/$z/$x/$y")
@@ -182,7 +195,6 @@ private object QiblaMapGeoMath {
 
     /**
      * Generates exact spherical great-circle geodesic waypoints from (startLat, startLon) to Kaaba.
-     * Includes dense near-origin points so at Street/Roof Zoom 17-19 the line angle is exact to 0.01°.
      */
     fun geodesicWaypointsToKaaba(startLat: Double, startLon: Double): List<GeoPoint> {
         val endLat = QiblaCalculator.KAABA_LATITUDE
@@ -208,7 +220,6 @@ private object QiblaMapGeoMath {
         }
         val sinOmega = sin(omega)
 
-        // Extra dense steps near origin (for street/building-level accuracy) + smooth global arc
         val tValues = buildList {
             add(0.0)
             add(0.00005)
@@ -234,9 +245,6 @@ private object QiblaMapGeoMath {
         }
     }
 
-    /**
-     * Computes center and zoom level so both the user's location and the Holy Kaaba fit cleanly on screen.
-     */
     fun computeOverviewViewport(
         waypoints: List<GeoPoint>,
         canvasWidthPx: Float,
@@ -294,14 +302,15 @@ private object QiblaMapGeoMath {
 }
 
 private val UserPinBlue = Color(0xFF4285F4)
-private val NorthBadgeCrimson = Color(0xFFEA4335)
 
 /**
- * Interactive In-App Live Map Qibla Finder (100% Sensor-Free, Zero API Keys).
+ * Fullscreen Interactive 3D-Style Satellite & Street Live Qibla Map.
  *
- * Displays real Satellite or Street map tiles centered on the user's GPS location
- * with an exact great-circle Champagne Gold Qibla line pointing straight toward the Holy Kaaba.
- * Works on every Android phone regardless of magnetometer availability, with graceful offline fallback.
+ * Combines:
+ * - Real-time Auto-GPS tracking (user pin, accuracy halo, geodesic gold Qibla beam to Kaaba)
+ * - Live device compass heading beam + optional live map rotation so turning the phone points straight to Kaaba
+ * - Satellite & Street layers, pinch/button zoom, My Location recenter, Path to Kaaba overview, and Refresh
+ * - Graceful offline & sensor-free operation
  */
 @Composable
 fun QiblaInteractiveMapView(
@@ -310,26 +319,53 @@ fun QiblaInteractiveMapView(
     accuracyMeters: Float?,
     bearingDegrees: Double,
     cardinalSector: String,
+    distanceKm: Double,
     isOnline: Boolean,
     language: AppLanguage,
     accessibilityDescription: String,
+    onRefreshGps: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val compassReading = rememberLiveCompassHeading(userLat, userLon)
+    val haptic = LocalHapticFeedback.current
+
     var selectedLayer by remember { mutableStateOf(QiblaMapLayer.SATELLITE) }
     var centerLat by remember { mutableDoubleStateOf(userLat) }
     var centerLon by remember { mutableDoubleStateOf(userLon) }
     var zoomLevel by remember { mutableDoubleStateOf(17.5) }
     var followUserLocation by remember { mutableStateOf(true) }
-    var viewportSize by remember { mutableStateOf(IntSize(800, 800)) }
+    var rotateMapWithCompass by remember { mutableStateOf(true) }
+    var viewportSize by remember { mutableStateOf(IntSize(800, 1200)) }
     var tileRevision by remember { mutableIntStateOf(0) }
     var anyTileLoaded by remember { mutableStateOf(false) }
 
-    // Smoothly track user's live GPS movement without resetting their chosen zoom level
+    // Smoothly track user's live GPS movement without resetting zoom
     LaunchedEffect(userLat, userLon, followUserLocation) {
         if (followUserLocation) {
             centerLat = userLat
             centerLon = userLon
         }
+    }
+
+    val signedDelta = remember(bearingDegrees, compassReading.trueHeadingDegrees) {
+        var diff = ((bearingDegrees - compassReading.trueHeadingDegrees) % 360.0 + 540.0) % 360.0 - 180.0
+        if (diff == -180.0) diff = 180.0
+        diff
+    }
+    val isAlignedWithQibla = compassReading.hasLiveReading && abs(signedDelta) <= 6.0
+
+    var wasAligned by remember { mutableStateOf(false) }
+    LaunchedEffect(isAlignedWithQibla) {
+        if (isAlignedWithQibla && !wasAligned) {
+            runCatching { haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
+        }
+        wasAligned = isAlignedWithQibla
+    }
+
+    val activeMapRotationDeg = if (rotateMapWithCompass && compassReading.hasLiveReading && followUserLocation) {
+        -compassReading.trueHeadingDegrees
+    } else {
+        0f
     }
 
     val waypoints = remember(userLat, userLon) {
@@ -338,39 +374,57 @@ fun QiblaInteractiveMapView(
 
     val tileZoom = zoomLevel.roundToInt().coerceIn(2, 18)
     val tileScaleFactor = 2.0.pow(zoomLevel - tileZoom).toFloat()
-    val baseTilePx = 256f
+    val density = LocalDensity.current
+    val baseTilePx = remember(density) { with(density) { 200.dp.toPx() }.coerceAtLeast(256f) }
     val renderedTilePx = baseTilePx * tileScaleFactor
+    val latestMapRotationDeg by rememberUpdatedState(activeMapRotationDeg)
+    val latestBaseTilePx by rememberUpdatedState(baseTilePx)
 
-    // Fetch visible map tiles asynchronously when viewport/zoom/layer changes
-    LaunchedEffect(selectedLayer, tileZoom, centerLat, centerLon, viewportSize, isOnline) {
+    val distanceFormatted = remember(distanceKm) {
+        NumberFormat.getIntegerInstance(Locale.US).format(distanceKm.roundToInt())
+    }
+    val bearingFormatted = remember(bearingDegrees) {
+        QiblaCalculator.formatBearingDegrees(bearingDegrees)
+    }
+
+    val badgeBorderColor by animateColorAsState(
+        targetValue = if (isAlignedWithQibla) NoorIslamicGreen else NoorChampagneGold,
+        label = "qibla_map_badge_border"
+    )
+
+    // Fetch tiles center-first with diagonal margin so rotating the fullscreen map never exposes blank edges
+    LaunchedEffect(selectedLayer, tileZoom, centerLat, centerLon, viewportSize, baseTilePx, isOnline) {
         if (!isOnline || viewportSize.width <= 0 || viewportSize.height <= 0) return@LaunchedEffect
 
         val n = 1 shl tileZoom
         val (cx, cy) = QiblaMapGeoMath.latLonToTileXY(centerLat, centerLon, tileZoom.toDouble())
-        val halfTilesX = ceil((viewportSize.width / 2f) / renderedTilePx).toInt() + 1
-        val halfTilesY = ceil((viewportSize.height / 2f) / renderedTilePx).toInt() + 1
+        val diagRadius = sqrt(
+            (viewportSize.width / 2f).pow(2) + (viewportSize.height / 2f).pow(2)
+        )
+        val halfTiles = ceil(diagRadius / renderedTilePx).toInt() + 1
 
-        val minTx = floor(cx).toInt() - halfTilesX
-        val maxTx = floor(cx).toInt() + halfTilesX
-        val minTy = (floor(cy).toInt() - halfTilesY).coerceIn(0, n - 1)
-        val maxTy = (floor(cy).toInt() + halfTilesY).coerceIn(0, n - 1)
+        val minTx = floor(cx).toInt() - halfTiles
+        val maxTx = floor(cx).toInt() + halfTiles
+        val minTy = (floor(cy).toInt() - halfTiles).coerceIn(0, n - 1)
+        val maxTy = (floor(cy).toInt() + halfTiles).coerceIn(0, n - 1)
 
         val coordsToFetch = buildList {
             for (tx in minTx..maxTx) {
                 val wrappedX = ((tx % n) + n) % n
                 for (ty in minTy..maxTy) {
                     if (QiblaMapTileLoader.getCached(selectedLayer, tileZoom, wrappedX, ty) == null) {
-                        add(wrappedX to ty)
+                        val distSq = (tx + 0.5 - cx).pow(2) + (ty + 0.5 - cy).pow(2)
+                        add(Triple(wrappedX, ty, distSq))
                     } else {
                         anyTileLoaded = true
                     }
                 }
             }
-        }
+        }.sortedBy { it.third }
 
         if (coordsToFetch.isNotEmpty()) {
             coroutineScope {
-                val jobs = coordsToFetch.take(28).map { (wx, ty) ->
+                val jobs = coordsToFetch.take(64).map { (wx, ty, _) ->
                     async {
                         val loaded = QiblaMapTileLoader.loadTile(selectedLayer, tileZoom, wx, ty)
                         if (loaded != null) {
@@ -384,102 +438,76 @@ fun QiblaInteractiveMapView(
         }
     }
 
-    Column(
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-        modifier = modifier.fillMaxWidth()
-    ) {
-        // Top Map Controls: Satellite / Street switcher + My Location / Full Path buttons
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            QiblaMapModePill(
-                label = QiblaStrings.mapLayerSatellite(language),
-                icon = Icons.Default.SatelliteAlt,
-                selected = selectedLayer == QiblaMapLayer.SATELLITE,
-                onClick = { selectedLayer = QiblaMapLayer.SATELLITE },
-                testTag = "qibla_map_layer_satellite",
-                modifier = Modifier.weight(1f)
-            )
-            QiblaMapModePill(
-                label = QiblaStrings.mapLayerStreet(language),
-                icon = Icons.Default.Layers,
-                selected = selectedLayer == QiblaMapLayer.STREET,
-                onClick = { selectedLayer = QiblaMapLayer.STREET },
-                testTag = "qibla_map_layer_street",
-                modifier = Modifier.weight(1f)
-            )
-        }
-
-        // Interactive Map Viewport with Geodesic Gold Qibla Line
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(355.dp)
-                .clip(RoundedCornerShape(18.dp))
-                .background(NoorMidnightBlue)
-                .border(1.5.dp, NoorChampagneGold.copy(alpha = 0.85f), RoundedCornerShape(18.dp))
-                .onSizeChanged { viewportSize = it }
-                .semantics { contentDescription = accessibilityDescription }
-                .testTag("qibla_static_direction_diagram")
-                .pointerInput(Unit) {
-                    detectTransformGestures { _, pan, zoomChange, _ ->
-                        if (abs(pan.x) > 1.5f || abs(pan.y) > 1.5f) {
-                            followUserLocation = false
-                        }
-                        val newZoom = (zoomLevel + log2(zoomChange.toDouble())).coerceIn(2.0, 18.5)
-                        val effectiveTilePx = baseTilePx * 2.0.pow(newZoom - newZoom.roundToInt()).toFloat()
-                        val (curX, curY) = QiblaMapGeoMath.latLonToTileXY(centerLat, centerLon, newZoom)
-                        val nextGeo = QiblaMapGeoMath.tileXYToLatLon(
-                            x = curX - pan.x / effectiveTilePx,
-                            y = curY - pan.y / effectiveTilePx,
-                            zoom = newZoom
-                        )
-                        zoomLevel = newZoom
-                        centerLat = nextGeo.lat
-                        centerLon = nextGeo.lon
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(NoorMidnightBlue)
+            .onSizeChanged { viewportSize = it }
+            .semantics { contentDescription = accessibilityDescription }
+            .testTag("qibla_static_direction_diagram")
+            .pointerInput(Unit) {
+                detectTransformGestures { _, pan, zoomChange, _ ->
+                    if (abs(pan.x) > 1.5f || abs(pan.y) > 1.5f) {
+                        followUserLocation = false
                     }
+                    // Transform screen pan vector back into North-up tile space when map is rotated
+                    val rotRad = Math.toRadians(-latestMapRotationDeg.toDouble())
+                    val worldPanX = (pan.x * cos(rotRad) - pan.y * sin(rotRad)).toFloat()
+                    val worldPanY = (pan.x * sin(rotRad) + pan.y * cos(rotRad)).toFloat()
+
+                    val newZoom = (zoomLevel + log2(zoomChange.toDouble())).coerceIn(2.0, 18.5)
+                    val effectiveTilePx = latestBaseTilePx * 2.0.pow(newZoom - newZoom.roundToInt()).toFloat()
+                    val (curX, curY) = QiblaMapGeoMath.latLonToTileXY(centerLat, centerLon, newZoom)
+                    val nextGeo = QiblaMapGeoMath.tileXYToLatLon(
+                        x = curX - worldPanX / effectiveTilePx,
+                        y = curY - worldPanY / effectiveTilePx,
+                        zoom = newZoom
+                    )
+                    zoomLevel = newZoom
+                    centerLat = nextGeo.lat
+                    centerLon = nextGeo.lon
                 }
+            }
+    ) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .testTag("qibla_live_map_view")
         ) {
-            Canvas(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .testTag("qibla_live_map_view")
-            ) {
-                // Force recomposition draw read when tiles arrive
-                val unusedRev = tileRevision
-                if (unusedRev < 0) return@Canvas
+            val unusedRev = tileRevision
+            if (unusedRev < 0) return@Canvas
 
-                val w = size.width
-                val h = size.height
-                val halfW = w / 2f
-                val halfH = h / 2f
+            val w = size.width
+            val h = size.height
+            val halfW = w / 2f
+            val halfH = h / 2f
+            val diagHalf = sqrt(halfW * halfW + halfH * halfH)
 
-                // 1. Subtle map background grid (visible while loading tiles or when offline)
-                drawRect(color = NoorMidnightBlue)
+            drawRect(color = NoorMidnightBlue)
+
+            rotate(degrees = activeMapRotationDeg, pivot = Offset(halfW, halfH)) {
+                // 1. Subtle background grid (offline / while tiles load)
                 val gridStep = 44.dp.toPx()
                 val gridColor = NoorChampagneGold.copy(alpha = 0.08f)
-                var gx = 0f
-                while (gx < w) {
-                    drawLine(gridColor, Offset(gx, 0f), Offset(gx, h), strokeWidth = 1f)
+                var gx = halfW - diagHalf
+                while (gx < halfW + diagHalf) {
+                    drawLine(gridColor, Offset(gx, halfH - diagHalf), Offset(gx, halfH + diagHalf), strokeWidth = 1f)
                     gx += gridStep
                 }
-                var gy = 0f
-                while (gy < h) {
-                    drawLine(gridColor, Offset(0f, gy), Offset(w, gy), strokeWidth = 1f)
+                var gy = halfH - diagHalf
+                while (gy < halfH + diagHalf) {
+                    drawLine(gridColor, Offset(halfW - diagHalf, gy), Offset(halfW + diagHalf, gy), strokeWidth = 1f)
                     gy += gridStep
                 }
 
-                // 2. Draw real map tiles (Satellite or OpenStreetMap Street)
+                // 2. Real Satellite / Street tiles covering full rotated viewport
                 val n = 1 shl tileZoom
                 val (cxTile, cyTile) = QiblaMapGeoMath.latLonToTileXY(centerLat, centerLon, tileZoom.toDouble())
-                val halfTilesX = ceil(halfW / renderedTilePx).toInt() + 1
-                val halfTilesY = ceil(halfH / renderedTilePx).toInt() + 1
-                val minTx = floor(cxTile).toInt() - halfTilesX
-                val maxTx = floor(cxTile).toInt() + halfTilesX
-                val minTy = (floor(cyTile).toInt() - halfTilesY).coerceIn(0, n - 1)
-                val maxTy = (floor(cyTile).toInt() + halfTilesY).coerceIn(0, n - 1)
+                val halfTiles = ceil(diagHalf / renderedTilePx).toInt() + 1
+                val minTx = floor(cxTile).toInt() - halfTiles
+                val maxTx = floor(cxTile).toInt() + halfTiles
+                val minTy = (floor(cyTile).toInt() - halfTiles).coerceIn(0, n - 1)
+                val maxTy = (floor(cyTile).toInt() + halfTiles).coerceIn(0, n - 1)
 
                 val drawTileSize = ceil(renderedTilePx).toInt() + 1
                 for (tx in minTx..maxTx) {
@@ -496,7 +524,7 @@ fun QiblaInteractiveMapView(
                     }
                 }
 
-                // Helper to convert any GeoPoint to canvas screen coordinates (wrapping seamlessly)
+                // Coordinate projection helper
                 val (cxExact, cyExact) = QiblaMapGeoMath.latLonToTileXY(centerLat, centerLon, zoomLevel)
                 val worldTilesExact = 2.0.pow(zoomLevel)
                 fun geoToScreen(lat: Double, lon: Double): Offset {
@@ -514,10 +542,10 @@ fun QiblaInteractiveMapView(
                 val userPos = geoToScreen(userLat, userLon)
                 val kaabaPos = geoToScreen(QiblaCalculator.KAABA_LATITUDE, QiblaCalculator.KAABA_LONGITUDE)
 
-                // 3. Draw GPS accuracy radius halo around user's pin (if available & visible at street zoom)
+                // 3. GPS accuracy radius halo
                 if (accuracyMeters != null && accuracyMeters.isFinite() && accuracyMeters > 0f && zoomLevel >= 13.0) {
                     val metersPerPx = (156543.03392 * cos(Math.toRadians(userLat))) / 2.0.pow(zoomLevel)
-                    val radiusPx = (accuracyMeters / metersPerPx).toFloat().coerceIn(14.dp.toPx(), min(w, h) * 0.35f)
+                    val radiusPx = (accuracyMeters / metersPerPx).toFloat().coerceIn(18.dp.toPx(), min(w, h) * 0.35f)
                     drawCircle(
                         color = UserPinBlue.copy(alpha = 0.16f),
                         radius = radiusPx,
@@ -527,11 +555,36 @@ fun QiblaInteractiveMapView(
                         color = UserPinBlue.copy(alpha = 0.45f),
                         radius = radiusPx,
                         center = userPos,
-                        style = Stroke(width = 1.2.dp.toPx())
+                        style = Stroke(width = 1.4.dp.toPx())
                     )
                 }
 
-                // 4. Draw exact Great-Circle Geodesic Gold Qibla Line from user -> Holy Kaaba
+                // 4. Live 3D-style Device Heading Beam Cone (rotates live as you turn your mobile!)
+                if (compassReading.hasLiveReading) {
+                    val coneRadius = 86.dp.toPx()
+                    val headingColor = if (isAlignedWithQibla) NoorIslamicGreen else UserPinBlue
+                    rotate(degrees = compassReading.trueHeadingDegrees, pivot = userPos) {
+                        val conePath = Path().apply {
+                            moveTo(userPos.x, userPos.y)
+                            lineTo(userPos.x - coneRadius * 0.44f, userPos.y - coneRadius)
+                            lineTo(userPos.x + coneRadius * 0.44f, userPos.y - coneRadius)
+                            close()
+                        }
+                        drawPath(
+                            path = conePath,
+                            brush = Brush.verticalGradient(
+                                colors = listOf(
+                                    headingColor.copy(alpha = 0.03f),
+                                    headingColor.copy(alpha = 0.42f)
+                                ),
+                                startY = userPos.y - coneRadius,
+                                endY = userPos.y
+                            )
+                        )
+                    }
+                }
+
+                // 5. Exact Great-Circle 3D Glowing Qibla Beam from User -> Holy Kaaba
                 val screenPoints = waypoints.map { geoToScreen(it.lat, it.lon) }
                 if (screenPoints.size >= 2) {
                     val path = Path().apply {
@@ -539,7 +592,6 @@ fun QiblaInteractiveMapView(
                         for (i in 1 until screenPoints.size) {
                             val prev = screenPoints[i - 1]
                             val cur = screenPoints[i]
-                            // Avoid huge wrap-around artifact line across full world
                             if (abs(cur.x - prev.x) < worldTilesExact * baseTilePx * 0.45) {
                                 lineTo(cur.x, cur.y)
                             } else {
@@ -548,272 +600,331 @@ fun QiblaInteractiveMapView(
                         }
                     }
 
-                    // High-contrast dark outline so the Qibla line pops on both Satellite & Street maps
+                    val beamColor = if (isAlignedWithQibla) Color(0xFF2ECC71) else NoorChampagneGoldBright
+
+                    // Soft 3D outer glow
                     drawPath(
                         path = path,
-                        color = NoorMidnightBlue.copy(alpha = 0.85f),
-                        style = Stroke(
-                            width = 8.dp.toPx(),
-                            cap = StrokeCap.Round,
-                            join = StrokeJoin.Round
-                        )
+                        color = beamColor.copy(alpha = 0.30f),
+                        style = Stroke(width = 15.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                     )
-                    // Bright Champagne Gold glowing Qibla beam
+                    // Deep dark shadow border for high contrast on Satellite & Street maps
                     drawPath(
                         path = path,
-                        color = NoorChampagneGoldBright,
-                        style = Stroke(
-                            width = 4.dp.toPx(),
-                            cap = StrokeCap.Round,
-                            join = StrokeJoin.Round
-                        )
+                        color = NoorMidnightBlue.copy(alpha = 0.90f),
+                        style = Stroke(width = 9.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+                    )
+                    // Crisp glowing golden/emerald Qibla beam core
+                    drawPath(
+                        path = path,
+                        color = beamColor,
+                        style = Stroke(width = 4.6.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                     )
 
-                    // Draw crisp directional arrowheads along the Qibla beam leaving the user's location
+                    // Directional 3D arrowheads along the Qibla beam
                     val bearingRad = Math.toRadians(bearingDegrees - 90.0)
                     val dirX = cos(bearingRad).toFloat()
                     val dirY = sin(bearingRad).toFloat()
                     val perpX = -dirY
                     val perpY = dirX
 
-                    val arrowDistances = listOf(46.dp.toPx(), 102.dp.toPx(), 158.dp.toPx())
+                    val arrowDistances = listOf(56.dp.toPx(), 120.dp.toPx(), 184.dp.toPx(), 248.dp.toPx())
                     val distToKaabaPx = sqrt(
                         (kaabaPos.x - userPos.x).pow(2) + (kaabaPos.y - userPos.y).pow(2)
                     )
 
                     arrowDistances.forEach { dPx ->
-                        if (dPx < distToKaabaPx - 18.dp.toPx()) {
+                        if (dPx < distToKaabaPx - 20.dp.toPx()) {
                             val tipX = userPos.x + dirX * dPx
                             val tipY = userPos.y + dirY * dPx
-                            if (tipX in -20f..(w + 20f) && tipY in -20f..(h + 20f)) {
-                                val headLen = 11.dp.toPx()
-                                val headW = 7.dp.toPx()
+                            if (tipX in (halfW - diagHalf)..(halfW + diagHalf) &&
+                                tipY in (halfH - diagHalf)..(halfH + diagHalf)
+                            ) {
+                                val headLen = 13.dp.toPx()
+                                val headW = 8.dp.toPx()
                                 val arrowPath = Path().apply {
                                     moveTo(tipX, tipY)
                                     lineTo(tipX - dirX * headLen + perpX * headW, tipY - dirY * headLen + perpY * headW)
-                                    lineTo(tipX - dirX * (headLen * 0.65f), tipY - dirY * (headLen * 0.65f))
+                                    lineTo(tipX - dirX * (headLen * 0.62f), tipY - dirY * (headLen * 0.62f))
                                     lineTo(tipX - dirX * headLen - perpX * headW, tipY - dirY * headLen - perpY * headW)
                                     close()
                                 }
                                 drawPath(arrowPath, color = NoorMidnightBlue)
-                                drawPath(arrowPath, color = NoorChampagneGoldBright)
+                                drawPath(arrowPath, color = beamColor)
                             }
                         }
                     }
                 }
 
-                // 5. Draw Kaaba Pin at Makkah (visible when zoomed out or near Makkah)
-                if (kaabaPos.x in -30f..(w + 30f) && kaabaPos.y in -30f..(h + 30f)) {
-                    val kaabaSize = 18.dp.toPx()
+                // 6. Holy Kaaba 3D Pin (visible when zoomed out or near Makkah)
+                if (kaabaPos.x in (halfW - diagHalf)..(halfW + diagHalf) &&
+                    kaabaPos.y in (halfH - diagHalf)..(halfH + diagHalf)
+                ) {
+                    val kaabaSize = 22.dp.toPx()
                     drawCircle(
-                        color = NoorChampagneGoldBright.copy(alpha = 0.35f),
-                        radius = 18.dp.toPx(),
+                        color = NoorChampagneGoldBright.copy(alpha = 0.42f),
+                        radius = 22.dp.toPx(),
                         center = kaabaPos
                     )
                     val topLeft = Offset(kaabaPos.x - kaabaSize / 2f, kaabaPos.y - kaabaSize / 2f)
                     drawRect(color = Color(0xFF121212), topLeft = topLeft, size = Size(kaabaSize, kaabaSize))
                     drawRect(
                         color = NoorChampagneGoldBright,
-                        topLeft = Offset(topLeft.x, topLeft.y + 4.dp.toPx()),
-                        size = Size(kaabaSize, 3.dp.toPx())
+                        topLeft = Offset(topLeft.x, topLeft.y + 5.dp.toPx()),
+                        size = Size(kaabaSize, 3.5.dp.toPx())
                     )
                     drawRect(
                         color = NoorChampagneGoldBright,
                         topLeft = topLeft,
                         size = Size(kaabaSize, kaabaSize),
-                        style = Stroke(width = 1.5.dp.toPx())
+                        style = Stroke(width = 1.6.dp.toPx())
                     )
                 }
 
-                // 6. Draw User's GPS Position Pin (blue dot with crisp white & gold ring)
-                if (userPos.x in -30f..(w + 30f) && userPos.y in -30f..(h + 30f)) {
-                    drawCircle(color = NoorMidnightBlue.copy(alpha = 0.65f), radius = 11.5.dp.toPx(), center = userPos)
-                    drawCircle(color = Color.White, radius = 9.dp.toPx(), center = userPos)
-                    drawCircle(color = UserPinBlue, radius = 6.2.dp.toPx(), center = userPos)
-                }
-            }
-
-            // Fixed True-North & Cardinal Orientation Markers on map edges
-            Surface(
-                shape = CircleShape,
-                color = NoorChampagneGold.copy(alpha = 0.96f),
-                border = BorderStroke(1.2.dp, NoorIslamicGreen),
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .padding(top = 8.dp)
-            ) {
-                Text(
-                    text = "N",
-                    style = MaterialTheme.typography.labelMedium.copy(
-                        fontWeight = FontWeight.ExtraBold,
-                        fontSize = 13.sp
-                    ),
-                    color = NoorPureBlack,
-                    modifier = Modifier
-                        .padding(horizontal = 8.dp, vertical = 3.dp)
-                        .testTag("qibla_cardinal_n")
-                )
-            }
-            MapEdgeCardinalPill(
-                label = "S",
-                tag = "qibla_cardinal_s",
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(bottom = 8.dp)
-            )
-            MapEdgeCardinalPill(
-                label = "E",
-                tag = "qibla_cardinal_e",
-                modifier = Modifier
-                    .align(Alignment.CenterEnd)
-                    .padding(end = 8.dp)
-            )
-            MapEdgeCardinalPill(
-                label = "W",
-                tag = "qibla_cardinal_w",
-                modifier = Modifier
-                    .align(Alignment.CenterStart)
-                    .padding(start = 8.dp)
-            )
-
-            // Top-Left Bearing Badge Pill overlay
-            Surface(
-                shape = RoundedCornerShape(12.dp),
-                color = NoorWarmPearl.copy(alpha = 0.95f),
-                border = BorderStroke(1.dp, NoorChampagneGold),
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(10.dp)
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                // 7. Sleek 3D Compass Dial Ring + User Live GPS Pin
+                if (userPos.x in (halfW - diagHalf)..(halfW + diagHalf) &&
+                    userPos.y in (halfH - diagHalf)..(halfH + diagHalf)
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(9.dp)
-                            .clip(CircleShape)
-                            .background(NoorIslamicGreen)
+                    val ringRadius = 46.dp.toPx()
+                    val ringAccent = if (isAlignedWithQibla) Color(0xFF2ECC71) else NoorChampagneGoldBright
+                    drawCircle(
+                        color = NoorMidnightBlue.copy(alpha = 0.28f),
+                        radius = ringRadius,
+                        center = userPos
                     )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = "${QiblaCalculator.formatBearingDegrees(bearingDegrees)} $cardinalSector",
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = NoorPureBlack
+                    drawCircle(
+                        color = ringAccent.copy(alpha = 0.85f),
+                        radius = ringRadius,
+                        center = userPos,
+                        style = Stroke(width = 2.dp.toPx())
                     )
-                }
-            }
-
-            // Right-Side Floating Zoom Controls (+ / -)
-            Column(
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(10.dp)
-            ) {
-                FilledTonalIconButton(
-                    onClick = { zoomLevel = (zoomLevel + 1.0).coerceAtMost(18.5) },
-                    colors = IconButtonDefaults.filledTonalIconButtonColors(
-                        containerColor = NoorWarmPearl.copy(alpha = 0.95f),
-                        contentColor = NoorPureBlack
-                    ),
-                    modifier = Modifier
-                        .size(48.dp)
-                        .border(1.dp, NoorChampagneGold, CircleShape)
-                        .testTag("qibla_map_zoom_in")
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Add,
-                        contentDescription = "Zoom In",
-                        modifier = Modifier.size(22.dp)
-                    )
-                }
-                FilledTonalIconButton(
-                    onClick = { zoomLevel = (zoomLevel - 1.0).coerceAtLeast(2.0) },
-                    colors = IconButtonDefaults.filledTonalIconButtonColors(
-                        containerColor = NoorWarmPearl.copy(alpha = 0.95f),
-                        contentColor = NoorPureBlack
-                    ),
-                    modifier = Modifier
-                        .size(48.dp)
-                        .border(1.dp, NoorChampagneGold, CircleShape)
-                        .testTag("qibla_map_zoom_out")
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Remove,
-                        contentDescription = "Zoom Out",
-                        modifier = Modifier.size(22.dp)
+                    // 12 crisp 3D dial ticks around user's pin
+                    for (deg in 0 until 360 step 30) {
+                        val isCardinal = deg % 90 == 0
+                        val rad = Math.toRadians(deg.toDouble() - 90.0)
+                        val inner = ringRadius - (if (isCardinal) 8.dp.toPx() else 4.dp.toPx())
+                        val start = Offset(
+                            userPos.x + (cos(rad) * inner).toFloat(),
+                            userPos.y + (sin(rad) * inner).toFloat()
+                        )
+                        val end = Offset(
+                            userPos.x + (cos(rad) * ringRadius).toFloat(),
+                            userPos.y + (sin(rad) * ringRadius).toFloat()
+                        )
+                        drawLine(
+                            color = if (deg == 0) Color(0xFFFF5252) else ringAccent.copy(alpha = if (isCardinal) 0.95f else 0.6f),
+                            start = start,
+                            end = end,
+                            strokeWidth = if (isCardinal) 2.2.dp.toPx() else 1.2.dp.toPx(),
+                            cap = StrokeCap.Round
+                        )
+                    }
+                    // Center 3D user GPS pin
+                    drawCircle(color = NoorMidnightBlue.copy(alpha = 0.7f), radius = 12.5.dp.toPx(), center = userPos)
+                    drawCircle(color = Color.White, radius = 9.5.dp.toPx(), center = userPos)
+                    drawCircle(
+                        color = if (isAlignedWithQibla) NoorIslamicGreen else UserPinBlue,
+                        radius = 6.5.dp.toPx(),
+                        center = userPos
                     )
                 }
-            }
-
-            // Bottom-Left Attribution / Offline Hint
-            Surface(
-                shape = RoundedCornerShape(8.dp),
-                color = NoorWarmPearl.copy(alpha = 0.92f),
-                border = BorderStroke(0.8.dp, NoorChampagneGold),
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .padding(8.dp)
-            ) {
-                Text(
-                    text = if (!isOnline && !anyTileLoaded) {
-                        QiblaStrings.mapOfflineGridBadge(language)
-                    } else if (selectedLayer == QiblaMapLayer.SATELLITE) {
-                        "Esri Satellite"
-                    } else {
-                        "© OpenStreetMap"
-                    },
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-                    color = NoorPureBlack,
-                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
-                )
             }
         }
 
-        // Bottom Map Quick Camera Actions: Focus My House (Zoom 18) & Full Path to Kaaba
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxWidth()
+        // Top Floating Compact Strip: Live Qibla Degree + Aligned Status + Satellite/Street Toggle
+        Column(
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 8.dp)
         ) {
-            Surface(
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                // Compact live Qibla degree + distance pill (fits narrow 360dp screens cleanly)
+                Surface(
+                    shape = RoundedCornerShape(18.dp),
+                    color = if (isAlignedWithQibla) {
+                        Color(0xFFE6F6EC).copy(alpha = 0.96f)
+                    } else {
+                        NoorWarmPearl.copy(alpha = 0.94f)
+                    },
+                    border = BorderStroke(1.3.dp, badgeBorderColor),
+                    shadowElevation = 4.dp,
+                    modifier = Modifier.weight(1f, fill = false)
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)
+                    ) {
+                        if (isAlignedWithQibla) {
+                            Icon(
+                                imageVector = Icons.Default.CheckCircle,
+                                contentDescription = null,
+                                tint = NoorIslamicGreen,
+                                modifier = Modifier.size(15.dp)
+                            )
+                        } else {
+                            Box(
+                                modifier = Modifier
+                                    .size(8.dp)
+                                    .clip(CircleShape)
+                                    .background(NoorIslamicGreen)
+                            )
+                        }
+                        Text(
+                            text = bearingFormatted,
+                            style = MaterialTheme.typography.labelLarge.copy(
+                                fontWeight = FontWeight.ExtraBold,
+                                fontSize = 13.sp
+                            ),
+                            color = NoorPureBlack,
+                            maxLines = 1,
+                            softWrap = false,
+                            modifier = Modifier.testTag("qibla_bearing_value")
+                        )
+                        Text(
+                            text = cardinalSector,
+                            style = MaterialTheme.typography.labelMedium.copy(
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 12.sp
+                            ),
+                            color = NoorPureBlack,
+                            maxLines = 1,
+                            softWrap = false,
+                            modifier = Modifier.testTag("qibla_cardinal_sector")
+                        )
+                        Text(
+                            text = "• $distanceFormatted km",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 11.sp
+                            ),
+                            color = NoorPureBlack,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.testTag("qibla_distance_value")
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.width(6.dp))
+
+                // Compact Satellite / Street layer switcher pill
+                Surface(
+                    shape = RoundedCornerShape(18.dp),
+                    color = NoorWarmPearl.copy(alpha = 0.94f),
+                    border = BorderStroke(1.dp, NoorChampagneGold),
+                    shadowElevation = 4.dp
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(2.dp)
+                    ) {
+                        CompactLayerChip(
+                            icon = Icons.Default.SatelliteAlt,
+                            label = if (language == AppLanguage.ENGLISH) "3D" else QiblaStrings.mapLayerSatellite(language),
+                            selected = selectedLayer == QiblaMapLayer.SATELLITE,
+                            onClick = { selectedLayer = QiblaMapLayer.SATELLITE },
+                            testTag = "qibla_map_layer_satellite"
+                        )
+                        CompactLayerChip(
+                            icon = Icons.Default.Layers,
+                            label = if (language == AppLanguage.ENGLISH) "Map" else QiblaStrings.mapLayerStreet(language),
+                            selected = selectedLayer == QiblaMapLayer.STREET,
+                            onClick = { selectedLayer = QiblaMapLayer.STREET },
+                            testTag = "qibla_map_layer_street"
+                        )
+                    }
+                }
+            }
+
+            // Minimal offline notice pill ONLY when device has no internet
+            if (!isOnline) {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = NoorWarmPearl.copy(alpha = 0.94f),
+                    border = BorderStroke(1.dp, NoorChampagneGold),
+                    modifier = Modifier.testTag("qibla_offline_banner")
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.WifiOff,
+                            contentDescription = null,
+                            tint = NoorIslamicGreen,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Text(
+                            text = QiblaStrings.mapOfflineGridBadge(language),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = NoorPureBlack
+                        )
+                    }
+                }
+            }
+        }
+
+        // Right-Edge Floating Map Controls (Zoom +, Zoom -, Compass Auto-Rotate, My GPS, Path to Kaaba, Refresh)
+        Column(
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .padding(end = 10.dp)
+        ) {
+            FloatingMapActionCircle(
+                icon = Icons.Default.Add,
+                contentDescription = "Zoom In",
+                highlighted = false,
+                onClick = { zoomLevel = (zoomLevel + 1.0).coerceAtMost(18.5) },
+                testTag = "qibla_map_zoom_in"
+            )
+            FloatingMapActionCircle(
+                icon = Icons.Default.Remove,
+                contentDescription = "Zoom Out",
+                highlighted = false,
+                onClick = { zoomLevel = (zoomLevel - 1.0).coerceAtLeast(2.0) },
+                testTag = "qibla_map_zoom_out"
+            )
+            if (compassReading.hasHardwareSensor) {
+                FloatingMapActionCircle(
+                    icon = Icons.Default.Explore,
+                    contentDescription = "Toggle Live Compass Rotation",
+                    highlighted = rotateMapWithCompass && followUserLocation,
+                    onClick = {
+                        rotateMapWithCompass = !rotateMapWithCompass
+                        if (rotateMapWithCompass) {
+                            followUserLocation = true
+                            centerLat = userLat
+                            centerLon = userLon
+                        }
+                    },
+                    testTag = "qibla_map_compass_rotate_btn"
+                )
+            }
+            FloatingMapActionCircle(
+                icon = Icons.Default.MyLocation,
+                contentDescription = QiblaStrings.mapFocusMyLocation(language),
+                highlighted = followUserLocation,
                 onClick = {
                     followUserLocation = true
                     centerLat = userLat
                     centerLon = userLon
                     zoomLevel = 17.5
                 },
-                shape = RoundedCornerShape(12.dp),
-                color = NoorChampagneGold,
-                border = BorderStroke(1.dp, NoorIslamicGreen),
-                modifier = Modifier
-                    .weight(1f)
-                    .defaultMinSize(minHeight = 48.dp)
-                    .testTag("qibla_map_recenter_btn")
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.MyLocation,
-                        contentDescription = null,
-                        tint = NoorPureBlack,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = QiblaStrings.mapFocusMyLocation(language),
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = NoorPureBlack,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
-
-            Surface(
+                testTag = "qibla_map_recenter_btn"
+            )
+            FloatingMapActionCircle(
+                icon = Icons.Default.Public,
+                contentDescription = QiblaStrings.mapViewFullPathToKaaba(language),
+                highlighted = !followUserLocation,
                 onClick = {
                     followUserLocation = false
                     val (lat, lon, fitZ) = QiblaMapGeoMath.computeOverviewViewport(
@@ -826,82 +937,168 @@ fun QiblaInteractiveMapView(
                     centerLon = lon
                     zoomLevel = fitZ
                 },
-                shape = RoundedCornerShape(12.dp),
-                color = NoorWarmPearlElevated,
-                border = BorderStroke(1.dp, NoorChampagneGold),
+                testTag = "qibla_map_full_path_btn"
+            )
+            FloatingMapActionCircle(
+                icon = Icons.Default.Refresh,
+                contentDescription = QiblaStrings.refreshLocation(language),
+                highlighted = false,
+                onClick = {
+                    followUserLocation = true
+                    onRefreshGps()
+                },
+                testTag = "qibla_refresh_location_btn"
+            )
+        }
+
+        // Bottom-Center Live Alignment / Direction Hint Pill (only when live compass sensor is active)
+        if (compassReading.hasLiveReading) {
+            val statusLabel = when {
+                isAlignedWithQibla -> QiblaStrings.compassAlignedLabel(language)
+                signedDelta > 0 -> QiblaStrings.compassTurnRightLabel(language, abs(signedDelta).roundToInt())
+                else -> QiblaStrings.compassTurnLeftLabel(language, abs(signedDelta).roundToInt())
+            }
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = if (isAlignedWithQibla) {
+                    Color(0xFFE6F6EC).copy(alpha = 0.96f)
+                } else {
+                    NoorWarmPearl.copy(alpha = 0.94f)
+                },
+                border = BorderStroke(1.2.dp, badgeBorderColor),
+                shadowElevation = 4.dp,
                 modifier = Modifier
-                    .weight(1f)
-                    .defaultMinSize(minHeight = 48.dp)
-                    .testTag("qibla_map_full_path_btn")
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 14.dp)
+                    .testTag("qibla_live_alignment_pill")
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp)
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Public,
-                        contentDescription = null,
-                        tint = NoorIslamicGreen,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
+                    if (isAlignedWithQibla) {
+                        Icon(
+                            imageVector = Icons.Default.CheckCircle,
+                            contentDescription = null,
+                            tint = NoorIslamicGreen,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
                     Text(
-                        text = QiblaStrings.mapViewFullPathToKaaba(language),
+                        text = statusLabel,
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = NoorPureBlack,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        color = NoorPureBlack
                     )
                 }
             }
+        }
+
+        // Live-rotating North Compass Badge bottom-left (tap to snap North-Up / Compass-Rotate)
+        MapEdgeCardinalPill(
+            label = "N",
+            tag = "qibla_cardinal_n",
+            highlighted = true,
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(start = 10.dp, bottom = 36.dp)
+                .graphicsLayer { rotationZ = activeMapRotationDeg }
+        )
+        // Subtle compact attribution pill bottom-left
+        Surface(
+            shape = RoundedCornerShape(8.dp),
+            color = NoorWarmPearl.copy(alpha = 0.90f),
+            border = BorderStroke(0.8.dp, NoorChampagneGold),
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(start = 10.dp, bottom = 10.dp)
+        ) {
+            Text(
+                text = if (!isOnline && !anyTileLoaded) {
+                    QiblaStrings.mapOfflineGridBadge(language)
+                } else if (selectedLayer == QiblaMapLayer.SATELLITE) {
+                    "3D Satellite"
+                } else {
+                    "© OpenStreetMap"
+                },
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                color = NoorPureBlack,
+                modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+            )
         }
     }
 }
 
 @Composable
-private fun QiblaMapModePill(
-    label: String,
+private fun CompactLayerChip(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
+    label: String,
     selected: Boolean,
     onClick: () -> Unit,
-    testTag: String,
-    modifier: Modifier = Modifier
+    testTag: String
 ) {
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(12.dp),
-        color = if (selected) NoorChampagneGold else NoorWarmPearlElevated,
-        border = BorderStroke(
-            width = if (selected) 1.4.dp else 1.dp,
-            color = if (selected) NoorIslamicGreen else NoorChampagneGold
-        ),
-        modifier = modifier
-            .defaultMinSize(minHeight = 48.dp)
+        shape = RoundedCornerShape(16.dp),
+        color = if (selected) NoorChampagneGold else Color.Transparent,
+        border = if (selected) BorderStroke(1.dp, NoorIslamicGreen) else null,
+        modifier = Modifier
+            .defaultMinSize(minHeight = 36.dp)
             .testTag(testTag)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp)
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp)
         ) {
             Icon(
                 imageVector = icon,
-                contentDescription = null,
-                tint = if (selected) NoorPureBlack else NoorIslamicGreen,
-                modifier = Modifier.size(18.dp)
+                contentDescription = label,
+                tint = NoorPureBlack,
+                modifier = Modifier.size(15.dp)
             )
-            Spacer(modifier = Modifier.width(6.dp))
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelMedium.copy(
-                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                    fontSize = 11.sp
                 ),
                 color = NoorPureBlack,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                maxLines = 1
             )
         }
+    }
+}
+
+@Composable
+private fun FloatingMapActionCircle(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    contentDescription: String,
+    highlighted: Boolean,
+    onClick: () -> Unit,
+    testTag: String
+) {
+    FilledTonalIconButton(
+        onClick = onClick,
+        colors = IconButtonDefaults.filledTonalIconButtonColors(
+            containerColor = if (highlighted) NoorChampagneGold else NoorWarmPearl.copy(alpha = 0.95f),
+            contentColor = NoorPureBlack
+        ),
+        modifier = Modifier
+            .size(48.dp)
+            .border(
+                width = if (highlighted) 1.5.dp else 1.dp,
+                color = if (highlighted) NoorIslamicGreen else NoorChampagneGold,
+                shape = CircleShape
+            )
+            .testTag(testTag)
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            tint = NoorPureBlack,
+            modifier = Modifier.size(22.dp)
+        )
     }
 }
 
@@ -909,17 +1106,18 @@ private fun QiblaMapModePill(
 private fun MapEdgeCardinalPill(
     label: String,
     tag: String,
+    highlighted: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     Surface(
         shape = CircleShape,
-        color = NoorWarmPearl.copy(alpha = 0.94f),
-        border = BorderStroke(1.dp, NoorChampagneGold),
+        color = if (highlighted) NoorChampagneGold.copy(alpha = 0.95f) else NoorWarmPearl.copy(alpha = 0.92f),
+        border = BorderStroke(1.dp, if (highlighted) NoorIslamicGreen else NoorChampagneGold),
         modifier = modifier
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.ExtraBold),
             color = NoorPureBlack,
             modifier = Modifier
                 .padding(horizontal = 7.dp, vertical = 2.dp)

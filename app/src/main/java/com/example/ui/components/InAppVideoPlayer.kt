@@ -723,7 +723,8 @@ fun InAppYouTubePlayer(
                                 reused = rendererCrashGeneration == 0,
                                 detail = "webview_created_gen_$rendererCrashGeneration"
                             )
-                            WebView(ctx).apply {
+                            try {
+                                WebView(ctx).apply {
                                 layoutParams = ViewGroup.LayoutParams(
                                     ViewGroup.LayoutParams.MATCH_PARENT,
                                     ViewGroup.LayoutParams.MATCH_PARENT
@@ -1145,8 +1146,17 @@ fun InAppYouTubePlayer(
                                 activeDisposedFlag = isDisposed
                                 lastLoadedRequestKey = ""
                             }
+                            } catch (_: Throwable) {
+                                mainHandler.post {
+                                    hasError = true
+                                    isLoading = false
+                                    isBuffering = false
+                                }
+                                View(ctx)
+                            }
                         },
-                        update = { wv ->
+                        update = { view ->
+                            val wv = view as? WebView ?: return@AndroidView
                             if (!isDisposed.get() && targetEmbedUrl.isNotBlank() && lastLoadedRequestKey != requestKey) {
                                 lastLoadedRequestKey = requestKey
                                 val refererHeaders = YouTubeIFramePlayerConfig.buildRefererHeaders(wv.context.packageName)
@@ -1168,7 +1178,8 @@ fun InAppYouTubePlayer(
                                 }
                             }
                         },
-                        onRelease = { wv ->
+                        onRelease = { view ->
+                            val wv = view as? WebView ?: return@AndroidView
                             if (activeWebView === wv) {
                                 activeWebView = null
                                 activeDisposedFlag = null

@@ -566,6 +566,12 @@ fun LiveStreamScreen(
                     }
                 }
 
+                Spacer(modifier = Modifier.height(6.dp))
+                HarameynCompanionSection(
+                    location = selectedLocation,
+                    language = language
+                )
+
                 // Recent Recorded Uploads from Official Channel RSS (Explicitly labeled Recorded, NOT Live)
                 if (uiState.recentRecordedUploads.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(18.dp))

@@ -69,19 +69,25 @@ class UrduTypographyTest {
             assertEquals("Urdu typography must default to RTL-aware direction", TextDirection.ContentOrRtl, style.textDirection)
             @Suppress("DEPRECATION")
             assertEquals("includeFontPadding must be false so Urdu boxes match English compactness", false, style.platformStyle?.paragraphStyle?.includeFontPadding)
-            assertEquals("LineHeightStyle.Trim.Both trims excess Nastaliq vertical padding", LineHeightStyle.Trim.Both, style.lineHeightStyle?.trim)
-            assertEquals("LineHeightStyle.Alignment.Proportional balances Nastaliq ascenders and descenders", LineHeightStyle.Alignment.Proportional, style.lineHeightStyle?.alignment)
+            assertEquals("LineHeightStyle.Trim.None preserves Nastaliq ascender/descender breathing room", LineHeightStyle.Trim.None, style.lineHeightStyle?.trim)
+            assertEquals("LineHeightStyle.Alignment.Center balances Nastaliq lines evenly", LineHeightStyle.Alignment.Center, style.lineHeightStyle?.alignment)
         }
         readingStyles.forEach { style ->
             assertTrue(
-                "Nastaliq reading lineHeight (${style.lineHeight}) must be >= 1.38x fontSize (${style.fontSize})",
-                style.lineHeight.value >= style.fontSize.value * 1.38f
+                "Nastaliq reading lineHeight (${style.lineHeight}) must be >= 1.78x fontSize (${style.fontSize})",
+                style.lineHeight.value >= style.fontSize.value * 1.78f
+            )
+        }
+        listOf(typo.bodyLarge, typo.bodyMedium, typo.bodySmall).forEach { style ->
+            assertTrue(
+                "Nastaliq body lineHeight (${style.lineHeight}) must be >= 2.35x fontSize (${style.fontSize}) to prevent line collisions",
+                style.lineHeight.value >= style.fontSize.value * 2.35f
             )
         }
         labelStyles.forEach { style ->
             assertTrue(
-                "Nastaliq button label lineHeight (${style.lineHeight}) must be >= 1.55x fontSize (${style.fontSize})",
-                style.lineHeight.value >= style.fontSize.value * 1.55f
+                "Nastaliq label lineHeight (${style.lineHeight}) must be >= 2.00x fontSize (${style.fontSize})",
+                style.lineHeight.value >= style.fontSize.value * 2.00f
             )
         }
     }
@@ -126,6 +132,6 @@ class UrduTypographyTest {
         val explicitUrdu = urduTextStyle(base = baseEnglish, fontSizeSp = 15f, lineHeightMultiplier = 2.1f)
         assertEquals(NotoNastaliqUrduFontFamily, explicitUrdu.fontFamily)
         assertEquals(TextDirection.Rtl, explicitUrdu.textDirection)
-        assertEquals(31.5f, explicitUrdu.lineHeight.value, 0.01f)
+        assertTrue("urduTextStyle enforces >= 2.30x Nastaliq spacing", explicitUrdu.lineHeight.value >= 34.5f)
     }
 }

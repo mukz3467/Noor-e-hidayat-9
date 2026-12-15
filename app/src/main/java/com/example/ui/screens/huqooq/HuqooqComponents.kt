@@ -124,11 +124,12 @@ fun HuqooqSafetyBannerCard(
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
+            val isUrduBody = com.example.ui.theme.containsUrduScript(bodyText)
             Text(
                 text = bodyText,
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontSize = (14f * textScale).sp,
-                    lineHeight = (21f * textScale).sp
+                    lineHeight = ((if (isUrduBody) 33f else 21f) * textScale).sp
                 ),
                 color = MaterialTheme.colorScheme.onErrorContainer
             )

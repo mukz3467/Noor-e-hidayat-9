@@ -198,6 +198,15 @@ class MosqueFinderAndSeerahTest {
         // Reject non-Google fallback inside intent://
         val maliciousIntent = "intent://evil/#Intent;S.browser_fallback_url=https%3A%2F%2Fevil.example.com%2Fphish;end"
         assertNull(MosqueGoogleMapsHelper.extractSafeFallbackUrlFromIntentUri(maliciousIntent))
+
+        // Verify EEA consent wall redirect converts cleanly to embed Google Maps URL
+        val consentWallUrl = "https://consent.google.com/m?continue=https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3Dmosques%2520near%252031.52,74.35&gl=DE&hl=de"
+        val bypassed = MosqueGoogleMapsHelper.convertConsentRedirectToEmbedUrl(consentWallUrl, "en")
+        assertTrue(bypassed != null && bypassed.startsWith("https://maps.google.com/maps?") && bypassed.contains("output=embed"))
+
+        // Verify interactive nearby mosques URL uses consent-free embed Google Maps
+        val interactiveUrl = MosqueGoogleMapsHelper.buildInteractiveNearbyMosquesUrl(31.5204, 74.3587, "mosques", 15, "ur")
+        assertTrue(interactiveUrl != null && interactiveUrl.contains("output=embed") && interactiveUrl.contains("hl=ur"))
     }
 
     @Test
